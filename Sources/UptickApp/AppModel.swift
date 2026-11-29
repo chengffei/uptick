@@ -31,12 +31,17 @@ final class AppModel {
     /// A newer Uptick on GitHub, if any, and what happened when the user installed it.
     private(set) var selfUpdate: CheckResult?
     private(set) var selfUpdateJob: Job?
+    /// One-time ask for a GitHub star, after `starPromptThreshold` successful updates.
+    private(set) var showStarPrompt = false
+    static let starPromptThreshold = 3
+    static let repoURL = URL(string: "https://github.com/chengffei/uptick")!
 
     /// Snapshot helper: keep only these app names, so website screenshots show familiar apps.
     func keepOnly(_ names: Set<String>) {
         results = results.filter { names.contains($0.app.name) }
         awaitingRelaunch = []
         selfUpdate = nil
+        showStarPrompt = false
     }
 
     func items(in group: Group) -> [CheckResult] {
@@ -86,6 +91,7 @@ final class AppModel {
             case .installed(let info):
                 remember(result, info)
                 jobs[result.app.url] = .installed(info.version)
+                noteInstalledUpdate()
             case .notNewer(let info):
                 remember(result, info)
                 jobs[result.app.url] = nil
@@ -138,6 +144,30 @@ final class AppModel {
         return NSWorkspace.shared.runningApplications.contains {
             $0.bundleURL?.standardizedFileURL.path == path && ($0.launchDate ?? .distantFuture) < modified
         }
+    }
+
+    /// Counts successful updates; the third one brings up the star bar, once ever.
+    private func noteInstalledUpdate() {
+        let defaults = UserDefaults.standard
+        guard !defaults.bool(forKey: "starPromptShown") else { return }
+        let count = defaults.integer(forKey: "installedUpdateCount") + 1
+        defaults.set(count, forKey: "installedUpdateCount")
+        if count >= Self.starPromptThreshold {
+            defaults.set(true, forKey: "starPromptShown")
+            showStarPrompt = true
+        }
+    }
+
+    func starOnGitHub() {
+        NSWorkspace.shared.open(Self.repoURL)
+        showStarPrompt = false
+    }
+
+    /// Snapshot helper: show the star bar without counting updates.
+    func previewStarPrompt() { showStarPrompt = true }
+
+    func dismissStarPrompt() {
+        showStarPrompt = false
     }
 
     func updateAll() async {

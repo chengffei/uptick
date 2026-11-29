@@ -34,6 +34,8 @@ struct ContentView: View {
                 SelfUpdateBar(version: update.latest ?? "", job: model.selfUpdateJob) {
                     Task { await model.updateSelf() }
                 }
+            } else if model.showStarPrompt {
+                StarPromptBar(star: model.starOnGitHub, dismiss: model.dismissStarPrompt)
             }
         }
         .navigationSubtitle(subtitle)
@@ -110,6 +112,28 @@ struct CheckingBar: View {
             } else {
                 ProgressView(value: Double(progress.done), total: Double(max(progress.total, 1)))
             }
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 12)
+        .background(.bar)
+    }
+}
+
+/// Asked once, after the user's third successful update.
+struct StarPromptBar: View {
+    let star: () -> Void
+    let dismiss: () -> Void
+
+    var body: some View {
+        HStack(spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text("Uptick has updated \(AppModel.starPromptThreshold) apps for you").font(.callout.weight(.medium))
+                Text("If it saves you time, a star on GitHub helps other Mac users find it.")
+                    .font(.caption).foregroundStyle(.secondary)
+            }
+            Spacer()
+            Button("No Thanks", action: dismiss).controlSize(.small)
+            Button("Star on GitHub", action: star).controlSize(.small).buttonStyle(.borderedProminent)
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 12)

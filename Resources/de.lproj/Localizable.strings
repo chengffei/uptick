@@ -33,3 +33,8 @@
 "Checking apps…" = "Apps werden geprüft …";
 "Uptick %@ is available" = "Uptick %@ ist verfügbar";
 "Update and Relaunch" = "Aktualisieren und neu starten";
+"Uptick has updated %lld apps for you" = "Uptick hat schon %lld Apps für dich aktualisiert";
+"If it saves you time, a star on GitHub helps other Mac users find it." = "Wenn Uptick dir Zeit spart, gib ihm einen Stern auf GitHub. So finden es auch andere Mac-Nutzer.";
+"Star on GitHub" = "Stern geben";
+"No Thanks" = "Nein danke";
+"Star Uptick on GitHub…" = "Uptick auf GitHub einen Stern geben …";

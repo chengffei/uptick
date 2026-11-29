@@ -40,6 +40,11 @@ struct UptickApp: App {
                 .frame(minWidth: 560, minHeight: 420)
         }
         .defaultSize(width: 720, height: 640)
+        .commands {
+            CommandGroup(after: .appInfo) {
+                Button("Star Uptick on GitHub…") { NSWorkspace.shared.open(AppModel.repoURL) }
+            }
+        }
     }
 }
 
@@ -64,6 +69,10 @@ enum Snapshot {
             // UPTICK_SNAPSHOT_APPS="A,B,C" limits the list (for website screenshots).
             if let names = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_APPS"] {
                 model.keepOnly(Set(names.split(separator: ",").map(String.init)))
+            }
+            // UPTICK_SNAPSHOT_STAR=1 shows the one-time star bar.
+            if ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_STAR"] != nil {
+                model.previewStarPrompt()
             }
             let size = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_SIZE"]?.split(separator: "x").compactMap { Double($0) }
             let host = NSHostingView(rootView: ContentView().environment(model))

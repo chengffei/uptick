@@ -33,3 +33,8 @@
 "Checking apps…" = "正在檢查 app…";
 "Uptick %@ is available" = "Uptick %@ 已發布";
 "Update and Relaunch" = "更新並重新啟動";
+"Uptick has updated %lld apps for you" = "Uptick 已經幫你更新了 %lld 個 app";
+"If it saves you time, a star on GitHub helps other Mac users find it." = "如果它幫你省了時間，到 GitHub 點個 Star，能讓更多 Mac 使用者發現它。";
+"Star on GitHub" = "去點 Star";
+"No Thanks" = "不了";
+"Star Uptick on GitHub…" = "在 GitHub 上給 Uptick 一顆 Star…";
