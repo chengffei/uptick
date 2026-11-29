@@ -37,5 +37,7 @@
 	<string>14.0</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
+	<key>NSHumanReadableCopyright</key>
+	<string>© 2026 Felix Atelier</string>
 </dict>
 </plist>

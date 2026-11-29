@@ -89,5 +89,5 @@
  "Uptick is signed but not notarized by Apple. Install with the one-line command to avoid the prompt, or open the disk image version once and click Open Anyway in System Settings › Privacy &amp; Security.": "Uptick은 서명되어 있지만 Apple 공증은 받지 않았습니다. 한 줄 명령으로 설치하면 경고가 뜨지 않습니다. 디스크 이미지 버전은 한 번 연 뒤 시스템 설정 › 개인정보 보호 및 보안에서 그래도 열기를 클릭하세요.",
  "More free, open-source Mac apps by Felix: <a href=\"../clip/\">Clip</a> (screenshots, recording and OCR) and <a href=\"../leaf/\">Leaf</a> (a Kindle-style ebook reader)": "Felix가 만든 다른 무료 오픈 소스 Mac 앱: <a href=\"../clip/\">Clip</a>(스크린샷, 녹화, OCR), <a href=\"../leaf/\">Leaf</a>(Kindle 스타일 전자책 리더)",
  "Uptick is open source under the GPL-3.0 License": "Uptick은 GPL-3.0 라이선스 오픈 소스입니다",
- "Made by <a href=\"https://github.com/chengffei\">Felix</a> · Version {{VERSION}} · Last updated <time>{{DATE}}</time>": "만든 사람 <a href=\"https://github.com/chengffei\">Felix</a> · 버전 {{VERSION}} · 마지막 업데이트 <time>{{DATE}}</time>"
+ "Made by <a href=\"https://github.com/chengffei\">Felix Atelier</a> · Version {{VERSION}} · Last updated <time>{{DATE}}</time>": "만든 사람 <a href=\"https://github.com/chengffei\">Felix Atelier</a> · 버전 {{VERSION}} · 마지막 업데이트 <time>{{DATE}}</time>"
 }
