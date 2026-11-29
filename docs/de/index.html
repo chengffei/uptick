@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uptick – kostenloser Open-Source-App-Updater für den Mac</title>
+<meta name="description" content="Uptick findet Updates für deine Mac-Apps, prüft jeden Download und installiert ihn mit einem Klick. Kostenloser Open-Source-Nachfolger von MacUpdater. macOS 14+.">
+<link rel="canonical" href="https://chengffei.github.io/uptick/de/">
+<link rel="alternate" hreflang="en" href="https://chengffei.github.io/uptick/">
+<link rel="alternate" hreflang="zh-Hans" href="https://chengffei.github.io/uptick/zh/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chengffei.github.io/uptick/zh-hant/">
+<link rel="alternate" hreflang="ja" href="https://chengffei.github.io/uptick/ja/">
+<link rel="alternate" hreflang="ko" href="https://chengffei.github.io/uptick/ko/">
+<link rel="alternate" hreflang="fr" href="https://chengffei.github.io/uptick/fr/">
+<link rel="alternate" hreflang="de" href="https://chengffei.github.io/uptick/de/">
+<link rel="alternate" hreflang="es" href="https://chengffei.github.io/uptick/es/">
+<link rel="alternate" hreflang="x-default" href="https://chengffei.github.io/uptick/">
+<link rel="alternate" type="text/plain" title="llms.txt" href="https://chengffei.github.io/uptick/llms.txt">
+<meta name="theme-color" content="#f5f5f7">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Uptick">
+<meta property="og:url" content="https://chengffei.github.io/uptick/de/">
+<meta property="og:title" content="Uptick – kostenloser Open-Source-App-Updater für den Mac">
+<meta property="og:description" content="Jede App auf dem neuesten Stand. Uptick findet Updates für deine Apps, prüft jeden Download und installiert ihn mit einem Klick.">
+<meta property="og:image" content="https://chengffei.github.io/uptick/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Uptick-App-Symbol: ein weißes U, das zu einem grünen Pfeil wird">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Uptick – kostenloser Open-Source-App-Updater für den Mac">
+<meta name="twitter:description" content="Jede App auf dem neuesten Stand. Uptick findet Updates für deine Apps, prüft jeden Download und installiert ihn mit einem Klick.">
+<meta name="twitter:image" content="https://chengffei.github.io/uptick/images/og.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../images/favicon.png">
+<link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Uptick",
+  "description": "Ein kostenloser Open-Source-App-Updater für den Mac. Er findet Updates für installierte Apps aus dem Mac App Store, aus Sparkle-Feeds, Electron-Update-Feeds und Homebrew Cask, prüft jeden Download und installiert ihn.",
+  "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "Software-Updater",
+  "operatingSystem": "macOS 14 oder neuer",
+  "softwareVersion": "0.2.0",
+  "dateModified": "2026-10-30",
+  "downloadUrl": "https://github.com/chengffei/uptick/releases/download/v0.2.0/Uptick-0.2.0.dmg",
+  "inLanguage": "de",
+  "url": "https://chengffei.github.io/uptick/de/",
+  "screenshot": "https://chengffei.github.io/uptick/images/app-de.png",
+  "image": "https://chengffei.github.io/uptick/images/icon.png",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felix",
+    "url": "https://github.com/chengffei"
+  },
+  "codeRepository": "https://github.com/chengffei/uptick"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "de",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Ist Uptick ein Ersatz für MacUpdater?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. MacUpdater wurde im Januar 2026 eingestellt. Uptick erledigt dieselbe Aufgabe: Es zeigt, für welche deiner Apps es Updates gibt, und installiert sie. Es ist kostenlos und Open Source."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Woher bekommt Uptick die Versionsinfos?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Aus dem eigenen Update-Kanal jeder App: der App-Store-Abfrage von Apple, dem Sparkle-Feed der App, ihrem Electron-Update-Feed oder der öffentlichen Cask-Liste von Homebrew. Einen Uptick-Server gibt es nicht."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Sammelt Uptick Daten?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Nein. Es gibt kein Konto und keine Telemetrie. Uptick fragt nur die oben genannten Quellen nach Versionsnummern, lädt die Updates, die du auswählst, und sucht auf GitHub nach neuen Versionen von sich selbst."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum öffnen App-Store-Apps den App Store?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Neuere macOS-Versionen lassen andere Apps keine App-Store-Updates mehr installieren. Deshalb öffnet Uptick die Seite der App, und der App Store übernimmt das Update."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was bedeutet „Zu prüfen“?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Die Quelle nummeriert Versionen anders als die App, daher ist Uptick nicht sicher, ob der Vergleich stimmt. „Prüfen“ lädt das Update, liest die echte Version aus und merkt sie sich."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Warum meldet macOS, dass der Entwickler nicht überprüft werden kann?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Uptick ist signiert, aber nicht von Apple beglaubigt. Installiere es mit dem Einzeiler, um die Meldung zu vermeiden, oder öffne die Version aus dem Disk-Image einmal und klicke in „Systemeinstellungen › Datenschutz & Sicherheit“ auf „Dennoch öffnen“."
+      }
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "name": "So installierst du Uptick auf dem Mac",
+  "inLanguage": "de",
+  "step": [
+    {
+      "@type": "HowToStep",
+      "name": "Eine Zeile im Terminal",
+      "text": "curl -fsSL https://raw.githubusercontent.com/chengffei/uptick/main/install.sh | bash Das Skript lädt die neueste Version, prüft Prüfsumme, Signatur, Bundle-ID und Entwickler, legt Uptick dann in den Ordner „Programme“ und öffnet es."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Oder das Disk-Image",
+      "text": "Lade Uptick-0.2.0.dmg und zieh Uptick in den Ordner „Programme“. Schließe beim ersten Start die Warnung und klicke dann in „Systemeinstellungen › Datenschutz & Sicherheit“ auf „Dennoch öffnen“."
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --paper: #f5f5f7;
+    --card: #ffffff;
+    --ink: #1d1d1f;
+    --muted: #6e6e73;
+    --line: rgba(0, 0, 0, .08);
+    --green: #248a3d;
+    --night: #1c1c26;
+    --radius: 18px;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--green); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; height: auto; display: block; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(245, 245, 247, .82);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink); }
+  .brand:hover { text-decoration: none; }
+  .brand img { width: 28px; height: 28px; }
+  .nav-links { display: flex; align-items: center; gap: 20px; font-size: 15px; }
+  .nav-links a { color: var(--ink); }
+
+  .lang-toggle {
+    display: inline-block; text-decoration: none;
+    font: inherit; font-size: 13px; color: var(--muted);
+    background: none; border: 1px solid var(--line); border-radius: 999px;
+    padding: 4px 12px; cursor: pointer;
+  }
+  .lang-toggle:hover { color: var(--ink); border-color: rgba(0,0,0,.18); text-decoration: none; }
+  .langs { position: relative; }
+  .langs summary { list-style: none; cursor: pointer; }
+  .langs summary::-webkit-details-marker { display: none; }
+  .langs summary::after { content: " ▾"; font-size: 11px; }
+  .langs-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; min-width: 140px; display: flex; flex-direction: column; padding: 6px; background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 12px; box-shadow: 0 10px 32px rgba(0,0,0,.12); }
+  .langs-menu a { display: block; padding: 7px 12px; border-radius: 8px; font-size: 14px; white-space: nowrap; color: #1d1d1f !important; text-decoration: none; }
+  .langs-menu a:hover { background: #f5f5f7; }
+  .hero { text-align: center; padding: 88px 24px 56px; }
+  .hero .icon { width: 144px; height: 144px; margin: 0 auto 24px; }
+  .narrow { max-width: 760px; }
+  .definition { font-size: 19px; line-height: 1.7; margin: 0; text-align: left; }
+  .eyebrow { margin: 0 0 14px; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--green); }
+  h1 {
+    font-size: clamp(40px, 7vw, 68px); line-height: 1.08; letter-spacing: -.02em;
+    margin: 0 0 18px; font-weight: 700;
+  }
+  .lead { font-size: clamp(18px, 2.4vw, 22px); color: var(--muted); margin: 0 auto 36px; max-width: 640px; }
+  .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 26px; border-radius: 999px; font-size: 17px; font-weight: 500;
+  }
+  .btn:hover { text-decoration: none; }
+  .btn-primary { background: var(--night); color: #fff; }
+  .btn-primary:hover { background: #000; }
+  .btn-secondary { color: var(--ink); border: 1px solid rgba(0,0,0,.15); }
+  .btn-secondary:hover { background: rgba(0,0,0,.03); }
+  .meta { margin-top: 16px; font-size: 14px; color: var(--muted); }
+
+  .window {
+    margin: 0 auto; max-width: 820px; border-radius: 14px; overflow: hidden; background: #fff;
+    box-shadow: 0 30px 80px rgba(20, 30, 60, .14), 0 0 0 1px rgba(0,0,0,.06);
+  }
+  .titlebar {
+    display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 18px;
+    background: #ececee; border-bottom: 1px solid var(--line); font-size: 14px;
+  }
+  .titlebar i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .titlebar i:nth-child(1) { background: #ff5f57; }
+  .titlebar i:nth-child(2) { background: #febc2e; }
+  .titlebar i:nth-child(3) { background: #28c840; }
+  .titlebar b { margin-left: 14px; font-weight: 600; }
+  .titlebar span { color: var(--muted); margin-left: 8px; }
+  .titlebar .tb { margin-left: auto; border: 1px solid rgba(0,0,0,.12); border-radius: 7px; padding: 3px 10px; background: #fff; }
+
+  section.wrap { padding-top: 112px; }
+  h2 {
+    font-size: clamp(30px, 4.4vw, 44px); line-height: 1.15; letter-spacing: -.015em;
+    margin: 0 0 14px; text-align: center; font-weight: 700;
+  }
+  .section-lead { text-align: center; color: var(--muted); margin: 0 auto 48px; max-width: 620px; font-size: 19px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .card { background: var(--card); border-radius: var(--radius); padding: 28px; }
+  .card .glyph { width: 36px; height: 36px; color: var(--green); margin-bottom: 14px; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .step { background: var(--card); border-radius: var(--radius); padding: 28px; }
+  .step h3 { margin: 0 0 6px; font-size: 18px; }
+  .step p { margin: 0 0 14px; color: var(--muted); font-size: 15.5px; }
+  .step p:last-child { margin-bottom: 0; }
+  .note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 22px; }
+  pre {
+    margin: 0 0 14px; padding: 16px 18px; overflow-x: auto;
+    background: var(--paper); border-radius: 12px;
+    font: 13.5px/1.6 "SF Mono", Menlo, monospace; color: var(--ink);
+  }
+  section > pre { max-width: 640px; margin: 0 auto 28px; background: var(--card); }
+
+  .table-scroll { overflow-x: auto; }
+  table.compare { width: 100%; max-width: 1000px; margin: 0 auto; border-collapse: collapse; background: var(--card); border-radius: var(--radius); overflow: hidden; }
+  table.compare th { padding: 16px 18px; text-align: left; font-size: 15px; border-bottom: 1px solid var(--line); }
+  table.compare td { padding: 16px 18px; text-align: left; font-size: 15px; border-bottom: 1px solid var(--line); }
+  table.compare tr:last-child td { border-bottom: none; }
+  table.compare td:first-child { color: var(--muted); }
+  table.compare th:nth-child(2), table.compare td:nth-child(2) { background: rgba(36, 138, 61, .07); font-weight: 600; }
+
+  .faq { max-width: 760px; margin: 0 auto; }
+  .faq details { background: var(--card); border-radius: 14px; padding: 18px 24px; margin-bottom: 12px; }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; float: right; color: var(--muted); font-weight: 400; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq p { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
+
+  footer.wrap { padding-top: 96px; padding-bottom: 56px; text-align: center; color: var(--muted); font-size: 14px; }
+  footer p { margin: 6px 0; }
+
+  @media (max-width: 820px) {
+    .grid, .steps { grid-template-columns: minmax(0, 1fr); }
+    .hero { padding: 56px 24px 40px; }
+    section.wrap { padding-top: 80px; }
+    .nav-links .hide-sm { display: none; }
+    .titlebar span, .titlebar .tb { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="./"><img src="../images/favicon.png" width="28" height="28" alt="">Uptick</a>
+    <div class="nav-links">
+      <a class="hide-sm" href="#features">Funktionen</a>
+      <a class="hide-sm" href="#compare">Vergleich</a>
+      <a class="hide-sm" href="#install">Installieren</a>
+      <a href="https://github.com/chengffei/uptick">GitHub</a>
+      <details class="langs"><summary class="lang-toggle" aria-label="Language">Deutsch</summary><div class="langs-menu"><a href="../" hreflang="en" lang="en">English</a><a href="../zh/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="../zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="../ja/" hreflang="ja" lang="ja">日本語</a><a href="../ko/" hreflang="ko" lang="ko">한국어</a><a href="../fr/" hreflang="fr" lang="fr">Français</a><a href="../es/" hreflang="es" lang="es">Español</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<main>
+
+<header class="hero wrap">
+  <img class="icon" src="../images/icon-256.png" width="144" height="144" alt="Uptick-App-Symbol">
+  <p class="eyebrow">Kostenloser App-Updater für den Mac · Der Nachfolger von MacUpdater</p>
+  <h1>Jede App.<br>Immer aktuell.</h1>
+  <p class="lead">
+    Uptick findet Updates für die Apps, die du schon hast, prüft jeden Download und installiert ihn mit einem Klick.
+  </p>
+  <div class="actions">
+    <a class="btn btn-primary" href="#install">Uptick laden</a>
+    <a class="btn btn-secondary" href="https://github.com/chengffei/uptick">Auf GitHub ansehen</a>
+  </div>
+  <p class="meta">
+    Kostenlos und Open Source · Kein Konto, keine Telemetrie · macOS 14 oder neuer · Version 0.2.0
+  </p>
+</header>
+
+<div class="wrap">
+  <div class="window">
+    <div class="titlebar"><i></i><i></i><i></i><b>Uptick</b><span>Zuletzt geprüft 16:30</span><span class="tb">Alle aktualisieren</span></div>
+    <img src="../images/app-de.png" width="1560" height="1512" alt="Uptick-Fenster mit einer Liste von Apps mit Updates, jeweils mit installierter und neuester Version und der Taste „Aktualisieren“ oder „App Store öffnen“, darunter die aktuellen Apps" loading="eager">
+  </div>
+</div>
+
+<section id="about" class="wrap narrow">
+  <h2>Was ist Uptick?</h2>
+  <p class="definition">
+    Uptick ist ein kostenloser Open-Source-App-Updater für den Mac. Er liest die Version jeder App in deinem Ordner „Programme“, fragt den eigenen Update-Kanal jeder App nach der neuesten Version und listet auf, was veraltet ist. Klickst du auf „Aktualisieren“, lädt Uptick die neue Version, prüft, ob es dieselbe App vom selben Entwickler mit gültiger Signatur ist, und tauscht sie aus. Die alte Kopie landet im Papierkorb. Uptick ist eine native SwiftUI-App für Apple Silicon und Intel und der Nachfolger von MacUpdater, das im Januar 2026 eingestellt wurde.
+  </p>
+</section>
+
+<section id="features" class="wrap">
+  <h2>Geprüft, bevor es installiert wird.</h2>
+  <p class="section-lead">
+    Ein Updater ersetzt deine Apps. Er sollte vorsichtig sein.
+  </p>
+  <div class="grid">
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 4v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+      <h3>Dieselbe App, derselbe Entwickler.</h3>
+      <p>Jeder Download muss die Bundle-ID der installierten App, die Team-ID ihres Entwicklers und eine gültige Signatur tragen. Sonst bricht Uptick ab.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg>
+      <h3>Alte Version im Papierkorb.</h3>
+      <p>Uptick löscht nie. Schlägt das Kopieren der neuen Version fehl, legt es die alte zurück.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/><path d="M11 8v3l2 1"/></svg>
+      <h3>Weniger Fehlalarme.</h3>
+      <p>Wenn eine Quelle Versionen anders nummeriert als die App, sagt Uptick das. „Prüfen“ liest die echte Version einmal aus und merkt sie sich.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Vier Quellen. Kein Uptick-Server.</h2>
+  <p class="section-lead">
+    Versionsnummern kommen direkt aus dem eigenen Update-Kanal jeder App.
+  </p>
+  <div class="grid">
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 15l3-7 3 7M10 13h4"/></svg>
+      <h3>Mac App Store</h3>
+      <p>Apples Abfragedienst, mit dem Mac-Eintrag statt dem fürs iPhone. Das Update installiert der App Store.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg>
+      <h3>Sparkle</h3>
+      <p>Der Appcast, den die meisten unabhängigen Mac-Apps veröffentlichen, verglichen nach Build-Nummer, genau wie Sparkle es tut.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><ellipse cx="12" cy="12" rx="9" ry="3.5"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)"/></svg>
+      <h3>Electron</h3>
+      <p>Der Update-Feed, den Electron-Apps in ihrem Bundle angeben, mit dem passenden Download für den Chip deines Mac.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12l-1 11H7z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>
+      <h3>Homebrew Cask</h3>
+      <p>Homebrews öffentliche Liste mit über 7.000 Apps, für alles andere. Homebrew muss nicht installiert sein.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>
+      <h3>Weiß, wann ein Neustart nötig ist</h3>
+      <p>Apps wie Chrome aktualisieren sich selbst auf dem Volume. Uptick merkt, wenn die laufende Kopie älter ist, und bietet einen Neustart an.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l3 2-3 2M12 14h5"/></svg>
+      <h3>Auch auf der Befehlszeile</h3>
+      <p>Dieselbe Engine als CLI: Updates auflisten, eines prüfen oder es aus dem Terminal installieren.</p>
+    </div>
+  </div>
+</section>
+
+<section id="compare" class="wrap">
+  <h2>Uptick im Vergleich zu Latest und MacUpdater</h2>
+  <p class="section-lead">
+    MacUpdater ist eingestellt. Latest ist kostenlos, die letzte stabile Version erschien aber im Juni 2025. Uptick ist kostenlos, offen und aktiv.
+  </p>
+  <div class="table-scroll">
+  <table class="compare">
+    <thead><tr><th></th><th>Uptick</th><th>Latest</th><th>MacUpdater</th></tr></thead>
+    <tbody>
+      <tr><td>Preis</td><td>Kostenlos · GPL-3.0</td><td>Kostenlos · GPL-3.0</td><td>Kostenpflichtig</td></tr>
+      <tr><td>Status</td><td>Aktiv</td><td>Letzte stabile Version 0.11, Juni 2025; 0.12 Beta, Februar 2026</td><td>Entwicklung eingestellt, Januar 2026</td></tr>
+      <tr><td>Update-Quellen</td><td>App Store, Sparkle, Electron, Homebrew</td><td>App Store, Sparkle, Homebrew</td><td>Eigene Datenbank</td></tr>
+      <tr><td>Prüft Downloads vor der Installation</td><td>Bundle-ID, Team-ID, Signatur</td><td>Keine Angabe</td><td>Keine Angabe</td></tr>
+      <tr><td>Befehlszeile</td><td>Ja</td><td>Gewünscht, nicht umgesetzt</td><td>Keine Angabe</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Geprüft am 30. Oktober 2026 anhand von <a href="https://github.com/mangerlahn/Latest">Repository und Releases von Latest</a> und <a href="https://tidbits.com/2026/01/09/macupdater-shuts-down-leaving-users-searching-for-alternatives/">TidBITS zum Aus von MacUpdater</a>.</p>
+</section>
+
+<section id="install" class="wrap">
+  <h2>Installieren</h2>
+  <p class="section-lead">
+    Uptick ist nicht von Apple beglaubigt. Mit dem Einzeiler umgehst du die Warnung.
+  </p>
+  <div class="steps">
+    <div class="step">
+      <h3>Eine Zeile im Terminal</h3>
+      <pre>curl -fsSL https://raw.githubusercontent.com/chengffei/uptick/main/install.sh | bash</pre>
+      <p>Das <a href="https://github.com/chengffei/uptick/blob/main/install.sh">Skript</a> lädt die neueste Version, prüft Prüfsumme, Signatur, Bundle-ID und Entwickler, legt Uptick dann in den Ordner „Programme“ und öffnet es.</p>
+    </div>
+    <div class="step">
+      <h3>Oder das Disk-Image</h3>
+      <p>Lade <a href="https://github.com/chengffei/uptick/releases/download/v0.2.0/Uptick-0.2.0.dmg">Uptick-0.2.0.dmg</a> und zieh Uptick in den Ordner „Programme“.</p>
+      <p>Schließe beim ersten Start die Warnung und klicke dann in „Systemeinstellungen › Datenschutz &amp; Sicherheit“ auf „Dennoch öffnen“.</p>
+    </div>
+  </div>
+  <p class="note">Erfordert macOS 14 oder neuer. Danach aktualisiert Uptick sich selbst.</p>
+</section>
+
+<section id="build" class="wrap">
+  <h2>Aus dem Quellcode bauen</h2>
+  <p class="section-lead">
+    Xcode 26 oder neuer. Ein Skript baut, signiert und öffnet die App.
+  </p>
+<pre>git clone https://github.com/chengffei/uptick.git
+cd uptick
+scripts/bundle.sh --open</pre>
+</section>
+
+<section id="faq" class="wrap">
+  <h2>FAQ</h2>
+  <p class="section-lead">Häufige Fragen zu Uptick.</p>
+  <div class="faq">
+    <details><summary>Ist Uptick ein Ersatz für MacUpdater?</summary><p>Ja. MacUpdater wurde im Januar 2026 eingestellt. Uptick erledigt dieselbe Aufgabe: Es zeigt, für welche deiner Apps es Updates gibt, und installiert sie. Es ist kostenlos und Open Source.</p></details>
+    <details><summary>Woher bekommt Uptick die Versionsinfos?</summary><p>Aus dem eigenen Update-Kanal jeder App: der App-Store-Abfrage von Apple, dem Sparkle-Feed der App, ihrem Electron-Update-Feed oder der öffentlichen Cask-Liste von Homebrew. Einen Uptick-Server gibt es nicht.</p></details>
+    <details><summary>Sammelt Uptick Daten?</summary><p>Nein. Es gibt kein Konto und keine Telemetrie. Uptick fragt nur die oben genannten Quellen nach Versionsnummern, lädt die Updates, die du auswählst, und sucht auf GitHub nach neuen Versionen von sich selbst.</p></details>
+    <details><summary>Warum öffnen App-Store-Apps den App Store?</summary><p>Neuere macOS-Versionen lassen andere Apps keine App-Store-Updates mehr installieren. Deshalb öffnet Uptick die Seite der App, und der App Store übernimmt das Update.</p></details>
+    <details><summary>Was bedeutet „Zu prüfen“?</summary><p>Die Quelle nummeriert Versionen anders als die App, daher ist Uptick nicht sicher, ob der Vergleich stimmt. „Prüfen“ lädt das Update, liest die echte Version aus und merkt sie sich.</p></details>
+    <details><summary>Warum meldet macOS, dass der Entwickler nicht überprüft werden kann?</summary><p>Uptick ist signiert, aber nicht von Apple beglaubigt. Installiere es mit dem Einzeiler, um die Meldung zu vermeiden, oder öffne die Version aus dem Disk-Image einmal und klicke in „Systemeinstellungen › Datenschutz &amp; Sicherheit“ auf „Dennoch öffnen“.</p></details>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <p class="more-apps">Weitere kostenlose Open-Source-Mac-Apps von Felix: <a href="../../clip/de/">Clip</a> (Screenshots, Bildschirmaufnahme und OCR) und <a href="../../leaf/de/">Leaf</a> (E-Book-Reader im Kindle-Stil)</p>
+  <p>Uptick ist Open Source unter der GPL-3.0-Lizenz</p>
+  <p><a href="https://github.com/chengffei/uptick">github.com/chengffei/uptick</a></p>
+  <p>Gemacht von <a href="https://github.com/chengffei">Felix</a> · Version 0.2.0 · Zuletzt aktualisiert <time datetime="2026-10-30">30. Oktober 2026</time></p>
+</footer>
+
+</body>
+</html>
