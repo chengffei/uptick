@@ -15,7 +15,7 @@ Uptick reads the version of every app in /Applications and ~/Applications and as
 - Self-update: checks GitHub releases and offers Update and Relaunch
 - Network: the update sources above and GitHub; nothing else
 - Install: one-line script (curl -fsSL https://raw.githubusercontent.com/chengffei/uptick/main/install.sh | bash) or a disk image; signed but not notarized
-- Languages: English and Simplified Chinese
+- Languages: English, Simplified Chinese, Traditional Chinese, Japanese, Korean, German, French, Spanish
 - Price: free; source code under GPL-3.0
 
 ## Links
