@@ -175,3 +175,35 @@ final class FormatTests: XCTestCase {
         XCTAssertEqual(try PackageInspector.format(of: file), "zip")
     }
 }
+
+final class RecipeTests: XCTestCase {
+    func testParsesRecipe() {
+        let r = Recipe.parse("id: com.follow.clash\nname: FlClash\ngithub: chen08209/FlClash\nasset: -macos-.*\\.dmg$\n")
+        XCTAssertEqual(r, Recipe(id: "com.follow.clash", name: "FlClash", github: "chen08209/FlClash", asset: "-macos-.*\\.dmg$"))
+    }
+
+    func testTagAndVersion() {
+        XCTAssertEqual(GitHubRelease.latestTag(from: URL(string: "https://github.com/a/b/releases/tag/v0.12.0")!), "v0.12.0")
+        XCTAssertNil(GitHubRelease.latestTag(from: URL(string: "https://github.com/a/b/releases")!))
+        XCTAssertEqual(GitHubRelease.version(fromTag: "v1.2.3"), "1.2.3")
+        XCTAssertEqual(GitHubRelease.version(fromTag: "release-2.0"), "2.0")
+    }
+
+    func testAssetNames() {
+        let html = #"<a href="/o/r/releases/download/v1/App-1.0.dmg">x</a><a href="/o/r/releases/download/v1/App%20Two.zip">"#
+        XCTAssertEqual(GitHubRelease.assetNames(in: html, owner: "o", repo: "r", tag: "v1"), ["App-1.0.dmg", "App Two.zip"])
+    }
+
+    func testPicksMacAssetForArchitecture() {
+        let flclash = ["FlClash-0.9.5-android-arm64.apk", "FlClash-0.9.5-linux-arm64.deb", "FlClash-0.9.5-macos-amd64.dmg",
+                       "FlClash-0.9.5-macos-arm64.dmg", "FlClash-0.9.5-windows-arm64-portable.zip"]
+        XCTAssertEqual(GitHubRelease.pickAsset(flclash, pattern: nil, arm64: true), "FlClash-0.9.5-macos-arm64.dmg")
+        XCTAssertEqual(GitHubRelease.pickAsset(flclash, pattern: nil, arm64: false), "FlClash-0.9.5-macos-amd64.dmg")
+        XCTAssertEqual(GitHubRelease.pickAsset(["Nib.dmg", "Nib-0.7.0.dmg"], pattern: nil, arm64: true), "Nib-0.7.0.dmg")
+        XCTAssertEqual(GitHubRelease.pickAsset(["Rill-0.9.0.dmg", "Rill-0.9.0.zip", "Rill.zip", "Rill.sha256"], pattern: nil, arm64: true),
+                       "Rill-0.9.0.zip")
+        XCTAssertEqual(GitHubRelease.pickAsset(["Uptick-0.3.1.dmg", "Uptick-0.3.1.zip", "Uptick.zip"],
+                                               pattern: "^Uptick-[0-9.]+\\.dmg$", arm64: true), "Uptick-0.3.1.dmg")
+        XCTAssertNil(GitHubRelease.pickAsset(["tool-linux.tar.gz", "tool.exe"], pattern: nil, arm64: true))
+    }
+}

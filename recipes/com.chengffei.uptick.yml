@@ -1,0 +1,4 @@
+id: com.chengffei.uptick
+name: Uptick
+github: chengffei/uptick
+asset: ^Uptick-[0-9.]+\.zip$

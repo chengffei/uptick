@@ -33,6 +33,8 @@ mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/Uptick"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp -R Resources/*.lproj Resources/AppIcon.icns "$APP/Contents/Resources/"
+# Offline fallback for the recipe index Uptick downloads before each check.
+cp recipes/index.json "$APP/Contents/Resources/recipes.json"
 
 # A stable signing identity keeps macOS permissions (App Management) across rebuilds.
 IDENTITY=$(security find-identity -v -p codesigning | grep -o '"Apple Development[^"]*"' | head -1 | tr -d '"')

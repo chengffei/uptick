@@ -1,0 +1,44 @@
+[
+ {
+  "id": "com.chengffei.clip",
+  "name": "Clip",
+  "github": "chengffei/clip"
+ },
+ {
+  "id": "com.chengffei.leaf",
+  "name": "Leaf",
+  "github": "chengffei/leaf"
+ },
+ {
+  "id": "com.chengffei.nib",
+  "name": "Nib",
+  "github": "chengffei/nib"
+ },
+ {
+  "id": "com.chengffei.uptick",
+  "name": "Uptick",
+  "github": "chengffei/uptick",
+  "asset": "^Uptick-[0-9.]+\\.zip$"
+ },
+ {
+  "id": "com.chengffei.winnow",
+  "name": "Winnow",
+  "github": "chengffei/winnow"
+ },
+ {
+  "id": "com.follow.clash",
+  "name": "FlClash",
+  "github": "chen08209/FlClash",
+  "asset": "-macos-.*\\.dmg$"
+ },
+ {
+  "id": "io.github.chengffei.rill",
+  "name": "Rill",
+  "github": "chengffei/rill"
+ },
+ {
+  "id": "io.github.chengffei.shanhai",
+  "name": "Shanhai",
+  "github": "chengffei/shanhai"
+ }
+]

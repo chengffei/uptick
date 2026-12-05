@@ -3,7 +3,7 @@ import Observation
 import UptickCore
 
 enum Group: CaseIterable {
-    case updates, review, current, unknown
+    case updates, review, current, selfUpdating, unknown
 }
 
 /// What happened to one app after the user pressed its button.
@@ -66,6 +66,19 @@ final class AppModel {
     static let starPromptThreshold = 3
     static let repoURL = URL(string: "https://github.com/chengffei/uptick")!
 
+    /// Opens a pre-filled "Add an app" issue, so a recipe can be written for it.
+    func requestSupport(for app: InstalledApp) {
+        var parts = URLComponents(url: Self.repoURL.appendingPathComponent("issues/new"), resolvingAgainstBaseURL: false)!
+        parts.queryItems = [
+            .init(name: "template", value: "add_app.yml"),
+            .init(name: "title", value: "Add app: \(app.name)"),
+            .init(name: "name", value: app.name),
+            .init(name: "bundle_id", value: app.bundleID),
+            .init(name: "version", value: app.version)
+        ]
+        if let url = parts.url { NSWorkspace.shared.open(url) }
+    }
+
     /// Snapshot helper: keep only these app names, so website screenshots show familiar apps.
     func keepOnly(_ names: Set<String>) {
         results = results.filter { names.contains($0.app.name) }
@@ -79,8 +92,9 @@ final class AppModel {
             guard result.status != .system, result.app.bundleID != Bundle.main.bundleIdentifier else { return false }
             switch group {
             case .updates: return result.status == .updateAvailable && result.confident
-            case .review: return result.status != .unknown && !result.confident
+            case .review: return result.status != .unknown && result.status != .selfUpdating && !result.confident
             case .current: return result.status == .upToDate && result.confident
+            case .selfUpdating: return result.status == .selfUpdating
             case .unknown: return result.status == .unknown
             }
         }

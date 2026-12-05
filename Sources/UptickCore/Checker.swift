@@ -14,6 +14,8 @@ public struct CheckResult: Sendable {
         case upToDate
         /// No source knows this app.
         case unknown
+        /// No source knows this app, but it carries its own updater (Squirrel, an updater helper).
+        case selfUpdating
         /// Ships with macOS and updates with it.
         case system
     }
@@ -54,12 +56,14 @@ public struct Checker {
     public func check(_ apps: [InstalledApp], progress: (@Sendable (Int, Int) -> Void)? = nil) async -> [CheckResult] {
         async let storeVersions = appStoreVersions(for: apps.filter(\.isAppStore))
         async let casks = loadCaskIndex()
+        async let recipeIndex = loadRecipes()
         let store = await storeVersions
         let index = await casks
+        let recipes = await recipeIndex
 
         return await withTaskGroup(of: (Int, CheckResult).self) { group in
             for (i, app) in apps.enumerated() {
-                group.addTask { (i, await check(app, store: store, casks: index)) }
+                group.addTask { (i, await check(app, store: store, casks: index, recipes: recipes)) }
             }
             var results = [CheckResult?](repeating: nil, count: apps.count)
             var done = 0
@@ -72,7 +76,8 @@ public struct Checker {
         }
     }
 
-    func check(_ app: InstalledApp, store: [String: StoreRecord], casks: CaskIndex?) async -> CheckResult {
+    func check(_ app: InstalledApp, store: [String: StoreRecord], casks: CaskIndex?,
+               recipes: RecipeIndex? = nil) async -> CheckResult {
         if app.bundleID.hasPrefix("com.apple.") && !app.isAppStore {
             return CheckResult(app: app, status: .system, source: nil, latest: nil, downloadURL: nil)
         }
@@ -84,6 +89,11 @@ public struct Checker {
             // return the iPhone version of a universal purchase (百度网盘 8.9.7 vs 13.36.0).
             var result = compare(app, latest: record.version, source: .appStore, trusted: app.kind == .iosWrapper || record.desktop)
             result.storePage = record.page
+            return result
+        }
+        // A recipe is curated for this app, so it wins over what the app declares.
+        if let recipe = recipes?.recipe(for: app.bundleID), var result = await check(app, recipe: recipe) {
+            result.fallbackDownloadURL = casks?.cask(for: app)?.downloadURL
             return result
         }
         if let feed = app.sparkleFeed,
@@ -118,7 +128,53 @@ public struct Checker {
                                source: .homebrew, latest: parts[0], downloadURL: cask.downloadURL,
                                confident: alreadyHave || sameMajor(app.version, parts[0]))
         }
-        return CheckResult(app: app, status: .unknown, source: nil, latest: nil, downloadURL: nil)
+        return CheckResult(app: app, status: app.hasOwnUpdater ? .selfUpdating : .unknown,
+                           source: nil, latest: nil, downloadURL: nil)
+    }
+
+    func check(_ app: InstalledApp, recipe: Recipe) async -> CheckResult? {
+        if let feed = recipe.sparkle {
+            guard let data = try? await fetch(feed),
+                  let item = AppcastItem.best(of: AppcastParser.parse(data), osVersion: ProcessInfo.processInfo.operatingSystemVersion)
+            else { return nil }
+            let display = item.shortVersion ?? item.version ?? ""
+            var result = compare(app, latest: display, source: .sparkle)
+            result.downloadURL = item.downloadURL
+            return result
+        }
+        guard let slug = recipe.github, case let parts = slug.split(separator: "/"), parts.count == 2 else { return nil }
+        let owner = String(parts[0]), repo = String(parts[1])
+        guard let (_, final) = try? await fetchWithURL(URL(string: "https://github.com/\(owner)/\(repo)/releases/latest")!),
+              let tag = GitHubRelease.latestTag(from: final),
+              let html = try? await fetch(URL(string: "https://github.com/\(owner)/\(repo)/releases/expanded_assets/\(tag)")!),
+              let text = String(data: html, encoding: .utf8) else { return nil }
+        #if arch(arm64)
+        let arm64 = true
+        #else
+        let arm64 = false
+        #endif
+        let names = GitHubRelease.assetNames(in: text, owner: owner, repo: repo, tag: tag)
+        guard let asset = GitHubRelease.pickAsset(names, pattern: recipe.asset, arm64: arm64) else { return nil }
+        var result = compare(app, latest: GitHubRelease.version(fromTag: tag), source: .github)
+        let encoded = asset.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? asset
+        result.downloadURL = URL(string: "https://github.com/\(owner)/\(repo)/releases/download/\(tag)/\(encoded)")
+        return result
+    }
+
+    /// Downloads the recipe index; falls back to the last copy, then the one inside the app.
+    func loadRecipes() async -> RecipeIndex? {
+        let file = cacheDirectory.appendingPathComponent("recipes.json")
+        for remote in RecipeIndex.remotes {
+            if let data = try? await fetch(remote, timeout: 10), let index = try? RecipeIndex(json: data) {
+                try? FileManager.default.createDirectory(at: cacheDirectory, withIntermediateDirectories: true)
+                try? data.write(to: file, options: .atomic)
+                return index
+            }
+        }
+        for local in [file, RecipeIndex.bundled].compactMap({ $0 }) {
+            if let data = try? Data(contentsOf: local), let index = try? RecipeIndex(json: data) { return index }
+        }
+        return nil
     }
 
     func compare(_ app: InstalledApp, latest: String, source: UpdateSource, trusted: Bool = true) -> CheckResult {
@@ -219,6 +275,17 @@ public struct Checker {
         }
         guard let data = try? Data(contentsOf: file) else { return nil }
         return try? CaskIndex(json: data)
+    }
+
+    /// Like `fetch`, also returning the URL after redirects.
+    func fetchWithURL(_ url: URL, timeout: TimeInterval = 15) async throws -> (Data, URL) {
+        var request = URLRequest(url: url, timeoutInterval: timeout)
+        request.setValue("Uptick", forHTTPHeaderField: "User-Agent")
+        let (data, response) = try await session.data(for: request)
+        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode), let final = http.url else {
+            throw URLError(.badServerResponse)
+        }
+        return (data, final)
     }
 
     func fetch(_ url: URL, timeout: TimeInterval = 15) async throws -> Data {

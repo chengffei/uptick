@@ -17,6 +17,8 @@ public struct InstalledApp: Sendable {
     public let appStoreItemID: Int?
     public let sparkleFeed: URL?
     public let electronFeed: ElectronFeed?
+    /// The bundle carries an updater of its own (Sparkle, Squirrel, electron-updater, an updater helper).
+    public var hasOwnUpdater: Bool = false
 
     public var fileName: String { url.lastPathComponent }
 }
@@ -81,6 +83,22 @@ enum SimpleYAML {
     }
 }
 
+/// Looks for an updater inside the bundle, a few levels deep.
+func hasUpdater(_ contents: URL) -> Bool {
+    let fm = FileManager.default
+    for known in ["Frameworks/Sparkle.framework", "Frameworks/Squirrel.framework", "Resources/app-update.yml"]
+        where fm.fileExists(atPath: contents.appendingPathComponent(known).path) { return true }
+    guard let walker = fm.enumerator(at: contents, includingPropertiesForKeys: nil,
+                                     options: [.skipsHiddenFiles]) else { return false }
+    for case let item as URL in walker {
+        if walker.level > 3 { walker.skipDescendants(); continue }
+        let name = item.lastPathComponent.lowercased()
+        if name.contains("updater") || name == "shipit" || name.contains("autoupdate") { return true }
+        if item.pathExtension == "framework" || name == "resources" && walker.level > 1 { walker.skipDescendants() }
+    }
+    return false
+}
+
 public enum AppScanner {
     public static var defaultFolders: [URL] {
         [
@@ -136,14 +154,18 @@ public enum AppScanner {
         let electron = (try? String(contentsOf: contents.appendingPathComponent("Resources/app-update.yml"), encoding: .utf8))
             .flatMap(ElectronFeed.parse)
 
+        let build = info["CFBundleVersion"] as? String
+        // Steam writes only CFBundleVersion; without a short version use it for display too.
+        let short = (info["CFBundleShortVersionString"] as? String).flatMap { $0.isEmpty ? nil : $0 }
         return InstalledApp(
             url: url, name: name, bundleID: bundleID,
-            version: info["CFBundleShortVersionString"] as? String ?? "",
-            build: info["CFBundleVersion"] as? String,
+            version: short ?? build ?? "",
+            build: build,
             kind: .mac,
             isAppStore: fm.fileExists(atPath: contents.appendingPathComponent("_MASReceipt/receipt").path),
             appStoreItemID: nil,
-            sparkleFeed: feed, electronFeed: electron
+            sparkleFeed: feed, electronFeed: electron,
+            hasOwnUpdater: hasUpdater(contents)
         )
     }
 }

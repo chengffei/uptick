@@ -1,0 +1,113 @@
+import Foundation
+
+/// How to find the latest version of one app that declares no update source of its own.
+/// Recipes live in the repository as `recipes/<bundle id>.yml`; `scripts/build-recipes.py`
+/// turns them into `recipes/index.json`, which Uptick downloads before each check, so a new
+/// recipe reaches users without an app update.
+public struct Recipe: Codable, Sendable, Equatable {
+    public let id: String
+    public var name: String?
+    /// "owner/repo": the latest GitHub release.
+    public var github: String?
+    /// A Sparkle appcast, for apps that set their feed at run time.
+    public var sparkle: URL?
+    /// Regular expression the download's file name must match, when the release has several.
+    public var asset: String?
+
+    public init(id: String, name: String? = nil, github: String? = nil, sparkle: URL? = nil, asset: String? = nil) {
+        self.id = id
+        self.name = name
+        self.github = github
+        self.sparkle = sparkle
+        self.asset = asset
+    }
+
+    /// Reads the flat `key: value` lines of a recipe file.
+    public static func parse(_ text: String) -> Recipe? {
+        let fields = SimpleYAML.fields(text)
+        guard let id = fields["id"], !id.isEmpty else { return nil }
+        return Recipe(id: id, name: fields["name"], github: fields["github"],
+                      sparkle: fields["sparkle"].flatMap(URL.init(string:)), asset: fields["asset"])
+    }
+}
+
+public struct RecipeIndex: Sendable {
+    public let recipes: [String: Recipe]
+
+    public init(_ recipes: [Recipe]) {
+        self.recipes = Dictionary(recipes.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+    }
+
+    public init(json: Data) throws {
+        self.init(try JSONDecoder().decode([Recipe].self, from: json))
+    }
+
+    public func recipe(for bundleID: String) -> Recipe? { recipes[bundleID] }
+
+    /// GitHub first; jsDelivr mirrors the same file for networks where raw.githubusercontent.com is blocked.
+    static let remotes = [
+        URL(string: "https://raw.githubusercontent.com/chengffei/uptick/main/recipes/index.json")!,
+        URL(string: "https://cdn.jsdelivr.net/gh/chengffei/uptick@main/recipes/index.json")!
+    ]
+
+    /// The copy shipped inside Uptick.app, used when nothing could be downloaded.
+    static var bundled: URL? { Bundle.main.url(forResource: "recipes", withExtension: "json") }
+}
+
+/// Reads the latest release of a GitHub repository from github.com pages, not the API,
+/// which allows only 60 anonymous requests an hour.
+enum GitHubRelease {
+    /// The tag `releases/latest` redirects to, e.g. "v0.12.0".
+    static func latestTag(from finalURL: URL) -> String? {
+        let parts = finalURL.pathComponents
+        guard let i = parts.firstIndex(of: "tag"), i + 1 < parts.count else { return nil }
+        return parts[i + 1].removingPercentEncoding ?? parts[i + 1]
+    }
+
+    /// "v1.2.3" → "1.2.3"; "release-2.0" → "2.0".
+    static func version(fromTag tag: String) -> String {
+        String(tag.drop { !$0.isNumber })
+    }
+
+    /// File names of the assets listed on the release's expanded_assets page.
+    static func assetNames(in html: String, owner: String, repo: String, tag: String) -> [String] {
+        let pattern = #"href="/[^"/]+/[^"/]+/releases/download/[^"/]+/([^"]+)""#
+        guard let regex = try? NSRegularExpression(pattern: pattern) else { return [] }
+        let range = NSRange(html.startIndex..., in: html)
+        var names: [String] = []
+        for match in regex.matches(in: html, range: range) {
+            guard let r = Range(match.range(at: 1), in: html) else { continue }
+            let name = String(html[r]).removingPercentEncoding ?? String(html[r])
+            if !names.contains(name) { names.append(name) }
+        }
+        return names
+    }
+
+    /// The Mac download among a release's assets: a dmg or zip that is not for another
+    /// system, preferring this Mac's architecture, then universal builds, then the other one.
+    static func pickAsset(_ names: [String], pattern: String?, arm64: Bool) -> String? {
+        let packages = names.filter { name in
+            let lower = name.lowercased()
+            guard lower.hasSuffix(".dmg") || lower.hasSuffix(".zip") else { return false }
+            let otherSystem = ["windows", "win32", "win64", "-win-", "_win_", "linux", "android", "portable", "source"]
+            return !otherSystem.contains { lower.contains($0) }
+        }
+        var candidates = packages
+        if let pattern, let regex = try? NSRegularExpression(pattern: pattern) {
+            candidates = names.filter { regex.firstMatch(in: $0, range: NSRange($0.startIndex..., in: $0)) != nil }
+        }
+        let armWords = ["arm64", "aarch64", "apple-silicon", "applesilicon", "m1"]
+        let intelWords = ["x86_64", "x86-64", "amd64", "x64", "intel"]
+        func rank(_ name: String) -> Int {
+            let lower = name.lowercased()
+            let isArm = armWords.contains { lower.contains($0) }
+            let isIntel = intelWords.contains { lower.contains($0) }
+            let archRank = (isArm && arm64) || (isIntel && !arm64) ? 0 : (!isArm && !isIntel ? 1 : 2)
+            // A versioned name first (Nib-0.7.0.dmg over Nib.dmg), then zip, which needs no mounting.
+            let versioned = name.contains { $0.isNumber } ? 0 : 1
+            let zip = lower.hasSuffix(".zip") ? 0 : 1
+            return archRank * 100 + versioned * 10 + zip
+        }
+        return candidates.min { rank($0) < rank($1) }
+    }
+}

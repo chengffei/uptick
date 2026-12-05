@@ -28,6 +28,9 @@ Uptick reads the version of every app in `/Applications` and `~/Applications`, t
 2. **Sparkle**: the app's appcast feed, compared by build number the same way Sparkle does.
 3. **Electron**: the `latest-mac.yml` feed declared by electron-updater.
 4. **Homebrew Cask**: Homebrew's public cask list, matched by app name.
+5. **Recipes**: for apps that declare none of these, a short file in [`recipes/`](recipes) names the GitHub repository or appcast to check. Uptick downloads the recipe list before each check, so new recipes need no app update.
+
+Apps that still have no source are split in two: **Updates Itself** (the app carries its own updater, such as Squirrel or a vendor helper) and **Not Found**.
 
 When a source uses a different numbering than the app (Homebrew says `8.3.14`, the app says `147.0.7727.149`), the result is marked for review instead of reported as an update. `uptick verify` then downloads the package, reads the app inside, checks that it comes from the same developer, and remembers the real version so the question never comes up again.
 
@@ -59,6 +62,17 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift build
 ## Contributing
 
 Contributions are welcome. Code contributions require agreeing to the [Contributor License Agreement](CLA.md). Reports of wrong versions need no agreement: open an issue with the app name, the version Uptick showed, and the version you actually have.
+
+**Add an app**: click **Request Support** next to it in Uptick, which opens a pre-filled issue. To write the recipe yourself, add `recipes/<bundle id>.yml`:
+
+```yaml
+id: com.follow.clash
+name: FlClash
+github: chen08209/FlClash
+asset: -macos-.*\.dmg$
+```
+
+`github` (owner/repo) or `sparkle` (an appcast URL) is required; `asset` is an optional regular expression for releases with several files. Run `python3 scripts/build-recipes.py` to validate it.
 
 ## License
 

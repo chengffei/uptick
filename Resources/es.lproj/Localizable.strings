@@ -3,7 +3,6 @@
 "Up to Date" = "Al día";
 "Not Found" = "No encontradas";
 "These versions may not compare correctly. Verify downloads the update and reads its real version; nothing is installed." = "Puede que estas versiones no se comparen bien. «Verificar» descarga la actualización y lee su versión real; no se instala nada.";
-"No public update source knows these apps." = "Ninguna fuente pública de actualizaciones conoce estas apps.";
 "Checking…" = "Comprobando…";
 "Check Again" = "Volver a comprobar";
 "Update All" = "Actualizar todo";
@@ -19,6 +18,10 @@
 "Installing…" = "Instalando…";
 "%@ is still open. The update finishes as soon as you quit it." = "%@ sigue abierta. La actualización termina en cuanto la cierres.";
 "Quit and Update" = "Salir y actualizar";
+"Updates Itself" = "Se actualiza sola";
+"These apps have their own updater, but publish no versions Uptick can read. Update them from inside the app." = "Estas apps tienen su propio actualizador, pero no publican versiones que Uptick pueda leer. Actualízalas desde la propia app.";
+"No public update source knows these apps. Request Support asks for a recipe on GitHub." = "Ninguna fuente pública de actualizaciones conoce estas apps. «Solicitar soporte» pide una receta en GitHub.";
+"Request Support" = "Solicitar soporte";
 "Installer opened" = "Instalador abierto";
 "No download is known for this app." = "No se conoce ninguna descarga para esta app.";
 "The download contains a different app (%@)." = "La descarga contiene otra app (%@).";

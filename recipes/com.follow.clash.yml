@@ -1,0 +1,4 @@
+id: com.follow.clash
+name: FlClash
+github: chen08209/FlClash
+asset: -macos-.*\.dmg$

@@ -3,7 +3,6 @@
 "Up to Date" = "最新";
 "Not Found" = "見つかりません";
 "These versions may not compare correctly. Verify downloads the update and reads its real version; nothing is installed." = "これらのバージョンは正しく比較できない可能性があります。「確認」を押すとアップデートをダウンロードして実際のバージョンを読み取ります。インストールはしません。";
-"No public update source knows these apps." = "これらの App のバージョンを知る公開ソースがありません。";
 "Checking…" = "確認中…";
 "Check Again" = "再確認";
 "Update All" = "すべてアップデート";
@@ -19,6 +18,10 @@
 "Installing…" = "インストール中…";
 "%@ is still open. The update finishes as soon as you quit it." = "%@ が開いています。終了するとアップデートが完了します。";
 "Quit and Update" = "終了してアップデート";
+"Updates Itself" = "自動アップデート";
+"These apps have their own updater, but publish no versions Uptick can read. Update them from inside the app." = "これらの App は独自のアップデータを持っていますが、Uptick が読めるバージョン情報を公開していません。App 内からアップデートしてください。";
+"No public update source knows these apps. Request Support asks for a recipe on GitHub." = "これらの App のバージョンを知る公開ソースがありません。「サポートを依頼」で GitHub にレシピの追加を依頼できます。";
+"Request Support" = "サポートを依頼";
 "Installer opened" = "インストーラを開きました";
 "No download is known for this app." = "この App のダウンロード先がわかりません。";
 "The download contains a different app (%@)." = "ダウンロードの中身が別の App（%@）でした。中止しました。";

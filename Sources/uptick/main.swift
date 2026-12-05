@@ -110,14 +110,14 @@ func pad(_ s: String, _ width: Int) -> String {
     return s + String(repeating: " ", count: max(1, width - w))
 }
 
-let marks: [CheckResult.Status: String] = [.updateAvailable: "↑", .upToDate: "✓", .unknown: "?", .system: "-"]
+let marks: [CheckResult.Status: String] = [.updateAvailable: "↑", .upToDate: "✓", .unknown: "?", .selfUpdating: "~", .system: "-"]
 for r in results where !onlyUpdates || r.status == .updateAvailable {
     print(pad(marks[r.status]! + (r.confident ? "" : "?"), 3) + pad(r.app.name, 34) + pad(r.app.version, 16)
           + pad(r.latest ?? "", 16) + (r.source?.rawValue ?? ""))
 }
 
 let thirdParty = results.filter { $0.status != .system }
-let covered = thirdParty.filter { $0.status != .unknown }
+let covered = thirdParty.filter { $0.status != .unknown && $0.status != .selfUpdating }
 let updates = results.filter { $0.status == .updateAvailable }
 let unsure = covered.filter { !$0.confident }
 var bySource: [String: Int] = [:]

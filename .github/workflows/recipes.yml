@@ -1,0 +1,29 @@
+name: Recipes
+
+on:
+  push:
+    branches: [main]
+    paths: ["recipes/**", "scripts/build-recipes.py"]
+  pull_request:
+    paths: ["recipes/**", "scripts/build-recipes.py"]
+
+permissions:
+  contents: write
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # Pull requests only validate; main regenerates recipes/index.json and commits it.
+      - if: github.event_name == 'pull_request'
+        run: python3 scripts/build-recipes.py --check
+      - if: github.event_name == 'push'
+        run: |
+          python3 scripts/build-recipes.py
+          if ! git diff --quiet recipes/index.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -am "Regenerate recipes/index.json"
+            git push
+          fi

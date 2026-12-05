@@ -3,7 +3,6 @@
 "Up to Date" = "已是最新";
 "Not Found" = "查不到";
 "These versions may not compare correctly. Verify downloads the update and reads its real version; nothing is installed." = "這些 app 的版本號寫法和來源對不上。點「核實」會下載更新包讀出真實版本，不會安裝。";
-"No public update source knows these apps." = "沒有公開來源知道這些 app 的版本。";
 "Checking…" = "正在檢查…";
 "Check Again" = "重新檢查";
 "Update All" = "全部更新";
@@ -19,6 +18,10 @@
 "Installing…" = "正在安裝…";
 "%@ is still open. The update finishes as soon as you quit it." = "%@ 仍在執行，結束後會自動完成更新。";
 "Quit and Update" = "結束並更新";
+"Updates Itself" = "自行更新";
+"These apps have their own updater, but publish no versions Uptick can read. Update them from inside the app." = "這些 app 內建更新程式，但不公開 Uptick 能讀取的版本，請在 app 內更新。";
+"No public update source knows these apps. Request Support asks for a recipe on GitHub." = "沒有公開來源知道這些 app 的版本。按「請求支援」會在 GitHub 上申請新增配方。";
+"Request Support" = "請求支援";
 "Installer opened" = "已打開安裝器";
 "No download is known for this app." = "不知道這個 app 的下載位址。";
 "The download contains a different app (%@)." = "下載到的是另一個 app（%@），已停止。";

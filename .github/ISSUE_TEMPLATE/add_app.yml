@@ -1,0 +1,33 @@
+name: Add an app
+description: Ask Uptick to cover an app it cannot find updates for.
+title: "Add app: "
+labels: ["recipe"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: App name
+    validations:
+      required: true
+  - type: input
+    id: bundle_id
+    attributes:
+      label: Bundle identifier
+      description: Uptick fills this in when you use Request Support.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Installed version
+  - type: input
+    id: source
+    attributes:
+      label: Where are new versions published?
+      description: A GitHub repository, a download page, or an appcast URL, if you know it.
+  - type: textarea
+    id: recipe
+    attributes:
+      label: Recipe (optional)
+      description: "If you wrote one, paste it here. See recipes/ in the repository for examples."
+      render: yaml
