@@ -47,6 +47,19 @@ final class AppcastTests: XCTestCase {
         let best = AppcastItem.best(of: items, osVersion: .init(majorVersion: 15, minorVersion: 0, patchVersion: 0))
         XCTAssertEqual(best?.shortVersion, "1.3")
     }
+
+    /// IINA lists delta patches after the full download; they must not replace it.
+    func testIgnoresDeltaEnclosures() {
+        let feed = """
+        <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle"><channel><item>
+        <sparkle:version>184</sparkle:version>
+        <enclosure url="https://x/IINA.v1.5.2.dmg" type="application/octet-stream"/>
+        <sparkle:deltas><enclosure url="https://x/IINA184-183.delta" sparkle:deltaFrom="183"/></sparkle:deltas>
+        </item></channel></rss>
+        """
+        let items = AppcastParser.parse(Data(feed.utf8))
+        XCTAssertEqual(items.first?.downloadURL?.absoluteString, "https://x/IINA.v1.5.2.dmg")
+    }
 }
 
 final class FeedTests: XCTestCase {

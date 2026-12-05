@@ -14,6 +14,8 @@ public final class AppcastParser: NSObject, XMLParserDelegate {
     private var items: [AppcastItem] = []
     private var current: AppcastItem?
     private var text = ""
+    /// Inside `<sparkle:deltas>`: those enclosures are binary patches, not the full app.
+    private var inDeltas = false
 
     public static func parse(_ data: Data) -> [AppcastItem] {
         let delegate = AppcastParser()
@@ -27,7 +29,8 @@ public final class AppcastParser: NSObject, XMLParserDelegate {
                        qualifiedName: String?, attributes: [String: String] = [:]) {
         text = ""
         if name == "item" { current = AppcastItem() }
-        guard current != nil, name == "enclosure" else { return }
+        if name == "sparkle:deltas" { inDeltas = true }
+        guard current != nil, name == "enclosure", !inDeltas, attributes["sparkle:deltaFrom"] == nil else { return }
         if let url = attributes["url"] { current?.downloadURL = URL(string: url) }
         if current?.version == nil { current?.version = attributes["sparkle:version"] }
         if current?.shortVersion == nil { current?.shortVersion = attributes["sparkle:shortVersionString"] }
@@ -41,6 +44,7 @@ public final class AppcastParser: NSObject, XMLParserDelegate {
         case "item":
             if let item = current { items.append(item) }
             current = nil
+        case "sparkle:deltas": inDeltas = false
         case "sparkle:version": current?.version = value
         case "sparkle:shortVersionString": current?.shortVersion = value
         case "sparkle:minimumSystemVersion": current?.minimumSystemVersion = value

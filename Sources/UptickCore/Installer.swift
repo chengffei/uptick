@@ -61,7 +61,13 @@ public enum Installer {
         if let progress {
             onBytes = { received, total in progress(.downloading(received: received, total: total)) }
         }
-        let file = try await PackageInspector.download(url, progress: onBytes)
+        let file: URL
+        do {
+            file = try await PackageInspector.download(url, progress: onBytes)
+        } catch let error as InspectError {
+            guard case .httpStatus = error, let fallback = result.fallbackDownloadURL, fallback != url else { throw error }
+            file = try await PackageInspector.download(fallback, progress: onBytes)
+        }
         progress?(.checking)
 
         let package: PreparedPackage

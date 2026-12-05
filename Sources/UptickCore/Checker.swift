@@ -25,6 +25,9 @@ public struct CheckResult: Sendable {
     public internal(set) var downloadURL: URL?
     /// App Store product page, for apps the App Store updates itself.
     public internal(set) var storePage: URL? = nil
+    /// Homebrew's download for the same app, tried when `downloadURL` fails
+    /// (Bilibili's own feed points Macs at a Windows path that answers 404).
+    public internal(set) var fallbackDownloadURL: URL? = nil
     /// False when the answer rests on data known to be shaky: an App Store record shared with the
     /// iPhone app, or installed and latest versions that disagree on the major number.
     public var confident: Bool = true
@@ -94,13 +97,16 @@ public struct Checker {
             } else {
                 newer = Version(app.version) < Version(display)
             }
-            return CheckResult(app: app, status: newer ? .updateAvailable : .upToDate,
-                               source: .sparkle, latest: display, downloadURL: item.downloadURL,
-                               confident: sameMajor(app.version, display))
+            var result = CheckResult(app: app, status: newer ? .updateAvailable : .upToDate,
+                                     source: .sparkle, latest: display, downloadURL: item.downloadURL,
+                                     confident: sameMajor(app.version, display))
+            result.fallbackDownloadURL = casks?.cask(for: app)?.downloadURL
+            return result
         }
         if let feed = app.electronFeed, let (latest, download) = await electronRelease(feed) {
             var result = compare(app, latest: latest, source: .electron)
             result.downloadURL = download
+            result.fallbackDownloadURL = casks?.cask(for: app)?.downloadURL
             return result
         }
         if let cask = casks?.cask(for: app), let parts = CaskIndex.comparableVersions(cask.version) {
