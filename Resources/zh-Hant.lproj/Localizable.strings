@@ -17,6 +17,8 @@
 "Already current" = "已是最新";
 "Checking package…" = "正在驗證…";
 "Installing…" = "正在安裝…";
+"%@ is still open. The update finishes as soon as you quit it." = "%@ 仍在執行，結束後會自動完成更新。";
+"Quit and Update" = "結束並更新";
 "Installer opened" = "已打開安裝器";
 "No download is known for this app." = "不知道這個 app 的下載位址。";
 "The download contains a different app (%@)." = "下載到的是另一個 app（%@），已停止。";

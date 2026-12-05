@@ -17,6 +17,8 @@
 "Already current" = "すでに最新です";
 "Checking package…" = "パッケージを確認中…";
 "Installing…" = "インストール中…";
+"%@ is still open. The update finishes as soon as you quit it." = "%@ が開いています。終了するとアップデートが完了します。";
+"Quit and Update" = "終了してアップデート";
 "Installer opened" = "インストーラを開きました";
 "No download is known for this app." = "この App のダウンロード先がわかりません。";
 "The download contains a different app (%@)." = "ダウンロードの中身が別の App（%@）でした。中止しました。";

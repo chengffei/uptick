@@ -20,6 +20,34 @@ public enum InstallStage: Sendable, Equatable {
     case installing
 }
 
+/// A downloaded and checked update. Holds the unpacked app (or mounted disk image)
+/// until `discard()`.
+public final class ReadyUpdate: @unchecked Sendable {
+    public let result: CheckResult
+    public let package: PreparedPackage
+    private let lock = NSLock()
+    private var discarded = false
+
+    init(result: CheckResult, package: PreparedPackage) {
+        self.result = result
+        self.package = package
+    }
+
+    public func discard() {
+        let first = lock.withLock { () -> Bool in
+            defer { discarded = true }
+            return !discarded
+        }
+        if first { package.close() }
+    }
+}
+
+public enum PrepareOutcome: Sendable {
+    case ready(ReadyUpdate)
+    case notNewer(InspectedApp)
+    case openedInstaller(URL)
+}
+
 public enum InstallError: Error, LocalizedError {
     case noDownload
     case wrongApp(String)
@@ -55,6 +83,20 @@ public enum Installer {
     /// which relaunches on its own afterwards).
     public static func run(_ result: CheckResult, inspectOnly: Bool = false, quitRunning: Bool = true,
                            progress: (@Sendable (InstallStage) -> Void)? = nil) async throws -> InstallOutcome {
+        switch try await prepare(result, inspectOnly: inspectOnly, progress: progress) {
+        case .notNewer(let info): return .notNewer(info)
+        case .openedInstaller(let file): return .openedInstaller(file)
+        case .ready(let update):
+            defer { update.discard() }
+            progress?(.installing)
+            return .installed(try await install(update, quitRunning: quitRunning))
+        }
+    }
+
+    /// Downloads the update and checks it is the same app, from the same developer, validly
+    /// signed and newer. A `.ready` result holds the unpacked app until it is discarded.
+    public static func prepare(_ result: CheckResult, inspectOnly: Bool = false,
+                               progress: (@Sendable (InstallStage) -> Void)? = nil) async throws -> PrepareOutcome {
         guard let url = result.downloadURL else { throw InstallError.noDownload }
         progress?(.downloading(received: 0, total: nil))
         var onBytes: (@Sendable (Int64, Int64?) -> Void)?
@@ -76,28 +118,54 @@ public enum Installer {
         } catch InspectError.unsupportedFormat("pkg") {
             return .openedInstaller(try await openInstaller(file, name: url.lastPathComponent))
         }
-        defer { package.close() }
+        do {
+            let app = result.app
+            guard package.info.bundleID == app.bundleID else { throw InstallError.wrongApp(package.info.bundleID) }
+            let installedTeam = PackageInspector.teamID(of: app.url)
+            if let installedTeam, package.info.teamID != installedTeam {
+                throw InstallError.differentDeveloper(package.info.teamID)
+            }
+            guard isValidlySigned(package.app) else { throw InstallError.invalidSignature }
+        } catch {
+            package.close()
+            throw error
+        }
 
         let app = result.app
-        guard package.info.bundleID == app.bundleID else { throw InstallError.wrongApp(package.info.bundleID) }
-        let installedTeam = PackageInspector.teamID(of: app.url)
-        if let installedTeam, package.info.teamID != installedTeam {
-            throw InstallError.differentDeveloper(package.info.teamID)
-        }
-        guard isValidlySigned(package.app) else { throw InstallError.invalidSignature }
-
         let newer = Version(app.version) < Version(package.info.version)
             || (Version(app.version) == Version(package.info.version)
                 && Version(app.build ?? "") < Version(package.info.build ?? ""))
-        guard newer, !inspectOnly else { return .notNewer(package.info) }
+        guard newer, !inspectOnly else {
+            package.close()
+            return .notNewer(package.info)
+        }
+        return .ready(ReadyUpdate(result: result, package: package))
+    }
 
-        progress?(.installing)
+    /// Puts a checked update in place. Throws `stillRunning` if the app would not quit;
+    /// the update stays ready, so trying again needs no new download.
+    public static func install(_ update: ReadyUpdate, quitRunning: Bool = true) async throws -> InspectedApp {
+        let app = update.result.app
         let wasRunning = quitRunning ? try await quit(app.url) : false
-        try replace(app.url, with: package.app)
+        try replace(app.url, with: update.package.app)
         if wasRunning {
             _ = try? await NSWorkspace.shared.openApplication(at: app.url, configuration: .init())
         }
-        return .installed(package.info)
+        return update.package.info
+    }
+
+    /// Whether this exact copy is running (another copy elsewhere does not count).
+    @MainActor
+    public static func isRunning(_ app: URL) -> Bool {
+        !runningCopies(of: app).isEmpty
+    }
+
+    @MainActor
+    static func runningCopies(of app: URL) -> [NSRunningApplication] {
+        let path = app.resolvingSymlinksInPath().standardizedFileURL.path
+        return NSWorkspace.shared.runningApplications.filter {
+            $0.bundleURL?.resolvingSymlinksInPath().standardizedFileURL.path == path
+        }
     }
 
     static func isValidlySigned(_ app: URL) -> Bool {
@@ -110,10 +178,7 @@ public enum Installer {
     /// Matching by path, not bundle ID, so another copy of the same app elsewhere keeps running.
     @MainActor
     static func quit(_ app: URL) async throws -> Bool {
-        let path = app.resolvingSymlinksInPath().standardizedFileURL.path
-        let running = NSWorkspace.shared.runningApplications.filter {
-            $0.bundleURL?.resolvingSymlinksInPath().standardizedFileURL.path == path
-        }
+        let running = runningCopies(of: app)
         guard !running.isEmpty else { return false }
         running.forEach { $0.terminate() }
         for _ in 0..<50 where running.contains(where: { !$0.isTerminated }) {

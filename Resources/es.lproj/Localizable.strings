@@ -17,6 +17,8 @@
 "Already current" = "Ya está al día";
 "Checking package…" = "Comprobando el paquete…";
 "Installing…" = "Instalando…";
+"%@ is still open. The update finishes as soon as you quit it." = "%@ sigue abierta. La actualización termina en cuanto la cierres.";
+"Quit and Update" = "Salir y actualizar";
 "Installer opened" = "Instalador abierto";
 "No download is known for this app." = "No se conoce ninguna descarga para esta app.";
 "The download contains a different app (%@)." = "La descarga contiene otra app (%@).";

@@ -184,6 +184,9 @@ struct AppRow: View {
                     .lineLimit(1)
                 if case .failed(let message) = model.jobs[result.app.url] {
                     Text(message).font(.caption).foregroundStyle(.red).fixedSize(horizontal: false, vertical: true)
+                } else if model.jobs[result.app.url] == .waitingToQuit {
+                    Text("\(result.app.name) is still open. The update finishes as soon as you quit it.")
+                        .font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
                 } else if model.awaitingRelaunch.contains(result.app.url) {
                     Text("Updated on disk. The running copy is older until you relaunch it.")
                         .font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
@@ -218,6 +221,8 @@ struct AppRow: View {
             Text("Already current").font(.callout).foregroundStyle(.secondary)
         case .openedInstaller:
             Text("Installer opened").font(.callout).foregroundStyle(.secondary)
+        case .waitingToQuit:
+            button("Quit and Update")
         case .failed:
             button("Retry")
         case nil where model.awaitingRelaunch.contains(result.app.url) && group != .updates:

@@ -9,6 +9,8 @@ enum Group: CaseIterable {
 /// What happened to one app after the user pressed its button.
 enum Job: Equatable {
     case working
+    /// Downloaded and checked, but the app is still open. Finishes when it quits.
+    case waitingToQuit
     case installed(String)
     case alreadyCurrent
     case openedInstaller
@@ -26,6 +28,23 @@ final class AppModel {
     private(set) var jobs: [URL: Job] = [:]
     /// Download and install progress for rows that are `.working`.
     private(set) var stages: [URL: InstallStage] = [:]
+    /// Checked updates for rows that are `.waitingToQuit`, kept so finishing needs no new download.
+    private var ready: [URL: ReadyUpdate] = [:]
+    @ObservationIgnored private var observers: [NSObjectProtocol] = []
+
+    init() {
+        let workspace = NSWorkspace.shared.notificationCenter
+        observers.append(workspace.addObserver(forName: NSWorkspace.didTerminateApplicationNotification,
+                                               object: nil, queue: .main) { [weak self] note in
+            let app = note.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
+            guard let path = app?.bundleURL?.resolvingSymlinksInPath().standardizedFileURL.path else { return }
+            MainActor.assumeIsolated { self?.appDidQuit(path) }
+        })
+        observers.append(NotificationCenter.default.addObserver(forName: NSApplication.willTerminateNotification,
+                                                                object: nil, queue: .main) { [weak self] _ in
+            MainActor.assumeIsolated { self?.discardReady() }
+        })
+    }
     /// Apps whose files on disk were replaced after the running copy started (Chrome's own
     /// updater does this), so what the user sees in the app is older than what is installed.
     private(set) var awaitingRelaunch: Set<URL> = []
@@ -73,6 +92,7 @@ final class AppModel {
         results = await Checker(learned: learned).check(apps) { done, total in
             Task { @MainActor in self.progress = (max(self.progress.done, done), total) }
         }
+        discardReady()
         jobs = [:]
         awaitingRelaunch = Set(apps.map(\.url).filter(Self.isAwaitingRelaunch))
         selfUpdate = await ownUpdate
@@ -88,6 +108,10 @@ final class AppModel {
         }
         let verifyOnly = !result.confident
         let url = result.app.url
+        if jobs[url] == .waitingToQuit, let update = ready[url] {
+            await finish(update)
+            return
+        }
         jobs[url] = .working
         defer { stages[url] = nil }
         do {
@@ -96,16 +120,14 @@ final class AppModel {
             let report: @Sendable (InstallStage) -> Void = { [weak self] stage in
                 DispatchQueue.main.async {
                     MainActor.assumeIsolated {
-                        guard let self, self.jobs[url] == .working else { return }
+                        guard let self, self.jobs[url] == .working, self.stages[url] != .installing else { return }
                         self.stages[url] = stage
                     }
                 }
             }
-            switch try await Installer.run(result, inspectOnly: verifyOnly, progress: report) {
-            case .installed(let info):
-                remember(result, info)
-                jobs[result.app.url] = .installed(info.version)
-                noteInstalledUpdate()
+            switch try await Installer.prepare(result, inspectOnly: verifyOnly, progress: report) {
+            case .ready(let update):
+                await finish(update)
             case .notNewer(let info):
                 remember(result, info)
                 jobs[result.app.url] = nil
@@ -117,6 +139,43 @@ final class AppModel {
         } catch {
             jobs[result.app.url] = .failed(error.localizedDescription)
         }
+    }
+
+    /// Installs a checked update. If the app will not quit (WeChat asks first, some apps
+    /// ignore the request), the row waits and finishes by itself once the user quits it.
+    private func finish(_ update: ReadyUpdate) async {
+        let result = update.result
+        let url = result.app.url
+        jobs[url] = .working
+        stages[url] = .installing
+        defer { stages[url] = nil }
+        do {
+            let info = try await Installer.install(update)
+            ready[url] = nil
+            update.discard()
+            remember(result, info)
+            jobs[url] = .installed(info.version)
+            noteInstalledUpdate()
+        } catch InstallError.stillRunning {
+            ready[url] = update
+            jobs[url] = .waitingToQuit
+        } catch {
+            ready[url] = nil
+            update.discard()
+            jobs[url] = .failed(error.localizedDescription)
+        }
+    }
+
+    private func appDidQuit(_ path: String) {
+        guard let (url, update) = ready.first(where: {
+            $0.key.resolvingSymlinksInPath().standardizedFileURL.path == path
+        }), jobs[url] == .waitingToQuit else { return }
+        Task { await finish(update) }
+    }
+
+    private func discardReady() {
+        ready.values.forEach { $0.discard() }
+        ready = [:]
     }
 
     /// Replaces Uptick's own files, then starts the new copy and quits this one.
@@ -182,7 +241,8 @@ final class AppModel {
 
     /// For snapshots: show each install stage on the first rows of the update list.
     func previewStages() {
-        let rows = results.filter { $0.status == .updateAvailable }.prefix(4).map(\.app.url)
+        let rows = results.filter { $0.status == .updateAvailable }.prefix(5).map(\.app.url)
+        if rows.count == 5 { jobs[rows[4]] = .waitingToQuit }
         let samples: [InstallStage] = [.downloading(received: 73_400_320, total: 183_254_552),
                                        .downloading(received: 12_582_912, total: nil), .checking, .installing]
         for (url, stage) in zip(rows, samples) {
