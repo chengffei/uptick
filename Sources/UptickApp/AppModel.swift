@@ -24,6 +24,8 @@ final class AppModel {
     /// Apps checked so far in the current run, and how many there are.
     private(set) var progress = (done: 0, total: 0)
     private(set) var jobs: [URL: Job] = [:]
+    /// Download and install progress for rows that are `.working`.
+    private(set) var stages: [URL: InstallStage] = [:]
     /// Apps whose files on disk were replaced after the running copy started (Chrome's own
     /// updater does this), so what the user sees in the app is older than what is installed.
     private(set) var awaitingRelaunch: Set<URL> = []
@@ -85,9 +87,21 @@ final class AppModel {
             return
         }
         let verifyOnly = !result.confident
-        jobs[result.app.url] = .working
+        let url = result.app.url
+        jobs[url] = .working
+        defer { stages[url] = nil }
         do {
-            switch try await Installer.run(result, inspectOnly: verifyOnly) {
+            // DispatchQueue.main keeps the order; separate Tasks could land a late
+            // download tick after "installing".
+            let report: @Sendable (InstallStage) -> Void = { [weak self] stage in
+                DispatchQueue.main.async {
+                    MainActor.assumeIsolated {
+                        guard let self, self.jobs[url] == .working else { return }
+                        self.stages[url] = stage
+                    }
+                }
+            }
+            switch try await Installer.run(result, inspectOnly: verifyOnly, progress: report) {
             case .installed(let info):
                 remember(result, info)
                 jobs[result.app.url] = .installed(info.version)
@@ -165,6 +179,17 @@ final class AppModel {
 
     /// Snapshot helper: show the star bar without counting updates.
     func previewStarPrompt() { showStarPrompt = true }
+
+    /// For snapshots: show each install stage on the first rows of the update list.
+    func previewStages() {
+        let rows = results.filter { $0.status == .updateAvailable }.prefix(4).map(\.app.url)
+        let samples: [InstallStage] = [.downloading(received: 73_400_320, total: 183_254_552),
+                                       .downloading(received: 12_582_912, total: nil), .checking, .installing]
+        for (url, stage) in zip(rows, samples) {
+            jobs[url] = .working
+            stages[url] = stage
+        }
+    }
 
     func dismissStarPrompt() {
         showStarPrompt = false

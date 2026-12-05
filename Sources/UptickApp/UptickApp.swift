@@ -74,6 +74,10 @@ enum Snapshot {
             if ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_STAR"] != nil {
                 model.previewStarPrompt()
             }
+            // UPTICK_SNAPSHOT_STAGES=1 shows download and install progress on the first updates.
+            if ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_STAGES"] != nil {
+                model.previewStages()
+            }
             let size = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_SIZE"]?.split(separator: "x").compactMap { Double($0) }
             let host = NSHostingView(rootView: ContentView().environment(model))
             let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: size?.first ?? 720, height: size?.last ?? 900),

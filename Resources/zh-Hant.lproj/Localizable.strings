@@ -15,6 +15,8 @@
 "Retry" = "重試";
 "Updated to %@" = "已更新到 %@";
 "Already current" = "已是最新";
+"Checking package…" = "正在驗證…";
+"Installing…" = "正在安裝…";
 "Installer opened" = "已打開安裝器";
 "No download is known for this app." = "不知道這個 app 的下載位址。";
 "The download contains a different app (%@)." = "下載到的是另一個 app（%@），已停止。";

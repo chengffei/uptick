@@ -211,7 +211,7 @@ struct AppRow: View {
     private var action: some View {
         switch model.jobs[result.app.url] {
         case .working:
-            ProgressView().controlSize(.small)
+            StageView(stage: model.stages[result.app.url])
         case .installed(let version):
             Text("Updated to \(version)").font(.callout).foregroundStyle(.secondary)
         case .alreadyCurrent:
@@ -235,5 +235,46 @@ struct AppRow: View {
         Button(title) { Task { await model.act(on: result) } }
             .controlSize(.small)
             .disabled(model.isChecking)
+    }
+}
+
+/// What a row shows while its update runs: a bar with sizes while downloading,
+/// then a spinner with the current step.
+private struct StageView: View {
+    let stage: InstallStage?
+
+    var body: some View {
+        switch stage {
+        case .downloading(let received, let total?):
+            VStack(alignment: .trailing, spacing: 3) {
+                ProgressView(value: Double(min(received, total)), total: Double(total))
+                    .progressViewStyle(.linear)
+                    .frame(width: 120)
+                Text(verbatim: "\(size(received)) / \(size(total))")
+                    .font(.caption.monospacedDigit())
+                    .foregroundStyle(.secondary)
+            }
+        case .downloading(let received, nil):
+            step(received > 0 ? Text(verbatim: size(received)) : nil)
+        case .checking:
+            step(Text("Checking package…"))
+        case .installing:
+            step(Text("Installing…"))
+        case nil:
+            step(nil)
+        }
+    }
+
+    private func step(_ label: Text?) -> some View {
+        HStack(spacing: 6) {
+            ProgressView().controlSize(.small)
+            if let label {
+                label.font(.callout.monospacedDigit()).foregroundStyle(.secondary).lineLimit(1)
+            }
+        }
+    }
+
+    private func size(_ bytes: Int64) -> String {
+        ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
     }
 }

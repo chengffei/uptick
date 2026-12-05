@@ -74,7 +74,17 @@ if arguments.first == "install" {
             print("\(name): not installed"); continue
         }
         do {
-            switch try await Installer.run(result) {
+            let lastShown = LockedValue("")
+            switch try await Installer.run(result, progress: { stage in
+                let line: String
+                switch stage {
+                case .downloading(let received, let total?): line = "downloading \(received * 100 / max(total, 1))%"
+                case .downloading: line = "downloading"
+                case .checking: line = "checking"
+                case .installing: line = "installing"
+                }
+                if lastShown.swap(line) != line { FileHandle.standardError.write(Data("\(name): \(line)\n".utf8)) }
+            }) {
             case .installed(let info):
                 print("\(name): installed \(info.version) (\(info.build ?? "-"))")
                 if let latest = result.latest { learned.record(bundleID: info.bundleID, advertised: latest, contains: .init(version: info.version, build: info.build)) }
@@ -115,3 +125,11 @@ for r in covered { bySource[r.source!.rawValue, default: 0] += 1 }
 print("\n\(apps.count) apps, \(thirdParty.count) third-party, \(covered.count) covered"
       + " (\(thirdParty.isEmpty ? 0 : covered.count * 100 / thirdParty.count)%), \(updates.count) updates, \(unsure.count) need a look")
 print(bySource.sorted { $0.key < $1.key }.map { "\($0.key) \($0.value)" }.joined(separator: ", "))
+
+/// A string shared with progress callbacks, which may run on another thread.
+final class LockedValue: @unchecked Sendable {
+    private let lock = NSLock()
+    private var value: String
+    init(_ value: String) { self.value = value }
+    func swap(_ new: String) -> String { lock.withLock { defer { value = new }; return value } }
+}

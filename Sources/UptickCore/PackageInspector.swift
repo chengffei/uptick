@@ -66,12 +66,25 @@ public enum PackageInspector {
     }
 
     /// Downloads into a fresh temporary folder and returns the file. The folder belongs to the caller.
-    public static func download(_ url: URL, session: URLSession = .shared) async throws -> URL {
+    /// `progress` gets bytes received and the expected total, a few times a second.
+    public static func download(_ url: URL, session: URLSession = .shared,
+                                progress: (@Sendable (Int64, Int64?) -> Void)? = nil) async throws -> URL {
         let work = FileManager.default.temporaryDirectory.appendingPathComponent("uptick-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
         var request = URLRequest(url: url, timeoutInterval: 120)
         request.setValue("Uptick", forHTTPHeaderField: "User-Agent")
-        let (downloaded, response) = try await session.download(for: request)
+        let downloaded: URL, response: URLResponse
+        do {
+            if let progress {
+                (downloaded, response) = try await ProgressDownload.run(
+                    request, to: work.appendingPathComponent("incoming"), report: progress)
+            } else {
+                (downloaded, response) = try await session.download(for: request)
+            }
+        } catch {
+            try? FileManager.default.removeItem(at: work)
+            throw error
+        }
         if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
             try? FileManager.default.removeItem(at: work)
             throw InspectError.httpStatus(http.statusCode)
@@ -181,6 +194,64 @@ public enum PackageInspector {
         guard process.terminationStatus == 0 else {
             let output = String(data: pipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
             throw InspectError.tool("\((tool as NSString).lastPathComponent) failed: \(output.prefix(200))")
+        }
+    }
+}
+
+/// A download that reports progress. The async `URLSession.download` never calls
+/// `didWriteData`, so this runs a delegate-based task instead.
+final class ProgressDownload: NSObject, URLSessionDownloadDelegate, @unchecked Sendable {
+    private let destination: URL
+    private let report: @Sendable (Int64, Int64?) -> Void
+    private var continuation: CheckedContinuation<(URL, URLResponse), Error>?
+    private var moved: Result<URL, Error>?
+    private var lastReport = Date.distantPast
+
+    private init(destination: URL, report: @escaping @Sendable (Int64, Int64?) -> Void) {
+        self.destination = destination
+        self.report = report
+    }
+
+    static func run(_ request: URLRequest, to destination: URL,
+                    report: @escaping @Sendable (Int64, Int64?) -> Void) async throws -> (URL, URLResponse) {
+        let delegate = ProgressDownload(destination: destination, report: report)
+        // The delegate queue is serial, so the callbacks below never overlap.
+        let session = URLSession(configuration: .default, delegate: delegate, delegateQueue: nil)
+        defer { session.finishTasksAndInvalidate() }
+        return try await withTaskCancellationHandler {
+            try await withCheckedThrowingContinuation { continuation in
+                delegate.continuation = continuation
+                session.downloadTask(with: request).resume()
+            }
+        } onCancel: {
+            session.invalidateAndCancel()
+        }
+    }
+
+    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64,
+                    totalBytesWritten: Int64, totalBytesExpectedToWrite: Int64) {
+        let now = Date()
+        guard now.timeIntervalSince(lastReport) >= 0.1 else { return }
+        lastReport = now
+        report(totalBytesWritten, totalBytesExpectedToWrite > 0 ? totalBytesExpectedToWrite : nil)
+    }
+
+    /// The file at `location` is deleted when this returns, so move it now.
+    func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
+        moved = Result { try FileManager.default.moveItem(at: location, to: destination); return destination }
+    }
+
+    func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
+        guard let continuation else { return }
+        self.continuation = nil
+        if let error { return continuation.resume(throwing: error) }
+        switch moved {
+        case .success(let file)?:
+            continuation.resume(returning: (file, task.response ?? URLResponse()))
+        case .failure(let error)?:
+            continuation.resume(throwing: error)
+        case nil:
+            continuation.resume(throwing: URLError(.cannotCreateFile))
         }
     }
 }

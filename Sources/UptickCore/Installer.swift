@@ -10,6 +10,16 @@ public enum InstallOutcome: Sendable {
     case openedInstaller(URL)
 }
 
+/// Where an update is, reported while `Installer.run` works.
+public enum InstallStage: Sendable, Equatable {
+    /// `total` is nil when the server did not say how big the file is.
+    case downloading(received: Int64, total: Int64?)
+    /// Unpacking and checking the bundle ID, developer and signature.
+    case checking
+    /// Quitting the running copy and swapping in the new one.
+    case installing
+}
+
 public enum InstallError: Error, LocalizedError {
     case noDownload
     case wrongApp(String)
@@ -43,9 +53,16 @@ public enum Installer {
     /// Downloads and checks the update, then installs it unless `inspectOnly` is set.
     /// `quitRunning: false` replaces the files under a running app (used for Uptick itself,
     /// which relaunches on its own afterwards).
-    public static func run(_ result: CheckResult, inspectOnly: Bool = false, quitRunning: Bool = true) async throws -> InstallOutcome {
+    public static func run(_ result: CheckResult, inspectOnly: Bool = false, quitRunning: Bool = true,
+                           progress: (@Sendable (InstallStage) -> Void)? = nil) async throws -> InstallOutcome {
         guard let url = result.downloadURL else { throw InstallError.noDownload }
-        let file = try await PackageInspector.download(url)
+        progress?(.downloading(received: 0, total: nil))
+        var onBytes: (@Sendable (Int64, Int64?) -> Void)?
+        if let progress {
+            onBytes = { received, total in progress(.downloading(received: received, total: total)) }
+        }
+        let file = try await PackageInspector.download(url, progress: onBytes)
+        progress?(.checking)
 
         let package: PreparedPackage
         do {
@@ -68,6 +85,7 @@ public enum Installer {
                 && Version(app.build ?? "") < Version(package.info.build ?? ""))
         guard newer, !inspectOnly else { return .notNewer(package.info) }
 
+        progress?(.installing)
         let wasRunning = quitRunning ? try await quit(app.url) : false
         try replace(app.url, with: package.app)
         if wasRunning {

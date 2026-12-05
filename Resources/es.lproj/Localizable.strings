@@ -15,6 +15,8 @@
 "Retry" = "Reintentar";
 "Updated to %@" = "Actualizada a %@";
 "Already current" = "Ya está al día";
+"Checking package…" = "Comprobando el paquete…";
+"Installing…" = "Instalando…";
 "Installer opened" = "Instalador abierto";
 "No download is known for this app." = "No se conoce ninguna descarga para esta app.";
 "The download contains a different app (%@)." = "La descarga contiene otra app (%@).";
