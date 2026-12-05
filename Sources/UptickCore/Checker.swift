@@ -175,24 +175,31 @@ public struct Checker {
     func electronRelease(_ feed: ElectronFeed) async -> (version: String, download: URL?)? {
         switch feed {
         case .generic(let base):
-            guard let data = try? await fetch(base.appendingPathComponent("latest-mac.yml")),
-                  let text = String(data: data, encoding: .utf8) else { return nil }
-            let fields = SimpleYAML.fields(text)
-            guard let version = fields["version"] else { return nil }
-            #if arch(arm64)
-            let arm64 = true
-            #else
-            let arm64 = false
-            #endif
-            let download = SimpleYAML.macDownload(text, arm64: arm64)
-                .flatMap { URL(string: $0, relativeTo: base.appendingPathComponent("")) }
-            return (version, download?.absoluteURL)
+            return await electronManifest(base)
         case .github(let owner, let repo):
+            // electron-builder uploads latest-mac.yml as a release asset; the fixed
+            // latest/download path also avoids the anonymous API limit.
+            let base = URL(string: "https://github.com/\(owner)/\(repo)/releases/latest/download")!
+            if let found = await electronManifest(base) { return found }
             guard let data = try? await fetch(URL(string: "https://api.github.com/repos/\(owner)/\(repo)/releases/latest")!),
                   let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
                   let tag = json["tag_name"] as? String else { return nil }
             return (tag, nil)
         }
+    }
+
+    func electronManifest(_ base: URL) async -> (version: String, download: URL?)? {
+        guard let data = try? await fetch(base.appendingPathComponent("latest-mac.yml")),
+              let text = String(data: data, encoding: .utf8) else { return nil }
+        guard let version = SimpleYAML.fields(text)["version"] else { return nil }
+        #if arch(arm64)
+        let arm64 = true
+        #else
+        let arm64 = false
+        #endif
+        let download = SimpleYAML.macDownload(text, arm64: arm64)
+            .flatMap { URL(string: $0, relativeTo: base.appendingPathComponent("")) }
+        return (version, download?.absoluteURL)
     }
 
     /// Homebrew's cask list is ~20 MB, so keep a copy for a day and fall back to a stale one offline.
