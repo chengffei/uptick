@@ -30,8 +30,26 @@ enum Entry {
     }
 }
 
+/// Closing the window quits Uptick, as it does nothing without one. A download or
+/// install in progress keeps it running until it ends.
+@MainActor
+final class AppDelegate: NSObject, NSApplicationDelegate {
+    let model = AppModel()
+
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        model.onIdle = {
+            if !NSApp.windows.contains(where: { $0.isVisible && $0.canBecomeMain }) { NSApp.terminate(nil) }
+        }
+    }
+
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
+        !model.isBusy
+    }
+}
+
 struct UptickApp: App {
-    @State private var model = AppModel()
+    @NSApplicationDelegateAdaptor private var delegate: AppDelegate
+    private var model: AppModel { delegate.model }
 
     var body: some Scene {
         Window("Uptick", id: "main") {

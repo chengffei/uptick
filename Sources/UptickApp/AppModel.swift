@@ -31,6 +31,15 @@ final class AppModel {
     /// Checked updates for rows that are `.waitingToQuit`, kept so finishing needs no new download.
     private var ready: [URL: ReadyUpdate] = [:]
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
+    /// Called when the last download or install ends, so a closed window can quit the app.
+    @ObservationIgnored var onIdle: (() -> Void)?
+
+    /// A download or install is running. Waiting for an app to quit does not count.
+    var isBusy: Bool { jobs.values.contains(.working) || selfUpdateJob == .working }
+
+    private func endWork() {
+        if !isBusy { onIdle?() }
+    }
 
     init() {
         let workspace = NSWorkspace.shared.notificationCenter
@@ -108,6 +117,7 @@ final class AppModel {
         }
         let verifyOnly = !result.confident
         let url = result.app.url
+        defer { endWork() }
         if jobs[url] == .waitingToQuit, let update = ready[url] {
             await finish(update)
             return
@@ -148,7 +158,10 @@ final class AppModel {
         let url = result.app.url
         jobs[url] = .working
         stages[url] = .installing
-        defer { stages[url] = nil }
+        defer {
+            stages[url] = nil
+            endWork()
+        }
         do {
             let info = try await Installer.install(update)
             ready[url] = nil
