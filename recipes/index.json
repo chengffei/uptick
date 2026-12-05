@@ -40,5 +40,1240 @@
   "id": "io.github.chengffei.shanhai",
   "name": "Shanhai",
   "github": "chengffei/shanhai"
+ },
+ {
+  "id": "installomator/aegisub",
+  "app": "Aegisub.app",
+  "team": "7NZK26BU3C",
+  "github": "TypesettingTools/Aegisub"
+ },
+ {
+  "id": "installomator/airflow",
+  "app": "Air.app",
+  "team": "8RBYE8TY7T",
+  "github": "AirLabsTeam/airflow-releases"
+ },
+ {
+  "id": "installomator/airstats",
+  "app": "AirStats.app",
+  "team": "L77LA4GLFN",
+  "github": "byrencheema/airstats"
+ },
+ {
+  "id": "installomator/aldente",
+  "app": "AlDente.app",
+  "team": "3WVC84GB99",
+  "github": "davidwernhart/AlDente"
+ },
+ {
+  "id": "installomator/alephone",
+  "app": "Aleph One.app",
+  "team": "E8K89CXZE7",
+  "github": "Aleph-One-Marathon/alephone"
+ },
+ {
+  "id": "installomator/alttab",
+  "app": "AltTab.app",
+  "team": "QXD7GW8FHY",
+  "github": "lwouis/alt-tab-macos"
+ },
+ {
+  "id": "installomator/anki",
+  "app": "Anki.app",
+  "team": "ZL66D3NMZM",
+  "github": "ankitects/anki"
+ },
+ {
+  "id": "installomator/anotherredisdesktopmanager",
+  "app": "Another Redis Desktop Manager.app",
+  "team": "68JN8DV835",
+  "github": "qishibo/AnotherRedisDesktopManager"
+ },
+ {
+  "id": "installomator/aquamacs",
+  "app": "Aquamacs.app",
+  "team": "DTBC5BX3L9",
+  "github": "aquamacs-emacs/aquamacs-emacs"
+ },
+ {
+  "id": "installomator/arduinoide",
+  "app": "Arduino IDE.app",
+  "team": "7KT7ZWMCJT",
+  "github": "arduino/arduino-ide"
+ },
+ {
+  "id": "installomator/asymmetrickeygenerator",
+  "app": "AsymmetricKeyGenerator.app",
+  "team": "89H83DPVB8",
+  "github": "binance/asymmetric-key-generator"
+ },
+ {
+  "id": "installomator/audiopen",
+  "app": "AudioPen.app",
+  "team": "WBFQ68C53U",
+  "github": "louispereira23/AudioPen-Releases"
+ },
+ {
+  "id": "installomator/autodmg",
+  "app": "AutoDMG.app",
+  "team": "5KQ3D3FG5H",
+  "github": "MagerValp/AutoDMG"
+ },
+ {
+  "id": "installomator/autopkgr",
+  "app": "AutoPkgr.app",
+  "team": "JVY2ZR6SEF",
+  "github": "lindegroup/autopkgr"
+ },
+ {
+  "id": "installomator/balenaetcher",
+  "app": "balenaEtcher.app",
+  "team": "66H43P8FRG",
+  "github": "balena-io/etcher"
+ },
+ {
+  "id": "installomator/bambustudio",
+  "app": "BambuStudio.app",
+  "team": "T3UBR9Y3B2",
+  "github": "bambulab/BambuStudio"
+ },
+ {
+  "id": "installomator/beekeeperstudio",
+  "app": "Beekeeper Studio.app",
+  "team": "7KK583U8H2",
+  "github": "beekeeper-studio/beekeeper-studio"
+ },
+ {
+  "id": "installomator/betterdisplay",
+  "app": "BetterDisplay.app",
+  "team": "299YSU96J7",
+  "github": "waydabber/BetterDisplay"
+ },
+ {
+  "id": "installomator/bettershot",
+  "app": "BetterShot.app",
+  "team": "8JL39GK2DC",
+  "github": "KartikLabhshetwar/better-shot",
+  "asset": "bettershot-x86_64.dmg$"
+ },
+ {
+  "id": "installomator/blitzit",
+  "app": "Blitzit.app",
+  "team": "29VYWQJ9TL",
+  "github": "blitzit-hq/desktop-releases"
+ },
+ {
+  "id": "installomator/boop",
+  "app": "Boop.app",
+  "team": "RLZ8XBTX7G",
+  "github": "IvanMathy/Boop"
+ },
+ {
+  "id": "installomator/bracketsio",
+  "app": "Brackets.app",
+  "team": "JQ525L2MZD",
+  "github": "brackets-cont/brackets"
+ },
+ {
+  "id": "installomator/browserosaurus",
+  "app": "Browserosaurus.app",
+  "team": "Z89KPMLTFR",
+  "github": "will-stone/browserosaurus"
+ },
+ {
+  "id": "installomator/bruno",
+  "app": "Bruno.app",
+  "team": "W7LPPWA48L",
+  "github": "usebruno/bruno"
+ },
+ {
+  "id": "installomator/bugdom",
+  "app": "Bugdom.app",
+  "team": "RVNL7XC27G",
+  "github": "jorio/Bugdom"
+ },
+ {
+  "id": "installomator/buttercup",
+  "app": "Buttercup.app",
+  "team": "9D8F4J769D",
+  "github": "buttercup/buttercup-desktop",
+  "asset": "Buttercup-[0-9.]*-mac.zip$"
+ },
+ {
+  "id": "installomator/buzz",
+  "app": "Buzz.app",
+  "team": "G2V69FA555",
+  "github": "chidiwilliams/buzz"
+ },
+ {
+  "id": "installomator/caffeine",
+  "app": "Caffeine.app",
+  "team": "YD6LEYT6WZ",
+  "github": "IntelliScape/caffeine"
+ },
+ {
+  "id": "installomator/calibre",
+  "app": "calibre.app",
+  "team": "NTY7FVCEKP",
+  "github": "kovidgoyal/calibre"
+ },
+ {
+  "id": "installomator/calibriteprofiler",
+  "app": "calibrite PROFILER.app",
+  "team": "5C392763F5",
+  "github": "LUMESCA/calibrite-profiler-releases"
+ },
+ {
+  "id": "installomator/cameracontroller",
+  "app": "CameraController.app",
+  "team": "PY9WJ3M9MW",
+  "github": "Itaybre/CameraController"
+ },
+ {
+  "id": "installomator/clipy",
+  "app": "Clipy.app",
+  "team": "BBCHAJ584H",
+  "github": "Clipy/Clipy"
+ },
+ {
+  "id": "installomator/closeio",
+  "app": "Close.io.app",
+  "team": "WTNQ6773UC",
+  "github": "closeio/closeio-desktop-releases"
+ },
+ {
+  "id": "installomator/cmake",
+  "app": "CMake.app",
+  "team": "W38PE5Y733",
+  "github": "Kitware/CMake",
+  "asset": "macos-universal.dmg$"
+ },
+ {
+  "id": "installomator/colourcontrastanalyser",
+  "app": "Colour Contrast Analyser.app",
+  "team": "34RS4UC3M6",
+  "github": "ThePacielloGroup/CCAe"
+ },
+ {
+  "id": "installomator/containermanager",
+  "app": "ContainerManager.app",
+  "team": "N8GJ2Y5Z9T",
+  "github": "bartreardon/ContainerManager-App"
+ },
+ {
+  "id": "installomator/coteditor",
+  "app": "CotEditor.app",
+  "team": "HT3Z3A72WZ",
+  "github": "coteditor/CotEditor"
+ },
+ {
+  "id": "installomator/crisp",
+  "app": "Crisp.app",
+  "team": "HQHWD6JXX7",
+  "github": "didriksg/Crisp"
+ },
+ {
+  "id": "installomator/crystalfetch",
+  "app": "CrystalFetch.app",
+  "team": "WDNLXAD4W8",
+  "github": "TuringSoftware/CrystalFetch"
+ },
+ {
+  "id": "installomator/cytoscape",
+  "app": "Cytoscape.app",
+  "team": "35LDCJ33QT",
+  "github": "cytoscape/cytoscape"
+ },
+ {
+  "id": "installomator/dangerzone",
+  "app": "Dangerzone.app",
+  "team": "94ZZGGGJ3W",
+  "github": "freedomofpress/dangerzone"
+ },
+ {
+  "id": "installomator/darktable",
+  "app": "darktable.app",
+  "team": "85Q3K4KQRY",
+  "github": "darktable-org/darktable"
+ },
+ {
+  "id": "installomator/dbgate",
+  "app": "DbGate.app",
+  "team": "79WVL87KXQ",
+  "github": "dbgate/dbgate",
+  "asset": "dbgate-[0-9.]*-mac_universal.dmg$"
+ },
+ {
+  "id": "installomator/deskpad",
+  "app": "DeskPad.app",
+  "team": "TYPC962S4N",
+  "github": "Stengo/DeskPad"
+ },
+ {
+  "id": "installomator/dockersbx",
+  "app": "Sbx.app",
+  "team": "9BNSXJN65R",
+  "github": "docker/sbx-releases",
+  "asset": "DockerSandboxes-darwin.dmg$"
+ },
+ {
+  "id": "installomator/dockside",
+  "app": "Dockside.app",
+  "team": "8T2DC9NRXS",
+  "github": "PrajwalSD/Dockside"
+ },
+ {
+  "id": "installomator/domzilla-caffeine",
+  "app": "Caffeine.app",
+  "team": "568T6RKXH7",
+  "github": "domzilla/caffeine"
+ },
+ {
+  "id": "installomator/drawio",
+  "app": "draw.io.app",
+  "team": "UZEUFB4N53",
+  "github": "jgraph/drawio-desktop",
+  "asset": "draw.io-universal-[0-9.]*.dmg$"
+ },
+ {
+  "id": "installomator/droplr",
+  "app": "Droplr.app",
+  "team": "MZ25PHMY7Y",
+  "github": "Droplr/droplr-desktop-releases"
+ },
+ {
+  "id": "installomator/elasticvue",
+  "app": "elasticvue.app",
+  "team": "9L4YGY6JVY",
+  "github": "cars10/elasticvue"
+ },
+ {
+  "id": "installomator/espanso",
+  "app": "Espanso.app",
+  "team": "6424323YUH",
+  "github": "espanso/espanso",
+  "asset": "Espanso-Mac-Universal.dmg$"
+ },
+ {
+  "id": "installomator/eul",
+  "app": "eul.app",
+  "team": "M8G2RFZVFV",
+  "github": "gao-sun/eul"
+ },
+ {
+  "id": "installomator/exelbanstats",
+  "app": "Stats.app",
+  "team": "RP2S87B72W",
+  "github": "exelban/stats"
+ },
+ {
+  "id": "installomator/flycut",
+  "app": "Flycut.app",
+  "team": "S8JLSG5ES7",
+  "github": "TermiT/Flycut",
+  "asset": "Flycut.[0-9.]*.zip$"
+ },
+ {
+  "id": "installomator/forel",
+  "app": "Forel.app",
+  "team": "W8P3Z5M86T",
+  "github": "lab421/forel"
+ },
+ {
+  "id": "installomator/franz",
+  "app": "Franz.app",
+  "team": "TAC9P63ANZ",
+  "github": "meetfranz/franz"
+ },
+ {
+  "id": "installomator/gdevelop",
+  "app": "GDevelop 5.app",
+  "team": "5CG65LEVUK",
+  "github": "4ian/GDevelop",
+  "asset": "GDevelop-5-[0-9.]*-universal.dmg$"
+ },
+ {
+  "id": "installomator/gephi",
+  "app": "Gephi.app",
+  "team": "3D8H75J8UL",
+  "github": "gephi/gephi"
+ },
+ {
+  "id": "installomator/gfxcardstatus",
+  "app": "gfxCardStatus.app",
+  "team": "LF22FTQC25",
+  "github": "codykrieger/gfxCardStatus"
+ },
+ {
+  "id": "installomator/githubcopilotforxcode",
+  "app": "GitHub Copilot for Xcode.app",
+  "team": "VEKTX9H2N7",
+  "github": "github/CopilotForXcode"
+ },
+ {
+  "id": "installomator/gns3",
+  "app": "GNS3.app",
+  "team": "5C3VHX9RG5",
+  "github": "GNS3/gns3-gui"
+ },
+ {
+  "id": "installomator/goose",
+  "app": "Goose.app",
+  "team": "5N2JF58U87",
+  "github": "aaif-goose/goose"
+ },
+ {
+  "id": "installomator/hammerspoon",
+  "app": "Hammerspoon.app",
+  "team": "VQCYSNZB89",
+  "github": "Hammerspoon/hammerspoon"
+ },
+ {
+  "id": "installomator/hancock",
+  "app": "Hancock.app",
+  "team": "SWD2B88S58",
+  "github": "JeremyAgost/Hancock"
+ },
+ {
+  "id": "installomator/handbrake",
+  "app": "HandBrake.app",
+  "team": "5X9DE89KYV",
+  "github": "HandBrake/HandBrake"
+ },
+ {
+  "id": "installomator/handy",
+  "app": "Handy.app",
+  "team": "UWFLB4GC25",
+  "github": "cjpais/Handy",
+  "asset": "x64.dmg$"
+ },
+ {
+  "id": "installomator/headlamp",
+  "app": "Headlamp.app",
+  "team": "5N2JF58U87",
+  "github": "kubernetes-sigs/headlamp"
+ },
+ {
+  "id": "installomator/hexfiend",
+  "app": "Hex Fiend.app",
+  "team": "QK92QP33YN",
+  "github": "HexFiend/HexFiend"
+ },
+ {
+  "id": "installomator/hiddenbar",
+  "app": "Hidden Bar.app",
+  "team": "W777S7V8TN",
+  "github": "dwarvesf/hidden"
+ },
+ {
+  "id": "installomator/hoppscotch",
+  "app": "Hoppscotch.app",
+  "team": "XBK86CMQGZ",
+  "github": "hoppscotch/releases"
+ },
+ {
+  "id": "installomator/hot",
+  "app": "Hot.app",
+  "team": "326Y53CJMD",
+  "github": "macmade/Hot"
+ },
+ {
+  "id": "installomator/hyper",
+  "app": "Hyper.app",
+  "team": "JW6Y669B67",
+  "github": "vercel/hyper"
+ },
+ {
+  "id": "installomator/ibmdatashift",
+  "app": "IBM Data Shift.app",
+  "team": "PETKK2G752",
+  "github": "IBM/mac-ibm-migration-tool",
+  "asset": "IBM.Data.Shift.zip$"
+ },
+ {
+  "id": "installomator/ibmnotifier",
+  "app": "IBM Notifier.app",
+  "team": "PETKK2G752",
+  "github": "IBM/mac-ibm-notifications"
+ },
+ {
+  "id": "installomator/ice",
+  "app": "Ice.app",
+  "team": "K2ATHQPJDP",
+  "github": "jordanbaird/Ice"
+ },
+ {
+  "id": "installomator/iina",
+  "app": "IINA.app",
+  "team": "67CQ77V27R",
+  "github": "iina/iina"
+ },
+ {
+  "id": "installomator/insomnia",
+  "app": "Insomnia.app",
+  "team": "FX44YY62GV",
+  "github": "kong/insomnia"
+ },
+ {
+  "id": "installomator/intunelogwatch",
+  "app": "IntuneLogWatch.app",
+  "team": "G4MQ57TVLE",
+  "github": "gilburns/IntuneLogWatch"
+ },
+ {
+  "id": "installomator/intunepppcutility",
+  "app": "Intune PPPC Utility.app",
+  "team": "G4MQ57TVLE",
+  "github": "gilburns/Intune-PPPC-Utility"
+ },
+ {
+  "id": "installomator/isixdicomviewer",
+  "app": "IsiX DICOM Viewer.app",
+  "team": "H4Q6WN7NV5",
+  "github": "ThalesMMS/IsiX-DICOM-Viewer-macOS"
+ },
+ {
+  "id": "installomator/itspaint",
+  "app": "ItsPaint.app",
+  "team": "H87MY889P5",
+  "github": "joshlin2201/itspaint"
+ },
+ {
+  "id": "installomator/jamfcheck",
+  "app": "jamfcheck.app",
+  "team": "CLQKFNPCCP",
+  "github": "txhaflaire/JamfCheck"
+ },
+ {
+  "id": "installomator/jamfcpr",
+  "app": "jamfcpr.app",
+  "team": "PS2F6S478M",
+  "github": "BIG-RAT/jamfcpr"
+ },
+ {
+  "id": "installomator/jamfmigrator",
+  "app": "jamf-migrator.app",
+  "team": "PS2F6S478M",
+  "github": "jamf/JamfMigrator"
+ },
+ {
+  "id": "installomator/jamfpppcutility",
+  "app": "PPPC Utility.app",
+  "team": "483DWKW443",
+  "github": "jamf/PPPC-Utility"
+ },
+ {
+  "id": "installomator/jamfprintermanager",
+  "app": "Jamf Printer Manager.app",
+  "team": "483DWKW443",
+  "github": "jamf/jamf-printer-manager"
+ },
+ {
+  "id": "installomator/jamfreenroller",
+  "app": "ReEnroller.app",
+  "team": "PS2F6S478M",
+  "github": "jamf/ReEnroller"
+ },
+ {
+  "id": "installomator/jamie",
+  "app": "Jamie.app",
+  "team": "88YHHX72GQ",
+  "github": "meetjamie/releases"
+ },
+ {
+  "id": "installomator/jasp",
+  "app": "JASP.app",
+  "team": "AWJJ3YVK9B",
+  "github": "jasp-stats/jasp-desktop"
+ },
+ {
+  "id": "installomator/jitsimeet",
+  "app": "Jitsi Meet.app",
+  "team": "FC967L3QRG",
+  "github": "Jitsi/jitsi-meet-electron"
+ },
+ {
+  "id": "installomator/joplin",
+  "app": "Joplin.app",
+  "team": "A9BXAFS6CT",
+  "github": "laurent22/joplin"
+ },
+ {
+  "id": "installomator/jupyterlab",
+  "app": "JupyterLab.app",
+  "team": "2YJ64GUAVW",
+  "github": "jupyterlab/jupyterlab-desktop"
+ },
+ {
+  "id": "installomator/keepassxc",
+  "app": "KeePassXC.app",
+  "team": "G2S7P7J672",
+  "github": "keepassxreboot/keepassxc"
+ },
+ {
+  "id": "installomator/keepingyouawake",
+  "app": "KeepingYouAwake.app",
+  "team": "5KESHV9W85",
+  "github": "newmarcel/KeepingYouAwake"
+ },
+ {
+  "id": "installomator/keka",
+  "app": "Keka.app",
+  "team": "4FG648TM2A",
+  "github": "aonez/Keka"
+ },
+ {
+  "id": "installomator/keystoreexplorer",
+  "app": "KeyStore Explorer.app",
+  "team": "BKXPBP395L",
+  "github": "kaikramer/keystore-explorer"
+ },
+ {
+  "id": "installomator/kilobat",
+  "app": "Kilobat.app",
+  "team": "HAR874R67J",
+  "github": "seifip/kilobat-releases"
+ },
+ {
+  "id": "installomator/knockknock",
+  "app": "KnockKnock.app",
+  "team": "VBG97UB4TA",
+  "github": "objective-see/KnockKnock"
+ },
+ {
+  "id": "installomator/linearmouse",
+  "app": "LinearMouse.app",
+  "team": "C5686NKYJ7",
+  "github": "linearmouse/linearmouse"
+ },
+ {
+  "id": "installomator/logseq",
+  "app": "Logseq.app",
+  "team": "K378MFWK59",
+  "github": "logseq/logseq"
+ },
+ {
+  "id": "installomator/losslesscut",
+  "app": "LosslessCut.app",
+  "team": "46F6T3M669",
+  "github": "mifi/lossless-cut"
+ },
+ {
+  "id": "installomator/lowprofile",
+  "app": "Low Profile.app",
+  "team": "7K3HVCLV7Z",
+  "github": "ninxsoft/LowProfile"
+ },
+ {
+  "id": "installomator/lulu",
+  "app": "LuLu.app",
+  "team": "VBG97UB4TA",
+  "github": "objective-see/LuLu"
+ },
+ {
+  "id": "installomator/maccyapp",
+  "app": "Maccy.app",
+  "team": "MN3X4648SC",
+  "github": "p0deje/Maccy"
+ },
+ {
+  "id": "installomator/mace",
+  "app": "MACE.app",
+  "team": "7U624389H9",
+  "github": "MACE-App/MACE"
+ },
+ {
+  "id": "installomator/macpass",
+  "app": "MacPass.app",
+  "team": "55SM4L4Z97",
+  "github": "MacPass/MacPass"
+ },
+ {
+  "id": "installomator/macsfancontrol",
+  "app": "Macs Fan Control.app",
+  "team": "ACC5R6RH47",
+  "github": "crystalidea/macs-fan-control"
+ },
+ {
+  "id": "installomator/macshot",
+  "app": "macshot.app",
+  "team": "J4XGH8RFS8",
+  "github": "sw33tLie/macshot",
+  "asset": "MacShot.dmg[0-9.]*$"
+ },
+ {
+  "id": "installomator/macusb",
+  "app": "macUSB.app",
+  "team": "27NC66L8P2",
+  "github": "Kruszoneq/macUSB"
+ },
+ {
+  "id": "installomator/magnolia",
+  "app": "Magnolia.app",
+  "team": "DTRLLXT8T7",
+  "github": "caledavis/Magnolia"
+ },
+ {
+  "id": "installomator/managedappschemabuilder",
+  "app": "Managed App Schema Builder.app",
+  "team": "PS2F6S478M",
+  "github": "BIG-RAT/Managed-App-Schema-Builder"
+ },
+ {
+  "id": "installomator/marathon",
+  "app": "Classic Marathon.app",
+  "team": "E8K89CXZE7",
+  "github": "Aleph-One-Marathon/alephone",
+  "asset": "Marathon-[0-9.]*-Mac.dmg$"
+ },
+ {
+  "id": "installomator/marathon2",
+  "app": "Classic Marathon 2.app",
+  "team": "E8K89CXZE7",
+  "github": "Aleph-One-Marathon/alephone",
+  "asset": "Marathon2-[0-9.]*-Mac.dmg$"
+ },
+ {
+  "id": "installomator/marathoninfinity",
+  "app": "Classic Marathon Infinity.app",
+  "team": "E8K89CXZE7",
+  "github": "Aleph-One-Marathon/alephone",
+  "asset": "MarathonInfinity-[0-9.]*-Mac.dmg$"
+ },
+ {
+  "id": "installomator/markdownpreview",
+  "app": "Markdown Preview.app",
+  "team": "5P3TSMNV42",
+  "github": "pluk-inc/markdown-preview",
+  "asset": "Markdown-Preview.dmg$"
+ },
+ {
+  "id": "installomator/mattermost",
+  "app": "Mattermost.app",
+  "team": "UQ8HT4Q2XM",
+  "github": "mattermost/desktop",
+  "asset": "mac-universal.dmg$"
+ },
+ {
+  "id": "installomator/meetingbar",
+  "app": "Meetingbar.app",
+  "team": "KGH289N6T8",
+  "github": "leits/MeetingBar"
+ },
+ {
+  "id": "installomator/menumeters",
+  "app": "MenuMeters.app",
+  "team": "95AQ7YKR5A",
+  "github": "yujitach/MenuMeters"
+ },
+ {
+  "id": "installomator/microsoftazurestorageexplorer",
+  "app": "Microsoft Azure Storage Explorer.app",
+  "team": "UBF8T346G9",
+  "github": "microsoft/AzureStorageExplorer"
+ },
+ {
+  "id": "installomator/mightymike",
+  "app": "Mighty Mike.app",
+  "team": "RVNL7XC27G",
+  "github": "jorio/MightyMike"
+ },
+ {
+  "id": "installomator/minisim",
+  "app": "Minisim.app",
+  "team": "Z3M9P6G4WY",
+  "github": "okwasniewski/MiniSim"
+ },
+ {
+  "id": "installomator/mobiletolocal",
+  "app": "Mobile to Local.app",
+  "team": "PS2F6S478M",
+  "github": "BIG-RAT/mobile_to_local"
+ },
+ {
+  "id": "installomator/mockoon",
+  "app": "Mockoon.app",
+  "team": "8443RQQKK6",
+  "github": "mockoon/mockoon",
+  "asset": "mockoon.setup[0-9.]*universal.dmg$"
+ },
+ {
+  "id": "installomator/mongodbcompass",
+  "app": "MongoDB Compass.app",
+  "team": "4XWMY46275",
+  "github": "mongodb-js/compass"
+ },
+ {
+  "id": "installomator/monitorcontrol",
+  "app": "MonitorControl.app",
+  "team": "299YSU96J7",
+  "github": "MonitorControl/MonitorControl"
+ },
+ {
+  "id": "installomator/motion",
+  "app": "Motion.app",
+  "team": "6J5V225MV6",
+  "github": "usemotion/desktopapp"
+ },
+ {
+  "id": "installomator/munkiadmin",
+  "app": "MunkiAdmin.app",
+  "team": "8XXWJ76X9Y",
+  "github": "hjuutilainen/munkiadmin"
+ },
+ {
+  "id": "installomator/musescore",
+  "app": "MuseScore 4.app",
+  "team": "6EPAF2X3PR",
+  "github": "musescore/MuseScore"
+ },
+ {
+  "id": "installomator/nanosaur",
+  "app": "Nanosaur.app",
+  "team": "RVNL7XC27G",
+  "github": "jorio/Nanosaur"
+ },
+ {
+  "id": "installomator/netiquette",
+  "app": "Netiquette.app",
+  "team": "VBG97UB4TA",
+  "github": "objective-see/Netiquette"
+ },
+ {
+  "id": "installomator/nexusshell",
+  "app": "Nexus Shell.app",
+  "team": "5MBFAB57U2",
+  "github": "viewer12/Nexus-Shell-Releases"
+ },
+ {
+  "id": "installomator/obs",
+  "app": "OBS.app",
+  "team": "2MMRE5MTB8",
+  "github": "obsproject/obs-studio"
+ },
+ {
+  "id": "installomator/ollama",
+  "app": "Ollama.app",
+  "team": "3MU9H2V9Y9",
+  "github": "ollama/ollama"
+ },
+ {
+  "id": "installomator/opencode",
+  "app": "OpenCode.app",
+  "team": "5NZ4Q7NXJ4",
+  "github": "anomalyco/opencode"
+ },
+ {
+  "id": "installomator/openlens",
+  "app": "OpenLens.app",
+  "team": "HGC72W36QJ",
+  "github": "MuhammedKalkan/OpenLens"
+ },
+ {
+  "id": "installomator/openrefine",
+  "app": "OpenRefine.app",
+  "team": "P7W52F7J7L",
+  "github": "OpenRefine/OpenRefine"
+ },
+ {
+  "id": "installomator/openworkenterprise",
+  "app": "OpenWork Enterprise.app",
+  "team": "F5DJWB4CCV",
+  "github": "different-ai/openwork"
+ },
+ {
+  "id": "installomator/orcaslicer",
+  "app": "OrcaSlicer.app",
+  "team": "XQK7C38HH5",
+  "github": "SoftFever/OrcaSlicer"
+ },
+ {
+  "id": "installomator/orkadesktop",
+  "app": "Orka Desktop.app",
+  "team": "23KP83Z488",
+  "github": "macstadium/orka-desktop"
+ },
+ {
+  "id": "installomator/ottomatic",
+  "app": "Otto Matic.app",
+  "team": "RVNL7XC27G",
+  "github": "jorio/OttoMatic"
+ },
+ {
+  "id": "installomator/overlord",
+  "app": "Overlord.app",
+  "team": "4BF6YF8AAU",
+  "github": "battleaxedotco/underling"
+ },
+ {
+  "id": "installomator/paretosecurity",
+  "app": "Pareto Security.app",
+  "team": "PM784W7B8X",
+  "github": "ParetoSecurity/pareto-mac"
+ },
+ {
+  "id": "installomator/pdfsam",
+  "app": "PDFsam Basic.app",
+  "team": "8XM3GHX436",
+  "github": "torakiki/pdfsam"
+ },
+ {
+  "id": "installomator/phoenixcode",
+  "app": "Phoenix Code.app",
+  "team": "8F632A866K",
+  "github": "phcode-dev/phoenix-desktop"
+ },
+ {
+  "id": "installomator/pika",
+  "app": "Pika.app",
+  "team": "TGHU37N6EX",
+  "github": "superhighfives/pika"
+ },
+ {
+  "id": "installomator/platypus",
+  "app": "Platypus.app",
+  "team": "55GP2M789L",
+  "github": "sveinbjornt/Platypus"
+ },
+ {
+  "id": "installomator/podmandesktop",
+  "app": "Podman Desktop.app",
+  "team": "HYSCB8KRL2",
+  "github": "containers/podman-desktop",
+  "asset": "podman-desktop-[0-9.]+-universal.dmg$"
+ },
+ {
+  "id": "installomator/postgresapp",
+  "app": "Postgres.app",
+  "team": "ZF84SJ5A3G",
+  "github": "PostgresApp/PostgresApp",
+  "asset": "Postgres-[0-9.]+.dmg$"
+ },
+ {
+  "id": "installomator/praat",
+  "app": "Praat.app",
+  "team": "J9C6R9XA5W",
+  "github": "praat/praat.github.io"
+ },
+ {
+  "id": "installomator/processing3",
+  "app": "Processing.app",
+  "team": "8SBRM6J77J",
+  "github": "processing/processing"
+ },
+ {
+  "id": "installomator/processing4",
+  "app": "Processing.app",
+  "team": "6297K33652",
+  "github": "processing/processing4"
+ },
+ {
+  "id": "installomator/proxyman",
+  "app": "Proxyman.app",
+  "team": "3X57WP8E8V",
+  "github": "ProxymanApp/Proxyman"
+ },
+ {
+  "id": "installomator/prune",
+  "app": "Prune.app",
+  "team": "PS2F6S478M",
+  "github": "BIG-RAT/Prune"
+ },
+ {
+  "id": "installomator/psychopystudio",
+  "app": "PsychoPy Studio.app",
+  "team": "NM3SX67P2X",
+  "github": "psychopy/psychopy"
+ },
+ {
+  "id": "installomator/pulsar",
+  "app": "Pulsar.app",
+  "team": "D3KV2P2CZ8",
+  "github": "pulsar-edit/pulsar"
+ },
+ {
+  "id": "installomator/radix",
+  "app": "Radix.app",
+  "team": "42MBX5D86L",
+  "github": "colinvkim/Radix"
+ },
+ {
+  "id": "installomator/raindropio",
+  "app": "Raindrop.io.app",
+  "team": "7459JWM5TY",
+  "github": "raindropio/desktop"
+ },
+ {
+  "id": "installomator/rancherdesktop",
+  "app": "Rancher Desktop.app",
+  "team": "2Q6FHJR3H3",
+  "github": "rancher-sandbox/rancher-desktop"
+ },
+ {
+  "id": "installomator/rectangle",
+  "app": "Rectangle.app",
+  "team": "XSYZ3E4B7D",
+  "github": "rxhanson/Rectangle"
+ },
+ {
+  "id": "installomator/redisinsight",
+  "app": "Redis Insight.app",
+  "team": "UUK47G4BAZ",
+  "github": "redis/RedisInsight"
+ },
+ {
+  "id": "installomator/rocketchat",
+  "app": "Rocket.Chat.app",
+  "team": "S6UPZG7ZR3",
+  "github": "RocketChat/Rocket.Chat.Electron"
+ },
+ {
+  "id": "installomator/rustdesk",
+  "app": "RustDesk.app",
+  "team": "HZF9JMC8YN",
+  "github": "rustdesk/rustdesk",
+  "asset": "rustesk-[0-9.]+.dmg$"
+ },
+ {
+  "id": "installomator/safeexambrowser",
+  "app": "Safe Exam Browser.app",
+  "team": "6F38DNSC7X",
+  "github": "SafeExamBrowser/seb-mac"
+ },
+ {
+  "id": "installomator/scmenu",
+  "app": "SC Menu.app",
+  "team": "2WUMX954UB",
+  "github": "boberito/sc_menu"
+ },
+ {
+  "id": "installomator/scrollreverser",
+  "app": "Scroll Reverser.app",
+  "team": "6W6K75YWQ9",
+  "github": "pilotmoon/Scroll-Reverser"
+ },
+ {
+  "id": "installomator/secretive",
+  "app": "Secretive.app",
+  "team": "Z72PRUAWF6",
+  "github": "maxgoedjen/secretive"
+ },
+ {
+  "id": "installomator/sequelace",
+  "app": "Sequel Ace.app",
+  "team": "NKQ4HJ66PX",
+  "github": "sequel-ace/sequel-ace"
+ },
+ {
+  "id": "installomator/sessiondesktop",
+  "app": "Session.app",
+  "team": "SUQ8J2PCT7",
+  "github": "session-foundation/session-desktop"
+ },
+ {
+  "id": "installomator/shield",
+  "app": "Shield.app",
+  "team": "33YRLYRBYV",
+  "github": "theevilbit/Shield"
+ },
+ {
+  "id": "installomator/shotcut",
+  "app": "shotcut.app",
+  "team": "Y6RX44QG2G",
+  "github": "mltframework/shotcut"
+ },
+ {
+  "id": "installomator/slab",
+  "app": "Slab.app",
+  "team": "Q67SW996Z5",
+  "github": "slab/desktop-releases"
+ },
+ {
+  "id": "installomator/sloth",
+  "app": "Sloth.app",
+  "team": "5WX26Y89JP",
+  "github": "sveinbjornt/Sloth",
+  "asset": "sloth-[0-9.]*.zip$"
+ },
+ {
+  "id": "installomator/sonicvisualiser",
+  "app": "Sonic Visualiser.app",
+  "team": "73F996B92S",
+  "github": "sonic-visualiser/sonic-visualiser"
+ },
+ {
+  "id": "installomator/sqlitebrowser",
+  "app": "DB Browser for SQLite.app",
+  "team": "C34AV33YLK",
+  "github": "sqlitebrowser/sqlitebrowser"
+ },
+ {
+  "id": "installomator/subethaedit",
+  "app": "SubEthaEdit.app",
+  "team": "S76GCAG929",
+  "github": "subethaedit/SubEthaEdit"
+ },
+ {
+  "id": "installomator/supercollider",
+  "app": "SuperCollider.app",
+  "team": "HE5VJFE9E4",
+  "github": "supercollider/supercollider"
+ },
+ {
+  "id": "installomator/symhelper",
+  "app": "SYM-Helper.app",
+  "team": "PS2F6S478M",
+  "github": "setup-your-mac/SYM-Helper"
+ },
+ {
+  "id": "installomator/tabby",
+  "app": "Tabby.app",
+  "team": "V4JSMC46SY",
+  "github": "Eugeny/tabby"
+ },
+ {
+  "id": "installomator/texliveutility",
+  "app": "TeX Live Utility.app",
+  "team": "966Z24PX4J",
+  "github": "amaxwell/tlutility"
+ },
+ {
+  "id": "installomator/texshop-alternative",
+  "app": "TeXShop.app",
+  "team": "RBGCY5RJWM",
+  "github": "TeXShop/TeXShop"
+ },
+ {
+  "id": "installomator/textream",
+  "app": "Textream.app",
+  "team": "RJA7656U34",
+  "github": "f/textream"
+ },
+ {
+  "id": "installomator/thaw",
+  "app": "Thaw.app",
+  "team": "456BPWQ6U5",
+  "github": "thaw-app/Thaw"
+ },
+ {
+  "id": "installomator/threatdragon",
+  "app": "Threat-Dragon-ng.app",
+  "team": "J8C9TX9747",
+  "github": "OWASP/threat-dragon"
+ },
+ {
+  "id": "installomator/toggltrack",
+  "app": "Toggl Track.app",
+  "team": "B227VTMZ94",
+  "github": "toggl-open-source/toggldesktop"
+ },
+ {
+  "id": "installomator/tophat",
+  "app": "tophat.app",
+  "team": "A7XGC83MZE",
+  "github": "shopify/tophat"
+ },
+ {
+  "id": "installomator/trex",
+  "app": "TRex.app",
+  "team": "X93LWC49WV",
+  "github": "amebalabs/TRex"
+ },
+ {
+  "id": "installomator/tropy",
+  "app": "Tropy.app",
+  "team": "8LAYR367YV",
+  "github": "tropy/tropy"
+ },
+ {
+  "id": "installomator/ultimakercura",
+  "app": "Ultimaker Cura.app",
+  "team": "V4B3JXRRQS",
+  "github": "Ultimaker/Cura"
+ },
+ {
+  "id": "installomator/unnaturalscrollwheels",
+  "app": "UnnaturalScrollWheels.app",
+  "team": "VH8UL6UKQL",
+  "github": "ther0n/UnnaturalScrollWheels"
+ },
+ {
+  "id": "installomator/upscayl",
+  "app": "Upscayl.app",
+  "team": "W2T4W74X87",
+  "github": "upscayl/upscayl"
+ },
+ {
+  "id": "installomator/utm",
+  "app": "UTM.app",
+  "team": "WDNLXAD4W8",
+  "github": "utmapp/UTM"
+ },
+ {
+  "id": "installomator/virtualbuddy",
+  "app": "VirtualBuddy.app",
+  "team": "8C7439RJLG",
+  "github": "insidegui/VirtualBuddy"
+ },
+ {
+  "id": "installomator/visualz",
+  "app": "Visualz.app",
+  "team": "6RLU6426R3",
+  "github": "madchops1/visualz-releases"
+ },
+ {
+  "id": "installomator/vorssaint",
+  "app": "Vorssaint.app",
+  "team": "3D485NHW29",
+  "github": "vorssaint/vorssaint-utils"
+ },
+ {
+  "id": "installomator/vscodium",
+  "app": "VSCodium.app",
+  "team": "VC39D2VNQ7",
+  "github": "VSCodium/vscodium"
+ },
+ {
+  "id": "installomator/vysor",
+  "app": "Vysor.app",
+  "team": "XT4C9EJNUG",
+  "github": "koush/vysor.io"
+ },
+ {
+  "id": "installomator/whatcable",
+  "app": "WhatCable.app",
+  "team": "M4RUJ7W6MP",
+  "github": "darrylmorley/whatcable",
+  "asset": "WhatCable.zip$"
+ },
+ {
+  "id": "installomator/wwdc",
+  "app": "WWDC.app",
+  "team": "8C7439RJLG",
+  "github": "insidegui/WWDC"
+ },
+ {
+  "id": "installomator/xbar",
+  "app": "xbar.app",
+  "team": "N3H5B92L5N",
+  "github": "matryer/xbar"
+ },
+ {
+  "id": "installomator/xcodesapp",
+  "app": "Xcodes.app",
+  "team": "ZU6GR6B2FY",
+  "github": "XcodesOrg/XcodesApp"
+ },
+ {
+  "id": "installomator/zed",
+  "app": "Zed.app",
+  "team": "MQ55VZLNZQ",
+  "github": "zed-industries/zed"
+ },
+ {
+  "id": "installomator/zettlr",
+  "app": "Zettlr.app",
+  "team": "QS52BN8W68",
+  "github": "Zettlr/Zettlr"
  }
 ]

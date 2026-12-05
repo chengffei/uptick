@@ -128,6 +128,11 @@ public struct Checker {
                                source: .homebrew, latest: parts[0], downloadURL: cask.downloadURL,
                                confident: alreadyHave || sameMajor(app.version, parts[0]))
         }
+        // Imported Installomator recipes only fill gaps, after every source the app declares.
+        if let recipe = recipes?.importedRecipe(for: app, teamID: PackageInspector.teamID(of:)),
+           let result = await check(app, recipe: recipe) {
+            return result
+        }
         return CheckResult(app: app, status: app.hasOwnUpdater ? .selfUpdating : .unknown,
                            source: nil, latest: nil, downloadURL: nil)
     }
@@ -163,6 +168,11 @@ public struct Checker {
 
     /// Downloads the recipe index; falls back to the last copy, then the one inside the app.
     func loadRecipes() async -> RecipeIndex? {
+        // UPTICK_RECIPES=path/to/index.json tests a local index before it is pushed.
+        if let local = ProcessInfo.processInfo.environment["UPTICK_RECIPES"],
+           let data = try? Data(contentsOf: URL(fileURLWithPath: local)) {
+            return try? RecipeIndex(json: data)
+        }
         let file = cacheDirectory.appendingPathComponent("recipes.json")
         for remote in RecipeIndex.remotes {
             if let data = try? await fetch(remote, timeout: 10), let index = try? RecipeIndex(json: data) {

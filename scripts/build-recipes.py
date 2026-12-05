@@ -11,6 +11,9 @@ A recipe is flat `key: value` lines (no nesting, no lists):
     sparkle an appcast URL, for apps that set their feed at run time
     asset   optional regular expression the download's file name must match
 Exactly one of github and sparkle.
+
+recipes/installomator.json (written by import-installomator.py) is appended as is: those
+entries match apps by file name and Team ID ("app", "team") instead of bundle identifier.
 """
 import json
 import re
@@ -20,6 +23,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 RECIPES = ROOT / "recipes"
 INDEX = RECIPES / "index.json"
+IMPORTED = RECIPES / "installomator.json"
 KEYS = {"id", "name", "github", "sparkle", "asset"}
 
 
@@ -62,6 +66,13 @@ def main():
             recipes.append({k: r[k] for k in ["id", "name", "github", "sparkle", "asset"] if k in r})
         except (ValueError, re.error) as e:
             errors.append(f"{path.name}: {e}")
+    ids = {r["id"] for r in recipes}
+    if IMPORTED.exists():
+        for r in json.loads(IMPORTED.read_text(encoding="utf-8")):
+            if not (r.get("id") and r.get("app") and re.fullmatch(r"[A-Z0-9]{10}", r.get("team", "")) and r.get("github")):
+                errors.append(f"installomator.json: incomplete entry {r.get('id')}")
+            elif r["id"] not in ids:
+                recipes.append(r)
     if errors:
         print("\n".join(errors), file=sys.stderr)
         sys.exit(1)

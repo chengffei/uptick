@@ -28,7 +28,7 @@ Uptick reads the version of every app in `/Applications` and `~/Applications`, t
 2. **Sparkle**: the app's appcast feed, compared by build number the same way Sparkle does.
 3. **Electron**: the `latest-mac.yml` feed declared by electron-updater.
 4. **Homebrew Cask**: Homebrew's public cask list, matched by app name.
-5. **Recipes**: for apps that declare none of these, a short file in [`recipes/`](recipes) names the GitHub repository or appcast to check. Uptick downloads the recipe list before each check, so new recipes need no app update.
+5. **Recipes**: for apps that declare none of these, a short file in [`recipes/`](recipes) names the GitHub repository or appcast to check. Uptick downloads the recipe list before each check, so new recipes need no app update. The list also includes the [Installomator](https://github.com/Installomator/Installomator) labels that download from GitHub releases, matched by app name and Team ID.
 
 Apps that still have no source are split in two: **Updates Itself** (the app carries its own updater, such as Squirrel or a vendor helper) and **Not Found**.
 

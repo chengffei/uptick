@@ -207,3 +207,20 @@ final class RecipeTests: XCTestCase {
         XCTAssertNil(GitHubRelease.pickAsset(["tool-linux.tar.gz", "tool.exe"], pattern: nil, arm64: true))
     }
 }
+
+final class ImportedRecipeTests: XCTestCase {
+    func testImportedRecipeNeedsMatchingTeam() {
+        let index = RecipeIndex([
+            Recipe(id: "com.a.own", github: "a/own"),
+            Recipe(id: "installomator/hancock", github: "JeremyAgost/Hancock", app: "Hancock.app", team: "SWD2B88S58")
+        ])
+        XCTAssertEqual(index.recipe(for: "com.a.own")?.github, "a/own")
+        XCTAssertNil(index.recipe(for: "installomator/hancock"))
+        let app = InstalledApp(url: URL(fileURLWithPath: "/Applications/Hancock.app"), name: "Hancock", bundleID: "x",
+                               version: "1.2", build: nil, kind: .mac, isAppStore: false, appStoreItemID: nil,
+                               sparkleFeed: nil, electronFeed: nil)
+        XCTAssertEqual(index.importedRecipe(for: app, teamID: { _ in "SWD2B88S58" })?.github, "JeremyAgost/Hancock")
+        XCTAssertNil(index.importedRecipe(for: app, teamID: { _ in "OTHERTEAM1" }))
+        XCTAssertNil(index.importedRecipe(for: app, teamID: { _ in nil }))
+    }
+}

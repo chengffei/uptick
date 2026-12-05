@@ -13,13 +13,20 @@ public struct Recipe: Codable, Sendable, Equatable {
     public var sparkle: URL?
     /// Regular expression the download's file name must match, when the release has several.
     public var asset: String?
+    /// Imported recipes (Installomator labels) have no bundle identifier: they match an app
+    /// by file name ("Foo.app") and its signing Team ID together.
+    public var app: String?
+    public var team: String?
 
-    public init(id: String, name: String? = nil, github: String? = nil, sparkle: URL? = nil, asset: String? = nil) {
+    public init(id: String, name: String? = nil, github: String? = nil, sparkle: URL? = nil, asset: String? = nil,
+                app: String? = nil, team: String? = nil) {
         self.id = id
         self.name = name
         self.github = github
         self.sparkle = sparkle
         self.asset = asset
+        self.app = app
+        self.team = team
     }
 
     /// Reads the flat `key: value` lines of a recipe file.
@@ -33,9 +40,19 @@ public struct Recipe: Codable, Sendable, Equatable {
 
 public struct RecipeIndex: Sendable {
     public let recipes: [String: Recipe]
+    /// Imported recipes by lowercased app file name.
+    public let byAppName: [String: [Recipe]]
 
     public init(_ recipes: [Recipe]) {
-        self.recipes = Dictionary(recipes.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        let own = recipes.filter { $0.app == nil }
+        self.recipes = Dictionary(own.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        self.byAppName = Dictionary(grouping: recipes.filter { $0.app != nil && $0.team != nil }) { $0.app!.lowercased() }
+    }
+
+    /// An imported recipe for this app, only when its Team ID matches the installed copy's.
+    public func importedRecipe(for app: InstalledApp, teamID: (URL) -> String?) -> Recipe? {
+        guard let candidates = byAppName[app.fileName.lowercased()], let team = teamID(app.url) else { return nil }
+        return candidates.first { $0.team == team }
     }
 
     public init(json: Data) throws {
