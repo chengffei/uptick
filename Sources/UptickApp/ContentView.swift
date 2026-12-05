@@ -225,7 +225,17 @@ struct AppRow: View {
     private var action: some View {
         switch model.jobs[result.app.url] {
         case .working:
-            StageView(stage: model.stages[result.app.url])
+            HStack(spacing: 8) {
+                StageView(stage: model.stages[result.app.url])
+                if model.stages[result.app.url] != .installing {
+                    Button { model.cancel(result) } label: {
+                        Image(systemName: "xmark.circle.fill")
+                    }
+                    .buttonStyle(.borderless)
+                    .foregroundStyle(.secondary)
+                    .help("Cancel")
+                }
+            }
         case .installed(let version):
             Text("Updated to \(version)").font(.callout).foregroundStyle(.secondary)
         case .alreadyCurrent:
@@ -233,7 +243,10 @@ struct AppRow: View {
         case .openedInstaller:
             Text("Installer opened").font(.callout).foregroundStyle(.secondary)
         case .waitingToQuit:
-            button("Quit and Update")
+            HStack(spacing: 6) {
+                Button("Cancel") { model.cancel(result) }.controlSize(.small)
+                button("Quit and Update")
+            }
         case .failed:
             button("Retry")
         case nil where model.awaitingRelaunch.contains(result.app.url) && group != .updates:
@@ -253,7 +266,7 @@ struct AppRow: View {
     }
 
     private func button(_ title: LocalizedStringKey) -> some View {
-        Button(title) { Task { await model.act(on: result) } }
+        Button(title) { model.start(result) }
             .controlSize(.small)
             .disabled(model.isChecking)
     }
@@ -274,6 +287,7 @@ private struct StageView: View {
                 Text(verbatim: "\(size(received)) / \(size(total))")
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
+                    .fixedSize()
             }
         case .downloading(let received, nil):
             step(received > 0 ? Text(verbatim: size(received)) : nil)

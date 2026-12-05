@@ -31,6 +31,8 @@ final class AppModel {
     /// Checked updates for rows that are `.waitingToQuit`, kept so finishing needs no new download.
     private var ready: [URL: ReadyUpdate] = [:]
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
+    /// The running update of each row, so it can be cancelled.
+    @ObservationIgnored private var tasks: [URL: Task<Void, Never>] = [:]
     /// Called when the last download or install ends, so a closed window can quit the app.
     @ObservationIgnored var onIdle: (() -> Void)?
 
@@ -115,11 +117,46 @@ final class AppModel {
         results = await Checker(learned: learned).check(apps) { done, total in
             Task { @MainActor in self.progress = (max(self.progress.done, done), total) }
         }
-        discardReady()
-        jobs = [:]
+        // Rows still downloading, installing or waiting for their app to quit carry on;
+        // only finished jobs are cleared.
+        jobs = jobs.filter { $0.value == .working || $0.value == .waitingToQuit }
+        for (url, update) in ready where jobs[url] != .waitingToQuit {
+            update.discard()
+            ready[url] = nil
+        }
         awaitingRelaunch = Set(apps.map(\.url).filter(Self.isAwaitingRelaunch))
         selfUpdate = await ownUpdate
         lastChecked = Date()
+    }
+
+    /// Runs `act(on:)` as a task of its own, so this row can be cancelled without the others.
+    @discardableResult
+    func start(_ result: CheckResult) -> Task<Void, Never> {
+        let url = result.app.url
+        let task = Task { [weak self] in
+            await self?.act(on: result)
+            self?.tasks[url] = nil
+        }
+        tasks[url] = task
+        return task
+    }
+
+    /// Stops a download or check, or drops an update that is waiting for its app to quit.
+    /// Not offered while installing: by then the app may already be quit or replaced.
+    func cancel(_ result: CheckResult) {
+        let url = result.app.url
+        if jobs[url] == .waitingToQuit {
+            ready[url]?.discard()
+            ready[url] = nil
+            jobs[url] = nil
+            return
+        }
+        guard jobs[url] == .working, stages[url] != .installing else { return }
+        tasks[url]?.cancel()
+    }
+
+    static func isCancellation(_ error: Error) -> Bool {
+        error is CancellationError || (error as? URLError)?.code == .cancelled
     }
 
     /// The button on a row: App Store apps open their page, confirmed updates install,
@@ -160,6 +197,8 @@ final class AppModel {
             case .openedInstaller:
                 jobs[result.app.url] = .openedInstaller
             }
+        } catch where Self.isCancellation(error) {
+            jobs[url] = nil
         } catch {
             jobs[result.app.url] = .failed(error.localizedDescription)
         }
@@ -186,6 +225,10 @@ final class AppModel {
         } catch InstallError.stillRunning {
             ready[url] = update
             jobs[url] = .waitingToQuit
+        } catch where Self.isCancellation(error) {
+            ready[url] = nil
+            update.discard()
+            jobs[url] = nil
         } catch {
             ready[url] = nil
             update.discard()
@@ -284,7 +327,7 @@ final class AppModel {
 
     func updateAll() async {
         for result in items(in: .updates) where result.source != .appStore && jobs[result.app.url] == nil {
-            await act(on: result)
+            await start(result).value
         }
     }
 

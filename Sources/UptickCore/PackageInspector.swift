@@ -94,6 +94,20 @@ public enum PackageInspector {
         return file
     }
 
+    /// Removes download folders a previous run left behind (quit mid-download, or crashed),
+    /// detaching any disk image still mounted inside. Call once at launch, before any download.
+    public static func removeLeftovers() {
+        let fm = FileManager.default
+        let temp = fm.temporaryDirectory
+        guard let items = try? fm.contentsOfDirectory(at: temp, includingPropertiesForKeys: [.isDirectoryKey]) else { return }
+        for dir in items where dir.lastPathComponent.hasPrefix("uptick-")
+            && (try? dir.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true {
+            let mount = dir.appendingPathComponent("mount")
+            if fm.fileExists(atPath: mount.path) { try? run("/usr/bin/hdiutil", ["detach", "-force", mount.path]) }
+            try? fm.removeItem(at: dir)
+        }
+    }
+
     /// Unpacks a downloaded zip or dmg. Throws `unsupportedFormat` for anything else (e.g. pkg).
     public static func prepare(_ file: URL) throws -> PreparedPackage {
         let work = file.deletingLastPathComponent()

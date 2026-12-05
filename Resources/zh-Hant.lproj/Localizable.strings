@@ -22,6 +22,7 @@
 "These apps have their own updater, but publish no versions Uptick can read. Update them from inside the app." = "這些 app 內建更新程式，但不公開 Uptick 能讀取的版本，請在 app 內更新。";
 "No public update source knows these apps. Request Support asks for a recipe on GitHub." = "沒有公開來源知道這些 app 的版本。按「請求支援」會在 GitHub 上申請新增配方。";
 "Request Support" = "請求支援";
+"Cancel" = "取消";
 "Installer opened" = "已打開安裝器";
 "No download is known for this app." = "不知道這個 app 的下載位址。";
 "The download contains a different app (%@)." = "下載到的是另一個 app（%@），已停止。";

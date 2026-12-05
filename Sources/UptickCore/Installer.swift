@@ -131,6 +131,10 @@ public enum Installer {
             throw error
         }
 
+        if Task.isCancelled {
+            package.close()
+            throw CancellationError()
+        }
         let app = result.app
         let newer = Version(app.version) < Version(package.info.version)
             || (Version(app.version) == Version(package.info.version)

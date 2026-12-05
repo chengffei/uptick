@@ -22,6 +22,7 @@
 "These apps have their own updater, but publish no versions Uptick can read. Update them from inside the app." = "これらの App は独自のアップデータを持っていますが、Uptick が読めるバージョン情報を公開していません。App 内からアップデートしてください。";
 "No public update source knows these apps. Request Support asks for a recipe on GitHub." = "これらの App のバージョンを知る公開ソースがありません。「サポートを依頼」で GitHub にレシピの追加を依頼できます。";
 "Request Support" = "サポートを依頼";
+"Cancel" = "キャンセル";
 "Installer opened" = "インストーラを開きました";
 "No download is known for this app." = "この App のダウンロード先がわかりません。";
 "The download contains a different app (%@)." = "ダウンロードの中身が別の App（%@）でした。中止しました。";

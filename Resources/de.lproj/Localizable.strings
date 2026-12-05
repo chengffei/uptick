@@ -22,6 +22,7 @@
 "These apps have their own updater, but publish no versions Uptick can read. Update them from inside the app." = "Diese Apps haben einen eigenen Updater, veröffentlichen aber keine Versionen, die Uptick lesen kann. Aktualisiere sie in der App selbst.";
 "No public update source knows these apps. Request Support asks for a recipe on GitHub." = "Keine öffentliche Update-Quelle kennt diese Apps. Mit „Unterstützung anfragen“ bittest du auf GitHub um ein Rezept.";
 "Request Support" = "Unterstützung anfragen";
+"Cancel" = "Abbrechen";
 "Installer opened" = "Installationsprogramm geöffnet";
 "No download is known for this app." = "Für diese App ist kein Download bekannt.";
 "The download contains a different app (%@)." = "Der Download enthält eine andere App (%@).";
