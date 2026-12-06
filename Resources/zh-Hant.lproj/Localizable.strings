@@ -39,6 +39,7 @@
 "Move to Trash" = "丟到垃圾桶";
 "Uptick quits it first. Its settings and caches stay behind; an uninstaller can remove them." = "Uptick 會先結束它。它的設定和快取會留下，可以用解除安裝工具清理。";
 "Uninstall with %@…" = "用 %@ 解除安裝…";
+"Only the US App Store lists this version. The app may have been removed from your region's store." = "只有美國 App Store 列出這個版本，這個 app 可能已從你所在地區的商店下架。";
 "Installer opened" = "已打開安裝器";
 "No download is known for this app." = "不知道這個 app 的下載位址。";
 "The download contains a different app (%@)." = "下載到的是另一個 app（%@），已停止。";

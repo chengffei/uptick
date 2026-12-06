@@ -209,6 +209,9 @@ struct AppRow: View {
                 } else if model.jobs[result.app.url] == .waitingToQuit {
                     Text("\(result.app.name) is still open. The update finishes as soon as you quit it.")
                         .font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
+                } else if result.storeRegion != nil, group == .updates || group == .review {
+                    Text("Only the US App Store lists this version. The app may have been removed from your region's store.")
+                        .font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
                 } else if model.awaitingRelaunch.contains(result.app.url) {
                     Text("Updated on disk. The running copy is older until you relaunch it.")
                         .font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)

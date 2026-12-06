@@ -39,6 +39,7 @@
 "Move to Trash" = "ゴミ箱に入れる";
 "Uptick quits it first. Its settings and caches stay behind; an uninstaller can remove them." = "Uptick はまず App を終了します。設定とキャッシュは残るので、アンインストーラで削除できます。";
 "Uninstall with %@…" = "%@ でアンインストール…";
+"Only the US App Store lists this version. The app may have been removed from your region's store." = "このバージョンは米国の App Store にしかありません。お住まいの地域のストアからは削除された可能性があります。";
 "Installer opened" = "インストーラを開きました";
 "No download is known for this app." = "この App のダウンロード先がわかりません。";
 "The download contains a different app (%@)." = "ダウンロードの中身が別の App（%@）でした。中止しました。";

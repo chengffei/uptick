@@ -27,6 +27,8 @@ public struct CheckResult: Sendable {
     public internal(set) var downloadURL: URL?
     /// App Store product page, for apps the App Store updates itself.
     public internal(set) var storePage: URL? = nil
+    /// Set when the App Store record came from another region's store than this Mac's.
+    public internal(set) var storeRegion: String? = nil
     /// Homebrew's download for the same app, tried when `downloadURL` fails
     /// (Bilibili's own feed points Macs at a Windows path that answers 404).
     public internal(set) var fallbackDownloadURL: URL? = nil
@@ -90,6 +92,9 @@ public struct Checker {
             // return the iPhone version of a universal purchase (百度网盘 8.9.7 vs 13.36.0).
             var result = compare(app, latest: record.version, source: .appStore, trusted: app.kind == .iosWrapper || record.desktop)
             result.storePage = record.page
+            // Found only through the US fallback: the app is missing from the local store,
+            // often because it was removed there, so the App Store may refuse the update.
+            if record.region != country { result.storeRegion = record.region }
             return result
         }
         // A recipe is curated for this app, so it wins over what the app declares.
@@ -217,6 +222,8 @@ public struct Checker {
         /// Found through entity=desktopSoftware, which returns the Mac build's metadata.
         let desktop: Bool
         let page: URL?
+        /// The store region the record came from.
+        var region: String = ""
     }
 
     /// Batched lookups per store region, local region first, then the US store for apps it lacks.
@@ -248,7 +255,8 @@ public struct Checker {
         for result in results {
             if let id = result["bundleId"] as? String, let version = result["version"] as? String, found[id] == nil {
                 found[id] = StoreRecord(version: version, desktop: desktop,
-                                        page: (result["trackViewUrl"] as? String).flatMap(URL.init(string:)))
+                                        page: (result["trackViewUrl"] as? String).flatMap(URL.init(string:)),
+                                        region: region)
             }
         }
     }

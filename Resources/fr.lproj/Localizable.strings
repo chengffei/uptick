@@ -39,6 +39,7 @@
 "Move to Trash" = "Placer dans la corbeille";
 "Uptick quits it first. Its settings and caches stay behind; an uninstaller can remove them." = "Uptick le quitte d’abord. Ses réglages et caches restent ; un outil de désinstallation peut les supprimer.";
 "Uninstall with %@…" = "Désinstaller avec %@…";
+"Only the US App Store lists this version. The app may have been removed from your region's store." = "Seul l’App Store américain propose cette version. L’app a peut-être été retirée de la boutique de votre région.";
 "Installer opened" = "Programme d’installation ouvert";
 "No download is known for this app." = "Aucun téléchargement connu pour cette app.";
 "The download contains a different app (%@)." = "Le téléchargement contient une autre app (%@).";
