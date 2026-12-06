@@ -69,7 +69,7 @@ final class AppModel {
     static let repoURL = URL(string: "https://github.com/chengffei/uptick")!
 
     /// Opens a pre-filled "Add an app" issue, so a recipe can be written for it.
-    func requestSupport(for app: InstalledApp) {
+    func requestSupport(for app: InstalledApp, recipe: Recipe? = nil) {
         var parts = URLComponents(url: Self.repoURL.appendingPathComponent("issues/new"), resolvingAgainstBaseURL: false)!
         parts.queryItems = [
             .init(name: "template", value: "add_app.yml"),
@@ -78,7 +78,50 @@ final class AppModel {
             .init(name: "bundle_id", value: app.bundleID),
             .init(name: "version", value: app.version)
         ]
+        if let recipe {
+            parts.queryItems! += [
+                .init(name: "source", value: recipe.github.map { "https://github.com/\($0)" } ?? recipe.sparkle?.absoluteString),
+                .init(name: "recipe", value: recipe.yaml)
+            ]
+        }
         if let url = parts.url { NSWorkspace.shared.open(url) }
+    }
+
+    /// Bundle IDs with a source the user added on this Mac.
+    private(set) var localRecipeIDs: Set<String> = Set(LocalRecipes.load().map(\.id))
+
+    /// Checks the source once and saves it only if a version could be read.
+    /// Returns an error message to show, or nil when the source was saved.
+    func addSource(_ input: String, for result: CheckResult) async -> String? {
+        let recipe: Recipe
+        do {
+            recipe = try Recipe.from(input: input, for: result.app)
+        } catch {
+            return error.localizedDescription
+        }
+        guard await Checker(learned: learned).check(result.app, recipe: recipe) != nil else {
+            return NSLocalizedString("Uptick could not read a version from this source.", comment: "")
+        }
+        do {
+            try LocalRecipes.save(recipe)
+        } catch {
+            return error.localizedDescription
+        }
+        localRecipeIDs.insert(recipe.id)
+        jobs[result.app.url] = nil
+        await recheck(result)
+        return nil
+    }
+
+    func removeSource(for result: CheckResult) async {
+        LocalRecipes.remove(id: result.app.bundleID)
+        localRecipeIDs.remove(result.app.bundleID)
+        await recheck(result)
+    }
+
+    func shareSource(for result: CheckResult) {
+        guard let recipe = LocalRecipes.load().first(where: { $0.id == result.app.bundleID }) else { return }
+        requestSupport(for: result.app, recipe: recipe)
     }
 
     /// Snapshot helper: keep only these app names, so website screenshots show familiar apps.

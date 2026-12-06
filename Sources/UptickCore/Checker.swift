@@ -40,6 +40,7 @@ public struct Checker {
     public var country: String
     public var cacheDirectory: URL
     public var learned: LearnedVersions
+    public var localRecipesFolder: URL = LocalRecipes.folder
 
     public init(session: URLSession = .shared,
                 country: String = Locale.current.region?.identifier.lowercased() ?? "us",
@@ -137,7 +138,7 @@ public struct Checker {
                            source: nil, latest: nil, downloadURL: nil)
     }
 
-    func check(_ app: InstalledApp, recipe: Recipe) async -> CheckResult? {
+    public func check(_ app: InstalledApp, recipe: Recipe) async -> CheckResult? {
         if let feed = recipe.sparkle {
             guard let data = try? await fetch(feed),
                   let item = AppcastItem.best(of: AppcastParser.parse(data), osVersion: ProcessInfo.processInfo.operatingSystemVersion)
@@ -168,6 +169,14 @@ public struct Checker {
 
     /// Downloads the recipe index; falls back to the last copy, then the one inside the app.
     func loadRecipes() async -> RecipeIndex? {
+        let downloaded = await loadDownloadedRecipes()
+        let local = LocalRecipes.load(from: localRecipesFolder)
+        guard !local.isEmpty else { return downloaded }
+        // Local recipes first: RecipeIndex keeps the first recipe for each id.
+        return RecipeIndex(local + (downloaded?.all ?? []))
+    }
+
+    func loadDownloadedRecipes() async -> RecipeIndex? {
         // UPTICK_RECIPES=path/to/index.json tests a local index before it is pushed.
         if let local = ProcessInfo.processInfo.environment["UPTICK_RECIPES"],
            let data = try? Data(contentsOf: URL(fileURLWithPath: local)) {

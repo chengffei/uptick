@@ -29,6 +29,43 @@ public struct Recipe: Codable, Sendable, Equatable {
         self.team = team
     }
 
+    /// The recipe as a `.yml` file, the format of `recipes/` in the repository.
+    public var yaml: String {
+        var lines = ["id: \(id)"]
+        if let name { lines.append("name: \(name)") }
+        if let github { lines.append("github: \(github)") }
+        if let sparkle { lines.append("sparkle: \(sparkle.absoluteString)") }
+        if let asset { lines.append("asset: \(asset)") }
+        return lines.joined(separator: "\n") + "\n"
+    }
+
+    public enum InputError: Error, LocalizedError {
+        case notASource
+        public var errorDescription: String? {
+            NSLocalizedString("Enter an appcast URL (https://…) or a GitHub repository (owner/repo).", comment: "")
+        }
+    }
+
+    /// What a person typed as a source: a GitHub repository ("owner/repo" or its URL)
+    /// or an appcast URL.
+    public static func from(input: String, for app: InstalledApp) throws -> Recipe {
+        let text = input.trimmingCharacters(in: .whitespacesAndNewlines)
+        let slug = #"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"#
+        if text.range(of: slug, options: .regularExpression) != nil {
+            return Recipe(id: app.bundleID, name: app.name, github: text)
+        }
+        guard let url = URL(string: text), url.scheme == "https" || url.scheme == "http", let host = url.host else {
+            throw InputError.notASource
+        }
+        if host == "github.com" || host == "www.github.com" {
+            let parts = url.pathComponents.filter { $0 != "/" }
+            guard parts.count >= 2 else { throw InputError.notASource }
+            let repo = parts[1].hasSuffix(".git") ? String(parts[1].dropLast(4)) : parts[1]
+            return Recipe(id: app.bundleID, name: app.name, github: "\(parts[0])/\(repo)")
+        }
+        return Recipe(id: app.bundleID, name: app.name, sparkle: url)
+    }
+
     /// Reads the flat `key: value` lines of a recipe file.
     public static func parse(_ text: String) -> Recipe? {
         let fields = SimpleYAML.fields(text)
@@ -38,12 +75,39 @@ public struct Recipe: Codable, Sendable, Equatable {
     }
 }
 
+/// Recipes a person added on this Mac. They apply only here and win over downloaded ones.
+public enum LocalRecipes {
+    public static var folder: URL {
+        FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
+            .appendingPathComponent("Uptick/recipes")
+    }
+
+    public static func load(from folder: URL = folder) -> [Recipe] {
+        let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
+        return files.filter { $0.pathExtension == "yml" }.sorted { $0.path < $1.path }.compactMap {
+            (try? String(contentsOf: $0, encoding: .utf8)).flatMap(Recipe.parse)
+        }
+    }
+
+    public static func save(_ recipe: Recipe, to folder: URL = folder) throws {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        try recipe.yaml.write(to: folder.appendingPathComponent("\(recipe.id).yml"), atomically: true, encoding: .utf8)
+    }
+
+    public static func remove(id: String, from folder: URL = folder) {
+        try? FileManager.default.removeItem(at: folder.appendingPathComponent("\(id).yml"))
+    }
+}
+
 public struct RecipeIndex: Sendable {
     public let recipes: [String: Recipe]
+    /// Every recipe, in the order given.
+    public let all: [Recipe]
     /// Imported recipes by lowercased app file name.
     public let byAppName: [String: [Recipe]]
 
     public init(_ recipes: [Recipe]) {
+        self.all = recipes
         let own = recipes.filter { $0.app == nil }
         self.recipes = Dictionary(own.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
         self.byAppName = Dictionary(grouping: recipes.filter { $0.app != nil && $0.team != nil }) { $0.app!.lowercased() }

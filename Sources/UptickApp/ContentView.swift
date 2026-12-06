@@ -16,7 +16,7 @@ struct ContentView: View {
             collapsed(.selfUpdating, title: "Updates Itself", expanded: $showSelfUpdating,
                       footer: "These apps have their own updater, but publish no versions Uptick can read. Update them from inside the app.")
             collapsed(.unknown, title: "Not Found", expanded: $showUnknown,
-                      footer: "No public update source knows these apps. Request Support asks for a recipe on GitHub.")
+                      footer: "No public update source knows these apps. Add a source you know, or right-click to ask for one with Request Support.")
         }
         .listStyle(.inset(alternatesRowBackgrounds: false))
         .opacity(model.isChecking && !model.results.isEmpty ? 0.45 : 1)
@@ -183,6 +183,9 @@ struct AppRow: View {
     @Environment(AppModel.self) private var model
     let result: CheckResult
     let group: Group
+    @State private var addingSource = false
+
+    private var hasOwnSource: Bool { model.localRecipeIDs.contains(result.app.bundleID) }
 
     var body: some View {
         HStack(spacing: 12) {
@@ -202,7 +205,11 @@ struct AppRow: View {
                     Text("Updated on disk. The running copy is older until you relaunch it.")
                         .font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
                 } else if let source = result.source {
-                    Text("via \(source.rawValue)").font(.caption).foregroundStyle(.secondary)
+                    if hasOwnSource {
+                        Text("via \(source.rawValue) (your source)").font(.caption).foregroundStyle(.secondary)
+                    } else {
+                        Text("via \(source.rawValue)").font(.caption).foregroundStyle(.secondary)
+                    }
                 }
             }
             Spacer(minLength: 12)
@@ -210,6 +217,19 @@ struct AppRow: View {
             action.frame(minWidth: 96, alignment: .trailing)
         }
         .padding(.vertical, 4)
+        .contextMenu {
+            if group == .unknown || group == .selfUpdating {
+                Button("Add Source…") { addingSource = true }
+                Button("Request Support") { model.requestSupport(for: result.app) }
+            }
+            if hasOwnSource {
+                Button("Share Source on GitHub…") { model.shareSource(for: result) }
+                Button("Remove My Source") { Task { await model.removeSource(for: result) } }
+            }
+        }
+        .sheet(isPresented: $addingSource) {
+            AddSourceSheet(result: result)
+        }
     }
 
     private var versions: some View {
@@ -257,7 +277,7 @@ struct AppRow: View {
             case .review: button("Verify")
             case .current: EmptyView()
             case .selfUpdating, .unknown:
-                Button("Request Support") { model.requestSupport(for: result.app) }
+                Button("Add Source…") { addingSource = true }
                     .buttonStyle(.borderless)
                     .controlSize(.small)
                     .foregroundStyle(.secondary)
@@ -311,5 +331,54 @@ private struct StageView: View {
 
     private func size(_ bytes: Int64) -> String {
         ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
+    }
+}
+
+/// Asks for an appcast URL or GitHub repository, checks it once, and saves it on this Mac.
+struct AddSourceSheet: View {
+    @Environment(AppModel.self) private var model
+    @Environment(\.dismiss) private var dismiss
+    let result: CheckResult
+    @State private var input = ""
+    @State private var error: String?
+    @State private var checking = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("Add an Update Source for \(result.app.name)").font(.headline)
+            TextField("Appcast URL or GitHub repository", text: $input)
+                .textFieldStyle(.roundedBorder)
+                .onSubmit(save)
+            // A plain String, so the example URL is not turned into a link.
+            Text(NSLocalizedString("For example https://example.com/appcast.xml or owner/repo. The source is used only on this Mac.", comment: ""))
+                .font(.caption).foregroundStyle(.secondary)
+                .fixedSize(horizontal: false, vertical: true)
+            if let error {
+                Text(error).font(.caption).foregroundStyle(.red).fixedSize(horizontal: false, vertical: true)
+            }
+            HStack {
+                Button("Request Support") { model.requestSupport(for: result.app) }
+                    .buttonStyle(.link)
+                Spacer()
+                if checking { ProgressView().controlSize(.small) }
+                Button("Cancel") { dismiss() }.keyboardShortcut(.cancelAction)
+                Button("Check and Save", action: save)
+                    .keyboardShortcut(.defaultAction)
+                    .disabled(checking || input.trimmingCharacters(in: .whitespaces).isEmpty)
+            }
+        }
+        .frame(width: 440, alignment: .leading)
+        .padding(20)
+    }
+
+    private func save() {
+        guard !checking else { return }
+        checking = true
+        error = nil
+        Task {
+            let message = await model.addSource(input, for: result)
+            checking = false
+            if let message { error = message } else { dismiss() }
+        }
     }
 }

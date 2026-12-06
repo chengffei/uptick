@@ -63,7 +63,9 @@ DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer swift build
 
 Contributions are welcome. Code contributions require agreeing to the [Contributor License Agreement](CLA.md). Reports of wrong versions need no agreement: open an issue with the app name, the version Uptick showed, and the version you actually have.
 
-**Add an app**: click **Request Support** next to it in Uptick, which opens a pre-filled issue. To write the recipe yourself, add `recipes/<bundle id>.yml`:
+**Add a source for yourself**: click **Add Source…** next to an app Uptick cannot find, and enter its appcast URL or GitHub repository. Uptick checks it once and keeps it on this Mac only (`~/Library/Application Support/Uptick/recipes/`); it wins over the shared recipes. Right-click the app to share it on GitHub or remove it.
+
+**Add an app for everyone**: right-click it in Uptick and choose **Request Support**, which opens a pre-filled issue. To write the recipe yourself, add `recipes/<bundle id>.yml`:
 
 ```yaml
 id: com.follow.clash

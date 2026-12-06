@@ -98,7 +98,11 @@ enum Snapshot {
                 model.previewStages()
             }
             let size = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_SIZE"]?.split(separator: "x").compactMap { Double($0) }
-            let host = NSHostingView(rootView: ContentView().environment(model))
+            // UPTICK_SNAPSHOT_SHEET=AppName renders the Add Source sheet for that app instead.
+            let sheetApp = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_SHEET"]
+            let root: AnyView = sheetApp.flatMap { name in model.results.first { $0.app.name == name } }
+                .map { AnyView(AddSourceSheet(result: $0).environment(model)) } ?? AnyView(ContentView().environment(model))
+            let host = NSHostingView(rootView: root)
             let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: size?.first ?? 720, height: size?.last ?? 900),
                                   styleMask: [.titled], backing: .buffered, defer: false)
             window.appearance = NSAppearance(named: .aqua)

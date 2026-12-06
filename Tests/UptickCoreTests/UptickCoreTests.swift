@@ -224,3 +224,36 @@ final class ImportedRecipeTests: XCTestCase {
         XCTAssertNil(index.importedRecipe(for: app, teamID: { _ in nil }))
     }
 }
+
+final class LocalRecipeTests: XCTestCase {
+    let app = InstalledApp(url: URL(fileURLWithPath: "/Applications/Foo.app"), name: "Foo", bundleID: "com.example.foo",
+                           version: "1.0", build: nil, kind: .mac, isAppStore: false, appStoreItemID: nil,
+                           sparkleFeed: nil, electronFeed: nil)
+
+    func testInputForms() throws {
+        XCTAssertEqual(try Recipe.from(input: " owner/repo ", for: app).github, "owner/repo")
+        XCTAssertEqual(try Recipe.from(input: "https://github.com/owner/repo.git", for: app).github, "owner/repo")
+        XCTAssertEqual(try Recipe.from(input: "https://github.com/owner/repo/releases", for: app).github, "owner/repo")
+        XCTAssertEqual(try Recipe.from(input: "https://example.com/appcast.xml", for: app).sparkle?.absoluteString,
+                       "https://example.com/appcast.xml")
+        XCTAssertThrowsError(try Recipe.from(input: "not a source", for: app))
+        XCTAssertThrowsError(try Recipe.from(input: "https://github.com/owner", for: app))
+        XCTAssertEqual(try Recipe.from(input: "owner/repo", for: app).id, "com.example.foo")
+    }
+
+    func testSaveLoadRemoveRoundTrip() throws {
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent("uptick-recipes-test-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: folder) }
+        let recipe = Recipe(id: "com.example.foo", name: "Foo", sparkle: URL(string: "https://example.com/appcast.xml"))
+        try LocalRecipes.save(recipe, to: folder)
+        XCTAssertEqual(LocalRecipes.load(from: folder), [recipe])
+        LocalRecipes.remove(id: "com.example.foo", from: folder)
+        XCTAssertEqual(LocalRecipes.load(from: folder), [])
+    }
+
+    func testLocalRecipeWinsOverDownloaded() {
+        let local = Recipe(id: "com.example.foo", github: "me/fork")
+        let downloaded = Recipe(id: "com.example.foo", github: "upstream/foo")
+        XCTAssertEqual(RecipeIndex([local, downloaded]).recipe(for: "com.example.foo")?.github, "me/fork")
+    }
+}
