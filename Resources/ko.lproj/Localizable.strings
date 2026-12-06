@@ -33,6 +33,12 @@
 "via %@ (your source)" = "%@ 경유(내 소스)";
 "Share Source on GitHub…" = "GitHub에서 소스 공유…";
 "Remove My Source" = "내 소스 제거";
+"Last opened %@" = "마지막으로 연 날짜: %@";
+"Move to Trash…" = "휴지통으로 이동…";
+"Move %@ to the Trash?" = "%@을(를) 휴지통으로 이동할까요?";
+"Move to Trash" = "휴지통으로 이동";
+"Uptick quits it first. Its settings and caches stay behind; an uninstaller can remove them." = "Uptick이 먼저 앱을 종료합니다. 설정과 캐시는 남으며, 제거 도구로 지울 수 있습니다.";
+"Uninstall with %@…" = "%@(으)로 제거…";
 "Installer opened" = "설치 프로그램을 열었음";
 "No download is known for this app." = "이 앱의 다운로드 위치를 알 수 없습니다.";
 "The download contains a different app (%@)." = "다운로드한 파일이 다른 앱(%@)입니다. 중단했습니다.";

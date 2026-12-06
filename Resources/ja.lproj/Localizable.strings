@@ -33,6 +33,12 @@
 "via %@ (your source)" = "%@（自分のソース）";
 "Share Source on GitHub…" = "ソースを GitHub で共有…";
 "Remove My Source" = "自分のソースを削除";
+"Last opened %@" = "最後に開いた日：%@";
+"Move to Trash…" = "ゴミ箱に入れる…";
+"Move %@ to the Trash?" = "%@ をゴミ箱に入れますか？";
+"Move to Trash" = "ゴミ箱に入れる";
+"Uptick quits it first. Its settings and caches stay behind; an uninstaller can remove them." = "Uptick はまず App を終了します。設定とキャッシュは残るので、アンインストーラで削除できます。";
+"Uninstall with %@…" = "%@ でアンインストール…";
 "Installer opened" = "インストーラを開きました";
 "No download is known for this app." = "この App のダウンロード先がわかりません。";
 "The download contains a different app (%@)." = "ダウンロードの中身が別の App（%@）でした。中止しました。";

@@ -33,6 +33,12 @@
 "via %@ (your source)" = "über %@ (deine Quelle)";
 "Share Source on GitHub…" = "Quelle auf GitHub teilen …";
 "Remove My Source" = "Meine Quelle entfernen";
+"Last opened %@" = "Zuletzt geöffnet %@";
+"Move to Trash…" = "In den Papierkorb legen …";
+"Move %@ to the Trash?" = "%@ in den Papierkorb legen?";
+"Move to Trash" = "In den Papierkorb legen";
+"Uptick quits it first. Its settings and caches stay behind; an uninstaller can remove them." = "Uptick beendet die App zuerst. Einstellungen und Caches bleiben erhalten; ein Deinstallationsprogramm kann sie entfernen.";
+"Uninstall with %@…" = "Mit %@ deinstallieren …";
 "Installer opened" = "Installationsprogramm geöffnet";
 "No download is known for this app." = "Für diese App ist kein Download bekannt.";
 "The download contains a different app (%@)." = "Der Download enthält eine andere App (%@).";

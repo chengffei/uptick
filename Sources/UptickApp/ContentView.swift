@@ -184,6 +184,14 @@ struct AppRow: View {
     let result: CheckResult
     let group: Group
     @State private var addingSource = false
+    @State private var confirmingTrash = false
+
+    /// "Last opened 8 months ago", only for apps unused for a month or more.
+    private var lastOpened: Text? {
+        guard let date = result.app.lastUsed, Date().timeIntervalSince(date) >= 30 * 86_400 else { return nil }
+        let relative = RelativeDateTimeFormatter().localizedString(for: date, relativeTo: Date())
+        return Text("Last opened \(relative)")
+    }
 
     private var hasOwnSource: Bool { model.localRecipeIDs.contains(result.app.bundleID) }
 
@@ -205,11 +213,11 @@ struct AppRow: View {
                     Text("Updated on disk. The running copy is older until you relaunch it.")
                         .font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
                 } else if let source = result.source {
-                    if hasOwnSource {
-                        Text("via \(source.rawValue) (your source)").font(.caption).foregroundStyle(.secondary)
-                    } else {
-                        Text("via \(source.rawValue)").font(.caption).foregroundStyle(.secondary)
-                    }
+                    let via = hasOwnSource ? Text("via \(source.rawValue) (your source)") : Text("via \(source.rawValue)")
+                    (lastOpened.map { via + Text(verbatim: " · ") + $0 } ?? via)
+                        .font(.caption).foregroundStyle(.secondary)
+                } else if let lastOpened {
+                    lastOpened.font(.caption).foregroundStyle(.secondary)
                 }
             }
             Spacer(minLength: 12)
@@ -226,6 +234,18 @@ struct AppRow: View {
                 Button("Share Source on GitHub…") { model.shareSource(for: result) }
                 Button("Remove My Source") { Task { await model.removeSource(for: result) } }
             }
+            if model.jobs[result.app.url] != .working {
+                Divider()
+                Button("Move to Trash…") { confirmingTrash = true }
+                if let uninstaller = model.uninstaller {
+                    Button("Uninstall with \(uninstaller.name)…") { model.openInUninstaller(result) }
+                }
+            }
+        }
+        .confirmationDialog("Move \(result.app.name) to the Trash?", isPresented: $confirmingTrash) {
+            Button("Move to Trash", role: .destructive) { Task { await model.moveToTrash(result) } }
+        } message: {
+            Text("Uptick quits it first. Its settings and caches stay behind; an uninstaller can remove them.")
         }
         .sheet(isPresented: $addingSource) {
             AddSourceSheet(result: result)

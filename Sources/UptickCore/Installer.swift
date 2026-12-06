@@ -181,7 +181,7 @@ public enum Installer {
     /// Asks the app at this exact path to quit and waits up to ten seconds. Returns whether it was running.
     /// Matching by path, not bundle ID, so another copy of the same app elsewhere keeps running.
     @MainActor
-    static func quit(_ app: URL) async throws -> Bool {
+    public static func quit(_ app: URL) async throws -> Bool {
         let running = runningCopies(of: app)
         guard !running.isEmpty else { return false }
         running.forEach { $0.terminate() }

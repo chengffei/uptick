@@ -1,3 +1,4 @@
+import CoreServices
 import Foundation
 
 public struct InstalledApp: Sendable {
@@ -19,6 +20,8 @@ public struct InstalledApp: Sendable {
     public let electronFeed: ElectronFeed?
     /// The bundle carries an updater of its own (Sparkle, Squirrel, electron-updater, an updater helper).
     public var hasOwnUpdater: Bool = false
+    /// When the app was last opened, from Spotlight (kMDItemLastUsedDate). Nil when unknown.
+    public var lastUsed: Date? = nil
 
     public var fileName: String { url.lastPathComponent }
 }
@@ -83,6 +86,11 @@ enum SimpleYAML {
     }
 }
 
+func lastUsedDate(_ url: URL) -> Date? {
+    guard let item = MDItemCreateWithURL(nil, url as CFURL) else { return nil }
+    return MDItemCopyAttribute(item, kMDItemLastUsedDate) as? Date
+}
+
 /// Looks for an updater inside the bundle, a few levels deep.
 func hasUpdater(_ contents: URL) -> Bool {
     let fm = FileManager.default
@@ -140,7 +148,8 @@ public enum AppScanner {
                 build: meta["bundleVersion"] as? String,
                 kind: .iosWrapper, isAppStore: true,
                 appStoreItemID: (meta["itemId"] as? NSNumber)?.intValue,
-                sparkleFeed: nil, electronFeed: nil
+                sparkleFeed: nil, electronFeed: nil,
+                lastUsed: lastUsedDate(url)
             )
         }
 
@@ -165,7 +174,8 @@ public enum AppScanner {
             isAppStore: fm.fileExists(atPath: contents.appendingPathComponent("_MASReceipt/receipt").path),
             appStoreItemID: nil,
             sparkleFeed: feed, electronFeed: electron,
-            hasOwnUpdater: hasUpdater(contents)
+            hasOwnUpdater: hasUpdater(contents),
+            lastUsed: lastUsedDate(url)
         )
     }
 }

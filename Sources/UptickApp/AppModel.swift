@@ -87,6 +87,41 @@ final class AppModel {
         if let url = parts.url { NSWorkspace.shared.open(url) }
     }
 
+    /// Moves an app to the Trash after quitting it. Settings and caches stay behind;
+    /// `openInUninstaller` hands the app to a tool that removes those too.
+    func moveToTrash(_ result: CheckResult) async {
+        let url = result.app.url
+        guard jobs[url] != .working else { return }
+        do {
+            _ = try await Installer.quit(url)
+            // NSWorkspace asks for an administrator password when the app needs one, as Finder does.
+            try await NSWorkspace.shared.recycle([url])
+        } catch {
+            jobs[url] = .failed(error.localizedDescription)
+            return
+        }
+        ready[url]?.discard()
+        ready[url] = nil
+        jobs[url] = nil
+        results.removeAll { $0.app.url == url }
+    }
+
+    /// Uninstallers that accept an app bundle and remove its leftovers, in order of preference.
+    static let uninstallerIDs = ["com.alienator88.Pearcleaner", "net.freemacsoft.AppCleaner"]
+
+    /// The first of them installed on this Mac.
+    let uninstaller: (name: String, url: URL)? = AppModel.uninstallerIDs.lazy.compactMap { id in
+        NSWorkspace.shared.urlForApplication(withBundleIdentifier: id).map {
+            (FileManager.default.displayName(atPath: $0.path).replacingOccurrences(of: ".app", with: ""), $0)
+        }
+    }.first
+
+    /// Opens the app in the uninstaller, which lists its leftovers and removes them when confirmed.
+    func openInUninstaller(_ result: CheckResult) {
+        guard let uninstaller else { return }
+        NSWorkspace.shared.open([result.app.url], withApplicationAt: uninstaller.url, configuration: NSWorkspace.OpenConfiguration())
+    }
+
     /// Bundle IDs with a source the user added on this Mac.
     private(set) var localRecipeIDs: Set<String> = Set(LocalRecipes.load().map(\.id))
 

@@ -33,6 +33,12 @@
 "via %@ (your source)" = "来自 %@（我的来源）";
 "Share Source on GitHub…" = "在 GitHub 上分享来源…";
 "Remove My Source" = "移除我的来源";
+"Last opened %@" = "上次打开 %@";
+"Move to Trash…" = "移到废纸篓…";
+"Move %@ to the Trash?" = "将 %@ 移到废纸篓？";
+"Move to Trash" = "移到废纸篓";
+"Uptick quits it first. Its settings and caches stay behind; an uninstaller can remove them." = "Uptick 会先退出它。它的设置和缓存会留下，可以用卸载工具清理。";
+"Uninstall with %@…" = "用 %@ 卸载…";
 "Installer opened" = "已打开安装器";
 "No download is known for this app." = "不知道这个 app 的下载地址。";
 "The download contains a different app (%@)." = "下载到的是另一个 app（%@），已停止。";

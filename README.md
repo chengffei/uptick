@@ -40,6 +40,10 @@ Pressing **Update** downloads the package, checks it holds the same app signed b
 
 macOS may ask you to allow Uptick under **Privacy & Security › App Management** the first time it replaces an app.
 
+## Removing apps
+
+Checking for updates is also a look over every app you have. Rows show when an app was last opened if that was a month or more ago, and right-clicking any app offers **Move to Trash…**: Uptick quits it and moves it to the Trash, so it can be put back. Settings and caches stay behind; if [Pearcleaner](https://github.com/alienator88/Pearcleaner) or [AppCleaner](https://freemacsoft.net/appcleaner/) is installed, **Uninstall with …** hands the app to it to remove those too.
+
 ## Building
 
 Requires macOS 14 or later and Xcode.
