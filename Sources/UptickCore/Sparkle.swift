@@ -6,6 +6,7 @@ public struct AppcastItem: Equatable {
     public var minimumSystemVersion: String?
     public var channel: String?
     public var downloadURL: URL?
+    public var pubDate: Date?
 }
 
 /// Parses a Sparkle appcast. Handles both the element form (`<sparkle:version>`)
@@ -49,6 +50,7 @@ public final class AppcastParser: NSObject, XMLParserDelegate {
         case "sparkle:shortVersionString": current?.shortVersion = value
         case "sparkle:minimumSystemVersion": current?.minimumSystemVersion = value
         case "sparkle:channel": current?.channel = value
+        case "pubDate": if current != nil { current?.pubDate = ReleaseDate.rfc822(value) }
         default: break
         }
     }

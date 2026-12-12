@@ -258,10 +258,22 @@ struct AppRow: View {
     private var versions: some View {
         let installed = result.app.version.isEmpty ? "–" : result.app.version
         let showsLatest = (group == .updates || group == .review) && result.latest != nil
-        return Text(verbatim: showsLatest ? "\(installed)  →  \(result.latest!)" : installed)
-            .font(.callout.monospacedDigit())
-            .foregroundStyle(.secondary)
-            .lineLimit(1)
+        return VStack(alignment: .trailing, spacing: 2) {
+            Text(verbatim: showsLatest ? "\(installed)  →  \(result.latest!)" : installed)
+                .font(.callout.monospacedDigit())
+                .lineLimit(1)
+            if showsLatest, let released {
+                released.font(.caption).lineLimit(1)
+            }
+        }
+        .foregroundStyle(.secondary)
+    }
+
+    /// "Released 3 days ago" under the new version, when the source dates its releases.
+    private var released: Text? {
+        guard let date = result.releaseDate else { return nil }
+        let relative = RelativeDateTimeFormatter().localizedString(for: min(date, Date()), relativeTo: Date())
+        return Text("Released \(relative)")
     }
 
     @ViewBuilder

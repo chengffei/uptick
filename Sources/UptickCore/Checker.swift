@@ -32,6 +32,8 @@ public struct CheckResult: Sendable {
     /// Homebrew's download for the same app, tried when `downloadURL` fails
     /// (Bilibili's own feed points Macs at a Windows path that answers 404).
     public internal(set) var fallbackDownloadURL: URL? = nil
+    /// When the latest version was published, if the source says (Homebrew does not).
+    public internal(set) var releaseDate: Date? = nil
     /// False when the answer rests on data known to be shaky: an App Store record shared with the
     /// iPhone app, or installed and latest versions that disagree on the major number.
     public var confident: Bool = true
@@ -92,6 +94,7 @@ public struct Checker {
             // return the iPhone version of a universal purchase (百度网盘 8.9.7 vs 13.36.0).
             var result = compare(app, latest: record.version, source: .appStore, trusted: app.kind == .iosWrapper || record.desktop)
             result.storePage = record.page
+            result.releaseDate = record.releaseDate
             // Found only through the US fallback: the app is missing from the local store,
             // often because it was removed there, so the App Store may refuse the update.
             if record.region != country { result.storeRegion = record.region }
@@ -116,12 +119,14 @@ public struct Checker {
             var result = CheckResult(app: app, status: newer ? .updateAvailable : .upToDate,
                                      source: .sparkle, latest: display, downloadURL: item.downloadURL,
                                      confident: sameMajor(app.version, display))
+            result.releaseDate = item.pubDate
             result.fallbackDownloadURL = casks?.cask(for: app)?.downloadURL
             return result
         }
-        if let feed = app.electronFeed, let (latest, download) = await electronRelease(feed) {
+        if let feed = app.electronFeed, let (latest, download, date) = await electronRelease(feed) {
             var result = compare(app, latest: latest, source: .electron)
             result.downloadURL = download
+            result.releaseDate = date
             result.fallbackDownloadURL = casks?.cask(for: app)?.downloadURL
             return result
         }
@@ -151,11 +156,12 @@ public struct Checker {
             let display = item.shortVersion ?? item.version ?? ""
             var result = compare(app, latest: display, source: .sparkle)
             result.downloadURL = item.downloadURL
+            result.releaseDate = item.pubDate
             return result
         }
         guard let slug = recipe.github, case let parts = slug.split(separator: "/"), parts.count == 2 else { return nil }
         let owner = String(parts[0]), repo = String(parts[1])
-        guard let (_, final) = try? await fetchWithURL(URL(string: "https://github.com/\(owner)/\(repo)/releases/latest")!),
+        guard let (page, final) = try? await fetchWithURL(URL(string: "https://github.com/\(owner)/\(repo)/releases/latest")!),
               let tag = GitHubRelease.latestTag(from: final),
               let html = try? await fetch(URL(string: "https://github.com/\(owner)/\(repo)/releases/expanded_assets/\(tag)")!),
               let text = String(data: html, encoding: .utf8) else { return nil }
@@ -167,6 +173,8 @@ public struct Checker {
         let names = GitHubRelease.assetNames(in: text, owner: owner, repo: repo, tag: tag)
         guard let asset = GitHubRelease.pickAsset(names, pattern: recipe.asset, arm64: arm64) else { return nil }
         var result = compare(app, latest: GitHubRelease.version(fromTag: tag), source: .github)
+        result.releaseDate = GitHubRelease.publishedDate(in: String(decoding: page, as: UTF8.self))
+            ?? GitHubRelease.publishedDate(in: text)
         let encoded = asset.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? asset
         result.downloadURL = URL(string: "https://github.com/\(owner)/\(repo)/releases/download/\(tag)/\(encoded)")
         return result
@@ -224,6 +232,7 @@ public struct Checker {
         let page: URL?
         /// The store region the record came from.
         var region: String = ""
+        var releaseDate: Date? = nil
     }
 
     /// Batched lookups per store region, local region first, then the US store for apps it lacks.
@@ -256,12 +265,13 @@ public struct Checker {
             if let id = result["bundleId"] as? String, let version = result["version"] as? String, found[id] == nil {
                 found[id] = StoreRecord(version: version, desktop: desktop,
                                         page: (result["trackViewUrl"] as? String).flatMap(URL.init(string:)),
-                                        region: region)
+                                        region: region,
+                                        releaseDate: (result["currentVersionReleaseDate"] as? String).flatMap(ReleaseDate.iso8601))
             }
         }
     }
 
-    func electronRelease(_ feed: ElectronFeed) async -> (version: String, download: URL?)? {
+    func electronRelease(_ feed: ElectronFeed) async -> (version: String, download: URL?, date: Date?)? {
         switch feed {
         case .generic(let base):
             return await electronManifest(base)
@@ -273,14 +283,15 @@ public struct Checker {
             guard let data = try? await fetch(URL(string: "https://api.github.com/repos/\(owner)/\(repo)/releases/latest")!),
                   let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
                   let tag = json["tag_name"] as? String else { return nil }
-            return (tag, nil)
+            return (tag, nil, (json["published_at"] as? String).flatMap(ReleaseDate.iso8601))
         }
     }
 
-    func electronManifest(_ base: URL) async -> (version: String, download: URL?)? {
+    func electronManifest(_ base: URL) async -> (version: String, download: URL?, date: Date?)? {
         guard let data = try? await fetch(base.appendingPathComponent("latest-mac.yml")),
               let text = String(data: data, encoding: .utf8) else { return nil }
-        guard let version = SimpleYAML.fields(text)["version"] else { return nil }
+        let fields = SimpleYAML.fields(text)
+        guard let version = fields["version"] else { return nil }
         #if arch(arm64)
         let arm64 = true
         #else
@@ -288,7 +299,7 @@ public struct Checker {
         #endif
         let download = SimpleYAML.macDownload(text, arm64: arm64)
             .flatMap { URL(string: $0, relativeTo: base.appendingPathComponent("")) }
-        return (version, download?.absoluteURL)
+        return (version, download?.absoluteURL, fields["releaseDate"].flatMap(ReleaseDate.iso8601))
     }
 
     /// Homebrew's cask list is ~20 MB, so keep a copy for a day and fall back to a stale one offline.

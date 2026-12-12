@@ -145,6 +145,14 @@ enum GitHubRelease {
         return parts[i + 1].removingPercentEncoding ?? parts[i + 1]
     }
 
+    /// The first `<relative-time datetime=…>` on a release page: when the release was published.
+    static func publishedDate(in html: String) -> Date? {
+        guard let start = html.range(of: "<relative-time"),
+              let attr = html.range(of: "datetime=\"", range: start.upperBound..<html.endIndex),
+              let end = html.range(of: "\"", range: attr.upperBound..<html.endIndex) else { return nil }
+        return ReleaseDate.iso8601(String(html[attr.upperBound..<end.lowerBound]))
+    }
+
     /// "v1.2.3" → "1.2.3"; "release-2.0" → "2.0".
     static func version(fromTag tag: String) -> String {
         String(tag.drop { !$0.isNumber })

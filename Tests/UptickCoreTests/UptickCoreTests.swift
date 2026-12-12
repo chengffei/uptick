@@ -257,3 +257,28 @@ final class LocalRecipeTests: XCTestCase {
         XCTAssertEqual(RecipeIndex([local, downloaded]).recipe(for: "com.example.foo")?.github, "me/fork")
     }
 }
+
+final class ReleaseDateTests: XCTestCase {
+    func testFormats() {
+        let expected = Date(timeIntervalSince1970: 1_796_786_032) // 2026-12-09T03:13:52Z
+        XCTAssertEqual(ReleaseDate.iso8601("2026-12-09T03:13:52Z"), expected)
+        XCTAssertEqual(ReleaseDate.iso8601("2026-12-09T03:13:52.000Z"), expected)
+        XCTAssertEqual(ReleaseDate.rfc822("Wed, 09 Dec 2026 03:13:52 +0000"), expected)
+        XCTAssertEqual(ReleaseDate.rfc822("Wed, 9 Dec 2026 11:13:52 +0800"), expected)
+        XCTAssertEqual(ReleaseDate.rfc822("Wed, 09 Dec 2026 03:13:52 GMT"), expected)
+        XCTAssertEqual(ReleaseDate.rfc822("2026-12-09 03:13:52"), expected)
+        XCTAssertNil(ReleaseDate.rfc822("soon"))
+    }
+
+    func testAppcastPubDateAndGitHubPage() {
+        let feed = """
+        <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle"><channel>
+        <pubDate>Mon, 01 Jan 2024 00:00:00 +0000</pubDate>
+        <item><pubDate>Wed, 09 Dec 2026 03:13:52 +0000</pubDate><sparkle:version>2</sparkle:version></item>
+        </channel></rss>
+        """
+        XCTAssertEqual(AppcastParser.parse(Data(feed.utf8)).first?.pubDate, Date(timeIntervalSince1970: 1_796_786_032))
+        let html = #"<span>released this <relative-time class="no-wrap" prefix="" datetime="2026-12-09T03:13:52Z">Dec 9</relative-time>"#
+        XCTAssertEqual(GitHubRelease.publishedDate(in: html), Date(timeIntervalSince1970: 1_796_786_032))
+    }
+}
