@@ -297,3 +297,54 @@ final class PackageCaskTests: XCTestCase {
         XCTAssertEqual(index.cask(for: app)?.token, "bluestacks")
     }
 }
+
+/// Benchmark: GUI apps Homebrew ships as .pkg, among its 500 most installed casks, with the
+/// identities their real packages carry. Installed at the cask's version, each must be up to
+/// date (no false update); installed at 0.1, each must show an update (coverage).
+final class PkgBenchmarkTests: XCTestCase {
+    struct Fixture: Decodable { let cask, file, bundleID, version, build: String }
+
+    func testPkgAppsMatchWithoutFalseUpdates() async throws {
+        let folder = Bundle.module.url(forResource: "Fixtures", withExtension: nil)!
+        let index = try CaskIndex(json: Data(contentsOf: folder.appendingPathComponent("pkg-casks.json")))
+        let fixtures = try JSONDecoder().decode([Fixture].self, from: Data(contentsOf: folder.appendingPathComponent("pkg-apps.json")))
+        let checker = Checker(cacheDirectory: FileManager.default.temporaryDirectory, learned: LearnedVersions())
+        var missed: [String] = [], falseUpdates: [String] = [], noUpdate: [String] = []
+        for f in fixtures {
+            func app(_ version: String, _ build: String) -> InstalledApp {
+                InstalledApp(url: URL(fileURLWithPath: "/Applications/\(f.file)"), name: String(f.file.dropLast(4)),
+                             bundleID: f.bundleID, version: version, build: build, kind: .mac, isAppStore: false,
+                             appStoreItemID: nil, sparkleFeed: nil, electronFeed: nil)
+            }
+            guard index.cask(for: app(f.version, f.build))?.token == f.cask else {
+                missed.append("\(f.cask) -> \(index.cask(for: app(f.version, f.build))?.token ?? "none")"); continue
+            }
+            let current = await checker.check(app(f.version, f.build), store: [:], casks: index)
+            if current.status != .upToDate || !current.confident { falseUpdates.append("\(f.cask) \(current.status) \(current.latest ?? "")") }
+            let old = await checker.check(app("0.1", "0.1"), store: [:], casks: index)
+            if old.status != .updateAvailable { noUpdate.append(f.cask) }
+        }
+        print("pkg benchmark: \(fixtures.count - missed.count)/\(fixtures.count) matched")
+        XCTAssertEqual(missed, [])
+        XCTAssertEqual(falseUpdates, [])
+        XCTAssertEqual(noUpdate, [])
+    }
+
+    /// Installed 16.115.4 (newer than the cask's build) must not read as older.
+    func testMicrosoftBuildScheme() async throws {
+        let folder = Bundle.module.url(forResource: "Fixtures", withExtension: nil)!
+        let index = try CaskIndex(json: Data(contentsOf: folder.appendingPathComponent("pkg-casks.json")))
+        let checker = Checker(cacheDirectory: FileManager.default.temporaryDirectory, learned: LearnedVersions())
+        let word = InstalledApp(url: URL(fileURLWithPath: "/Applications/Microsoft Word.app"), name: "Microsoft Word",
+                                bundleID: "com.microsoft.Word", version: "16.115.4", build: "16.115.26120310",
+                                kind: .mac, isAppStore: false, appStoreItemID: nil, sparkleFeed: nil, electronFeed: nil)
+        let result = await checker.check(word, store: [:], casks: index)
+        XCTAssertEqual(result.status, .upToDate)
+        // XQuartz 2.8.5 (build 2.8.56) is older than the cask's 2.8.7 even though 56 > 7.
+        let xquartz = InstalledApp(url: URL(fileURLWithPath: "/Applications/Utilities/XQuartz.app"), name: "XQuartz",
+                                   bundleID: "org.xquartz.X11", version: "2.8.5", build: "2.8.56",
+                                   kind: .mac, isAppStore: false, appStoreItemID: nil, sparkleFeed: nil, electronFeed: nil)
+        let old = await checker.check(xquartz, store: [:], casks: index)
+        XCTAssertEqual(old.status, .updateAvailable)
+    }
+}

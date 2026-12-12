@@ -1,0 +1,194 @@
+[
+ {
+  "cask": "zoom",
+  "file": "zoom.us.app",
+  "bundleID": "us.zoom.xos",
+  "version": "7.2.5 (90525)",
+  "build": "7.2.5.90525",
+  "readFromPackage": true
+ },
+ {
+  "cask": "microsoft-teams",
+  "file": "Microsoft Teams.app",
+  "bundleID": "com.microsoft.teams2",
+  "version": "26304.1206.5384.1209",
+  "build": "26304.1206.5384.1209",
+  "readFromPackage": true
+ },
+ {
+  "cask": "microsoft-word",
+  "file": "Microsoft Word.app",
+  "bundleID": "com.microsoft.Word",
+  "version": "16.115.3",
+  "build": "16.115.26112915",
+  "readFromPackage": false
+ },
+ {
+  "cask": "microsoft-excel",
+  "file": "Microsoft Excel.app",
+  "bundleID": "com.microsoft.Excel",
+  "version": "16.115.3",
+  "build": "16.115.26112915",
+  "readFromPackage": false
+ },
+ {
+  "cask": "microsoft-powerpoint",
+  "file": "Microsoft PowerPoint.app",
+  "bundleID": "com.microsoft.Powerpoint",
+  "version": "16.115.3",
+  "build": "16.115.26112915",
+  "readFromPackage": false
+ },
+ {
+  "cask": "microsoft-outlook",
+  "file": "Microsoft Outlook.app",
+  "bundleID": "com.microsoft.Outlook",
+  "version": "16.115.2",
+  "build": "16.115.26110837",
+  "readFromPackage": false
+ },
+ {
+  "cask": "onedrive",
+  "file": "OneDrive.app",
+  "bundleID": "com.microsoft.OneDrive",
+  "version": "26.228.1122",
+  "build": "26228.1122.0003",
+  "readFromPackage": true
+ },
+ {
+  "cask": "google-drive",
+  "file": "Google Drive.app",
+  "bundleID": "com.google.drivefs",
+  "version": "135.0",
+  "build": "135.0.1",
+  "readFromPackage": true
+ },
+ {
+  "cask": "tailscale-app",
+  "file": "Tailscale.app",
+  "bundleID": "io.tailscale.ipn.macsys",
+  "version": "1.106.5",
+  "build": "101.106.5",
+  "readFromPackage": true
+ },
+ {
+  "cask": "teamviewer",
+  "file": "TeamViewer.app",
+  "bundleID": "com.teamviewer.TeamViewer",
+  "version": "15.84.7",
+  "build": "1",
+  "readFromPackage": true
+ },
+ {
+  "cask": "karabiner-elements",
+  "file": "Karabiner-Elements.app",
+  "bundleID": "org.pqrs.Karabiner-Elements.Settings",
+  "version": "17.0.0",
+  "build": "17.0.0",
+  "readFromPackage": true
+ },
+ {
+  "cask": "nordvpn",
+  "file": "NordVPN.app",
+  "bundleID": "com.nordvpn.macos",
+  "version": "10.17.1",
+  "build": "386",
+  "readFromPackage": true
+ },
+ {
+  "cask": "nextcloud",
+  "file": "Nextcloud.app",
+  "bundleID": "com.nextcloud.desktopclient",
+  "version": "35.0.5",
+  "build": "35.0.5.0",
+  "readFromPackage": true
+ },
+ {
+  "cask": "cloudflare-warp",
+  "file": "Cloudflare WARP.app",
+  "bundleID": "com.cloudflare.1dot1dot1dot1.macos",
+  "version": "2026.9.3927.0",
+  "build": "20269009.3927",
+  "readFromPackage": true
+ },
+ {
+  "cask": "mullvad-vpn",
+  "file": "Mullvad VPN.app",
+  "bundleID": "net.mullvad.vpn",
+  "version": "2026.6",
+  "build": "2026.6",
+  "readFromPackage": true
+ },
+ {
+  "cask": "windows-app",
+  "file": "Windows App.app",
+  "bundleID": "com.microsoft.rdc.macos",
+  "version": "11.4.5",
+  "build": "3151",
+  "readFromPackage": true
+ },
+ {
+  "cask": "xquartz",
+  "file": "XQuartz.app",
+  "bundleID": "org.xquartz.X11",
+  "version": "2.8.7",
+  "build": "2.8.76",
+  "readFromPackage": true
+ },
+ {
+  "cask": "virtualbox",
+  "file": "VirtualBox.app",
+  "bundleID": "org.virtualbox.app.VirtualBox",
+  "version": "7.2.22",
+  "build": "7.2.22",
+  "readFromPackage": true
+ },
+ {
+  "cask": "multipass",
+  "file": "Multipass.app",
+  "bundleID": "com.canonical.multipassGui",
+  "version": "1.17.2",
+  "build": "0",
+  "readFromPackage": true
+ },
+ {
+  "cask": "realvnc-connect-viewer",
+  "file": "RealVNC Connect Viewer.app",
+  "bundleID": "com.realvnc.rvncconnect",
+  "version": "8.6.2",
+  "build": "8.6.2.18",
+  "readFromPackage": true
+ },
+ {
+  "cask": "background-music",
+  "file": "Background Music.app",
+  "bundleID": "com.bearisdriving.BGM.App",
+  "version": "0.5.0",
+  "build": "1.0.0",
+  "readFromPackage": true
+ },
+ {
+  "cask": "sfm",
+  "file": "SFM.app",
+  "bundleID": "io.nekohasekai.sfamt.standalone",
+  "version": "1.14.9",
+  "build": "10",
+  "readFromPackage": true
+ },
+ {
+  "cask": "powershell@preview",
+  "file": "PowerShell-preview.app",
+  "bundleID": "com.microsoft.powershell-preview",
+  "version": "7.7.0-rc.1",
+  "build": "7.7.0-rc.1",
+  "readFromPackage": true
+ },
+ {
+  "cask": "bluestacks",
+  "file": "BlueStacks.app",
+  "bundleID": "com.now.gg.BlueStacks",
+  "version": "5.21.795",
+  "build": "5.21.795.7549",
+  "readFromPackage": false
+ }
+]

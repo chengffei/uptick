@@ -132,9 +132,18 @@ public struct Checker {
         }
         if let cask = casks?.cask(for: app), let parts = CaskIndex.comparableVersions(cask.version) {
             // Any part matching the installed version or build means we already have it.
-            let local = [app.version, app.build].compactMap { $0 }.map(Version.init)
-            let alreadyHave = parts.contains { part in local.contains(Version(part)) }
-            let newer = !alreadyHave && Version(app.version) < Version(parts[0])
+            let local = [app.version, app.build].compactMap { $0 }
+            let alreadyHave = parts.contains { part in
+                local.contains { Version($0) == Version(part) || Self.sameDigits($0, part) }
+            }
+            let newer: Bool
+            if let build = app.build, Self.sameScheme(build, parts[0]) {
+                // Microsoft's 16.115.3 (build 16.115.26112915): compare builds, or a 16.115.4
+                // already installed would look older than the cask's 16.115.26112915.
+                newer = !alreadyHave && Version(build) < Version(parts[0])
+            } else {
+                newer = !alreadyHave && Version(app.version) < Version(parts[0])
+            }
             return CheckResult(app: app, status: newer ? .updateAvailable : .upToDate,
                                source: .homebrew, latest: parts[0], downloadURL: cask.downloadURL,
                                confident: alreadyHave || sameMajor(app.version, parts[0]))
@@ -219,6 +228,20 @@ public struct Checker {
         return CheckResult(app: app, status: newer ? .updateAvailable : .upToDate,
                            source: source, latest: latest, downloadURL: nil,
                            confident: trusted && sameMajor(app.version, latest))
+    }
+
+    /// OneDrive's build 26228.1122.0003 is the cask's 26.228.1122.0003 with the dots moved.
+    static func sameDigits(_ a: String, _ b: String) -> Bool {
+        let da = a.filter(\.isNumber), db = b.filter(\.isNumber)
+        return da.count >= 8 && da == db  // long enough that 1.2.10 vs 12.1.0 cannot collide
+    }
+
+    /// Both look like Microsoft builds: three or more parts, same count, same major, and a long
+    /// build number at the end. XQuartz's build 2.8.56 must not be compared with the cask's 2.8.7.
+    static func sameScheme(_ build: String, _ version: String) -> Bool {
+        let a = build.split(separator: "."), b = version.split(separator: ".")
+        return a.count >= 3 && a.count == b.count && a.first == b.first
+            && (a.last?.count ?? 0) >= 5 && (b.last?.count ?? 0) >= 5
     }
 
     /// A different major number usually means two version schemes (Chromium-style app version
