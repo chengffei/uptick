@@ -14,7 +14,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Fetch Installomator
         run: |
           mkdir -p "$RUNNER_TEMP/installomator"
@@ -22,7 +22,7 @@ jobs:
             | tar xz -C "$RUNNER_TEMP/installomator" --strip-components 1
       - name: Resolve labels
         run: scripts/installomator/resolve.sh "$RUNNER_TEMP/installomator" resolved.tsv
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: resolved
           path: resolved.tsv
@@ -35,8 +35,8 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
         with:
           name: resolved
       - name: Build recipes

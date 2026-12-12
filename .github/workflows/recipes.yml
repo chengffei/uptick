@@ -14,7 +14,7 @@ jobs:
   index:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # Pull requests only validate; main regenerates recipes/index.json and commits it.
       - if: github.event_name == 'pull_request'
         run: python3 scripts/build-recipes.py --check
