@@ -79,7 +79,9 @@ def main():
                 reasons["installer name unknown"] = reasons.get("installer name unknown", 0) + 1
                 seen.discard((app.lower(), base["team"]))
                 continue
-            r["installer"] = installer
+            # Docker's CLIInstaller lives inside Docker.app itself: that is a normal app download.
+            if installer.lower() != app.lower():
+                r["installer"] = installer
         recipes.append(r)
     OUT.write_text(json.dumps(recipes, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(rows)} labels, {len(recipes)} resolved into {OUT.relative_to(ROOT)}")

@@ -120,7 +120,8 @@ public enum Installer {
         } catch InspectError.innerPackage(let pkg) {
             return .openedInstaller(try await openInstaller(pkg, name: pkg.lastPathComponent))
         }
-        if let installerName = result.installerApp, package.app.lastPathComponent == installerName {
+        if let installerName = result.installerApp, package.app.lastPathComponent == installerName,
+           package.info.bundleID != result.app.bundleID {
             // A vendor installer (Logitech's lghub_installer.app): check who signed it, then open it.
             defer { package.close() }
             guard let team = PackageInspector.teamID(of: result.app.url), package.info.teamID == team else {

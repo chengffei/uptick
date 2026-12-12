@@ -3008,8 +3008,7 @@
   "version": "4.99.0",
   "url": "https://desktop.docker.com/mac/main/arm64/245822/Docker.dmg",
   "kind": "dmg",
-  "urlIntel": "https://desktop.docker.com/mac/main/amd64/245822/Docker.dmg",
-  "installer": "Docker.app"
+  "urlIntel": "https://desktop.docker.com/mac/main/amd64/245822/Docker.dmg"
  },
  {
   "id": "installomator/dockutil",
@@ -4744,8 +4743,7 @@
   "version": "3.0.1033036",
   "url": "https://download01.logi.com/web/ftp/pub/techsupport/optionsplus/logioptionsplus_installer.zip",
   "kind": "zip",
-  "versionKey": "build",
-  "installer": "logioptionsplus_installer.app"
+  "versionKey": "build"
  },
  {
   "id": "installomator/logitechoptionsplusoffline",
