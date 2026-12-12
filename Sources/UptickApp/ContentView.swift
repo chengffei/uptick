@@ -225,6 +225,9 @@ struct AppRow: View {
             }
             Spacer(minLength: 12)
             versions
+            if group == .updates || group == .review {
+                releaseAge.frame(width: 60, alignment: .trailing)
+            }
             action.frame(minWidth: 96, alignment: .trailing)
         }
         .padding(.vertical, 4)
@@ -257,23 +260,31 @@ struct AppRow: View {
 
     private var versions: some View {
         let installed = result.app.version.isEmpty ? "–" : result.app.version
-        let showsLatest = (group == .updates || group == .review) && result.latest != nil
-        return VStack(alignment: .trailing, spacing: 2) {
-            Text(verbatim: showsLatest ? "\(installed)  →  \(result.latest!)" : installed)
-                .font(.callout.monospacedDigit())
-                .lineLimit(1)
-            if showsLatest, let released {
-                released.font(.caption).lineLimit(1)
-            }
-        }
-        .foregroundStyle(.secondary)
+        return Text(verbatim: showsLatest ? "\(installed)  →  \(result.latest!)" : installed)
+            .font(.callout.monospacedDigit())
+            .foregroundStyle(.secondary)
+            .lineLimit(1)
     }
 
-    /// "Released 3 days ago" under the new version, when the source dates its releases.
-    private var released: Text? {
-        guard let date = result.releaseDate else { return nil }
-        let relative = RelativeDateTimeFormatter().localizedString(for: min(date, Date()), relativeTo: Date())
-        return Text("Released \(relative)")
+    private var showsLatest: Bool { (group == .updates || group == .review) && result.latest != nil }
+
+    /// Its own narrow column, like the date in Mail: "1h", "3d", "2mo". The full date is in the tooltip.
+    /// Rows whose source has no date keep the column empty, so versions and buttons stay aligned.
+    private var releaseAge: some View {
+        let date = showsLatest ? result.releaseDate : nil
+        return Text(verbatim: date.map(Self.age(of:)) ?? "")
+            .font(.callout.monospacedDigit())
+            .foregroundStyle(.tertiary)
+            .lineLimit(1)
+            .help(date.map { Text("Released \($0.formatted(date: .long, time: .shortened))") } ?? Text(verbatim: ""))
+    }
+
+    static func age(of date: Date) -> String {
+        let formatter = DateComponentsFormatter()
+        formatter.unitsStyle = .abbreviated
+        formatter.maximumUnitCount = 1
+        formatter.allowedUnits = [.minute, .hour, .day, .month, .year]
+        return formatter.string(from: max(Date().timeIntervalSince(date), 60)) ?? ""
     }
 
     @ViewBuilder
