@@ -35,8 +35,19 @@ enum Entry {
 @MainActor
 final class AppDelegate: NSObject, NSApplicationDelegate {
     let model = AppModel()
+    private let dock = DockTile()
+
+    /// Redraws the Dock tile whenever the progress or the update count changes.
+    private func watchDock() {
+        withObservationTracking {
+            dock.show(progress: model.dockProgress, pending: model.pendingUpdateCount)
+        } onChange: { [weak self] in
+            DispatchQueue.main.async { MainActor.assumeIsolated { self?.watchDock() } }
+        }
+    }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        watchDock()
         Task.detached(priority: .utility) { PackageInspector.removeLeftovers() }
         model.onIdle = {
             if !NSApp.windows.contains(where: { $0.isVisible && $0.canBecomeMain }) { NSApp.terminate(nil) }
@@ -74,6 +85,16 @@ enum Snapshot {
     static func run(to file: URL) {
         let app = NSApplication.shared
         app.setActivationPolicy(.prohibited)
+        // UPTICK_SNAPSHOT_DOCK=0.4 renders the Dock tile at that progress instead of the window.
+        if let value = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_DOCK"].flatMap(Double.init) {
+            let view = ProgressTileView(frame: NSRect(x: 0, y: 0, width: 256, height: 256))
+            view.fraction = value
+            if let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) {
+                view.cacheDisplay(in: view.bounds, to: rep)
+                try? rep.representation(using: .png, properties: [:])?.write(to: file)
+            }
+            exit(0)
+        }
         let model = AppModel()
         Task {
             // UPTICK_SNAPSHOT_CHECKING=1 captures the window mid-check instead of after it.

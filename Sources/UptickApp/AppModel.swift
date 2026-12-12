@@ -25,7 +25,14 @@ final class AppModel {
     private(set) var lastChecked: Date?
     /// Apps checked so far in the current run, and how many there are.
     private(set) var progress = (done: 0, total: 0)
-    private(set) var jobs: [URL: Job] = [:]
+    private(set) var jobs: [URL: Job] = [:] {
+        didSet { trackBatch(oldValue) }
+    }
+    /// Rows in the current run of updates, for the Dock progress bar. Update All adds its
+    /// whole queue up front, so the bar does not jump back as each app starts.
+    private var batch: Set<URL> = []
+    private var batchDone: Set<URL> = []
+    private var updatingAll = false
     /// Download and install progress for rows that are `.working`.
     private(set) var stages: [URL: InstallStage] = [:]
     /// Checked updates for rows that are `.waitingToQuit`, kept so finishing needs no new download.
@@ -37,7 +44,39 @@ final class AppModel {
     @ObservationIgnored var onIdle: (() -> Void)?
 
     /// A download or install is running. Waiting for an app to quit does not count.
-    var isBusy: Bool { jobs.values.contains(.working) || selfUpdateJob == .working }
+    /// Update All counts as busy between apps, so closing the window does not quit after the first.
+    var isBusy: Bool { jobs.values.contains(.working) || selfUpdateJob == .working || updatingAll }
+
+    private func trackBatch(_ old: [URL: Job]) {
+        for (url, job) in jobs where job == .working { batch.insert(url) }
+        for url in batch where old[url] == .working && jobs[url] != .working { batchDone.insert(url) }
+        if !jobs.values.contains(.working) && !updatingAll {
+            batch = []
+            batchDone = []
+        }
+    }
+
+    /// 0…1 across the current run of updates, or nil when nothing is updating.
+    var dockProgress: Double? {
+        guard !batch.isEmpty else { return nil }
+        let total = batch.reduce(0.0) { sum, url in
+            if batchDone.contains(url) { return sum + 1 }
+            guard jobs[url] == .working else { return sum }
+            switch stages[url] {
+            case .downloading(let received, let size?) where size > 0:
+                return sum + 0.9 * min(Double(received) / Double(size), 1)
+            case .checking: return sum + 0.9
+            case .installing: return sum + 0.95
+            default: return sum
+            }
+        }
+        return total / Double(batch.count)
+    }
+
+    /// Updates still to act on, for the Dock badge.
+    var pendingUpdateCount: Int {
+        items(in: .updates).filter { jobs[$0.app.url] == nil || jobs[$0.app.url] == .working || jobs[$0.app.url] == .waitingToQuit }.count
+    }
 
     private func endWork() {
         if !isBusy { onIdle?() }
@@ -404,9 +443,16 @@ final class AppModel {
     }
 
     func updateAll() async {
-        for result in items(in: .updates) where result.source != .appStore && jobs[result.app.url] == nil {
+        let queue = items(in: .updates).filter { $0.source != .appStore && jobs[$0.app.url] == nil }
+        guard !queue.isEmpty else { return }
+        updatingAll = true
+        batch.formUnion(queue.map(\.app.url))
+        for result in queue where jobs[result.app.url] == nil {
             await start(result).value
         }
+        updatingAll = false
+        trackBatch(jobs)
+        endWork()
     }
 
     private func remember(_ result: CheckResult, _ info: InspectedApp) {
