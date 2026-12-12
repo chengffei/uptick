@@ -34,9 +34,11 @@ chmod +x "$RUNNER"
 
 : > "$OUT"
 ls "$SRC/labels" | sed 's/\.sh$//' > "$WORK/labels"
-# 8 at a time, 45 s each: a hung vendor page costs one label, not the run.
+# 8 at a time, 45 s each: a hung vendor page costs one label, not the run. The `sh -c … exit 0`
+# matters: BSD xargs stops launching anything once a command dies from a signal (the alarm).
 for a in arm64 i386; do
-  xargs -P 8 -I{} perl -e 'alarm 45; exec @ARGV' "$RUNNER" {} "$a" < "$WORK/labels" >> "$OUT" 2>/dev/null
+  xargs -P 8 -I{} sh -c 'perl -e "alarm 45; exec @ARGV" "$0" "$1" "$2"; exit 0' "$RUNNER" {} "$a" \
+    < "$WORK/labels" >> "$OUT" 2>/dev/null
 done
 echo "resolved $(wc -l < "$OUT") label runs from $(wc -l < "$WORK/labels") labels"
 rm -rf "$WORK"
