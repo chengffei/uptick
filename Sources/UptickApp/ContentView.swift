@@ -186,11 +186,10 @@ struct AppRow: View {
     @State private var addingSource = false
     @State private var confirmingTrash = false
 
-    /// "Last opened 8 months ago", only for apps unused for a month or more.
+    /// "Opened 8mo ago", only for apps unused for a month or more.
     private var lastOpened: Text? {
         guard let date = result.app.lastUsed, Date().timeIntervalSince(date) >= 30 * 86_400 else { return nil }
-        let relative = RelativeDateTimeFormatter().localizedString(for: date, relativeTo: Date())
-        return Text("Last opened \(relative)")
+        return Text("Opened \(Self.ago(date))")
     }
 
     private var hasOwnSource: Bool { model.localRecipeIDs.contains(result.app.bundleID) }
@@ -269,8 +268,15 @@ struct AppRow: View {
     /// "Released 3 days ago", on the source line, for rows offering a newer version whose source dates it.
     private var released: Text? {
         guard showsLatest, let date = result.releaseDate else { return nil }
-        let relative = RelativeDateTimeFormatter().localizedString(for: min(date, Date()), relativeTo: Date())
-        return Text("Released \(relative)")
+        return Text("Released \(Self.ago(date))")
+    }
+
+    /// "13h ago", "2mo ago": the source line holds up to three facts, so keep each short.
+    /// French abbreviates to "-13 h", which reads as a negative number; it keeps "il y a 13 h".
+    static func ago(_ date: Date) -> String {
+        let formatter = RelativeDateTimeFormatter()
+        formatter.unitsStyle = Locale.current.language.languageCode == .french ? .short : .abbreviated
+        return formatter.localizedString(for: min(date, Date()), relativeTo: Date())
     }
 
     @ViewBuilder

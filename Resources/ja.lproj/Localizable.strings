@@ -33,7 +33,7 @@
 "via %@ (your source)" = "%@（自分のソース）";
 "Share Source on GitHub…" = "ソースを GitHub で共有…";
 "Remove My Source" = "自分のソースを削除";
-"Last opened %@" = "最後に開いた日：%@";
+"Opened %@" = "%@に起動";
 "Move to Trash…" = "ゴミ箱に入れる…";
 "Move %@ to the Trash?" = "%@ をゴミ箱に入れますか？";
 "Move to Trash" = "ゴミ箱に入れる";

@@ -33,7 +33,7 @@
 "via %@ (your source)" = "%@ 경유(내 소스)";
 "Share Source on GitHub…" = "GitHub에서 소스 공유…";
 "Remove My Source" = "내 소스 제거";
-"Last opened %@" = "마지막으로 연 날짜: %@";
+"Opened %@" = "%@ 실행";
 "Move to Trash…" = "휴지통으로 이동…";
 "Move %@ to the Trash?" = "%@을(를) 휴지통으로 이동할까요?";
 "Move to Trash" = "휴지통으로 이동";

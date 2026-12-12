@@ -33,7 +33,7 @@
 "via %@ (your source)" = "来自 %@（我的来源）";
 "Share Source on GitHub…" = "在 GitHub 上分享来源…";
 "Remove My Source" = "移除我的来源";
-"Last opened %@" = "上次打开 %@";
+"Opened %@" = "%@打开";
 "Move to Trash…" = "移到废纸篓…";
 "Move %@ to the Trash?" = "将 %@ 移到废纸篓？";
 "Move to Trash" = "移到废纸篓";

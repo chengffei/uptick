@@ -33,7 +33,7 @@
 "via %@ (your source)" = "via %@ (votre source)";
 "Share Source on GitHub…" = "Partager la source sur GitHub…";
 "Remove My Source" = "Retirer ma source";
-"Last opened %@" = "Ouvert pour la dernière fois %@";
+"Opened %@" = "Ouverte %@";
 "Move to Trash…" = "Placer dans la corbeille…";
 "Move %@ to the Trash?" = "Placer %@ dans la corbeille ?";
 "Move to Trash" = "Placer dans la corbeille";
