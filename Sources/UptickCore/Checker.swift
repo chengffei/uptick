@@ -35,6 +35,8 @@ public struct CheckResult: Sendable {
     public internal(set) var fallbackDownloadURL: URL? = nil
     /// When the latest version was published, if the source says (Homebrew does not).
     public internal(set) var releaseDate: Date? = nil
+    /// Set when the download is a vendor installer app to open rather than the app itself.
+    public internal(set) var installerApp: String? = nil
     /// False when the answer rests on data known to be shaky: an App Store record shared with the
     /// iPhone app, or installed and latest versions that disagree on the major number.
     public var confident: Bool = true
@@ -179,6 +181,7 @@ public struct Checker {
                 result = compare(app, latest: version, source: .installomator)
             }
             result.downloadURL = download
+            result.installerApp = recipe.installer
             return result
         }
         if let feed = recipe.sparkle {

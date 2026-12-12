@@ -34,10 +34,13 @@ def main():
     rows = {}
     for line in Path(sys.argv[1]).read_text(encoding="utf-8", errors="replace").splitlines():
         cols = line.split("\t")
-        if len(cols) != 9:
+        if len(cols) == 9:
+            cols.append("")
+        if len(cols) != 10:
             continue
-        label, arch, name, app, kind, url, version, team, key = (c.strip() for c in cols)
-        rows.setdefault(label, {})[arch] = dict(name=name, app=app, kind=kind, url=url, version=version, team=team, key=key)
+        label, arch, name, app, kind, url, version, team, key, installer = (c.strip() for c in cols)
+        rows.setdefault(label, {})[arch] = dict(name=name, app=app, kind=kind, url=url, version=version, team=team,
+                                                key=key, installer=installer)
 
     recipes, seen, reasons = [], set(static_apps), {}
     for label in sorted(rows):
@@ -69,6 +72,14 @@ def main():
             r["urlIntel"] = intel["url"]
         if base["key"] == "CFBundleVersion":
             r["versionKey"] = "build"
+        # The download holds an installer app to open, not the app itself.
+        if base["installer"]:
+            installer = app_name("", base["installer"])
+            if not installer:
+                reasons["installer name unknown"] = reasons.get("installer name unknown", 0) + 1
+                seen.discard((app.lower(), base["team"]))
+                continue
+            r["installer"] = installer
         recipes.append(r)
     OUT.write_text(json.dumps(recipes, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(rows)} labels, {len(recipes)} resolved into {OUT.relative_to(ROOT)}")

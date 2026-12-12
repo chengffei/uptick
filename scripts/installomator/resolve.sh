@@ -7,7 +7,7 @@
 #
 # Each label runs twice, once as an Apple silicon Mac and once as an Intel Mac, because
 # many labels pick the download by `arch`. Output columns, tab separated:
-#   label  arch  name  appName  type  downloadURL  appNewVersion  expectedTeamID  versionKey
+#   label  arch  name  appName  type  downloadURL  appNewVersion  expectedTeamID  versionKey  installer
 set -u
 SRC="$1/fragments"; OUT="$2"
 HERE="$(cd "$(dirname "$0")" && pwd)"

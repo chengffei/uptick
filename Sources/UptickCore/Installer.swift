@@ -120,6 +120,15 @@ public enum Installer {
         } catch InspectError.innerPackage(let pkg) {
             return .openedInstaller(try await openInstaller(pkg, name: pkg.lastPathComponent))
         }
+        if let installerName = result.installerApp, package.app.lastPathComponent == installerName {
+            // A vendor installer (Logitech's lghub_installer.app): check who signed it, then open it.
+            defer { package.close() }
+            guard let team = PackageInspector.teamID(of: result.app.url), package.info.teamID == team else {
+                throw InstallError.differentDeveloper(package.info.teamID)
+            }
+            guard isValidlySigned(package.app) else { throw InstallError.invalidSignature }
+            return .openedInstaller(try await openInstallerApp(package.app))
+        }
         do {
             let app = result.app
             guard package.info.bundleID == app.bundleID else { throw InstallError.wrongApp(package.info.bundleID) }
@@ -213,6 +222,19 @@ public enum Installer {
             }
             throw InstallError.copyFailed("\(error)")
         }
+    }
+
+    /// Copies an installer app to Downloads and opens it.
+    @MainActor
+    static func openInstallerApp(_ app: URL) throws -> URL {
+        let downloads = FileManager.default.urls(for: .downloadsDirectory, in: .userDomainMask)[0]
+        var target = downloads.appendingPathComponent(app.lastPathComponent)
+        if FileManager.default.fileExists(atPath: target.path) {
+            target = downloads.appendingPathComponent("\(UUID().uuidString.prefix(6))-\(app.lastPathComponent)")
+        }
+        try PackageInspector.run("/usr/bin/ditto", [app.path, target.path])
+        NSWorkspace.shared.open(target)
+        return target
     }
 
     @MainActor

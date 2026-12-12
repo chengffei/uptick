@@ -24,6 +24,9 @@ public struct Recipe: Codable, Sendable, Equatable {
     public var urlIntel: URL?
     /// "build" when the version is the app's CFBundleVersion rather than its short version.
     public var versionKey: String?
+    /// The download holds this installer app (lghub_installer.app), which Uptick opens instead
+    /// of putting it in place of the installed app.
+    public var installer: String?
 
     public init(id: String, name: String? = nil, github: String? = nil, sparkle: URL? = nil, asset: String? = nil,
                 app: String? = nil, team: String? = nil) {

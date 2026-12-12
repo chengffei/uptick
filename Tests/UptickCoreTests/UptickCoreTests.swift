@@ -379,6 +379,10 @@ final class ResolvedRecipeTests: XCTestCase {
         XCTAssertEqual(current?.status, .upToDate)
         let old = await checker.check(app("7.2.4 (88000)", build: "7.2.4.88000"), recipe: r)
         XCTAssertEqual(old?.status, .updateAvailable)
+        XCTAssertNil(old?.installerApp)
+        r.installer = "lghub_installer.app"
+        let viaInstaller = await checker.check(app("7.2.4 (88000)", build: "7.2.4.88000"), recipe: r)
+        XCTAssertEqual(viaInstaller?.installerApp, "lghub_installer.app")
     }
 
     func testPackageInsideZipIsHandedOver() throws {
