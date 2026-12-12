@@ -217,17 +217,15 @@ struct AppRow: View {
                         .font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
                 } else if let source = result.source {
                     let via = hasOwnSource ? Text("via \(source.rawValue) (your source)") : Text("via \(source.rawValue)")
-                    (lastOpened.map { via + Text(verbatim: " · ") + $0 } ?? via)
+                    [released, lastOpened].compactMap { $0 }.reduce(via) { $0 + Text(verbatim: " · ") + $1 }
                         .font(.caption).foregroundStyle(.secondary)
+                        .help(result.releaseDate.map { Text("Released \($0.formatted(date: .long, time: .shortened))") } ?? Text(verbatim: ""))
                 } else if let lastOpened {
                     lastOpened.font(.caption).foregroundStyle(.secondary)
                 }
             }
             Spacer(minLength: 12)
             versions
-            if group == .updates || group == .review {
-                releaseAge.frame(width: 60, alignment: .trailing)
-            }
             action.frame(minWidth: 96, alignment: .trailing)
         }
         .padding(.vertical, 4)
@@ -268,23 +266,11 @@ struct AppRow: View {
 
     private var showsLatest: Bool { (group == .updates || group == .review) && result.latest != nil }
 
-    /// Its own narrow column, like the date in Mail: "1h", "3d", "2mo". The full date is in the tooltip.
-    /// Rows whose source has no date keep the column empty, so versions and buttons stay aligned.
-    private var releaseAge: some View {
-        let date = showsLatest ? result.releaseDate : nil
-        return Text(verbatim: date.map(Self.age(of:)) ?? "")
-            .font(.callout.monospacedDigit())
-            .foregroundStyle(.tertiary)
-            .lineLimit(1)
-            .help(date.map { Text("Released \($0.formatted(date: .long, time: .shortened))") } ?? Text(verbatim: ""))
-    }
-
-    static func age(of date: Date) -> String {
-        let formatter = DateComponentsFormatter()
-        formatter.unitsStyle = .abbreviated
-        formatter.maximumUnitCount = 1
-        formatter.allowedUnits = [.minute, .hour, .day, .month, .year]
-        return formatter.string(from: max(Date().timeIntervalSince(date), 60)) ?? ""
+    /// "Released 3 days ago", on the source line, for rows offering a newer version whose source dates it.
+    private var released: Text? {
+        guard showsLatest, let date = result.releaseDate else { return nil }
+        let relative = RelativeDateTimeFormatter().localizedString(for: min(date, Date()), relativeTo: Date())
+        return Text("Released \(relative)")
     }
 
     @ViewBuilder
