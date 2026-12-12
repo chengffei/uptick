@@ -282,3 +282,18 @@ final class ReleaseDateTests: XCTestCase {
         XCTAssertEqual(GitHubRelease.publishedDate(in: html), Date(timeIntervalSince1970: 1_796_786_032))
     }
 }
+
+final class PackageCaskTests: XCTestCase {
+    func testMatchesPkgCaskByReceiptID() throws {
+        let json = """
+        [{"token":"bluestacks","version":"5.21.795.7549,af66","url":"https://x/BlueStacksInstaller.pkg",
+          "artifacts":[{"uninstall":[{"pkgutil":["com.now.gg.BlueStacks","com.now.gg.BlueStacksAirMIM"]}]},
+                       {"pkg":["BlueStacksInstaller.pkg"]}]}]
+        """
+        let index = try CaskIndex(json: Data(json.utf8))
+        let app = InstalledApp(url: URL(fileURLWithPath: "/Applications/BlueStacks.app"), name: "BlueStacks",
+                               bundleID: "com.now.gg.BlueStacks", version: "5.21.790", build: nil, kind: .mac,
+                               isAppStore: false, appStoreItemID: nil, sparkleFeed: nil, electronFeed: nil)
+        XCTAssertEqual(index.cask(for: app)?.token, "bluestacks")
+    }
+}

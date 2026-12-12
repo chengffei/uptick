@@ -144,6 +144,11 @@ public struct Checker {
            let result = await check(app, recipe: recipe) {
             return result
         }
+        // A background helper no source knows ships with the tool that installed it
+        // (Claude Code URL Handler); there is nothing for the user to update, so hide it.
+        if app.backgroundOnly {
+            return CheckResult(app: app, status: .system, source: nil, latest: nil, downloadURL: nil)
+        }
         return CheckResult(app: app, status: app.hasOwnUpdater ? .selfUpdating : .unknown,
                            source: nil, latest: nil, downloadURL: nil)
     }

@@ -22,6 +22,9 @@ public struct InstalledApp: Sendable {
     public var hasOwnUpdater: Bool = false
     /// When the app was last opened, from Spotlight (kMDItemLastUsedDate). Nil when unknown.
     public var lastUsed: Date? = nil
+    /// LSBackgroundOnly: no window or menu. BetterDisplay sets it and has a feed; helpers such as
+    /// Claude Code's URL handler set it and have none.
+    public var backgroundOnly: Bool = false
 
     public var fileName: String { url.lastPathComponent }
 }
@@ -175,7 +178,8 @@ public enum AppScanner {
             appStoreItemID: nil,
             sparkleFeed: feed, electronFeed: electron,
             hasOwnUpdater: hasUpdater(contents),
-            lastUsed: lastUsedDate(url)
+            lastUsed: lastUsedDate(url),
+            backgroundOnly: info["LSBackgroundOnly"] as? Bool == true
         )
     }
 }
