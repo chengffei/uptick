@@ -348,3 +348,54 @@ final class PkgBenchmarkTests: XCTestCase {
         XCTAssertEqual(old.status, .updateAvailable)
     }
 }
+
+final class ResolvedRecipeTests: XCTestCase {
+    func app(_ version: String, build: String? = nil) -> InstalledApp {
+        InstalledApp(url: URL(fileURLWithPath: "/Applications/Foo.app"), name: "Foo", bundleID: "com.example.foo",
+                     version: version, build: build, kind: .mac, isAppStore: false, appStoreItemID: nil,
+                     sparkleFeed: nil, electronFeed: nil)
+    }
+
+    func testResolvedVersionNeedsNoNetwork() async throws {
+        let json = #"[{"id":"installomator/foo","app":"Foo.app","team":"ABCDE12345","version":"2.1","url":"https://x/foo-arm.dmg","urlIntel":"https://x/foo-intel.dmg","kind":"dmg"}]"#
+        let recipe = try RecipeIndex(json: Data(json.utf8)).all[0]
+        let checker = Checker(cacheDirectory: FileManager.default.temporaryDirectory, learned: LearnedVersions())
+        let old = await checker.check(app("2.0"), recipe: recipe)
+        XCTAssertEqual(old?.status, .updateAvailable)
+        XCTAssertEqual(old?.source, .installomator)
+        #if arch(arm64)
+        XCTAssertEqual(old?.downloadURL?.absoluteString, "https://x/foo-arm.dmg")
+        #endif
+        let current = await checker.check(app("2.1"), recipe: recipe)
+        XCTAssertEqual(current?.status, .upToDate)
+    }
+
+    /// Zoom's label reports CFBundleVersion (7.2.5.90525), not "7.2.5 (90525)".
+    func testBuildVersionKey() async {
+        let recipe = Recipe(id: "installomator/zoom", app: "zoom.us.app", team: "BJ4HAAB9B3")
+        var r = recipe; r.version = "7.2.5.90525"; r.url = URL(string: "https://x/zoom.pkg"); r.versionKey = "build"
+        let checker = Checker(cacheDirectory: FileManager.default.temporaryDirectory, learned: LearnedVersions())
+        let current = await checker.check(app("7.2.5 (90525)", build: "7.2.5.90525"), recipe: r)
+        XCTAssertEqual(current?.status, .upToDate)
+        let old = await checker.check(app("7.2.4 (88000)", build: "7.2.4.88000"), recipe: r)
+        XCTAssertEqual(old?.status, .updateAvailable)
+    }
+
+    func testPackageInsideZipIsHandedOver() throws {
+        let fm = FileManager.default
+        let work = fm.temporaryDirectory.appendingPathComponent("uptick-test-\(UUID().uuidString)")
+        let src = work.appendingPathComponent("src")
+        try fm.createDirectory(at: src, withIntermediateDirectories: true)
+        try Data("not really a pkg".utf8).write(to: src.appendingPathComponent("Foo Installer.pkg"))
+        let zip = work.appendingPathComponent("download/foo.zip")
+        try fm.createDirectory(at: zip.deletingLastPathComponent(), withIntermediateDirectories: true)
+        try PackageInspector.run("/usr/bin/ditto", ["-c", "-k", src.path, zip.path])
+        defer { try? fm.removeItem(at: work) }
+        XCTAssertThrowsError(try PackageInspector.prepare(zip)) { error in
+            guard case InspectError.innerPackage(let pkg) = error else { return XCTFail("\(error)") }
+            XCTAssertEqual(pkg.lastPathComponent, "Foo Installer.pkg")
+            XCTAssertTrue(fm.fileExists(atPath: pkg.path))
+            try? fm.removeItem(at: pkg.deletingLastPathComponent())
+        }
+    }
+}

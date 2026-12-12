@@ -17,6 +17,9 @@ public enum InspectError: Error, LocalizedError, CustomStringConvertible {
     case httpStatus(Int)
     /// The server sent a web page (often an error or login page) instead of the package.
     case webPage
+    /// The dmg or zip holds an installer package, not an app (Installomator's pkgInDmg,
+    /// pkgInZip). The package was copied out to this file for the Installer to open.
+    case innerPackage(URL)
 
     /// Looked up in the main bundle, so the app's Localizable.strings translates them.
     public var errorDescription: String? {
@@ -29,6 +32,7 @@ public enum InspectError: Error, LocalizedError, CustomStringConvertible {
         case .tool(let message): return message
         case .httpStatus(let code): return text("The download server answered with error %d.", code)
         case .webPage: return text("The download server sent a web page instead of the app. The vendor may block direct downloads.")
+        case .innerPackage: return text("No app was found inside the download.")
         }
     }
 
@@ -116,14 +120,14 @@ public enum PackageInspector {
             case "zip":
                 let out = work.appendingPathComponent("unzipped")
                 try run("/usr/bin/ditto", ["-x", "-k", file.path, out.path])
-                let app = try findApp(in: out)
+                let app = try findApp(in: out, orPackage: true)
                 return PreparedPackage(app: app, info: try read(app), work: work, mount: nil)
             case "dmg":
                 let mount = work.appendingPathComponent("mount")
                 try run("/usr/bin/hdiutil", ["attach", "-nobrowse", "-readonly", "-noverify", "-noautoopen",
                                              "-mountpoint", mount.path, file.path])
                 do {
-                    let app = try findApp(in: mount)
+                    let app = try findApp(in: mount, orPackage: true)
                     return PreparedPackage(app: app, info: try read(app), work: work, mount: mount)
                 } catch {
                     try? run("/usr/bin/hdiutil", ["detach", "-force", mount.path])
@@ -136,6 +140,9 @@ public enum PackageInspector {
             }
         } catch InspectError.unsupportedFormat(let format) {
             throw InspectError.unsupportedFormat(format)   // keep the download for the caller
+        } catch InspectError.innerPackage(let pkg) {
+            try? FileManager.default.removeItem(at: work)
+            throw InspectError.innerPackage(pkg)
         } catch {
             try? FileManager.default.removeItem(at: work)
             throw error
@@ -157,6 +164,22 @@ public enum PackageInspector {
             if try handle.read(upToCount: 4) == Data("koly".utf8) { return "dmg" }
         }
         return "unknown"
+    }
+
+    /// With `orPackage`, a folder holding no app but an installer package throws `innerPackage`
+    /// with a copy of that package, made outside `folder` so it outlives the mount.
+    static func findApp(in folder: URL, orPackage: Bool) throws -> URL {
+        do {
+            return try findApp(in: folder)
+        } catch InspectError.noApp where orPackage {
+            let items = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
+            guard let pkg = items.first(where: { ["pkg", "mpkg"].contains($0.pathExtension) }) else { throw InspectError.noApp }
+            let holder = FileManager.default.temporaryDirectory.appendingPathComponent("uptick-\(UUID().uuidString)")
+            try FileManager.default.createDirectory(at: holder, withIntermediateDirectories: true)
+            let copy = holder.appendingPathComponent(pkg.lastPathComponent)
+            try run("/usr/bin/ditto", [pkg.path, copy.path])
+            throw InspectError.innerPackage(copy)
+        }
     }
 
     /// Shallowest .app wins, so helper apps nested inside the main bundle are ignored.

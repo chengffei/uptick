@@ -117,6 +117,8 @@ public enum Installer {
             package = try PackageInspector.prepare(file)
         } catch InspectError.unsupportedFormat("pkg") {
             return .openedInstaller(try await openInstaller(file, name: url.lastPathComponent))
+        } catch InspectError.innerPackage(let pkg) {
+            return .openedInstaller(try await openInstaller(pkg, name: pkg.lastPathComponent))
         }
         do {
             let app = result.app

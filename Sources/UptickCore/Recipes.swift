@@ -17,6 +17,13 @@ public struct Recipe: Codable, Sendable, Equatable {
     /// by file name ("Foo.app") and its signing Team ID together.
     public var app: String?
     public var team: String?
+    /// Installomator labels that compute their version with shell are resolved daily on GitHub
+    /// Actions into these plain values, so Uptick compares and downloads without running anything.
+    public var version: String?
+    public var url: URL?
+    public var urlIntel: URL?
+    /// "build" when the version is the app's CFBundleVersion rather than its short version.
+    public var versionKey: String?
 
     public init(id: String, name: String? = nil, github: String? = nil, sparkle: URL? = nil, asset: String? = nil,
                 app: String? = nil, team: String? = nil) {

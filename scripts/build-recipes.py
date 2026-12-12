@@ -12,6 +12,8 @@ A recipe is flat `key: value` lines (no nesting, no lists):
     asset   optional regular expression the download's file name must match
 Exactly one of github and sparkle.
 
+recipes/installomator-resolved.json (written daily by the Installomator workflow) is appended
+too: each entry carries a version and download already resolved, so Uptick runs no shell.
 recipes/installomator.json (written by import-installomator.py) is appended as is: those
 entries match apps by file name and Team ID ("app", "team") instead of bundle identifier.
 """
@@ -24,6 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RECIPES = ROOT / "recipes"
 INDEX = RECIPES / "index.json"
 IMPORTED = RECIPES / "installomator.json"
+RESOLVED = RECIPES / "installomator-resolved.json"
 KEYS = {"id", "name", "github", "sparkle", "asset"}
 
 
@@ -71,6 +74,14 @@ def main():
         for r in json.loads(IMPORTED.read_text(encoding="utf-8")):
             if not (r.get("id") and r.get("app") and re.fullmatch(r"[A-Z0-9]{10}", r.get("team", "")) and r.get("github")):
                 errors.append(f"installomator.json: incomplete entry {r.get('id')}")
+            elif r["id"] not in ids:
+                recipes.append(r)
+    if RESOLVED.exists():
+        for r in json.loads(RESOLVED.read_text(encoding="utf-8")):
+            ok = (r.get("id", "").startswith("installomator/") and r.get("app") and r.get("version")
+                  and re.fullmatch(r"[A-Z0-9]{10}", r.get("team", "")) and r.get("url", "").startswith("https://"))
+            if not ok:
+                errors.append(f"installomator-resolved.json: incomplete entry {r.get('id')}")
             elif r["id"] not in ids:
                 recipes.append(r)
     if errors:

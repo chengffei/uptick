@@ -1,0 +1,55 @@
+name: Installomator
+
+# Daily: run Installomator's labels to resolve each app's latest version and download,
+# then commit them as data in recipes/. Uptick reads the data and never runs the shell.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  # Runs third-party shell, so it gets a read-only token and hands over only a TSV.
+  resolve:
+    runs-on: macos-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Installomator
+        run: |
+          mkdir -p "$RUNNER_TEMP/installomator"
+          curl -sfL https://codeload.github.com/Installomator/Installomator/tar.gz/refs/heads/main \
+            | tar xz -C "$RUNNER_TEMP/installomator" --strip-components 1
+      - name: Resolve labels
+        run: scripts/installomator/resolve.sh "$RUNNER_TEMP/installomator" resolved.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resolved
+          path: resolved.tsv
+          retention-days: 7
+
+  # Runs only this repository's scripts on that TSV, then commits.
+  commit:
+    needs: resolve
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: resolved
+      - name: Build recipes
+        run: |
+          python3 scripts/import-installomator.py
+          python3 scripts/installomator/import-resolved.py resolved.tsv
+          python3 scripts/build-recipes.py
+      - name: Commit
+        run: |
+          git add recipes/installomator.json recipes/installomator-resolved.json recipes/index.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Refresh Installomator recipes"
+            git push
+          fi

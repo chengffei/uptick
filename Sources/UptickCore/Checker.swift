@@ -6,6 +6,7 @@ public enum UpdateSource: String, Sendable {
     case electron = "Electron"
     case homebrew = "Homebrew"
     case github = "GitHub"
+    case installomator = "Installomator"
 }
 
 public struct CheckResult: Sendable {
@@ -163,6 +164,23 @@ public struct Checker {
     }
 
     public func check(_ app: InstalledApp, recipe: Recipe) async -> CheckResult? {
+        if let version = recipe.version, let url = recipe.url {
+            #if arch(arm64)
+            let download = url
+            #else
+            let download = recipe.urlIntel ?? url
+            #endif
+            var result: CheckResult
+            if recipe.versionKey == "build", let build = app.build {
+                result = CheckResult(app: app, status: Version(build) < Version(version) ? .updateAvailable : .upToDate,
+                                     source: .installomator, latest: version, downloadURL: nil,
+                                     confident: sameMajor(build, version))
+            } else {
+                result = compare(app, latest: version, source: .installomator)
+            }
+            result.downloadURL = download
+            return result
+        }
         if let feed = recipe.sparkle {
             guard let data = try? await fetch(feed),
                   let item = AppcastItem.best(of: AppcastParser.parse(data), osVersion: ProcessInfo.processInfo.operatingSystemVersion)
