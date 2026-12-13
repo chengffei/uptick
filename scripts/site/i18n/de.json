@@ -49,7 +49,7 @@
  "Apple’s lookup service, using the Mac record rather than the iPhone one. The App Store installs the update.": "Apples Abfragedienst, mit dem Mac-Eintrag statt dem fürs iPhone. Das Update installiert der App Store.",
  "The appcast most independent Mac apps publish, compared by build number exactly as Sparkle does.": "Der Appcast, den die meisten unabhängigen Mac-Apps veröffentlichen, verglichen nach Build-Nummer, genau wie Sparkle es tut.",
  "The update feed Electron apps declare inside their bundle, picking the download for your Mac’s chip.": "Der Update-Feed, den Electron-Apps in ihrem Bundle angeben, mit dem passenden Download für den Chip deines Mac.",
- "Homebrew’s public list of over 7,000 apps, for everything else. No Homebrew install needed.": "Homebrews öffentliche Liste mit über 7.000 Apps, für alles andere. Homebrew muss nicht installiert sein.",
+ "Homebrew’s public list of over 7,000 apps, .pkg installers included, plus about 1,000 Installomator recipes. No Homebrew install needed.": "Homebrews öffentliche Liste mit über 7.000 Apps, .pkg-Installer eingeschlossen, dazu rund 1.000 Installomator-Rezepte. Homebrew muss nicht installiert sein.",
  "Knows when to relaunch": "Weiß, wann ein Neustart nötig ist",
  "Apps like Chrome update themselves on disk. Uptick notices when the running copy is older and offers a relaunch.": "Apps wie Chrome aktualisieren sich selbst auf dem Volume. Uptick merkt, wenn die laufende Kopie älter ist, und bietet einen Neustart an.",
  "Also on the command line": "Auch auf der Befehlszeile",

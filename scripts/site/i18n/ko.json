@@ -49,7 +49,7 @@
  "Apple’s lookup service, using the Mac record rather than the iPhone one. The App Store installs the update.": "Apple 조회 서비스에서 iPhone이 아닌 Mac 버전 기록을 사용합니다. 업데이트 설치는 App Store가 합니다.",
  "The appcast most independent Mac apps publish, compared by build number exactly as Sparkle does.": "대부분의 독립 Mac 앱이 게시하는 appcast. Sparkle과 똑같이 빌드 번호로 비교합니다.",
  "The update feed Electron apps declare inside their bundle, picking the download for your Mac’s chip.": "Electron 앱이 번들 안에 선언한 업데이트 피드. Mac의 칩에 맞는 다운로드를 고릅니다.",
- "Homebrew’s public list of over 7,000 apps, for everything else. No Homebrew install needed.": "그 밖의 앱은 7,000개가 넘는 Homebrew 공개 목록에서 찾습니다. Homebrew를 설치할 필요는 없습니다.",
+ "Homebrew’s public list of over 7,000 apps, .pkg installers included, plus about 1,000 Installomator recipes. No Homebrew install needed.": "그 밖의 앱은 .pkg 설치 파일을 포함해 7,000개가 넘는 Homebrew 공개 목록과 약 1,000개의 Installomator 레시피에서 찾습니다. Homebrew를 설치할 필요는 없습니다.",
  "Knows when to relaunch": "다시 실행할 때를 압니다",
  "Apps like Chrome update themselves on disk. Uptick notices when the running copy is older and offers a relaunch.": "Chrome 같은 앱은 디스크에서 스스로 업데이트합니다. 실행 중인 앱이 더 오래된 버전이면 Uptick이 다시 실행을 제안합니다.",
  "Also on the command line": "명령줄에서도",

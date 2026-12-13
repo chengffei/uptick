@@ -49,7 +49,7 @@
  "Apple’s lookup service, using the Mac record rather than the iPhone one. The App Store installs the update.": "使用 Apple 的查詢服務，取 Mac 版紀錄，不取 iPhone 版。更新交給 App Store 安裝。",
  "The appcast most independent Mac apps publish, compared by build number exactly as Sparkle does.": "多數獨立 Mac app 都會發布的 appcast，依建置編號比較，和 Sparkle 自己的判斷一致。",
  "The update feed Electron apps declare inside their bundle, picking the download for your Mac’s chip.": "Electron app 在套件內宣告的更新來源，依你的 Mac 晶片挑選下載檔。",
- "Homebrew’s public list of over 7,000 apps, for everything else. No Homebrew install needed.": "其餘的查 Homebrew 公開的 7,000 多個 app 清單。不用安裝 Homebrew。",
+ "Homebrew’s public list of over 7,000 apps, .pkg installers included, plus about 1,000 Installomator recipes. No Homebrew install needed.": "其餘的查 Homebrew 公開的 7,000 多個 app 清單（含 .pkg 安裝包），外加約 1,000 條 Installomator 配方。不用安裝 Homebrew。",
  "Knows when to relaunch": "知道何時該重新啟動",
  "Apps like Chrome update themselves on disk. Uptick notices when the running copy is older and offers a relaunch.": "Chrome 這類 app 會自己更新磁碟上的檔案。正在執行的還是舊版時，Uptick 會提示重新啟動。",
  "Also on the command line": "也有命令列工具",

@@ -49,7 +49,7 @@
  "Apple’s lookup service, using the Mac record rather than the iPhone one. The App Store installs the update.": "Apple の検索サービスを使い、iPhone ではなく Mac のレコードを参照します。アップデートは App Store がインストールします。",
  "The appcast most independent Mac apps publish, compared by build number exactly as Sparkle does.": "多くの独立系 Mac App が公開している appcast。Sparkle と同じくビルド番号で正確に比較します。",
  "The update feed Electron apps declare inside their bundle, picking the download for your Mac’s chip.": "Electron App がバンドル内で宣言しているアップデートフィード。Mac のチップに合ったダウンロードを選びます。",
- "Homebrew’s public list of over 7,000 apps, for everything else. No Homebrew install needed.": "それ以外は、7,000 を超える App を収めた Homebrew の公開リストで。Homebrew のインストールは不要です。",
+ "Homebrew’s public list of over 7,000 apps, .pkg installers included, plus about 1,000 Installomator recipes. No Homebrew install needed.": "それ以外は、.pkg 形式も含め 7,000 を超える App を収めた Homebrew の公開リストと、約 1,000 件の Installomator レシピで。Homebrew のインストールは不要です。",
  "Knows when to relaunch": "再起動のタイミングがわかる",
  "Apps like Chrome update themselves on disk. Uptick notices when the running copy is older and offers a relaunch.": "Chrome のような App はディスク上で自分自身をアップデートします。実行中のコピーが古いままだと Uptick が気づき、再起動を提案します。",
  "Also on the command line": "コマンドラインでも",
