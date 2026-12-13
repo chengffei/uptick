@@ -950,6 +950,13 @@
   "github": "pulsar-edit/pulsar"
  },
  {
+  "id": "installomator/qubaviewer",
+  "app": "Quba.app",
+  "team": "W92KCRC9LM",
+  "github": "ZUGFeRD/quba-viewer",
+  "asset": "Quba-[0-9.]*-macos-arm64.dmg$"
+ },
+ {
   "id": "installomator/radix",
   "app": "Radix.app",
   "team": "42MBX5D86L",
