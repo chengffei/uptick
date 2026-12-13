@@ -120,6 +120,16 @@ final class CaskTests: XCTestCase {
         XCTAssertEqual(index.cask(for: app("Foo.app", id: "com.other.foo"))?.token, "other-foo")
     }
 
+    func testWholeBundleIDBeatsLongerOne() throws {
+        let wps = """
+        [{"token":"wpsoffice","version":"12.1.30313,0024.31300027","artifacts":[{"uninstall":[{"quit":"com.kingsoft.wpsoffice.mac.global"}]},{"app":["wpsoffice.app"]}]},
+         {"token":"wpsoffice-cn","version":"12.1.30313","artifacts":[{"app":["wpsoffice.app"]},{"zap":[{"trash":["~/Library/Application Scripts/com.kingsoft.wpsoffice.mac","~/Library/Preferences/com.kingsoft.wpsoffice.mac.plist"]}]}]}]
+        """
+        let index = try CaskIndex(json: Data(wps.utf8))
+        XCTAssertEqual(index.cask(for: app("wpsoffice.app", id: "com.kingsoft.wpsoffice.mac"))?.token, "wpsoffice-cn")
+        XCTAssertEqual(index.cask(for: app("wpsoffice.app", id: "com.kingsoft.wpsoffice.mac.global"))?.token, "wpsoffice")
+    }
+
     func testFallsBackToPlainToken() throws {
         let index = try CaskIndex(json: Data(json.utf8))
         XCTAssertEqual(index.cask(for: app("Foo.app", id: "com.unrelated"))?.token, "foo")

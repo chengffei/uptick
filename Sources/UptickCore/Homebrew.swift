@@ -9,6 +9,23 @@ public struct Cask: Equatable, Sendable {
     let rawText: String
 
     func mentions(_ bundleID: String) -> Bool { rawText.contains(bundleID) }
+
+    /// The bundle ID appears as a whole ID, not as the start of a longer one: WPS Office's
+    /// com.kingsoft.wpsoffice.mac is not com.kingsoft.wpsoffice.mac.global.
+    func mentionsExactly(_ bundleID: String) -> Bool {
+        var rest = rawText[...]
+        while let range = rest.range(of: bundleID) {
+            let after = rest[range.upperBound...]
+            guard let next = after.first else { return true }
+            if !(next.isLetter || next.isNumber || "._-".contains(next)) { return true }
+            if next == ".", ["plist", "savedState"].contains(where: { after.dropFirst().hasPrefix($0) }) {
+                let tail = after.dropFirst().drop { $0.isLetter }
+                if tail.first.map({ !($0.isLetter || $0.isNumber || "._-".contains($0)) }) ?? true { return true }
+            }
+            rest = after
+        }
+        return false
+    }
 }
 
 /// Index of Homebrew's public cask list (formulae.brew.sh/api/cask.json), keyed by .app file name.
@@ -67,6 +84,7 @@ public struct CaskIndex: Sendable {
     /// plain token over variants like `foo@beta`.
     public func cask(for app: InstalledApp) -> Cask? {
         if let candidates = byAppName[app.fileName], !candidates.isEmpty {
+            if let confirmed = candidates.first(where: { $0.mentionsExactly(app.bundleID) }) { return confirmed }
             if let confirmed = candidates.first(where: { $0.mentions(app.bundleID) }) { return confirmed }
             return Self.plainest(candidates)
         }
