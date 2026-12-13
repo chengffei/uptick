@@ -27,6 +27,10 @@ public struct InstalledApp: Sendable {
     public var backgroundOnly: Bool = false
 
     public var fileName: String { url.lastPathComponent }
+    /// A Setapp build, which Setapp itself keeps up to date.
+    public var isSetapp: Bool {
+        bundleID.lowercased().hasSuffix("-setapp") || url.path.hasPrefix("/Applications/Setapp/")
+    }
 }
 
 /// Update feed declared by electron-updater in `Contents/Resources/app-update.yml`.

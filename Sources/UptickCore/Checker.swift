@@ -92,6 +92,11 @@ public struct Checker {
         if app.version.isEmpty {
             return CheckResult(app: app, status: .unknown, source: nil, latest: nil, downloadURL: nil)
         }
+        // Setapp builds (bundle ID ends in -setapp, installed under /Applications/Setapp) are
+        // updated by Setapp; the developer's own release would replace a licensed copy.
+        if app.isSetapp {
+            return CheckResult(app: app, status: .selfUpdating, source: nil, latest: nil, downloadURL: nil)
+        }
         if app.isAppStore, let record = store[app.bundleID] {
             // Only the desktopSoftware entity is reliable for Mac apps; the macSoftware fallback can
             // return the iPhone version of a universal purchase (百度网盘 8.9.7 vs 13.36.0).

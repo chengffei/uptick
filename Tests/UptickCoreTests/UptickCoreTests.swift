@@ -403,3 +403,15 @@ final class ResolvedRecipeTests: XCTestCase {
         }
     }
 }
+
+final class SetappTests: XCTestCase {
+    func testSetappBuildsUpdateThemselves() async {
+        let app = InstalledApp(url: URL(fileURLWithPath: "/Applications/Setapp/Looq.app"), name: "Looq",
+                               bundleID: "com.parcse.looq-setapp", version: "2.0.3", build: nil, kind: .mac,
+                               isAppStore: false, appStoreItemID: nil, sparkleFeed: nil, electronFeed: nil)
+        XCTAssertTrue(app.isSetapp)
+        let checker = Checker(cacheDirectory: FileManager.default.temporaryDirectory, learned: LearnedVersions())
+        let result = await checker.check(app, store: [:], casks: nil)
+        XCTAssertEqual(result.status, .selfUpdating)
+    }
+}

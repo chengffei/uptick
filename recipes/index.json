@@ -1,5 +1,15 @@
 [
  {
+  "id": "app.waftmail.desktop",
+  "name": "Waft",
+  "github": "peng2132/WaftMail"
+ },
+ {
+  "id": "com.arialite.desktop",
+  "name": "AriaLite",
+  "github": "FateLightX/AriaLite"
+ },
+ {
   "id": "com.chengffei.clip",
   "name": "Clip",
   "github": "chengffei/clip"
@@ -32,6 +42,11 @@
   "asset": "-macos-.*\\.dmg$"
  },
  {
+  "id": "com.lifedever.pastememo",
+  "name": "PasteMemo",
+  "github": "lifedever/PasteMemo-app"
+ },
+ {
   "id": "io.github.chengffei.rill",
   "name": "Rill",
   "github": "chengffei/rill"
@@ -40,6 +55,11 @@
   "id": "io.github.chengffei.shanhai",
   "name": "Shanhai",
   "github": "chengffei/shanhai"
+ },
+ {
+  "id": "top.xy.msnip",
+  "name": "MSnip",
+  "github": "xy-tuoren/MSnip"
  },
  {
   "id": "installomator/aegisub",
