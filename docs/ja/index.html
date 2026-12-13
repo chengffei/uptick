@@ -45,7 +45,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Uptick",
-  "description": "無料でオープンソースの Mac 用 App アップデータ。Mac App Store、Sparkle フィード、Electron のアップデートフィード、Homebrew Cask からインストール済み App のアップデートを探し、ダウンロードを一つずつ検証してインストールします。",
+  "description": "無料でオープンソースの Mac 用アップデーター。インストール済み App のアップデートを Mac App Store、Sparkle フィード、Electron のアップデートフィード、GitHub のリリース、Homebrew Cask、Installomator から探し、ダウンロードを一つずつ確かめてからインストールします。",
   "applicationCategory": "UtilitiesApplication",
   "applicationSubCategory": "ソフトウェアアップデータ",
   "operatingSystem": "macOS 14 以降",
@@ -90,7 +90,7 @@
       "name": "Uptick はバージョン情報をどこから得ていますか？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "各 App 自身のアップデート経路からです。Apple の App Store 検索、App の Sparkle フィード、Electron のアップデートフィード、または Homebrew の公開 cask リスト。Uptick のサーバはありません。"
+        "text": "各 App 自身のアップデート経路からです。Apple の App Store 検索、App の Sparkle フィード、Electron のアップデートフィードや GitHub のリリース、そして Homebrew の公開 cask リストと Installomator のレシピ。Uptick のサーバーはありません。"
       }
     },
     {
@@ -107,6 +107,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "最近の macOS では、ほかの App が App Store のアップデートをインストールできなくなりました。そのため Uptick は App のページを開き、アップデートは App Store が行います。"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Uptick が App を見つけられないときは？",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "その行の「ソースを追加…」をクリックし、App の appcast か GitHub リポジトリを入力します。この Mac ですぐに使えます。GitHub でサポートを依頼することもできます。レシピが追加されれば、App をアップデートしなくても、すべての Uptick がその App を見つけます。"
       }
     },
     {
@@ -367,7 +375,7 @@
 </section>
 
 <section class="wrap">
-  <h2>4 つのソース。Uptick のサーバはなし。</h2>
+  <h2>6 つのソース。Uptick のサーバーはなし。</h2>
   <p class="section-lead">
     バージョン番号は、各 App 自身のアップデート経路から直接取得します。
   </p>
@@ -388,14 +396,53 @@
       <p>Electron App がバンドル内で宣言しているアップデートフィード。Mac のチップに合ったダウンロードを選びます。</p>
     </div>
     <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 8v8"/><path d="M18 10c0 4-6 3-10 7"/></svg>
+      <h3>GitHub のリリース</h3>
+      <p>GitHub で公開している App には短いレシピを用意。新しいレシピは、App をアップデートしなくてもすべての Uptick に届きます。</p>
+    </div>
+    <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12l-1 11H7z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>
       <h3>Homebrew Cask</h3>
-      <p>それ以外は、.pkg 形式も含め 7,000 を超える App を収めた Homebrew の公開リストと、約 1,000 件の Installomator レシピで。Homebrew のインストールは不要です。</p>
+      <p>.pkg 形式も含め、7,000 を超える App を収めた Homebrew の公開リスト。Homebrew のインストールは不要です。</p>
     </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+      <h3>Installomator</h3>
+      <p>Installomator プロジェクトの約 1,000 件のレシピを毎日 GitHub で解決し、Creative Cloud や Capture One など Homebrew にない App を補います。Uptick がそのスクリプトをあなたの Mac で実行することはありません。</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>小さな気配り。</h2>
+  <p class="section-lead">
+    推測を減らし、開発元のサイトを巡る手間も減らします。
+  </p>
+  <div class="grid">
     <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>
       <h3>再起動のタイミングがわかる</h3>
       <p>Chrome のような App はディスク上で自分自身をアップデートします。実行中のコピーが古いままだと Uptick が気づき、再起動を提案します。</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+      <h3>リリース日</h3>
+      <p>アップデートごとに公開日を表示。出たばかりのものと、何週間も前のものがひと目で分かります。</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15h8"/><path d="M8 15h5" stroke-width="2.6"/></svg>
+      <h3>Dock で進み具合</h3>
+      <p>アップデート中は Dock アイコンに進捗バーを表示。バッジは残りのアップデート数です。</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
+      <h3>ソースを自分で追加</h3>
+      <p>Uptick が App を見つけられないときは、その appcast か GitHub リポジトリを入力。この Mac ですぐに使えます。</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M12 12v8M4 8l8 4 8-4"/></svg>
+      <h3>開発元のインストーラ</h3>
+      <p>Logitech G HUB のように、App ではなくインストーラを配布する開発元もあります。Uptick は同じ開発元のものか確かめてから開きます。</p>
     </div>
     <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l3 2-3 2M12 14h5"/></svg>
@@ -416,7 +463,7 @@
     <tbody>
       <tr><td>価格</td><td>無料 · GPL-3.0</td><td>無料 · GPL-3.0</td><td>有料</td></tr>
       <tr><td>状況</td><td>開発中</td><td>最後の安定版は 0.11（2025 年 6 月）、0.12 ベータ（2026 年 2 月）</td><td>開発終了（2026 年 1 月）</td></tr>
-      <tr><td>アップデートのソース</td><td>App Store、Sparkle、Electron、Homebrew</td><td>App Store、Sparkle、Homebrew</td><td>独自のデータベース</td></tr>
+      <tr><td>アップデートのソース</td><td>App Store、Sparkle、Electron、GitHub、Homebrew、Installomator</td><td>App Store、Sparkle、Homebrew</td><td>独自のデータベース</td></tr>
       <tr><td>インストール前にダウンロードを検証</td><td>バンドル ID、チーム ID、署名</td><td>記載なし</td><td>記載なし</td></tr>
       <tr><td>コマンドライン</td><td>対応</td><td>要望はあるが未実装</td><td>記載なし</td></tr>
     </tbody>
@@ -460,9 +507,10 @@ scripts/bundle.sh --open</pre>
   <p class="section-lead">Uptick についてよくある質問。</p>
   <div class="faq">
     <details><summary>Uptick は MacUpdater の代わりになりますか？</summary><p>はい。MacUpdater は 2026 年 1 月に開発を終了しました。Uptick も同じ役割を果たし、アップデートのある App を一覧にしてインストールします。無料でオープンソースです。</p></details>
-    <details><summary>Uptick はバージョン情報をどこから得ていますか？</summary><p>各 App 自身のアップデート経路からです。Apple の App Store 検索、App の Sparkle フィード、Electron のアップデートフィード、または Homebrew の公開 cask リスト。Uptick のサーバはありません。</p></details>
+    <details><summary>Uptick はバージョン情報をどこから得ていますか？</summary><p>各 App 自身のアップデート経路からです。Apple の App Store 検索、App の Sparkle フィード、Electron のアップデートフィードや GitHub のリリース、そして Homebrew の公開 cask リストと Installomator のレシピ。Uptick のサーバーはありません。</p></details>
     <details><summary>Uptick はデータを収集しますか？</summary><p>いいえ。アカウントもテレメトリもありません。Uptick が行うのは、上記のソースへのバージョン番号の問い合わせ、選んだアップデートのダウンロード、そして GitHub での自身の新バージョンの確認だけです。</p></details>
     <details><summary>App Store の App で App Store が開くのはなぜ？</summary><p>最近の macOS では、ほかの App が App Store のアップデートをインストールできなくなりました。そのため Uptick は App のページを開き、アップデートは App Store が行います。</p></details>
+    <details><summary>Uptick が App を見つけられないときは？</summary><p>その行の「ソースを追加…」をクリックし、App の appcast か GitHub リポジトリを入力します。この Mac ですぐに使えます。GitHub でサポートを依頼することもできます。レシピが追加されれば、App をアップデートしなくても、すべての Uptick がその App を見つけます。</p></details>
     <details><summary>「要確認」とは？</summary><p>ソースと App でバージョン番号の付け方が違うため、比較が正しいか Uptick には判断できない状態です。「確認」を押すとアップデートをダウンロードして実際のバージョンを読み取り、記憶します。</p></details>
     <details><summary>「開発元を検証できません」と表示されるのはなぜ？</summary><p>Uptick は署名済みですが、Apple の公証を受けていません。1 行のコマンドでインストールすれば警告は出ません。ディスクイメージ版の場合は一度開いてから、「システム設定 › プライバシーとセキュリティ」で「このまま開く」をクリックしてください。</p></details>
   </div>

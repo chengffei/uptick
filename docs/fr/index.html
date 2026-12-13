@@ -45,7 +45,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Uptick",
-  "description": "Un outil de mise à jour d’apps Mac gratuit et open source. Il trouve les mises à jour des apps installées via le Mac App Store, les flux Sparkle, les flux de mise à jour Electron et Homebrew Cask, vérifie chaque téléchargement et l’installe.",
+  "description": "Un outil de mise à jour gratuit et open source pour les apps Mac. Il trouve les mises à jour des apps installées via le Mac App Store, les flux Sparkle, les flux de mise à jour Electron, les versions GitHub, Homebrew Cask et Installomator, vérifie chaque téléchargement et l’installe.",
   "applicationCategory": "UtilitiesApplication",
   "applicationSubCategory": "Outil de mise à jour de logiciels",
   "operatingSystem": "macOS 14 ou plus récent",
@@ -90,7 +90,7 @@
       "name": "Où Uptick trouve-t-il les informations de version ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dans le canal de mise à jour propre à chaque app : la recherche App Store d’Apple, le flux Sparkle de l’app, son flux de mise à jour Electron, ou la liste publique des casks Homebrew. Il n’y a pas de serveur Uptick."
+        "text": "Du canal de mise à jour propre à chaque app : la recherche App Store d’Apple, le flux Sparkle de l’app, son flux de mise à jour Electron ou ses versions GitHub, puis la liste publique des casks Homebrew et les recettes Installomator. Il n’y a pas de serveur Uptick."
       }
     },
     {
@@ -107,6 +107,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Les versions récentes de macOS ne laissent plus d’autres apps installer les mises à jour de l’App Store. Uptick ouvre donc la page de l’app et l’App Store se charge de la mise à jour."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Et si Uptick ne trouve pas une app ?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Cliquez sur « Ajouter une source… » à côté et saisissez l’appcast ou le dépôt GitHub de l’app. Cela fonctionne tout de suite sur votre Mac. Vous pouvez aussi demander sa prise en charge sur GitHub : une fois la recette ajoutée, chaque Uptick trouve l’app sans mise à jour de l’app."
       }
     },
     {
@@ -367,7 +375,7 @@
 </section>
 
 <section class="wrap">
-  <h2>Quatre sources. Aucun serveur Uptick.</h2>
+  <h2>Six sources. Aucun serveur Uptick.</h2>
   <p class="section-lead">
     Les numéros de version viennent directement du canal de mise à jour propre à chaque app.
   </p>
@@ -388,14 +396,53 @@
       <p>Le flux de mise à jour que les apps Electron déclarent dans leur paquet, avec le téléchargement adapté à la puce de votre Mac.</p>
     </div>
     <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 8v8"/><path d="M18 10c0 4-6 3-10 7"/></svg>
+      <h3>Versions GitHub</h3>
+      <p>Les apps publiées sur GitHub ont une courte recette. Les nouvelles recettes arrivent dans chaque Uptick sans mise à jour de l’app.</p>
+    </div>
+    <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12l-1 11H7z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>
       <h3>Homebrew Cask</h3>
-      <p>La liste publique de plus de 7 000 apps de Homebrew, installateurs .pkg compris, plus environ 1 000 recettes Installomator. Pas besoin d’installer Homebrew.</p>
+      <p>La liste publique de plus de 7 000 apps de Homebrew, installateurs .pkg compris. Pas besoin d’installer Homebrew.</p>
     </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+      <h3>Installomator</h3>
+      <p>Environ 1 000 recettes du projet Installomator, résolues chaque jour sur GitHub, pour les apps absentes de Homebrew comme Creative Cloud et Capture One. Uptick n’exécute jamais leurs scripts sur votre Mac.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Les petites choses qui aident.</h2>
+  <p class="section-lead">
+    Moins de devinettes, moins de détours par le site de chaque développeur.
+  </p>
+  <div class="grid">
     <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>
       <h3>Sait quand relancer</h3>
       <p>Des apps comme Chrome se mettent à jour elles-mêmes sur le disque. Uptick remarque quand la copie ouverte est plus ancienne et propose de la relancer.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+      <h3>Dates de sortie</h3>
+      <p>Chaque mise à jour indique sa date de sortie : une version toute fraîche se distingue de celle qui attend depuis des semaines.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15h8"/><path d="M8 15h5" stroke-width="2.6"/></svg>
+      <h3>La progression dans le Dock</h3>
+      <p>Pendant les mises à jour, l’icône du Dock affiche une barre de progression. La pastille compte les mises à jour en attente.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
+      <h3>Ajouter votre propre source</h3>
+      <p>Si Uptick ne trouve pas une app, indiquez son appcast ou son dépôt GitHub. Cela fonctionne tout de suite sur votre Mac.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M12 12v8M4 8l8 4 8-4"/></svg>
+      <h3>Installateurs des éditeurs</h3>
+      <p>Certains éditeurs distribuent un installateur plutôt que l’app, comme Logitech G HUB. Uptick vérifie qu’il vient du même développeur, puis l’ouvre.</p>
     </div>
     <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l3 2-3 2M12 14h5"/></svg>
@@ -416,7 +463,7 @@
     <tbody>
       <tr><td>Prix</td><td>Gratuit · GPL-3.0</td><td>Gratuit · GPL-3.0</td><td>Payant</td></tr>
       <tr><td>État</td><td>Actif</td><td>Dernière version stable 0.11, juin 2025 ; 0.12 bêta, février 2026</td><td>Développement arrêté, janvier 2026</td></tr>
-      <tr><td>Sources de mises à jour</td><td>App Store, Sparkle, Electron, Homebrew</td><td>App Store, Sparkle, Homebrew</td><td>Sa propre base de données</td></tr>
+      <tr><td>Sources de mises à jour</td><td>App Store, Sparkle, Electron, GitHub, Homebrew, Installomator</td><td>App Store, Sparkle, Homebrew</td><td>Sa propre base de données</td></tr>
       <tr><td>Vérifie les téléchargements avant installation</td><td>Identifiant de paquet, d’équipe, signature</td><td>Non précisé</td><td>Non précisé</td></tr>
       <tr><td>Ligne de commande</td><td>Oui</td><td>Demandée, non réalisée</td><td>Non précisé</td></tr>
     </tbody>
@@ -460,9 +507,10 @@ scripts/bundle.sh --open</pre>
   <p class="section-lead">Questions fréquentes sur Uptick.</p>
   <div class="faq">
     <details><summary>Uptick remplace-t-il MacUpdater ?</summary><p>Oui. Le développement de MacUpdater s’est arrêté en janvier 2026. Uptick fait le même travail : il liste celles de vos apps qui ont des mises à jour et les installe. Il est gratuit et open source.</p></details>
-    <details><summary>Où Uptick trouve-t-il les informations de version ?</summary><p>Dans le canal de mise à jour propre à chaque app : la recherche App Store d’Apple, le flux Sparkle de l’app, son flux de mise à jour Electron, ou la liste publique des casks Homebrew. Il n’y a pas de serveur Uptick.</p></details>
+    <details><summary>Où Uptick trouve-t-il les informations de version ?</summary><p>Du canal de mise à jour propre à chaque app : la recherche App Store d’Apple, le flux Sparkle de l’app, son flux de mise à jour Electron ou ses versions GitHub, puis la liste publique des casks Homebrew et les recettes Installomator. Il n’y a pas de serveur Uptick.</p></details>
     <details><summary>Uptick collecte-t-il des données ?</summary><p>Non. Ni compte, ni télémétrie. Uptick demande seulement les numéros de version aux sources ci-dessus, télécharge les mises à jour que vous choisissez et vérifie sur GitHub s’il existe une nouvelle version de lui-même.</p></details>
     <details><summary>Pourquoi les apps de l’App Store ouvrent-elles l’App Store ?</summary><p>Les versions récentes de macOS ne laissent plus d’autres apps installer les mises à jour de l’App Store. Uptick ouvre donc la page de l’app et l’App Store se charge de la mise à jour.</p></details>
+    <details><summary>Et si Uptick ne trouve pas une app ?</summary><p>Cliquez sur « Ajouter une source… » à côté et saisissez l’appcast ou le dépôt GitHub de l’app. Cela fonctionne tout de suite sur votre Mac. Vous pouvez aussi demander sa prise en charge sur GitHub : une fois la recette ajoutée, chaque Uptick trouve l’app sans mise à jour de l’app.</p></details>
     <details><summary>Que signifie À vérifier ?</summary><p>La source numérote les versions autrement que l’app, donc Uptick n’est pas sûr que la comparaison soit juste. Vérifier télécharge la mise à jour, lit sa vraie version et la retient.</p></details>
     <details><summary>Pourquoi macOS dit-il qu’il ne peut pas vérifier le développeur ?</summary><p>Uptick est signé mais pas notarisé par Apple. Installez-le avec la commande d’une ligne pour éviter l’alerte, ou ouvrez une fois la version image disque et cliquez sur Ouvrir quand même dans Réglages Système › Confidentialité et sécurité.</p></details>
   </div>

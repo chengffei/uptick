@@ -6,7 +6,12 @@ Uptick reads the version of every app in /Applications and ~/Applications and as
 
 ## Key facts
 
-- Sources: Mac App Store lookup (Mac record, not the iPhone one), Sparkle appcasts (compared by build number), Electron update feeds (latest-mac.yml, chip-specific download), Homebrew's public cask list (including .pkg casks), about 1,000 Installomator recipes resolved daily on GitHub Actions; release dates shown where the source gives one
+- Sources: Mac App Store lookup (Mac record, not the iPhone one), Sparkle appcasts (compared by build number), Electron update feeds (latest-mac.yml, chip-specific download), GitHub releases through short recipes kept in the repository, Homebrew's public cask list (including .pkg casks), about 1,000 Installomator recipes resolved daily on GitHub Actions (Uptick never runs their scripts)
+- Recipes are downloaded on every check, so a newly added app works for every user without an app update
+- Missing app: Add Source… takes an appcast or GitHub repository and works on that Mac at once; Request Support opens a prefilled GitHub issue
+- Each row shows the release date when the source gives one, and when the app was last opened (after 30 days)
+- Dock icon shows a progress bar while updates run and a badge with the number of pending updates
+- Vendor installer apps (for example Logitech G HUB) are checked for the same developer team and a valid signature, then opened from Downloads
 - Uncertain results: when a source numbers versions differently from the app, the app is listed under Needs a Look; Verify downloads the package, reads its real version and remembers it
 - Installing: downloads the update, requires the same bundle ID, the same developer team ID and a valid signature, quits the app, moves the old copy to the Trash and copies the new one in; restores the old copy if copying fails
 - App Store apps: Uptick opens the App Store page; macOS no longer lets other apps install App Store updates

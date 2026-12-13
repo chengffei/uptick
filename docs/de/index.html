@@ -45,7 +45,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Uptick",
-  "description": "Ein kostenloser Open-Source-App-Updater für den Mac. Er findet Updates für installierte Apps aus dem Mac App Store, aus Sparkle-Feeds, Electron-Update-Feeds und Homebrew Cask, prüft jeden Download und installiert ihn.",
+  "description": "Ein kostenloser Open-Source-Updater für Mac-Apps. Er findet Updates für installierte Apps über den Mac App Store, Sparkle-Feeds, Electron-Update-Feeds, GitHub-Releases, Homebrew Cask und Installomator, prüft jeden Download und installiert ihn.",
   "applicationCategory": "UtilitiesApplication",
   "applicationSubCategory": "Software-Updater",
   "operatingSystem": "macOS 14 oder neuer",
@@ -90,7 +90,7 @@
       "name": "Woher bekommt Uptick die Versionsinfos?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Aus dem eigenen Update-Kanal jeder App: der App-Store-Abfrage von Apple, dem Sparkle-Feed der App, ihrem Electron-Update-Feed oder der öffentlichen Cask-Liste von Homebrew. Einen Uptick-Server gibt es nicht."
+        "text": "Aus dem eigenen Update-Kanal jeder App: der App-Store-Abfrage von Apple, dem Sparkle-Feed der App, ihrem Electron-Update-Feed oder ihren GitHub-Releases, danach aus Homebrews öffentlicher Cask-Liste und den Installomator-Rezepten. Es gibt keinen Uptick-Server."
       }
     },
     {
@@ -107,6 +107,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Neuere macOS-Versionen lassen andere Apps keine App-Store-Updates mehr installieren. Deshalb öffnet Uptick die Seite der App, und der App Store übernimmt das Update."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was, wenn Uptick eine App nicht findet?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Klicke daneben auf „Quelle hinzufügen …“ und gib den Appcast oder das GitHub-Repository der App ein. Das gilt sofort auf deinem Mac. Du kannst auch auf GitHub um Unterstützung bitten: Sobald ein Rezept dazukommt, findet jedes Uptick die App ohne App-Update."
       }
     },
     {
@@ -367,7 +375,7 @@
 </section>
 
 <section class="wrap">
-  <h2>Vier Quellen. Kein Uptick-Server.</h2>
+  <h2>Sechs Quellen. Kein Uptick-Server.</h2>
   <p class="section-lead">
     Versionsnummern kommen direkt aus dem eigenen Update-Kanal jeder App.
   </p>
@@ -388,14 +396,53 @@
       <p>Der Update-Feed, den Electron-Apps in ihrem Bundle angeben, mit dem passenden Download für den Chip deines Mac.</p>
     </div>
     <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 8v8"/><path d="M18 10c0 4-6 3-10 7"/></svg>
+      <h3>GitHub-Releases</h3>
+      <p>Apps, die auf GitHub erscheinen, bekommen ein kurzes Rezept. Neue Rezepte erreichen jedes Uptick ohne App-Update.</p>
+    </div>
+    <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12l-1 11H7z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>
       <h3>Homebrew Cask</h3>
-      <p>Homebrews öffentliche Liste mit über 7.000 Apps, .pkg-Installer eingeschlossen, dazu rund 1.000 Installomator-Rezepte. Homebrew muss nicht installiert sein.</p>
+      <p>Homebrews öffentliche Liste mit über 7.000 Apps, .pkg-Installer eingeschlossen. Homebrew muss nicht installiert sein.</p>
     </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+      <h3>Installomator</h3>
+      <p>Rund 1.000 Rezepte aus dem Installomator-Projekt, täglich auf GitHub aufgelöst, für Apps, die Homebrew fehlen, etwa Creative Cloud und Capture One. Uptick führt deren Skripte nie auf deinem Mac aus.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>Kleinigkeiten, die helfen.</h2>
+  <p class="section-lead">
+    Weniger Raten, weniger Abstecher auf die Websites der Entwickler.
+  </p>
+  <div class="grid">
     <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>
       <h3>Weiß, wann ein Neustart nötig ist</h3>
       <p>Apps wie Chrome aktualisieren sich selbst auf dem Volume. Uptick merkt, wenn die laufende Kopie älter ist, und bietet einen Neustart an.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+      <h3>Veröffentlichungsdatum</h3>
+      <p>Jedes Update zeigt, wann es erschienen ist. So hebt sich eine frische Version von einer ab, die seit Wochen wartet.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15h8"/><path d="M8 15h5" stroke-width="2.6"/></svg>
+      <h3>Fortschritt im Dock</h3>
+      <p>Während Updates laufen, zeigt das Dock-Symbol einen Fortschrittsbalken. Das Kennzeichen zählt die noch offenen Updates.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
+      <h3>Eigene Quelle hinzufügen</h3>
+      <p>Findet Uptick eine App nicht, gib ihren Appcast oder ihr GitHub-Repository ein. Das gilt sofort auf deinem Mac.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M12 12v8M4 8l8 4 8-4"/></svg>
+      <h3>Installer der Hersteller</h3>
+      <p>Manche Hersteller verteilen statt der App einen Installer, etwa Logitech G HUB. Uptick prüft, ob er vom selben Entwickler stammt, und öffnet ihn dann.</p>
     </div>
     <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l3 2-3 2M12 14h5"/></svg>
@@ -416,7 +463,7 @@
     <tbody>
       <tr><td>Preis</td><td>Kostenlos · GPL-3.0</td><td>Kostenlos · GPL-3.0</td><td>Kostenpflichtig</td></tr>
       <tr><td>Status</td><td>Aktiv</td><td>Letzte stabile Version 0.11, Juni 2025; 0.12 Beta, Februar 2026</td><td>Entwicklung eingestellt, Januar 2026</td></tr>
-      <tr><td>Update-Quellen</td><td>App Store, Sparkle, Electron, Homebrew</td><td>App Store, Sparkle, Homebrew</td><td>Eigene Datenbank</td></tr>
+      <tr><td>Update-Quellen</td><td>App Store, Sparkle, Electron, GitHub, Homebrew, Installomator</td><td>App Store, Sparkle, Homebrew</td><td>Eigene Datenbank</td></tr>
       <tr><td>Prüft Downloads vor der Installation</td><td>Bundle-ID, Team-ID, Signatur</td><td>Keine Angabe</td><td>Keine Angabe</td></tr>
       <tr><td>Befehlszeile</td><td>Ja</td><td>Gewünscht, nicht umgesetzt</td><td>Keine Angabe</td></tr>
     </tbody>
@@ -460,9 +507,10 @@ scripts/bundle.sh --open</pre>
   <p class="section-lead">Häufige Fragen zu Uptick.</p>
   <div class="faq">
     <details><summary>Ist Uptick ein Ersatz für MacUpdater?</summary><p>Ja. MacUpdater wurde im Januar 2026 eingestellt. Uptick erledigt dieselbe Aufgabe: Es zeigt, für welche deiner Apps es Updates gibt, und installiert sie. Es ist kostenlos und Open Source.</p></details>
-    <details><summary>Woher bekommt Uptick die Versionsinfos?</summary><p>Aus dem eigenen Update-Kanal jeder App: der App-Store-Abfrage von Apple, dem Sparkle-Feed der App, ihrem Electron-Update-Feed oder der öffentlichen Cask-Liste von Homebrew. Einen Uptick-Server gibt es nicht.</p></details>
+    <details><summary>Woher bekommt Uptick die Versionsinfos?</summary><p>Aus dem eigenen Update-Kanal jeder App: der App-Store-Abfrage von Apple, dem Sparkle-Feed der App, ihrem Electron-Update-Feed oder ihren GitHub-Releases, danach aus Homebrews öffentlicher Cask-Liste und den Installomator-Rezepten. Es gibt keinen Uptick-Server.</p></details>
     <details><summary>Sammelt Uptick Daten?</summary><p>Nein. Es gibt kein Konto und keine Telemetrie. Uptick fragt nur die oben genannten Quellen nach Versionsnummern, lädt die Updates, die du auswählst, und sucht auf GitHub nach neuen Versionen von sich selbst.</p></details>
     <details><summary>Warum öffnen App-Store-Apps den App Store?</summary><p>Neuere macOS-Versionen lassen andere Apps keine App-Store-Updates mehr installieren. Deshalb öffnet Uptick die Seite der App, und der App Store übernimmt das Update.</p></details>
+    <details><summary>Was, wenn Uptick eine App nicht findet?</summary><p>Klicke daneben auf „Quelle hinzufügen …“ und gib den Appcast oder das GitHub-Repository der App ein. Das gilt sofort auf deinem Mac. Du kannst auch auf GitHub um Unterstützung bitten: Sobald ein Rezept dazukommt, findet jedes Uptick die App ohne App-Update.</p></details>
     <details><summary>Was bedeutet „Zu prüfen“?</summary><p>Die Quelle nummeriert Versionen anders als die App, daher ist Uptick nicht sicher, ob der Vergleich stimmt. „Prüfen“ lädt das Update, liest die echte Version aus und merkt sie sich.</p></details>
     <details><summary>Warum meldet macOS, dass der Entwickler nicht überprüft werden kann?</summary><p>Uptick ist signiert, aber nicht von Apple beglaubigt. Installiere es mit dem Einzeiler, um die Meldung zu vermeiden, oder öffne die Version aus dem Disk-Image einmal und klicke in „Systemeinstellungen › Datenschutz &amp; Sicherheit“ auf „Dennoch öffnen“.</p></details>
   </div>

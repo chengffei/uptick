@@ -45,7 +45,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Uptick",
-  "description": "Mac용 무료 오픈 소스 앱 업데이터. Mac App Store, Sparkle 피드, Electron 업데이트 피드, Homebrew Cask에서 설치된 앱의 업데이트를 찾고, 다운로드를 하나하나 검증한 뒤 설치합니다.",
+  "description": "무료 오픈 소스 Mac 앱 업데이터입니다. 설치된 앱의 업데이트를 Mac App Store, Sparkle 피드, Electron 업데이트 피드, GitHub 릴리스, Homebrew Cask, Installomator에서 찾고, 다운로드를 하나씩 확인한 뒤 설치합니다.",
   "applicationCategory": "UtilitiesApplication",
   "applicationSubCategory": "소프트웨어 업데이터",
   "operatingSystem": "macOS 14 이상",
@@ -90,7 +90,7 @@
       "name": "Uptick은 버전 정보를 어디서 가져오나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "각 앱의 자체 업데이트 채널에서 가져옵니다. Apple App Store 조회, 앱의 Sparkle 피드, Electron 업데이트 피드, 또는 Homebrew의 공개 cask 목록입니다. Uptick 서버는 없습니다."
+        "text": "각 앱의 자체 업데이트 채널에서 가져옵니다. Apple의 App Store 조회, 앱의 Sparkle 피드, Electron 업데이트 피드나 GitHub 릴리스, 그다음 Homebrew 공개 cask 목록과 Installomator 레시피입니다. Uptick 서버는 없습니다."
       }
     },
     {
@@ -107,6 +107,14 @@
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "최신 macOS에서는 다른 앱이 App Store 업데이트를 설치할 수 없습니다. 그래서 Uptick이 해당 앱 페이지를 열고 App Store가 업데이트합니다."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Uptick이 앱을 찾지 못하면요?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "해당 행의 '소스 추가…'를 클릭하고 앱의 appcast나 GitHub 저장소를 입력하세요. 이 Mac에서 바로 적용됩니다. GitHub에서 지원을 요청할 수도 있습니다. 레시피가 추가되면 앱을 업데이트하지 않아도 모든 Uptick이 그 앱을 찾습니다."
       }
     },
     {
@@ -367,7 +375,7 @@
 </section>
 
 <section class="wrap">
-  <h2>소스 네 곳. Uptick 서버는 없습니다.</h2>
+  <h2>여섯 가지 소스. Uptick 서버는 없습니다.</h2>
   <p class="section-lead">
     버전 번호는 각 앱의 자체 업데이트 채널에서 바로 가져옵니다.
   </p>
@@ -388,14 +396,53 @@
       <p>Electron 앱이 번들 안에 선언한 업데이트 피드. Mac의 칩에 맞는 다운로드를 고릅니다.</p>
     </div>
     <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 8v8"/><path d="M18 10c0 4-6 3-10 7"/></svg>
+      <h3>GitHub 릴리스</h3>
+      <p>GitHub에서 배포하는 앱에는 짧은 레시피를 둡니다. 새 레시피는 앱 업데이트 없이 모든 Uptick에 전달됩니다.</p>
+    </div>
+    <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12l-1 11H7z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>
       <h3>Homebrew Cask</h3>
-      <p>그 밖의 앱은 .pkg 설치 파일을 포함해 7,000개가 넘는 Homebrew 공개 목록과 약 1,000개의 Installomator 레시피에서 찾습니다. Homebrew를 설치할 필요는 없습니다.</p>
+      <p>.pkg 설치 파일을 포함해 7,000개가 넘는 앱이 담긴 Homebrew 공개 목록. Homebrew를 설치할 필요는 없습니다.</p>
     </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+      <h3>Installomator</h3>
+      <p>Installomator 프로젝트의 레시피 약 1,000개를 매일 GitHub에서 해석해, Creative Cloud나 Capture One처럼 Homebrew에 없는 앱을 채웁니다. Uptick은 그 스크립트를 사용자의 Mac에서 실행하지 않습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>작지만 쓸모 있는 것들.</h2>
+  <p class="section-lead">
+    덜 추측하고, 개발사 웹사이트를 덜 돌아다니게 합니다.
+  </p>
+  <div class="grid">
     <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>
       <h3>다시 실행할 때를 압니다</h3>
       <p>Chrome 같은 앱은 디스크에서 스스로 업데이트합니다. 실행 중인 앱이 더 오래된 버전이면 Uptick이 다시 실행을 제안합니다.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+      <h3>출시일</h3>
+      <p>업데이트마다 출시 시점을 보여 줘, 갓 나온 것과 몇 주째 기다린 것을 바로 구분할 수 있습니다.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15h8"/><path d="M8 15h5" stroke-width="2.6"/></svg>
+      <h3>Dock에서 진행 상황</h3>
+      <p>업데이트 중에는 Dock 아이콘에 진행 막대가 나타나고, 배지는 남은 업데이트 수를 보여 줍니다.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
+      <h3>직접 소스 추가</h3>
+      <p>Uptick이 앱을 찾지 못하면 그 앱의 appcast나 GitHub 저장소를 입력하세요. 이 Mac에서 바로 적용됩니다.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M12 12v8M4 8l8 4 8-4"/></svg>
+      <h3>개발사 설치 프로그램</h3>
+      <p>Logitech G HUB처럼 앱 대신 설치 프로그램을 배포하는 개발사도 있습니다. Uptick은 같은 개발사인지 확인한 뒤 열어 줍니다.</p>
     </div>
     <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l3 2-3 2M12 14h5"/></svg>
@@ -416,7 +463,7 @@
     <tbody>
       <tr><td>가격</td><td>무료 · GPL-3.0</td><td>무료 · GPL-3.0</td><td>유료</td></tr>
       <tr><td>상태</td><td>개발 중</td><td>마지막 정식 릴리스 0.11(2025년 6월), 0.12 베타(2026년 2월)</td><td>2026년 1월 개발 중단</td></tr>
-      <tr><td>업데이트 소스</td><td>App Store, Sparkle, Electron, Homebrew</td><td>App Store, Sparkle, Homebrew</td><td>자체 데이터베이스</td></tr>
+      <tr><td>업데이트 소스</td><td>App Store, Sparkle, Electron, GitHub, Homebrew, Installomator</td><td>App Store, Sparkle, Homebrew</td><td>자체 데이터베이스</td></tr>
       <tr><td>설치 전 다운로드 검사</td><td>번들 ID, 팀 ID, 서명</td><td>명시 안 됨</td><td>명시 안 됨</td></tr>
       <tr><td>명령줄</td><td>지원</td><td>요청은 있으나 미구현</td><td>명시 안 됨</td></tr>
     </tbody>
@@ -460,9 +507,10 @@ scripts/bundle.sh --open</pre>
   <p class="section-lead">Uptick에 관해 자주 묻는 질문.</p>
   <div class="faq">
     <details><summary>Uptick이 MacUpdater를 대신할 수 있나요?</summary><p>네. MacUpdater는 2026년 1월 개발이 중단되었습니다. Uptick도 같은 일을 합니다. 어떤 앱에 업데이트가 있는지 보여 주고 설치합니다. 무료 오픈 소스입니다.</p></details>
-    <details><summary>Uptick은 버전 정보를 어디서 가져오나요?</summary><p>각 앱의 자체 업데이트 채널에서 가져옵니다. Apple App Store 조회, 앱의 Sparkle 피드, Electron 업데이트 피드, 또는 Homebrew의 공개 cask 목록입니다. Uptick 서버는 없습니다.</p></details>
+    <details><summary>Uptick은 버전 정보를 어디서 가져오나요?</summary><p>각 앱의 자체 업데이트 채널에서 가져옵니다. Apple의 App Store 조회, 앱의 Sparkle 피드, Electron 업데이트 피드나 GitHub 릴리스, 그다음 Homebrew 공개 cask 목록과 Installomator 레시피입니다. Uptick 서버는 없습니다.</p></details>
     <details><summary>Uptick이 데이터를 수집하나요?</summary><p>아니요. 계정도 원격 측정도 없습니다. Uptick은 위 업데이트 소스에 버전 번호만 묻고, 사용자가 고른 업데이트를 다운로드하며, GitHub에서 자신의 새 버전을 확인합니다.</p></details>
     <details><summary>App Store 앱은 왜 App Store를 여나요?</summary><p>최신 macOS에서는 다른 앱이 App Store 업데이트를 설치할 수 없습니다. 그래서 Uptick이 해당 앱 페이지를 열고 App Store가 업데이트합니다.</p></details>
+    <details><summary>Uptick이 앱을 찾지 못하면요?</summary><p>해당 행의 '소스 추가…'를 클릭하고 앱의 appcast나 GitHub 저장소를 입력하세요. 이 Mac에서 바로 적용됩니다. GitHub에서 지원을 요청할 수도 있습니다. 레시피가 추가되면 앱을 업데이트하지 않아도 모든 Uptick이 그 앱을 찾습니다.</p></details>
     <details><summary>확인 필요는 무슨 뜻인가요?</summary><p>소스와 앱의 버전 표기 방식이 달라 비교 결과가 맞는지 Uptick이 확신하지 못한다는 뜻입니다. 확인을 누르면 업데이트를 다운로드해 실제 버전을 읽고 기억합니다.</p></details>
     <details><summary>macOS가 개발자를 확인할 수 없다고 하는 이유는 무엇인가요?</summary><p>Uptick은 서명되어 있지만 Apple 공증은 받지 않았습니다. 한 줄 명령으로 설치하면 경고가 뜨지 않습니다. 디스크 이미지 버전은 한 번 연 뒤 시스템 설정 › 개인정보 보호 및 보안에서 그래도 열기를 클릭하세요.</p></details>
   </div>

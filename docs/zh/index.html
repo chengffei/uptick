@@ -45,7 +45,7 @@
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
   "name": "Uptick",
-  "description": "免费开源的 Mac 应用更新工具。从 Mac App Store、Sparkle、Electron 更新源和 Homebrew Cask 查找已装 app 的更新，核对每个下载包后安装。",
+  "description": "免费开源的 Mac 应用更新工具。从 Mac App Store、Sparkle、Electron 更新源、GitHub Release、Homebrew Cask 和 Installomator 查找已装 app 的更新，核对每个下载包后安装。",
   "applicationCategory": "UtilitiesApplication",
   "applicationSubCategory": "软件更新工具",
   "operatingSystem": "macOS 14 或更高",
@@ -90,7 +90,7 @@
       "name": "Uptick 的版本信息从哪来？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "来自每个 app 自己的更新渠道：Apple 的 App Store 查询接口、app 的 Sparkle 源、Electron 更新源，或 Homebrew 公开的 cask 清单。没有 Uptick 服务器。"
+        "text": "来自每个 app 自己的更新渠道：Apple 的 App Store 查询接口、app 的 Sparkle 源、Electron 更新源或 GitHub Release，再到 Homebrew 公开的 cask 清单和 Installomator 配方。没有 Uptick 服务器。"
       }
     },
     {
@@ -109,6 +109,8 @@
         "text": "新版 macOS 不再允许其他 app 安装 App Store 的更新，所以 Uptick 打开对应页面，由 App Store 完成更新。"
       }
     },
+    { "@type": "Question", "name": "Uptick 找不到某个 app 怎么办？",
+      "acceptedAnswer": { "@type": "Answer", "text": "点它旁边的「添加来源…」，填上 app 的 appcast 或 GitHub 仓库，本机马上生效。也可以在 GitHub 上请求支持：配方加上后，所有 Uptick 不用升级就能找到它。" } },
     {
       "@type": "Question",
       "name": "「需确认」是什么意思？",
@@ -367,7 +369,7 @@
 </section>
 
 <section class="wrap">
-  <h2>四个来源，没有 Uptick 服务器。</h2>
+  <h2>六个来源，没有 Uptick 服务器。</h2>
   <p class="section-lead">
     版本号直接来自每个 app 自己的更新渠道。
   </p>
@@ -388,14 +390,53 @@
       <p>Electron app 在包里声明的更新源，按你的芯片挑下载包。</p>
     </div>
     <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 8v8"/><path d="M18 10c0 4-6 3-10 7"/></svg>
+      <h3>GitHub Release</h3>
+      <p>在 GitHub 发版的 app 配一份简短配方。新配方推送后，所有 Uptick 不用升级就能用上。</p>
+    </div>
+    <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12l-1 11H7z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>
       <h3>Homebrew Cask</h3>
-      <p>其余的查 Homebrew 公开的 7,000 多个 app 清单（含 .pkg 安装包），外加约 1,000 条 Installomator 配方。不用装 Homebrew。</p>
+      <p>Homebrew 公开的 7,000 多个 app 清单，含 .pkg 安装包。不用装 Homebrew。</p>
     </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="16" rx="2"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+      <h3>Installomator</h3>
+      <p>来自 Installomator 项目的约 1,000 条配方，每天在 GitHub 上解析，补上 Creative Cloud、Capture One 这类 Homebrew 没有的 app。Uptick 不会在你的 Mac 上运行它们的脚本。</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <h2>细节上省心。</h2>
+  <p class="section-lead">
+    少猜一点，少跑几趟开发者官网。
+  </p>
+  <div class="grid">
     <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>
       <h3>知道何时该重启</h3>
       <p>Chrome 这类 app 会自己更新磁盘上的文件。正在运行的还是旧版时，Uptick 会提示重启。</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>
+      <h3>发布时间</h3>
+      <p>每个更新都标出发布时间，刚发布的和已经放了几周的一眼分得清。</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M8 15h8"/><path d="M8 15h5" stroke-width="2.6"/></svg>
+      <h3>Dock 里看进度</h3>
+      <p>更新进行时，Dock 图标上有进度条，角标显示还剩几个更新。</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
+      <h3>自己添加来源</h3>
+      <p>Uptick 找不到某个 app 时，填上它的 appcast 或 GitHub 仓库，本机马上生效。</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M12 12v8M4 8l8 4 8-4"/></svg>
+      <h3>厂商安装程序</h3>
+      <p>有些厂商发的是安装程序而不是 app 本身，比如罗技 G HUB。Uptick 核对是同一开发者后，替你打开它。</p>
     </div>
     <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l3 2-3 2M12 14h5"/></svg>
@@ -416,7 +457,7 @@
     <tbody>
       <tr><td>价格</td><td>免费 · GPL-3.0</td><td>免费 · GPL-3.0</td><td>付费</td></tr>
       <tr><td>状态</td><td>持续更新</td><td>正式版停在 0.11（2025 年 6 月）；0.12 测试版（2026 年 2 月）</td><td>2026 年 1 月停止开发</td></tr>
-      <tr><td>更新来源</td><td>App Store、Sparkle、Electron、Homebrew</td><td>App Store、Sparkle、Homebrew</td><td>自建数据库</td></tr>
+      <tr><td>更新来源</td><td>App Store、Sparkle、Electron、GitHub、Homebrew、Installomator</td><td>App Store、Sparkle、Homebrew</td><td>自建数据库</td></tr>
       <tr><td>安装前核对下载包</td><td>bundle ID、Team ID、签名</td><td>未说明</td><td>未说明</td></tr>
       <tr><td>命令行</td><td>有</td><td>有人提需求，未实现</td><td>未说明</td></tr>
     </tbody>
@@ -460,9 +501,10 @@ scripts/bundle.sh --open</pre>
   <p class="section-lead">关于 Uptick 的常见问题。</p>
   <div class="faq">
     <details><summary>Uptick 能替代 MacUpdater 吗？</summary><p>能。MacUpdater 在 2026 年 1 月停止开发。Uptick 做同样的事：列出哪些 app 有更新，并帮你装好。它免费开源。</p></details>
-    <details><summary>Uptick 的版本信息从哪来？</summary><p>来自每个 app 自己的更新渠道：Apple 的 App Store 查询接口、app 的 Sparkle 源、Electron 更新源，或 Homebrew 公开的 cask 清单。没有 Uptick 服务器。</p></details>
+    <details><summary>Uptick 的版本信息从哪来？</summary><p>来自每个 app 自己的更新渠道：Apple 的 App Store 查询接口、app 的 Sparkle 源、Electron 更新源或 GitHub Release，再到 Homebrew 公开的 cask 清单和 Installomator 配方。没有 Uptick 服务器。</p></details>
     <details><summary>Uptick 会收集数据吗？</summary><p>不会。不用账号，不收集使用数据。Uptick 只向上面这些来源查版本号，下载你选择的更新，并到 GitHub 查自己的新版本。</p></details>
     <details><summary>为什么 App Store 的 app 会打开 App Store？</summary><p>新版 macOS 不再允许其他 app 安装 App Store 的更新，所以 Uptick 打开对应页面，由 App Store 完成更新。</p></details>
+    <details><summary>Uptick 找不到某个 app 怎么办？</summary><p>点它旁边的「添加来源…」，填上 app 的 appcast 或 GitHub 仓库，本机马上生效。也可以在 GitHub 上请求支持：配方加上后，所有 Uptick 不用升级就能找到它。</p></details>
     <details><summary>「需确认」是什么意思？</summary><p>来源和 app 的版本号写法不一样，Uptick 不确定比较结果对不对。点「核实」会下载更新包，读出真实版本并记住。</p></details>
     <details><summary>为什么 macOS 提示无法验证开发者？</summary><p>Uptick 有签名，但没有经过 Apple 公证。用一行命令安装就不会弹出提示；用安装包的话，打开一次后到「系统设置 › 隐私与安全性」点「仍要打开」。</p></details>
   </div>
