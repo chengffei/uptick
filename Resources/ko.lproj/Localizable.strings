@@ -64,3 +64,7 @@
 "No Thanks" = "괜찮습니다";
 "Star Uptick on GitHub…" = "GitHub에서 Uptick에 별 주기…";
 "Released %@" = "%@ 출시";
+
+"Open App" = "앱 열기";
+"Update it in the app" = "앱에서 업데이트";
+"The vendor’s installer won’t run over an installed copy. The app updates itself." = "개발사 설치 프로그램은 이미 설치된 앱 위에 실행되지 않습니다. 이 앱은 스스로 업데이트합니다.";

@@ -64,3 +64,7 @@
 "No Thanks" = "No, gracias";
 "Star Uptick on GitHub…" = "Dar una estrella a Uptick en GitHub…";
 "Released %@" = "Publicada %@";
+
+"Open App" = "Abrir app";
+"Update it in the app" = "Actualízala en la app";
+"The vendor’s installer won’t run over an installed copy. The app updates itself." = "El instalador del fabricante no se ejecuta sobre una copia instalada. La app se actualiza sola.";

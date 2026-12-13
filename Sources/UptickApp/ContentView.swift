@@ -300,6 +300,8 @@ struct AppRow: View {
             Text("Already current").font(.callout).foregroundStyle(.secondary)
         case .openedInstaller:
             Text("Installer opened").font(.callout).foregroundStyle(.secondary)
+        case .openedApp:
+            Text("Update it in the app").font(.callout).foregroundStyle(.secondary)
         case .waitingToQuit:
             HStack(spacing: 6) {
                 Button("Cancel") { model.cancel(result) }.controlSize(.small)
@@ -311,7 +313,13 @@ struct AppRow: View {
             Button("Relaunch") { Task { await model.relaunch(result) } }.controlSize(.small)
         case nil:
             switch group {
-            case .updates: button(result.source == .appStore ? "Open App Store" : "Update")
+            case .updates:
+                if result.updatesInApp {
+                    button("Open App")
+                        .help("The vendor’s installer won’t run over an installed copy. The app updates itself.")
+                } else {
+                    button(result.source == .appStore ? "Open App Store" : "Update")
+                }
             case .review: button("Verify")
             case .current: EmptyView()
             case .selfUpdating, .unknown:

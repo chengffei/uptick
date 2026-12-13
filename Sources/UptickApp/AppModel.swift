@@ -14,6 +14,8 @@ enum Job: Equatable {
     case installed(String)
     case alreadyCurrent
     case openedInstaller
+    /// The app was opened so its own updater can run.
+    case openedApp
     case failed(String)
 }
 
@@ -220,7 +222,7 @@ final class AppModel {
     }
 
     var hasInstallableUpdates: Bool {
-        items(in: .updates).contains { $0.source != .appStore && jobs[$0.app.url] == nil }
+        items(in: .updates).contains { $0.source != .appStore && !$0.updatesInApp && jobs[$0.app.url] == nil }
     }
 
     func refresh() async {
@@ -281,6 +283,11 @@ final class AppModel {
     func act(on result: CheckResult) async {
         if result.source == .appStore {
             openStorePage(result)
+            return
+        }
+        if result.updatesInApp {
+            _ = try? await NSWorkspace.shared.openApplication(at: result.app.url, configuration: .init())
+            jobs[result.app.url] = .openedApp
             return
         }
         let verifyOnly = !result.confident
@@ -443,7 +450,7 @@ final class AppModel {
     }
 
     func updateAll() async {
-        let queue = items(in: .updates).filter { $0.source != .appStore && jobs[$0.app.url] == nil }
+        let queue = items(in: .updates).filter { $0.source != .appStore && !$0.updatesInApp && jobs[$0.app.url] == nil }
         guard !queue.isEmpty else { return }
         updatingAll = true
         batch.formUnion(queue.map(\.app.url))

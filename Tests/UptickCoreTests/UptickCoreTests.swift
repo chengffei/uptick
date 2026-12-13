@@ -420,6 +420,12 @@ final class ResolvedRecipeTests: XCTestCase {
         r.installer = "lghub_installer.app"
         let viaInstaller = await checker.check(app("7.2.4 (88000)", build: "7.2.4.88000"), recipe: r)
         XCTAssertEqual(viaInstaller?.installerApp, "lghub_installer.app")
+        XCTAssertEqual(viaInstaller?.updatesInApp, false)
+        // G HUB carries lghub_updater.app; Logitech's installer refuses an installed copy.
+        var selfUpdating = app("7.2.4 (88000)", build: "7.2.4.88000"); selfUpdating.hasOwnUpdater = true
+        let inApp = await checker.check(selfUpdating, recipe: r)
+        XCTAssertEqual(inApp?.updatesInApp, true)
+        XCTAssertEqual(inApp?.status, .updateAvailable)
     }
 
     func testPackageInsideZipIsHandedOver() throws {

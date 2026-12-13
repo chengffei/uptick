@@ -37,6 +37,9 @@ public struct CheckResult: Sendable {
     public internal(set) var releaseDate: Date? = nil
     /// Set when the download is a vendor installer app to open rather than the app itself.
     public internal(set) var installerApp: String? = nil
+    /// The vendor ships only an installer, which refuses to run over an installed copy, and the
+    /// app has an updater of its own (Logitech G HUB): the update happens inside the app.
+    public internal(set) var updatesInApp: Bool = false
     /// False when the answer rests on data known to be shaky: an App Store record shared with the
     /// iPhone app, or installed and latest versions that disagree on the major number.
     public var confident: Bool = true
@@ -187,6 +190,7 @@ public struct Checker {
             }
             result.downloadURL = download
             result.installerApp = recipe.installer
+            result.updatesInApp = recipe.installer != nil && app.hasOwnUpdater
             return result
         }
         if let feed = recipe.sparkle {

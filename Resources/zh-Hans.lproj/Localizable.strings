@@ -64,3 +64,7 @@
 "No Thanks" = "不了";
 "Star Uptick on GitHub…" = "在 GitHub 上给 Uptick 点 Star…";
 "Released %@" = "%@发布";
+
+"Open App" = "打开应用";
+"Update it in the app" = "在应用里更新";
+"The vendor’s installer won’t run over an installed copy. The app updates itself." = "厂商的安装程序不能覆盖已装的版本，这个应用会自己更新。";

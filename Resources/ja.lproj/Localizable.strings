@@ -64,3 +64,7 @@
 "No Thanks" = "今はしない";
 "Star Uptick on GitHub…" = "GitHub で Uptick にスターを付ける…";
 "Released %@" = "%@にリリース";
+
+"Open App" = "App を開く";
+"Update it in the app" = "App 内でアップデート";
+"The vendor’s installer won’t run over an installed copy. The app updates itself." = "開発元のインストーラは、インストール済みの App には使えません。この App は自動でアップデートします。";
