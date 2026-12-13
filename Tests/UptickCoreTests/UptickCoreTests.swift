@@ -130,6 +130,15 @@ final class CaskTests: XCTestCase {
         XCTAssertEqual(index.cask(for: app("wpsoffice.app", id: "com.kingsoft.wpsoffice.mac.global"))?.token, "wpsoffice")
     }
 
+    func testPlainCaskAmongThoseNamingTheID() throws {
+        let qb = """
+        [{"token":"c0re100-qbittorrent","version":"5.1","artifacts":[{"app":["qBittorrent.app"]},{"zap":[{"trash":"~/Library/Preferences/org.qbittorrent.qBittorrent.plist"}]}]},
+         {"token":"qbittorrent","version":"5.2","artifacts":[{"app":["qBittorrent.app"]},{"zap":[{"trash":"~/Library/Preferences/org.qbittorrent.qBittorrent.plist"}]}]}]
+        """
+        let index = try CaskIndex(json: Data(qb.utf8))
+        XCTAssertEqual(index.cask(for: app("qBittorrent.app", id: "org.qbittorrent.qBittorrent"))?.token, "qbittorrent")
+    }
+
     func testFallsBackToPlainToken() throws {
         let index = try CaskIndex(json: Data(json.utf8))
         XCTAssertEqual(index.cask(for: app("Foo.app", id: "com.unrelated"))?.token, "foo")
@@ -378,6 +387,24 @@ final class ResolvedRecipeTests: XCTestCase {
         #endif
         let current = await checker.check(app("2.1"), recipe: recipe)
         XCTAssertEqual(current?.status, .upToDate)
+    }
+
+    /// Firefox and Firefox ESR, OmniFocus 3 and 4: same app name and team, picked by installed major.
+    func testChannelFollowsInstalledMajor() throws {
+        let json = #"""
+        [{"id":"installomator/omnifocus3","app":"OmniFocus.app","team":"34YW5XSRB7","version":"3.15.8","url":"https://x/3.dmg"},
+         {"id":"installomator/omnifocus4","app":"OmniFocus.app","team":"34YW5XSRB7","version":"4.10.2","url":"https://x/4.dmg"}]
+        """#
+        let index = try RecipeIndex(json: Data(json.utf8))
+        func pick(_ version: String) -> String? {
+            let app = InstalledApp(url: URL(fileURLWithPath: "/Applications/OmniFocus.app"), name: "OmniFocus",
+                                   bundleID: "com.omnigroup.OmniFocus", version: version, build: nil, kind: .mac,
+                                   isAppStore: false, appStoreItemID: nil, sparkleFeed: nil, electronFeed: nil)
+            return index.importedRecipe(for: app, teamID: { _ in "34YW5XSRB7" })?.id
+        }
+        XCTAssertEqual(pick("3.15.2"), "installomator/omnifocus3")
+        XCTAssertEqual(pick("4.9"), "installomator/omnifocus4")
+        XCTAssertEqual(pick("2.0"), "installomator/omnifocus4")
     }
 
     /// Zoom's label reports CFBundleVersion (7.2.5.90525), not "7.2.5 (90525)".

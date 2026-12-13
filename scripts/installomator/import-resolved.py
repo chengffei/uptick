@@ -28,6 +28,10 @@ def app_name(name, app):
     return n if 4 < len(n) < 120 and not re.search(r"[$/`\\]", n) else None
 
 
+def major(version):
+    return re.match(r"[0-9]+", version).group(0)
+
+
 def main():
     static = {r["id"] for r in json.loads(STATIC.read_text(encoding="utf-8"))} if STATIC.exists() else set()
     static_apps = {(r["app"].lower(), r["team"]) for r in json.loads(STATIC.read_text(encoding="utf-8"))} if STATIC.exists() else set()
@@ -42,6 +46,8 @@ def main():
         rows.setdefault(label, {})[arch] = dict(name=name, app=app, kind=kind, url=url, version=version, team=team,
                                                 key=key, installer=installer)
 
+    # One recipe per app, Team ID and major version: Firefox and Firefox ESR, or OmniFocus 3 and 4,
+    # ship the same app from the same team, and Uptick picks the one matching the installed major.
     recipes, seen, reasons = [], set(static_apps), {}
     for label in sorted(rows):
         rid = f"installomator/{label}"
@@ -61,12 +67,12 @@ def main():
             why = "no version"
         elif not (arm and URL.fullmatch(arm["url"])):
             why = "no download"
-        elif (app.lower(), base["team"]) in seen:
+        elif (app.lower(), base["team"]) in seen or (app.lower(), base["team"], major(base["version"])) in seen:
             why = "duplicate"
         if why:
             reasons[why] = reasons.get(why, 0) + 1
             continue
-        seen.add((app.lower(), base["team"]))
+        seen.add((app.lower(), base["team"], major(base["version"])))
         r = {"id": rid, "app": app, "team": base["team"], "version": base["version"], "url": arm["url"], "kind": base["kind"]}
         if intel and URL.fullmatch(intel["url"]) and intel["url"] != arm["url"]:
             r["urlIntel"] = intel["url"]
@@ -77,7 +83,7 @@ def main():
             installer = app_name("", base["installer"])
             if not installer:
                 reasons["installer name unknown"] = reasons.get("installer name unknown", 0) + 1
-                seen.discard((app.lower(), base["team"]))
+                seen.discard((app.lower(), base["team"], major(base["version"])))
                 continue
             # Docker's CLIInstaller lives inside Docker.app itself: that is a normal app download.
             if installer.lower() != app.lower():

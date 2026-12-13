@@ -2069,6 +2069,15 @@
   "urlIntel": "https://updates-cdn.bravesoftware.com/sparkle/Brave-Browser/stable/201.63/Brave-Browser-x64.dmg"
  },
  {
+  "id": "installomator/bravepkg",
+  "app": "Brave Browser.app",
+  "team": "KL8N8XSYF4",
+  "version": "169.168",
+  "url": "https://referrals.brave.com/latest/Brave-Browser.pkg",
+  "kind": "pkg",
+  "versionKey": "build"
+ },
+ {
   "id": "installomator/browserstacklocal",
   "app": "BrowserStackLocal.app",
   "team": "YQ5FZQ855D",
@@ -2188,6 +2197,14 @@
   "team": "7TQL462TU8",
   "version": "2027.0.2",
   "url": "https://download.techsmith.com/camtasiamac/releases/2027.0.2/camtasia.dmg",
+  "kind": "dmg"
+ },
+ {
+  "id": "installomator/camtasia2026",
+  "app": "Camtasia.app",
+  "team": "7TQL462TU8",
+  "version": "2026.2.5",
+  "url": "https://download.techsmith.com/camtasiamac/releases/2026.2.5/camtasia.dmg",
   "kind": "dmg"
  },
  {
@@ -2569,6 +2586,33 @@
   "installer": "Maxon Cinema 4D Installer.app"
  },
  {
+  "id": "installomator/cinema4d2024",
+  "app": "Cinema 4D.app",
+  "team": "4ZY22YGXQG",
+  "version": "2024.5.1",
+  "url": "https://mx-app-blob-prod.maxon.net/mx-package-production/installer/macos/maxon/cinema4d/releases/2024.5.1/Cinema4D_2024_2024.5.1_Mac.dmg",
+  "kind": "dmg",
+  "installer": "Maxon Cinema 4D Installer.app"
+ },
+ {
+  "id": "installomator/cinema4d2025",
+  "app": "Cinema 4D.app",
+  "team": "4ZY22YGXQG",
+  "version": "2025.3.3",
+  "url": "https://mx-app-blob-prod.maxon.net/mx-package-production/installer/macos/maxon/cinema4d/releases/2025.3.3/Cinema4D_2025_2025.3.3_Mac.dmg",
+  "kind": "dmg",
+  "installer": "Maxon Cinema 4D Installer.app"
+ },
+ {
+  "id": "installomator/cinema4d2026",
+  "app": "Cinema 4D.app",
+  "team": "4ZY22YGXQG",
+  "version": "2026.4.0",
+  "url": "https://mx-app-blob-prod.maxon.net/mx-package-production/installer/macos/maxon/cinema4d/releases/2026.4.0/Cinema4D_2026_2026.4_Mac.dmg",
+  "kind": "dmg",
+  "installer": "Maxon Cinema 4D Installer.app"
+ },
+ {
   "id": "installomator/citrixworkspace",
   "app": "Citrix Workspace.app",
   "team": "S272Y5R93J",
@@ -2914,6 +2958,14 @@
   "urlIntel": "https://download.deon.de?action=2&product=Mac&channel=wpf&version=2.12.2345&filename=DEON_Intel_2.12.2345.12063.dmg"
  },
  {
+  "id": "installomator/deon-cloud",
+  "app": "Deon.app",
+  "team": "EW9H238RWQ",
+  "version": "1.0.25065.2",
+  "url": "https://download.deon.de?action=2&product=Mac&channel=cloud&version=1.0.25065.2&filename=Deon.app.zip",
+  "kind": "zip"
+ },
+ {
   "id": "installomator/desktoppr",
   "app": "desktoppr.app",
   "team": "JME5BW3F3R",
@@ -3071,6 +3123,15 @@
   "url": "https://www.dropbox.com/download?plat=mac&full=1&arch=arm64",
   "kind": "dmg",
   "urlIntel": "https://www.dropbox.com/download?plat=mac&full=1"
+ },
+ {
+  "id": "installomator/dropboxenterprise",
+  "app": "Dropbox.app",
+  "team": "G7HH3F8CAK",
+  "version": "280.4.5198",
+  "url": "https://client.dropbox.com/desktop/desktop-dropbox/requestdownload?install_type=enterprise_install&platform=mac&arch=arm64",
+  "kind": "pkg",
+  "urlIntel": "https://client.dropbox.com/desktop/desktop-dropbox/requestdownload?install_type=enterprise_install&platform=mac&arch=x86_64"
  },
  {
   "id": "installomator/druvainsync",
@@ -3455,6 +3516,30 @@
   "kind": "dmg"
  },
  {
+  "id": "installomator/filemakerpro20",
+  "app": "FileMaker Pro.app",
+  "team": "J6K4T76U7W",
+  "version": "20.3.2.201",
+  "url": "https://downloads.claris.com/esd/fmp_20.3.2.201.dmg",
+  "kind": "dmg"
+ },
+ {
+  "id": "installomator/filemakerpro21",
+  "app": "FileMaker Pro.app",
+  "team": "J6K4T76U7W",
+  "version": "21.1.3.301",
+  "url": "https://downloads.claris.com/esd/fmp_21.1.3.301.dmg",
+  "kind": "dmg"
+ },
+ {
+  "id": "installomator/filemakerpro22",
+  "app": "FileMaker Pro.app",
+  "team": "J6K4T76U7W",
+  "version": "22.0.7.704",
+  "url": "https://downloads.claris.com/esd/fmp_22.0.7.704.dmg",
+  "kind": "dmg"
+ },
+ {
   "id": "installomator/filmlab",
   "app": "FilmLab.app",
   "team": "UAGC35XKV5",
@@ -3510,6 +3595,14 @@
   "version": "163.0b3",
   "url": "https://download.mozilla.org/?product=firefox-devedition-latest-ssl&os=osx&lang=en-US",
   "kind": "dmg"
+ },
+ {
+  "id": "installomator/firefoxesr",
+  "app": "Firefox.app",
+  "team": "43AQ936H96",
+  "version": "153.9.0",
+  "url": "https://download.mozilla.org/?product=firefox-esr-pkg-latest-ssl&os=osx&lang=en-US",
+  "kind": "pkg"
  },
  {
   "id": "installomator/flexoptixapp",
@@ -5566,6 +5659,14 @@
   "kind": "dmg"
  },
  {
+  "id": "installomator/omnifocus4",
+  "app": "OmniFocus.app",
+  "team": "34YW5XSRB7",
+  "version": "4.10.2",
+  "url": "https://downloads.omnigroup.com/software/macOS/15/OmniFocus-4.10.2.dmg",
+  "kind": "dmg"
+ },
+ {
   "id": "installomator/omnigent",
   "app": "Omnigent.app",
   "team": "8RMX4WU6F8",
@@ -5591,11 +5692,27 @@
   "kind": "dmg"
  },
  {
+  "id": "installomator/omnioutliner6",
+  "app": "OmniOutliner.app",
+  "team": "34YW5XSRB7",
+  "version": "6.3.1",
+  "url": "https://downloads.omnigroup.com/software/macOS/15/OmniOutliner-6.3.1.dmg",
+  "kind": "dmg"
+ },
+ {
   "id": "installomator/omniplan3",
   "app": "OmniPlan.app",
   "team": "34YW5XSRB7",
   "version": "3.14.4",
   "url": "https://downloads.omnigroup.com/software/MacOSX/10.14/OmniPlan-3.14.4.dmg",
+  "kind": "dmg"
+ },
+ {
+  "id": "installomator/omniplan4",
+  "app": "OmniPlan.app",
+  "team": "34YW5XSRB7",
+  "version": "4.11",
+  "url": "https://downloads.omnigroup.com/software/macOS/12/OmniPlan-4.11.dmg",
   "kind": "dmg"
  },
  {
@@ -5952,6 +6069,14 @@
   "version": "1.5.4",
   "url": "https://github.com/SAP/macOS-enterprise-privileges/releases/download/1.5.4/Privileges.zip",
   "kind": "zip"
+ },
+ {
+  "id": "installomator/privileges2",
+  "app": "Privileges.app",
+  "team": "7R5ZEU67FQ",
+  "version": "2.6.0",
+  "url": "https://github.com/SAP/macOS-enterprise-privileges/releases/download/2.6.0/Privileges_2.6.0.pkg",
+  "kind": "pkg"
  },
  {
   "id": "installomator/proclaim",
@@ -6573,6 +6698,14 @@
   "kind": "dmg"
  },
  {
+  "id": "installomator/snagit2026",
+  "app": "Snagit.app",
+  "team": "7TQL462TU8",
+  "version": "2026.4.3",
+  "url": "https://download.techsmith.com/snagitmac/releases/2026.4.3/snagit.dmg",
+  "kind": "dmg"
+ },
+ {
   "id": "installomator/snapgene",
   "app": "SnapGene.app",
   "team": "WVCV9Q8Y78",
@@ -6714,6 +6847,33 @@
   "team": "Q965D3UXEW",
   "version": "1789",
   "url": "https://www.starface-cdn.de/starface/clients/mac/STARFACE_10.0.0_1789_d191cf7.dmg",
+  "kind": "dmg",
+  "versionKey": "build"
+ },
+ {
+  "id": "installomator/starface11x",
+  "app": "STARFACE.app",
+  "team": "Q965D3UXEW",
+  "version": "1913",
+  "url": "https://www.starface-cdn.de/starface/clients/mac/STARFACE_11.0.0_1913_0afd74f.dmg",
+  "kind": "dmg",
+  "versionKey": "build"
+ },
+ {
+  "id": "installomator/starface90x",
+  "app": "STARFACE.app",
+  "team": "Q965D3UXEW",
+  "version": "1181",
+  "url": "https://www.starface-cdn.de/starface/clients/mac/STARFACE_9.0.1_1181_1f18d85.dmg",
+  "kind": "dmg",
+  "versionKey": "build"
+ },
+ {
+  "id": "installomator/starface91x",
+  "app": "STARFACE.app",
+  "team": "Q965D3UXEW",
+  "version": "1297",
+  "url": "https://www.starface-cdn.de/starface/clients/mac/STARFACE_9.1.0_1297_d67785e.dmg",
   "kind": "dmg",
   "versionKey": "build"
  },
@@ -7130,6 +7290,14 @@
   "team": "43AQ936H96",
   "version": "162.0",
   "url": "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/162.0/mac/en-US/Thunderbird%20162.0.dmg",
+  "kind": "dmg"
+ },
+ {
+  "id": "installomator/thunderbirdesr",
+  "app": "Thunderbird.app",
+  "team": "43AQ936H96",
+  "version": "153.9.0",
+  "url": "https://download-installer.cdn.mozilla.net/pub/thunderbird/releases/153.9.0esr/mac/en-US/Thunderbird%20153.9.0esr.dmg",
   "kind": "dmg"
  },
  {
@@ -7695,6 +7863,14 @@
   "kind": "pkg"
  },
  {
+  "id": "installomator/yubikeymanagerqt",
+  "app": "YubiKey Manager.app",
+  "team": "LQA3CS5MM7",
+  "version": "1.2.5",
+  "url": "https://developers.yubico.com/yubikey-manager-qt/Releases/yubikey-manager-qt-1.2.5-mac.pkg",
+  "kind": "pkg"
+ },
+ {
   "id": "installomator/zbrush2025",
   "app": "ZBrush.app",
   "team": "4ZY22YGXQG",
@@ -7702,6 +7878,15 @@
   "url": "https://mx-app-blob-prod.maxon.net/mx-package-production/installer/macos/maxon/zbrush/releases/2025.2.2/ZBrush_2025.2.2_Installer.dmg",
   "kind": "dmg",
   "installer": "ZBrush_2025.2.2_Installer.app"
+ },
+ {
+  "id": "installomator/zbrush2026",
+  "app": "ZBrush.app",
+  "team": "4ZY22YGXQG",
+  "version": "2026.2.1",
+  "url": "https://mx-app-blob-prod.maxon.net/mx-package-production/installer/macos/maxon/zbrush/releases/2026.2.1/Maxon_ZBrush_2026.2.1_Installer_mac.dmg",
+  "kind": "dmg",
+  "installer": "Maxon ZBrush 2026.2.1 Installer.app"
  },
  {
   "id": "installomator/zen",

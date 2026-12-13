@@ -84,8 +84,10 @@ public struct CaskIndex: Sendable {
     /// plain token over variants like `foo@beta`.
     public func cask(for app: InstalledApp) -> Cask? {
         if let candidates = byAppName[app.fileName], !candidates.isEmpty {
-            if let confirmed = candidates.first(where: { $0.mentionsExactly(app.bundleID) }) { return confirmed }
-            if let confirmed = candidates.first(where: { $0.mentions(app.bundleID) }) { return confirmed }
+            // Among casks naming the bundle ID, still prefer the plain one: qbittorrent over a fork,
+            // 1password over 1password@beta.
+            if let confirmed = Self.plainest(candidates.filter { $0.mentionsExactly(app.bundleID) }) { return confirmed }
+            if let confirmed = Self.plainest(candidates.filter { $0.mentions(app.bundleID) }) { return confirmed }
             return Self.plainest(candidates)
         }
         return byPackageID[app.bundleID].flatMap(Self.plainest)

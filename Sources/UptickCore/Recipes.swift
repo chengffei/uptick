@@ -126,7 +126,16 @@ public struct RecipeIndex: Sendable {
     /// An imported recipe for this app, only when its Team ID matches the installed copy's.
     public func importedRecipe(for app: InstalledApp, teamID: (URL) -> String?) -> Recipe? {
         guard let candidates = byAppName[app.fileName.lowercased()], let team = teamID(app.url) else { return nil }
-        return candidates.first { $0.team == team }
+        let mine = candidates.filter { $0.team == team }
+        guard mine.count > 1 else { return mine.first }
+        // Several channels of one app (Firefox and Firefox ESR, OmniFocus 3 and 4): take the one on
+        // the installed major version, else the newest.
+        func major(_ v: String?) -> Substring? { v?.prefix { $0.isNumber } }
+        if let same = mine.first(where: {
+            let installed = $0.versionKey == "build" ? (app.build ?? app.version) : app.version
+            return major($0.version) == major(installed)
+        }) { return same }
+        return mine.max { Version($0.version ?? "") < Version($1.version ?? "") }
     }
 
     public init(json: Data) throws {
