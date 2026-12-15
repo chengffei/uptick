@@ -497,6 +497,12 @@
   "github": "joshlin2201/itspaint"
  },
  {
+  "id": "installomator/jamfblueshift",
+  "app": "Blueshift.app",
+  "team": "483DWKW443",
+  "github": "Jamf-Concepts/blueshift"
+ },
+ {
   "id": "installomator/jamfcheck",
   "app": "jamfcheck.app",
   "team": "CLQKFNPCCP",
@@ -533,6 +539,12 @@
   "github": "jamf/ReEnroller"
  },
  {
+  "id": "installomator/jamfsync",
+  "app": "Jamf Sync.app",
+  "team": "483DWKW443",
+  "github": "jamf/JamfSync"
+ },
+ {
   "id": "installomator/jamie",
   "app": "Jamie.app",
   "team": "88YHHX72GQ",
@@ -543,6 +555,12 @@
   "app": "JASP.app",
   "team": "AWJJ3YVK9B",
   "github": "jasp-stats/jasp-desktop"
+ },
+ {
+  "id": "installomator/jhc",
+  "app": "jhc.app",
+  "team": "PS2F6S478M",
+  "github": "BIG-RAT/jhc"
  },
  {
   "id": "installomator/jitsimeet",
@@ -832,6 +850,12 @@
   "app": "OpenRefine.app",
   "team": "P7W52F7J7L",
   "github": "OpenRefine/OpenRefine"
+ },
+ {
+  "id": "installomator/openvideodownloader",
+  "app": "Open Video Downloader.app",
+  "team": "4YH4NYX6B6",
+  "github": "jely2002/youtube-dl-gui"
  },
  {
   "id": "installomator/openworkenterprise",
