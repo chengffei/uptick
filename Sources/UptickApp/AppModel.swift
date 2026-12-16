@@ -39,6 +39,8 @@ final class AppModel {
     private(set) var stages: [URL: InstallStage] = [:]
     /// Checked updates for rows that are `.waitingToQuit`, kept so finishing needs no new download.
     private var ready: [URL: ReadyUpdate] = [:]
+    /// Waiting rows whose app also ignored "Quit and Update", so force quitting is offered.
+    private(set) var refusesToQuit: Set<URL> = []
     @ObservationIgnored private var observers: [NSObjectProtocol] = []
     /// The running update of each row, so it can be cancelled.
     @ObservationIgnored private var tasks: [URL: Task<Void, Never>] = [:]
@@ -260,6 +262,16 @@ final class AppModel {
         return task
     }
 
+    /// Kills an app that ignores the request to quit, then installs its waiting update.
+    func forceQuitAndUpdate(_ result: CheckResult) {
+        let url = result.app.url
+        guard jobs[url] == .waitingToQuit, let update = ready[url] else { return }
+        Task { await finish(update, force: true) }
+    }
+
+    /// The installed version as the update source names it, when that says more than the app does.
+    func installedVersion(_ app: InstalledApp) -> String { learned.advertisedVersion(of: app) ?? app.version }
+
     /// Stops a download or check, or drops an update that is waiting for its app to quit.
     /// Not offered while installing: by then the app may already be quit or replaced.
     func cancel(_ result: CheckResult) {
@@ -267,6 +279,7 @@ final class AppModel {
         if jobs[url] == .waitingToQuit {
             ready[url]?.discard()
             ready[url] = nil
+            refusesToQuit.remove(url)
             jobs[url] = nil
             return
         }
@@ -330,9 +343,10 @@ final class AppModel {
 
     /// Installs a checked update. If the app will not quit (WeChat asks first, some apps
     /// ignore the request), the row waits and finishes by itself once the user quits it.
-    private func finish(_ update: ReadyUpdate) async {
+    private func finish(_ update: ReadyUpdate, force: Bool = false) async {
         let result = update.result
         let url = result.app.url
+        let triedBefore = jobs[url] == .waitingToQuit
         jobs[url] = .working
         stages[url] = .installing
         defer {
@@ -340,14 +354,16 @@ final class AppModel {
             endWork()
         }
         do {
-            let info = try await Installer.install(update)
+            let info = try await Installer.install(update, force: force)
             ready[url] = nil
+            refusesToQuit.remove(url)
             update.discard()
             remember(result, info)
             jobs[url] = .installed(info.version)
             noteInstalledUpdate()
         } catch InstallError.stillRunning {
             ready[url] = update
+            if triedBefore { refusesToQuit.insert(url) }
             jobs[url] = .waitingToQuit
         } catch where Self.isCancellation(error) {
             ready[url] = nil

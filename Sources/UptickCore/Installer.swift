@@ -160,14 +160,39 @@ public enum Installer {
 
     /// Puts a checked update in place. Throws `stillRunning` if the app would not quit;
     /// the update stays ready, so trying again needs no new download.
-    public static func install(_ update: ReadyUpdate, quitRunning: Bool = true) async throws -> InspectedApp {
+    /// `force` kills an app that ignores the request to quit; only for when the user asked for that.
+    public static func install(_ update: ReadyUpdate, quitRunning: Bool = true, force: Bool = false) async throws -> InspectedApp {
         let app = update.result.app
-        let wasRunning = quitRunning ? try await quit(app.url) : false
-        try replace(app.url, with: update.package.app)
+        let wasRunning = quitRunning ? try await quit(app.url, force: force) : false
+        // The app's own Sparkle updater may hold the same update and install it on quit (WeChat).
+        // Let it finish, or both would swap the bundle at once.
+        if quitRunning { try await waitForOwnUpdater(app.bundleID) }
+        if !isInstalled(update.package.info, at: app.url) {
+            try replace(app.url, with: update.package.app)
+        }
         if wasRunning {
             _ = try? await NSWorkspace.shared.openApplication(at: app.url, configuration: .init())
         }
         return update.package.info
+    }
+
+    /// Waits up to a minute for Sparkle's `Autoupdate <bundle ID>` helper to end.
+    static func waitForOwnUpdater(_ bundleID: String) async throws {
+        let pattern = "/Autoupdate \(NSRegularExpression.escapedPattern(for: bundleID))( |$)"
+        for _ in 0..<120 {
+            // pgrep fails when nothing matches.
+            guard (try? PackageInspector.run("/usr/bin/pgrep", ["-f", pattern])) != nil else { return }
+            try await Task.sleep(nanoseconds: 500_000_000)
+        }
+    }
+
+    /// The app on disk is already this version or newer.
+    static func isInstalled(_ info: InspectedApp, at url: URL) -> Bool {
+        guard let app = AppScanner.read(url), app.bundleID == info.bundleID else { return false }
+        if Version(app.version) == Version(info.version) {
+            return !(Version(app.build ?? "") < Version(info.build ?? ""))
+        }
+        return Version(info.version) < Version(app.version)
     }
 
     /// Whether this exact copy is running (another copy elsewhere does not count).
@@ -193,10 +218,10 @@ public enum Installer {
     /// Asks the app at this exact path to quit and waits up to ten seconds. Returns whether it was running.
     /// Matching by path, not bundle ID, so another copy of the same app elsewhere keeps running.
     @MainActor
-    public static func quit(_ app: URL) async throws -> Bool {
+    public static func quit(_ app: URL, force: Bool = false) async throws -> Bool {
         let running = runningCopies(of: app)
         guard !running.isEmpty else { return false }
-        running.forEach { $0.terminate() }
+        running.forEach { _ = force ? $0.forceTerminate() : $0.terminate() }
         for _ in 0..<50 where running.contains(where: { !$0.isTerminated }) {
             try await Task.sleep(nanoseconds: 200_000_000)
         }

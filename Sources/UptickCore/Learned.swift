@@ -39,6 +39,15 @@ public struct LearnedVersions: Codable, Sendable {
         entries[bundleID, default: [:]][advertised] = entry
     }
 
+    /// The source's name for the installed build. WeChat calls every build 4.2.1, while Homebrew
+    /// tells 4.2.1.98 from 4.2.1.99; without this each update looks like the last one failed.
+    public func advertisedVersion(of app: InstalledApp) -> String? {
+        guard let build = app.build else { return nil }
+        return entries[app.bundleID]?.first { advertised, entry in
+            entry.build == build && entry.version == app.version && advertised.hasPrefix(app.version + ".")
+        }?.key
+    }
+
     /// Re-decides a result with the real package version when this advertised version was inspected before.
     public func apply(to result: CheckResult) -> CheckResult {
         guard let latest = result.latest, let entry = entries[result.app.bundleID]?[latest] else { return result }

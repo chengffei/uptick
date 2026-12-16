@@ -18,6 +18,9 @@
 "Installing…" = "インストール中…";
 "%@ is still open. The update finishes as soon as you quit it." = "%@ が開いています。終了するとアップデートが完了します。";
 "Quit and Update" = "終了してアップデート";
+"Force Quit and Update" = "強制終了してアップデート";
+"Force %@ to quit?" = "%@ を強制終了しますか？";
+"You will lose any unsaved changes." = "保存されていない変更は失われます。";
 "Updates Itself" = "自動アップデート";
 "These apps have their own updater, but publish no versions Uptick can read. Update them from inside the app." = "これらの App は独自のアップデータを持っていますが、Uptick が読めるバージョン情報を公開していません。App 内からアップデートしてください。";
 "No public update source knows these apps. Add a source you know, or right-click to ask for one with Request Support." = "これらの App のバージョンを知る公開ソースがありません。知っているソースを追加するか、右クリックして「サポートを依頼」で依頼できます。";

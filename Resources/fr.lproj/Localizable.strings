@@ -18,6 +18,9 @@
 "Installing…" = "Installation…";
 "%@ is still open. The update finishes as soon as you quit it." = "%@ est encore ouvert. La mise à jour se termine dès que vous le quittez.";
 "Quit and Update" = "Quitter et mettre à jour";
+"Force Quit and Update" = "Forcer à quitter et mettre à jour";
+"Force %@ to quit?" = "Forcer %@ à quitter ?";
+"You will lose any unsaved changes." = "Les modifications non enregistrées seront perdues.";
 "Updates Itself" = "Se met à jour seule";
 "These apps have their own updater, but publish no versions Uptick can read. Update them from inside the app." = "Ces apps ont leur propre outil de mise à jour, mais ne publient pas de versions lisibles par Uptick. Mettez-les à jour depuis l’app.";
 "No public update source knows these apps. Add a source you know, or right-click to ask for one with Request Support." = "Aucune source publique de mises à jour ne connaît ces apps. Ajoutez une source que vous connaissez, ou faites un clic droit pour en demander une avec « Demander la prise en charge ».";

@@ -18,6 +18,9 @@
 "Installing…" = "正在安装…";
 "%@ is still open. The update finishes as soon as you quit it." = "%@ 还开着，退出后会自动完成更新。";
 "Quit and Update" = "退出并更新";
+"Force Quit and Update" = "强制退出并更新";
+"Force %@ to quit?" = "要强制退出 %@ 吗？";
+"You will lose any unsaved changes." = "未保存的更改会丢失。";
 "Updates Itself" = "自行更新";
 "These apps have their own updater, but publish no versions Uptick can read. Update them from inside the app." = "这些 app 自带更新器，但不公开 Uptick 能读到的版本，请在 app 内更新。";
 "No public update source knows these apps. Add a source you know, or right-click to ask for one with Request Support." = "没有公开来源知道这些 app 的版本。可以添加你知道的来源，或右键选「请求支持」申请添加。";

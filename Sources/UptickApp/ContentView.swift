@@ -186,6 +186,7 @@ struct AppRow: View {
     let group: Group
     @State private var addingSource = false
     @State private var confirmingTrash = false
+    @State private var confirmingForceQuit = false
 
     /// "Opened 8mo ago", only for apps unused for a month or more.
     private var lastOpened: Text? {
@@ -251,6 +252,11 @@ struct AppRow: View {
         } message: {
             Text("Uptick quits it first. Its settings and caches stay behind; an uninstaller can remove them.")
         }
+        .confirmationDialog("Force \(result.app.name) to quit?", isPresented: $confirmingForceQuit) {
+            Button("Force Quit and Update", role: .destructive) { model.forceQuitAndUpdate(result) }
+        } message: {
+            Text("You will lose any unsaved changes.")
+        }
         .sheet(isPresented: $addingSource) {
             AddSourceSheet(result: result)
         }
@@ -258,7 +264,7 @@ struct AppRow: View {
 
     private var versions: some View {
         let installed = result.app.version.isEmpty ? "–" : result.app.version
-        return Text(verbatim: showsLatest ? "\(installed)  →  \(result.latest!)" : installed)
+        return Text(verbatim: showsLatest ? "\(model.installedVersion(result.app))  →  \(result.latest!)" : installed)
             .font(.callout.monospacedDigit())
             .foregroundStyle(.secondary)
             .lineLimit(1)
@@ -306,7 +312,11 @@ struct AppRow: View {
         case .waitingToQuit:
             HStack(spacing: 6) {
                 Button("Cancel") { model.cancel(result) }.controlSize(.small)
-                button("Quit and Update")
+                if model.refusesToQuit.contains(result.app.url) {
+                    Button("Force Quit and Update") { confirmingForceQuit = true }.controlSize(.small)
+                } else {
+                    button("Quit and Update")
+                }
             }
         case .failed:
             button("Retry")

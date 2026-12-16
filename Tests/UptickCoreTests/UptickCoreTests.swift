@@ -181,6 +181,17 @@ final class LearnedTests: XCTestCase {
         XCTAssertEqual(learned.apply(to: result(version: "4.8.10", build: nil, latest: "3.7.1")).status, .unknown)
     }
 
+    func testInstalledBuildShowsAdvertisedVersion() {
+        // WeChat calls build 270690 and 270691 both 4.2.1.
+        var learned = LearnedVersions()
+        learned.record(bundleID: "com.lark", advertised: "4.2.1.98", contains: .init(version: "4.2.1", build: "270690"))
+        XCTAssertEqual(learned.advertisedVersion(of: result(version: "4.2.1", build: "270690", latest: "4.2.1.99").app), "4.2.1.98")
+        XCTAssertNil(learned.advertisedVersion(of: result(version: "4.2.1", build: "270691", latest: "4.2.1.99").app))
+        // Lark's 8.3.14 for 147.x is another scheme, not a longer form of the same version.
+        learned.record(bundleID: "com.lark", advertised: "8.3.14", contains: .init(version: "147.0", build: "1"))
+        XCTAssertNil(learned.advertisedVersion(of: result(version: "147.0", build: "1", latest: "8.3.14").app))
+    }
+
     func testUnknownAdvertisedVersionLeftAlone() {
         let learned = LearnedVersions()
         XCTAssertFalse(learned.apply(to: result(version: "1", build: nil, latest: "2")).confident)
