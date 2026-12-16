@@ -3,7 +3,8 @@ import UptickCore
 
 struct ContentView: View {
     @Environment(AppModel.self) private var model
-    // UPTICK_SNAPSHOT_EXPANDED=1 opens both collapsed groups for snapshots.
+    @AppStorage("showUpToDate") private var showCurrent = true
+    // UPTICK_SNAPSHOT_EXPANDED=1 opens the two groups that start collapsed for snapshots.
     @State private var showUnknown = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_EXPANDED"] != nil
     @State private var showSelfUpdating = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_EXPANDED"] != nil
 
@@ -12,11 +13,11 @@ struct ContentView: View {
             section(.updates, title: "Updates", footer: nil)
             section(.review, title: "Needs a Look",
                     footer: "These versions may not compare correctly. Verify downloads the update and reads its real version; nothing is installed.")
-            section(.current, title: "Up to Date", footer: nil)
-            collapsed(.selfUpdating, title: "Updates Itself", expanded: $showSelfUpdating,
-                      footer: "These apps have their own updater, but publish no versions Uptick can read. Update them from inside the app.")
-            collapsed(.unknown, title: "Not Found", expanded: $showUnknown,
-                      footer: "No public update source knows these apps. Add a source you know, or right-click to ask for one with Request Support.")
+            collapsible(.current, title: "Up to Date", expanded: $showCurrent, footer: nil)
+            collapsible(.selfUpdating, title: "Updates Itself", expanded: $showSelfUpdating,
+                        footer: "These apps have their own updater, but publish no versions Uptick can read. Update them from inside the app.")
+            collapsible(.unknown, title: "Not Found", expanded: $showUnknown,
+                        footer: "No public update source knows these apps. Add a source you know, or right-click to ask for one with Request Support.")
         }
         .listStyle(.inset(alternatesRowBackgrounds: false))
         .opacity(model.isChecking && !model.results.isEmpty ? 0.45 : 1)
@@ -77,8 +78,8 @@ struct ContentView: View {
     }
 
     @ViewBuilder
-    private func collapsed(_ group: Group, title: LocalizedStringKey, expanded: Binding<Bool>,
-                           footer: LocalizedStringKey) -> some View {
+    private func collapsible(_ group: Group, title: LocalizedStringKey, expanded: Binding<Bool>,
+                             footer: LocalizedStringKey?) -> some View {
         let items = model.items(in: group)
         if !items.isEmpty {
             Section {
@@ -88,7 +89,7 @@ struct ContentView: View {
                     header(title, count: items.count)
                 }
             } footer: {
-                Text(footer)
+                if let footer { Text(footer) }
             }
         }
     }
