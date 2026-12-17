@@ -198,6 +198,33 @@ final class LearnedTests: XCTestCase {
     }
 }
 
+final class InstallerCaskTests: XCTestCase {
+    /// Logitech's casks run a vendor installer and list no app; they match by the IDs they quit.
+    func testInstallerOnlyCask() async throws {
+        let json = """
+        [{"token":"logitech-g-hub","version":"2026.8.1032159","url":"https://example.com/lghub_installer.zip","artifacts":[
+          {"uninstall":[{"quit":["com.logi.ghub","com.logi.ghub.agent"],"delete":"/Applications/lghub.app"}]},
+          {"installer":[{"script":{"executable":"lghub_installer.app/Contents/MacOS/lghub_installer","sudo":true}}]}]},
+         {"token":"logitune","version":"3.15.96","url":"https://example.com/LogiTuneInstaller.dmg","artifacts":[
+          {"uninstall":[{"delete":["/Applications/LogiTune.app"]}]},{"installer":[{"manual":"LogiTuneInstaller.app"}]}]}]
+        """
+        let index = try CaskIndex(json: Data(json.utf8))
+        func app(_ file: String, _ id: String, _ version: String, updater: Bool) -> InstalledApp {
+            InstalledApp(url: URL(fileURLWithPath: "/Applications/\(file)"), name: file, bundleID: id, version: version, build: version,
+                         kind: .mac, isAppStore: false, appStoreItemID: nil, sparkleFeed: nil, electronFeed: nil, hasOwnUpdater: updater)
+        }
+        let checker = Checker(cacheDirectory: FileManager.default.temporaryDirectory, learned: LearnedVersions())
+        let hub = await checker.check(app("lghub.app", "com.logi.ghub", "2026.7.992920", updater: true), store: [:], casks: index)
+        XCTAssertEqual(hub.status, .updateAvailable)
+        XCTAssertEqual(hub.installerApp, "lghub_installer.app")
+        XCTAssertTrue(hub.updatesInApp)
+        let tune = await checker.check(app("LogiTune.app", "com.logitech.logitune", "3.15.96", updater: false), store: [:], casks: index)
+        XCTAssertEqual(tune.status, .upToDate)
+        XCTAssertEqual(tune.installerApp, "LogiTuneInstaller.app")
+        XCTAssertFalse(tune.updatesInApp)
+    }
+}
+
 final class FormatTests: XCTestCase {
     func testZipMagic() throws {
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("uptick-test.zip")
@@ -222,6 +249,16 @@ final class RecipeTests: XCTestCase {
     func testAssetNames() {
         let html = #"<a href="/o/r/releases/download/v1/App-1.0.dmg">x</a><a href="/o/r/releases/download/v1/App%20Two.zip">"#
         XCTAssertEqual(GitHubRelease.assetNames(in: html, owner: "o", repo: "r", tag: "v1"), ["App-1.0.dmg", "App Two.zip"])
+    }
+
+    func testNewestTagInFeed() {
+        let feed = """
+        <feed><link href="https://github.com/o/r/releases.atom"/><entry><id>tag:github.com,2008:Repository/1/v0.20.0-Beta</id>
+        <link rel="alternate" type="text/html" href="https://github.com/o/r/releases/tag/v0.20.0-Beta"/></entry>
+        <entry><link href="https://github.com/o/r/releases/tag/v0.19.0"/></entry></feed>
+        """
+        XCTAssertEqual(GitHubRelease.newestTag(inFeed: feed), "v0.20.0-Beta")
+        XCTAssertNil(GitHubRelease.newestTag(inFeed: "<feed></feed>"))
     }
 
     func testPicksMacAssetForArchitecture() {

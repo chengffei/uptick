@@ -1,0 +1,63 @@
+name: GitHub apps
+
+# Weekly: find Mac apps on GitHub that no other source covers and add them to recipes/.
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Inspect at most this many packages
+        default: "5000"
+
+jobs:
+  # Opens third-party packages (reads, never runs them), so it gets a read-only token
+  # and hands over only a JSON file.
+  inspect:
+    runs-on: macos-latest
+    timeout-minutes: 350
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Inspect releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LIMIT: ${{ inputs.limit || '5000' }}
+        run: python3 scripts/github-apps/inspect.py inspected.json --limit "$LIMIT" --minutes 300
+      - uses: actions/upload-artifact@v7
+        with:
+          name: inspected
+          path: inspected.json
+          retention-days: 7
+
+  # Runs only this repository's scripts on that JSON, then commits.
+  commit:
+    needs: inspect
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # main may have moved while the first job ran.
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/download-artifact@v8
+        with:
+          name: inspected
+          path: ${{ runner.temp }}
+      - name: Build recipes
+        run: |
+          python3 scripts/github-apps/merge.py "$RUNNER_TEMP/inspected.json"
+          python3 scripts/build-recipes.py
+      - name: Commit
+        run: |
+          git add scripts/github-apps/state.json recipes/github-apps.json recipes/index.json
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Refresh GitHub app recipes"
+            git push
+          fi

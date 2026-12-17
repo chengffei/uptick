@@ -9,6 +9,8 @@ public struct Recipe: Codable, Sendable, Equatable {
     public var name: String?
     /// "owner/repo": the latest GitHub release.
     public var github: String?
+    /// The repository publishes only pre-releases (AeroSpace), which `releases/latest` ignores.
+    public var prerelease: Bool?
     /// A Sparkle appcast, for apps that set their feed at run time.
     public var sparkle: URL?
     /// Regular expression the download's file name must match, when the release has several.
@@ -162,6 +164,15 @@ enum GitHubRelease {
         let parts = finalURL.pathComponents
         guard let i = parts.firstIndex(of: "tag"), i + 1 < parts.count else { return nil }
         return parts[i + 1].removingPercentEncoding ?? parts[i + 1]
+    }
+
+    /// The newest tag in a `releases.atom` feed, pre-releases included.
+    static func newestTag(inFeed xml: String) -> String? {
+        guard let entry = xml.range(of: "<entry>"),
+              let start = xml.range(of: "/releases/tag/", range: entry.upperBound..<xml.endIndex),
+              let end = xml[start.upperBound...].firstIndex(where: { $0 == "\"" || $0 == "<" }) else { return nil }
+        let tag = String(xml[start.upperBound..<end])
+        return tag.removingPercentEncoding ?? tag
     }
 
     /// The first `<relative-time datetime=…>` on a release page: when the release was published.

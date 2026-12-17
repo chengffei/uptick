@@ -11,11 +11,15 @@ GitHub releases (recipes/installomator.json) are skipped; Uptick checks those it
 import json
 import re
 import sys
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 OUT = ROOT / "recipes" / "installomator-resolved.json"
 STATIC = ROOT / "recipes" / "installomator.json"
+# A vendor page that fails today usually works tomorrow (DaisyDisk, LaunchBar), so a label that
+# no longer resolves keeps its last result this long, marked with the day it first failed.
+KEEP_DAYS = 14
 TYPES = {"dmg", "zip", "pkg", "pkgInDmg", "pkgInZip"}
 VERSION = re.compile(r"[0-9][0-9A-Za-z.\-_+]{0,39}")
 URL = re.compile(r"https://[^\s\"'<>]{4,600}")
@@ -30,6 +34,19 @@ def app_name(name, app):
 
 def major(version):
     return re.match(r"[0-9]+", version).group(0)
+
+
+def carry_over(recipes, seen, today):
+    """Yesterday's recipes for labels that failed today, until KEEP_DAYS have passed."""
+    ids, kept = {r["id"] for r in recipes}, []
+    for old in json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else []:
+        key = (old["app"].lower(), old["team"])
+        if old["id"] in ids or key in seen or (*key, major(old["version"])) in seen:
+            continue
+        since = old.setdefault("staleSince", today.isoformat())
+        if today - date.fromisoformat(since) <= timedelta(days=KEEP_DAYS):
+            kept.append(old)
+    return kept
 
 
 def main():
@@ -89,8 +106,11 @@ def main():
             if installer.lower() != app.lower():
                 r["installer"] = installer
         recipes.append(r)
+    kept = carry_over(recipes, seen, date.today())
+    recipes = sorted(recipes + kept, key=lambda r: r["id"])
     OUT.write_text(json.dumps(recipes, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{len(rows)} labels, {len(recipes)} resolved into {OUT.relative_to(ROOT)}")
+    print(f"  of those {len(kept)} kept from an earlier run: {', '.join(r['id'].split('/')[1] for r in kept)}")
     for why, n in sorted(reasons.items(), key=lambda x: -x[1]):
         print(f"  skipped {n}: {why}")
 

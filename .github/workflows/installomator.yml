@@ -35,7 +35,10 @@ jobs:
     permissions:
       contents: write
     steps:
+      # main may have moved while the first job ran.
       - uses: actions/checkout@v7
+        with:
+          ref: main
       - uses: actions/download-artifact@v8
         with:
           name: resolved

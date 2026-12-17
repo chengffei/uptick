@@ -1867,6 +1867,24 @@
   "kind": "dmg"
  },
  {
+  "id": "installomator/audacity3",
+  "app": "Audacity.app",
+  "team": "6EPAF2X3PR",
+  "version": "3.7.9.0",
+  "url": "https://github.com/audacity/audacity/releases/download/Audacity-3.7.9/audacity-macOS-3.7.9-universal.dmg",
+  "kind": "dmg",
+  "staleSince": "2026-12-13"
+ },
+ {
+  "id": "installomator/audacity4",
+  "app": "Audacity 4.app",
+  "team": "6EPAF2X3PR",
+  "version": "4.0.2",
+  "url": "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-macOS-4.0.2-universal.dmg",
+  "kind": "dmg",
+  "staleSince": "2026-12-13"
+ },
+ {
   "id": "installomator/autodeskfusion360admininstall",
   "app": "Autodesk Fusion 360.app",
   "team": "XXKJ396S2Y",
@@ -3211,6 +3229,15 @@
   "version": "6.1.9",
   "url": "https://software.soundsonline.com/Products/PLAY/Play_6.1.9_Mac.zip",
   "kind": "pkgInZip"
+ },
+ {
+  "id": "installomator/easyfind",
+  "app": "EasyFind.app",
+  "team": "679S2QUWR8",
+  "version": "6.0",
+  "url": "https://download.devontechnologies.com/download/freeware/easyfind/6.0/EasyFind.app.zip",
+  "kind": "zip",
+  "staleSince": "2026-12-13"
  },
  {
   "id": "installomator/eclipseideforcppdevelopers",
@@ -4855,6 +4882,17 @@
   "kind": "dmg"
  },
  {
+  "id": "installomator/logitechghub",
+  "app": "lghub.app",
+  "team": "QED4VVPZWA",
+  "version": "2026.8.1032159",
+  "url": "https://download01.logi.com/web/ftp/pub/techsupport/gaming/lghub_installer.zip",
+  "kind": "zip",
+  "versionKey": "build",
+  "installer": "lghub_installer.app",
+  "staleSince": "2026-12-13"
+ },
+ {
   "id": "installomator/logitechoptions",
   "app": "Logi Options.app",
   "team": "QED4VVPZWA",
@@ -5369,6 +5407,15 @@
   "url": "https://downloads.mixxx.org/releases/2.5.6/mixxx-2.5.6-macosarm.dmg",
   "kind": "dmg",
   "urlIntel": "https://downloads.mixxx.org/releases/2.5.6/mixxx-2.5.6-macosintel.dmg"
+ },
+ {
+  "id": "installomator/mkuser",
+  "app": "mkuser.app",
+  "team": "YRW6NUGA63",
+  "version": "2026.9.11-1",
+  "url": "https://github.com/freegeek-pdx/mkuser/releases/download/2026.9.11-1/mkuser-2026.9.11-1.pkg",
+  "kind": "pkg",
+  "staleSince": "2026-12-15"
  },
  {
   "id": "installomator/mobikinassistantforandroid",
@@ -7846,6 +7893,15 @@
   "version": "5.11",
   "url": "https://twocanoes-software-updates.s3.amazonaws.com/XCreds.pkg",
   "kind": "pkg"
+ },
+ {
+  "id": "installomator/xeroxworkcentre7800",
+  "app": "XeroxWorkCentre.app",
+  "team": "G59Y3XFNFR",
+  "version": "5.20.0",
+  "url": "https://download.support.xerox.com/pub/drivers/ALB80XX/drivers/macOS13/en_GB/XeroxDrivers_5.20.0_2566.dmg",
+  "kind": "pkgInDmg",
+  "staleSince": "2026-12-13"
  },
  {
   "id": "installomator/xink",

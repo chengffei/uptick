@@ -1,0 +1,19 @@
+# Repositories to consider besides the open-source-mac-os-apps list and topic searches.
+# Found through OpenUpdater's recipes (https://github.com/chenasraf/OpenUpdater, MIT).
+aseprite/aseprite
+ffrafat/JBLControl
+lu-zhengda/updater
+iamsrikanthnani/pluely
+Faster3ck/Converseen
+danqing/Pinch
+nhatnam7kz/TrueClose
+garnetpdf/garnet-pdf
+hughhowey/neo
+sageframe-no-kaji/m4bmaker
+kjyv/KokoroTTS
+sithlord48/blackchocobo
+nikitabobko/AeroSpace
+Martichou/rquickshare
+ibttf/interview-coder
+FlashpointProject/launcher
+DungeonPaper/dungeon-paper-app

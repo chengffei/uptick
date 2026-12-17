@@ -155,9 +155,12 @@ public struct Checker {
             } else {
                 newer = !alreadyHave && Version(app.version) < Version(parts[0])
             }
-            return CheckResult(app: app, status: newer ? .updateAvailable : .upToDate,
-                               source: .homebrew, latest: parts[0], downloadURL: cask.downloadURL,
-                               confident: alreadyHave || sameMajor(app.version, parts[0]))
+            var result = CheckResult(app: app, status: newer ? .updateAvailable : .upToDate,
+                                     source: .homebrew, latest: parts[0], downloadURL: cask.downloadURL,
+                                     confident: alreadyHave || sameMajor(app.version, parts[0]))
+            result.installerApp = cask.installerApp
+            result.updatesInApp = cask.installerApp != nil && app.hasOwnUpdater
+            return result
         }
         // Imported Installomator recipes only fill gaps, after every source the app declares.
         if let recipe = recipes?.importedRecipe(for: app, teamID: PackageInspector.teamID(of:)),
@@ -205,8 +208,13 @@ public struct Checker {
         }
         guard let slug = recipe.github, case let parts = slug.split(separator: "/"), parts.count == 2 else { return nil }
         let owner = String(parts[0]), repo = String(parts[1])
-        guard let (page, final) = try? await fetchWithURL(URL(string: "https://github.com/\(owner)/\(repo)/releases/latest")!),
-              let tag = GitHubRelease.latestTag(from: final),
+        guard let (page, final) = try? await fetchWithURL(URL(string: "https://github.com/\(owner)/\(repo)/releases/latest")!) else { return nil }
+        var latestTag = GitHubRelease.latestTag(from: final)
+        if latestTag == nil, recipe.prerelease == true,
+           let feed = try? await fetch(URL(string: "https://github.com/\(owner)/\(repo)/releases.atom")!) {
+            latestTag = GitHubRelease.newestTag(inFeed: String(decoding: feed, as: UTF8.self))
+        }
+        guard let tag = latestTag?.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed),
               let html = try? await fetch(URL(string: "https://github.com/\(owner)/\(repo)/releases/expanded_assets/\(tag)")!),
               let text = String(data: html, encoding: .utf8) else { return nil }
         #if arch(arm64)

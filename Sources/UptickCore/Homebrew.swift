@@ -5,6 +5,8 @@ public struct Cask: Equatable, Sendable {
     public let version: String
     public let downloadURL: URL?
     public let appNames: [String]
+    /// The download holds this vendor installer ("lghub_installer.app") instead of the app.
+    var installerApp: String? = nil
     /// Whether the cask's uninstall or zap stanzas mention the app's bundle ID, i.e. a confirmed match.
     let rawText: String
 
@@ -62,11 +64,12 @@ public struct CaskIndex: Sendable {
                 }
             }
             let raw = (try? JSONSerialization.data(withJSONObject: artifacts)).flatMap { String(data: $0, encoding: .utf8) } ?? ""
-            let cask = Cask(token: token, version: version,
+            var cask = Cask(token: token, version: version,
                             downloadURL: (entry["url"] as? String).flatMap(URL.init(string:)),
                             appNames: names, rawText: raw)
             if names.isEmpty {
-                guard artifacts.contains(where: { $0["pkg"] != nil }) else { continue }
+                cask.installerApp = Self.installerApp(in: artifacts)
+                guard cask.installerApp != nil || artifacts.contains(where: { $0["pkg"] != nil }) else { continue }
                 for id in Self.bundleIDs(in: artifacts) { packages[id, default: []].append(cask) }
                 for name in Self.appNames(in: artifacts, token: token) { pkgApps[name, default: []].append(cask) }
                 for id in Self.zapIDs(in: artifacts) { zapIDs[id, default: []].append(cask) }
@@ -114,6 +117,16 @@ public struct CaskIndex: Sendable {
                 return stanza[key] as? [String] ?? []
             }
         }
+    }
+
+    /// "LogiTuneInstaller.app", or the app an installer script runs from:
+    /// "lghub_installer.app/Contents/MacOS/lghub_installer".
+    static func installerApp(in artifacts: [[String: Any]]) -> String? {
+        for item in artifacts.flatMap({ $0["installer"] as? [[String: Any]] ?? [] }) {
+            let path = item["manual"] as? String ?? (item["script"] as? [String: Any])?["executable"] as? String
+            if let app = path?.split(separator: "/").first(where: { $0.hasSuffix(".app") }) { return String(app) }
+        }
+        return nil
     }
 
     /// Exact package receipt IDs and the IDs of apps the cask quits before uninstalling.
