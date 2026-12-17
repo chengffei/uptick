@@ -7,6 +7,9 @@ public struct Cask: Equatable, Sendable {
     public let appNames: [String]
     /// The download holds this vendor installer ("lghub_installer.app") instead of the app.
     var installerApp: String? = nil
+    /// Homebrew no longer maintains the cask, so its version is frozen: it can show that an
+    /// installed app is older, never that it is current.
+    var disabled = false
     /// Whether the cask's uninstall or zap stanzas mention the app's bundle ID, i.e. a confirmed match.
     let rawText: String
 
@@ -67,6 +70,7 @@ public struct CaskIndex: Sendable {
             var cask = Cask(token: token, version: version,
                             downloadURL: (entry["url"] as? String).flatMap(URL.init(string:)),
                             appNames: names, rawText: raw)
+            cask.disabled = entry["disabled"] as? Bool == true
             if names.isEmpty {
                 cask.installerApp = Self.installerApp(in: artifacts)
                 guard cask.installerApp != nil || artifacts.contains(where: { $0["pkg"] != nil }) else { continue }
@@ -83,8 +87,8 @@ public struct CaskIndex: Sendable {
         pkgByZapID = zapIDs
     }
 
-    /// Picks the cask for an installed app. A bundle-ID mention wins; otherwise prefer the
-    /// plain token over variants like `foo@beta`.
+    /// Picks the cask for an installed app. A bundle-ID mention wins; then prefer a maintained
+    /// cask over a disabled one, and the plain token over variants like `foo@beta`.
     public func cask(for app: InstalledApp) -> Cask? {
         if let candidates = byAppName[app.fileName], !candidates.isEmpty {
             // Among casks naming the bundle ID, still prefer the plain one: qbittorrent over a fork,
@@ -99,9 +103,8 @@ public struct CaskIndex: Sendable {
     }
 
     static func plainest(_ casks: [Cask]) -> Cask? {
-        casks.min { a, b in
-            (a.token.contains("@") ? 1 : 0, a.token.count) < (b.token.contains("@") ? 1 : 0, b.token.count)
-        }
+        func rank(_ c: Cask) -> (Int, Int, Int) { (c.disabled ? 1 : 0, c.token.contains("@") ? 1 : 0, c.token.count) }
+        return casks.min { rank($0) < rank($1) }
     }
 
     /// Helpers many casks quit or install alongside their app; matching on them would tie

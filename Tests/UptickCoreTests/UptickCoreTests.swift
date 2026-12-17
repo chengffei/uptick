@@ -198,6 +198,27 @@ final class LearnedTests: XCTestCase {
     }
 }
 
+final class DisabledCaskTests: XCTestCase {
+    func testDisabledCaskNeverSaysUpToDate() async throws {
+        let json = """
+        [{"token":"old","version":"2.0","disabled":true,"url":"https://example.com/old.dmg","artifacts":[{"app":["Old.app"]}]},
+         {"token":"both","version":"1.0","disabled":true,"artifacts":[{"app":["Both.app"]}]},
+         {"token":"both-new","version":"3.0","disabled":false,"artifacts":[{"app":["Both.app"]}]}]
+        """
+        let index = try CaskIndex(json: Data(json.utf8))
+        let checker = Checker(cacheDirectory: FileManager.default.temporaryDirectory, learned: LearnedVersions())
+        func status(_ name: String, _ version: String) async -> CheckResult.Status {
+            let app = InstalledApp(url: URL(fileURLWithPath: "/Applications/\(name).app"), name: name, bundleID: "x.\(name)", version: version,
+                                   build: nil, kind: .mac, isAppStore: false, appStoreItemID: nil, sparkleFeed: nil, electronFeed: nil)
+            return await checker.check(app, store: [:], casks: index).status
+        }
+        let same = await status("Old", "2.0"), older = await status("Old", "1.5"), maintained = await status("Both", "3.0")
+        XCTAssertEqual(same, .unknown)
+        XCTAssertEqual(older, .updateAvailable)
+        XCTAssertEqual(maintained, .upToDate)
+    }
+}
+
 final class InstallerCaskTests: XCTestCase {
     /// Logitech's casks run a vendor installer and list no app; they match by the IDs they quit.
     func testInstallerOnlyCask() async throws {

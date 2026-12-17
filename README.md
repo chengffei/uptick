@@ -14,7 +14,7 @@ curl -fsSL https://raw.githubusercontent.com/chengffei/uptick/main/install.sh | 
 
 The [script](install.sh) downloads the latest release, checks its SHA-256, code signature, bundle ID and developer team, and puts Uptick in Applications. Downloads made this way are not quarantined, so macOS opens Uptick without a warning.
 
-**Or download the disk image**: [Uptick-0.6.2.dmg](https://github.com/chengffei/uptick/releases/download/v0.6.2/Uptick-0.6.2.dmg), then drag Uptick into Applications. Uptick is signed but not notarized, so macOS blocks the first launch: open it, close the warning, then click **Open Anyway** in *System Settings › Privacy & Security*.
+**Or download the disk image**: [Uptick-0.7.0.dmg](https://github.com/chengffei/uptick/releases/download/v0.7.0/Uptick-0.7.0.dmg), then drag Uptick into Applications. Uptick is signed but not notarized, so macOS blocks the first launch: open it, close the warning, then click **Open Anyway** in *System Settings › Privacy & Security*.
 
 After that, Uptick updates itself: when a new version is out, a bar at the top of the window offers **Update and Relaunch**.
 
@@ -28,7 +28,7 @@ Uptick reads the version of every app in `/Applications` and `~/Applications`, t
 2. **Sparkle**: the app's appcast feed, compared by build number the same way Sparkle does.
 3. **Electron**: the `latest-mac.yml` feed declared by electron-updater.
 4. **Homebrew Cask**: Homebrew's public cask list, matched by app name. Casks that install a `.pkg` (Zoom, Teams, Office, OneDrive) name no app, so those are matched by the bundle IDs and app paths in their uninstall steps.
-5. **Recipes**: for apps that declare none of these, a short file in [`recipes/`](recipes) names the GitHub repository or appcast to check. Uptick downloads the recipe list before each check, so new recipes need no app update. The list also includes about 1,000 [Installomator](https://github.com/Installomator/Installomator) labels, matched by app name and Team ID. Labels that download from GitHub releases are checked directly. The rest work out their version with shell, so a daily [GitHub Actions job](.github/workflows/installomator.yml) runs them on a read-only runner and publishes only the resulting versions and download links. Uptick never runs a label's shell.
+5. **Recipes**: for apps that declare none of these, a short file in [`recipes/`](recipes) names the GitHub repository or appcast to check. Uptick downloads the recipe list before each check, so new recipes need no app update. A weekly [GitHub Actions job](.github/workflows/github-apps.yml) adds open-source apps that no other source covers (about 500 so far), after checking that the release really holds that version of the app. The list also includes about 1,000 [Installomator](https://github.com/Installomator/Installomator) labels, matched by app name and Team ID. Labels that download from GitHub releases are checked directly. The rest work out their version with shell, so a daily [GitHub Actions job](.github/workflows/installomator.yml) runs them on a read-only runner and publishes only the resulting versions and download links. Uptick never runs a label's shell.
 
 Apps that still have no source are split in two: **Updates Itself** (the app carries its own updater, such as Squirrel or a vendor helper) and **Not Found**.
 

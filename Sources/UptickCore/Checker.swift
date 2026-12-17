@@ -155,12 +155,15 @@ public struct Checker {
             } else {
                 newer = !alreadyHave && Version(app.version) < Version(parts[0])
             }
-            var result = CheckResult(app: app, status: newer ? .updateAvailable : .upToDate,
-                                     source: .homebrew, latest: parts[0], downloadURL: cask.downloadURL,
-                                     confident: alreadyHave || sameMajor(app.version, parts[0]))
-            result.installerApp = cask.installerApp
-            result.updatesInApp = cask.installerApp != nil && app.hasOwnUpdater
-            return result
+            // A disabled cask that is not newer says nothing; let the later sources answer.
+            if newer || !cask.disabled {
+                var result = CheckResult(app: app, status: newer ? .updateAvailable : .upToDate,
+                                         source: .homebrew, latest: parts[0], downloadURL: cask.downloadURL,
+                                         confident: alreadyHave || sameMajor(app.version, parts[0]))
+                result.installerApp = cask.installerApp
+                result.updatesInApp = cask.installerApp != nil && app.hasOwnUpdater
+                return result
+            }
         }
         // Imported Installomator recipes only fill gaps, after every source the app declares.
         if let recipe = recipes?.importedRecipe(for: app, teamID: PackageInspector.teamID(of:)),
