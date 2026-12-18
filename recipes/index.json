@@ -3532,6 +3532,12 @@
   "github": "ParetoSecurity/pareto-mac"
  },
  {
+  "id": "installomator/pdfcraft",
+  "app": "PdfCraft.app",
+  "team": "DJ6XS33FX8",
+  "github": "storytold/pdfcraft"
+ },
+ {
   "id": "installomator/pdfsam",
   "app": "PDFsam Basic.app",
   "team": "8XM3GHX436",
@@ -3915,16 +3921,16 @@
   "id": "installomator/1password8",
   "app": "1Password.app",
   "team": "2BUA8C4S2C",
-  "version": "8.12.48",
-  "url": "https://cache.agilebits.com/dist/1P/mac8/1Password-8.12.48.pkg",
+  "version": "8.12.50",
+  "url": "https://cache.agilebits.com/dist/1P/mac8/1Password-8.12.50.pkg",
   "kind": "pkg"
  },
  {
   "id": "installomator/1passwordcli",
   "app": "1Password CLI.app",
   "team": "2BUA8C4S2C",
-  "version": "2.43.0",
-  "url": "https://cache.agilebits.com/dist/1P/op2/pkg/v2.43.0/op_apple_universal_v2.43.0.pkg",
+  "version": "2.44.0",
+  "url": "https://cache.agilebits.com/dist/1P/op2/pkg/v2.44.0/op_apple_universal_v2.44.0.pkg",
   "kind": "pkg"
  },
  {
@@ -3959,8 +3965,8 @@
   "id": "installomator/aapconfigurationhelper",
   "app": "App Auto-Patch Configuration Helper.app",
   "team": "4XSYV3BTMX",
-  "version": "1.0.7.20",
-  "url": "https://github.com/App-Auto-Patch/Configuration-Helper-Releases/releases/download/1.0.7.20/AAPConfigurationHelper-1.0.7.20.pkg",
+  "version": "1.0.7.21",
+  "url": "https://github.com/App-Auto-Patch/Configuration-Helper-Releases/releases/download/1.0.7.21/AAPConfigurationHelper-1.0.7.21.pkg",
   "kind": "pkg"
  },
  {
@@ -3984,7 +3990,7 @@
   "id": "installomator/abetterfinderrename12",
   "app": "A Better Finder Rename 12.app",
   "team": "7Y9KW4ND8W",
-  "version": "12.36",
+  "version": "12.37",
   "url": "https://www.publicspace.net/download/ABFRX12.dmg",
   "kind": "dmg",
   "versionKey": "build"
@@ -4075,7 +4081,7 @@
   "id": "installomator/affinityapp",
   "app": "Affinity.app",
   "team": "5HD2ARTBFS",
-  "version": "3.3.3",
+  "version": "3.3.4",
   "url": "https://downloads.affinity.studio/Affinity.dmg",
   "kind": "dmg"
  },
@@ -4084,27 +4090,27 @@
   "app": "Affinity Designer 2.app",
   "team": "6LVTQB9699",
   "version": "2.6.5",
-  "url": "https://downloads.affinstatic.com/macos/designer2/2.6.5/affinity-designer-2.6.5.dmg?Expires=1797380454&Signature=DwOtjE10KTzK1tre~CMQ4LwnoRCvNb-k8BcWt5bu~Mhypb2A-bKKqvOtqDGmn2SfstcR37HdyRYr4em2HlY1xn8pxkNaVeFIGkVpQ7Fd0eKXcKS9CeFO702P4ZAY96pVAlqGu35A5pKU0iI041vrA7kNsqh-cf13XapP8GKzFCd0ntnuigAmMlmM1d6uXVnNl4i56ePrE413h~oqo2Zi0x3dpP7nkP6SdVfgbl-UOiceai2Lo2ynxcqQGlt4-YY2S0G8ZkvtJjuJJ3ea2F0Nkm5iE8TJFL8AitS776DsqOgiXdva-mSRUwaHKQm1kWrufdPTUnFGK1H~O4K2aupeIQ__&Key-Pair-Id=K3HTZ1D9IUG4TG",
+  "url": "https://downloads.affinstatic.com/macos/designer2/2.6.5/affinity-designer-2.6.5.dmg?Expires=1797590784&Signature=ePIx4q7P7TQN4gGrOYajpN1nd8F8f2MWRpZoHxEPs1YQrWverLhfkkeXlL4cqzX0gi~4Gl1p2a03cnyKl1~aTTG-BbaA-EwX-wfK9mWdXNDy4zWAwi4gHuxK2YStFHXIlX2ws8C8WX-qKCxZCAvZSKo5Qyu~JNu4-0Y-OQ2YfevcvLniZjmnBuTF7VRto4zAuThEq4bAcOh4YUIhjctKT~xIqbugkOOrZTPS49aZAVxQucMaICqJTazBmKMDkDGWAKb3FhLa~GxUtAiSvC~OlATcmROTqZvn-C5g3KTRcf~w4kwHFNl8oyYkvWJHPvdnBy0nQFFqHQgcAmYb0XhJXw__&Key-Pair-Id=K3HTZ1D9IUG4TG",
   "kind": "dmg",
-  "urlIntel": "https://downloads.affinstatic.com/macos/designer2/2.6.5/affinity-designer-2.6.5.dmg?Expires=1797380760&Signature=i7q2xlYZJV5-NIe0jwVYrBWPdc3Lw-qwnZqXBurMUjJwhQCusZnK6nm9TLqsLZfq0Myf9GWZutLoTE2D7IIsZwIgu6GA9lC1-12K~JE5GegeDtXM5jK3UfANaIn3Vc~CfZSaRwJt~RmKc335oiXGdv~Z3Nr3K~EtBqr2F3Sg-RaAG7JuU58uOdvCDoKzS7bnX1uFDd-Eq6zuRdfyRUhCOIOn39hsf9Y3KOBke4VP9T-NuoATm-GnXKFRQEievKk5zX3-Q4V7Wuz0-LRf6FoRAqastqYfjtq9PeZLautmuwdWeg2hYVObg39K02aXArixAXSIydJhz-bTwppyQsUZVA__&Key-Pair-Id=K3HTZ1D9IUG4TG"
+  "urlIntel": "https://downloads.affinstatic.com/macos/designer2/2.6.5/affinity-designer-2.6.5.dmg?Expires=1797591373&Signature=bElw8aCyYHvVBbUD0JUgj595AxsFx0Zyb0qzAxLsAW90K7KCJgMYvQBYzVQkBUJUAZ~iilC8mAHkoLEaRrBsT80qvRK~PzJyv8fDHqVwQnLqDsy1D2zs1Jv00s-tud-K5xajGeVYoQpi8NYOVxSvKfnS8bWTrzPxkzNn3qkqJY4vpWk15YtU~N7yuRuaH8aOwKcqXydUS4xcu33iF1xg0KAQ-y~QQQnuhh8oXGRLSvHp3jveyOz82S8NmVzyJRyb1Oek77M6ZiYzgfzlKuZCHlibb6rJeFJUalyFIttl01OiPdDqi89wW8rwVkreXODihQbylWhcvsyxORHBnzLoCA__&Key-Pair-Id=K3HTZ1D9IUG4TG"
  },
  {
   "id": "installomator/affinityphoto2",
   "app": "Affinity Photo 2.app",
   "team": "6LVTQB9699",
   "version": "2.6.5",
-  "url": "https://downloads.affinstatic.com/macos/photo2/2.6.5/affinity-photo-2.6.5.dmg?Expires=1797380454&Signature=BPXFf1oS7cJPeC5CVTLmA8nhIV-ruOXuFKTxw-b~y9xU1WCkko2ZBvpQFHmz5fwmrAIL5pmSXxDInxqpasldwgMfQFpbDTkYScJiCSsikUQGD3bMfObAGdwBrnhoEN8t3k~LDPawjHY-EGbIeJbhMwnP3KHr4VyEil95cZwX6K5ukRGjrHd9SBzW50xNjIDVW2xbr-4J-QXMDDJB19FhxUaQnKpz01vWzMiAhQwlFMbcKRbk2kv8nWMrBRTMqnex5prVJW9bfKCdmfnrIzvIZtILcObXKR18Hf3iy7IsQyzEmnSMdXPRxx7BQWhZ1MQYvU-Nv1uJWhBsigt2PAXX0Q__&Key-Pair-Id=K3HTZ1D9IUG4TG",
+  "url": "https://downloads.affinstatic.com/macos/photo2/2.6.5/affinity-photo-2.6.5.dmg?Expires=1797590784&Signature=IGyAtWFxNFS6JP3WgXz-BU5~FRbbtAiVOBf30UxkvwOusnJaXrcvoF3sEg~x8OSs7n-UzLZnEaPkltkBZ2-MSBnsYqzqrcPKSUuDvDkywmoYkBM6FKR8MVdpy8KiD4FrqFRYe2Zn9fMzhDNKmtmuk~YzXKk5vxgW-9q0wqHiCCvlZGKQnvv5wvUy2g7bubbkzIaiP8HIOZe0sedIlNBmEgvx90-INpH000vRHufIxx9T3l0QPTG344cINcF3BQgm6~ofZtcTemphFLMOvMUYeWhKHZac~94BZNNjccrgiG1eI1exROM9LcMb3Dquowo7dt9NRIVfKldZRmsd9Ah70g__&Key-Pair-Id=K3HTZ1D9IUG4TG",
   "kind": "dmg",
-  "urlIntel": "https://downloads.affinstatic.com/macos/photo2/2.6.5/affinity-photo-2.6.5.dmg?Expires=1797380760&Signature=e0nm9K9212kBVzmkzb9l4HgfkN88l~44UGuAbhOLrXjPXm6tjbIO63sWoYFFgY2FomiCdNc2MdgIknE8zeEyl8qqJTSbjeNJSLcdVl6EV~bp~kTXLoOLkF9-vv8IKLNl943sAwo~FJBBHeO4UMVDyvDxwhKJKgs5XQ0qIOTk8i~eJa9V1jM~l-~2JdG3xYyOTfnLVt2ooQErKrKV9sigwjgvARYv1j8Vgh3rbwrVpbz2qd0vB1e6HdK0-cT5Ma0~TKHoMR~bqRzXPh8OH3jwD4o1VN-ffGfsulf3GQwHKObGpK4GLa6VtBynH6faKITNjKHfS4Ino8-Ui1biTdrKcg__&Key-Pair-Id=K3HTZ1D9IUG4TG"
+  "urlIntel": "https://downloads.affinstatic.com/macos/photo2/2.6.5/affinity-photo-2.6.5.dmg?Expires=1797591373&Signature=MjKUT3lA7KAOO68Khta~8jWFdoYsKCSWUCfEAI5tjgiyXQuxMe75nUCe1YBIqfdNieJ~pT~bRbZ48OCTt7RjD-nA-sfcAGg-7THOl2fcVu2offWX-9ZCYTjMTn~VypJQHsG7T0yR6ATfAurLX6mOYjwcoKf4xGo4UA9YnyCnSO~SHY2I~iuW0eDSWd7yUYTnduMJkvYgnNdPfu8UMiT4OVolau5YWRAVYV9DKxVnWTf72kjs3ITk2WJHqR3piX-CRPWT6ELIlMK4xM47bUaJAL0W2sd53hC12zuPcNz6jc71gKPtvy~jcsj5mDyFmwoENaZ9y2AgPAZsJ8um4Dl0ew__&Key-Pair-Id=K3HTZ1D9IUG4TG"
  },
  {
   "id": "installomator/affinitypublisher2",
   "app": "Affinity Publisher 2.app",
   "team": "6LVTQB9699",
   "version": "2.6.5",
-  "url": "https://downloads.affinstatic.com/macos/publisher2/2.6.5/affinity-publisher-2.6.5.dmg?Expires=1797380454&Signature=n2xpxy3mpU02~7ApluNUHvSmb~vH7~QbqBI1AiloI0FbqfIGvYxl4egcLIUkNBGCh5is0NLH0-6G7PBxOr-PeBUOXumjmfEpko5ycIQyUZlOnlgRPyioOX4l1eOWyrTUjwnTG161qmSbckUF-5Fsa4Oi2JtlclvsKit-Tv~CFDDaWuYlCAUNrOZYyy6muMfryCrl-tCF-spONvfYIW0F72~4RAkVhxX4gfpgEWHD0cnUnI4N05HaHdg2SZ6wCDKDzZ-gb2gdk~T4Au-5Zv~Kj2ca-qMboGpAkTPRfuJfkWgG66SpSQ6tYNCcppxHVIy0jXiuMgTsFh4cIwq-z~zJ~g__&Key-Pair-Id=K3HTZ1D9IUG4TG",
+  "url": "https://downloads.affinstatic.com/macos/publisher2/2.6.5/affinity-publisher-2.6.5.dmg?Expires=1797590784&Signature=KBQG7mXtB0VTW2Sp8J6KAlKztUOuElzzJiUfflZPyLEq-SB9ZDVi98PHzJQ98-RqkLSk9ZZik2-V3AHnj0XVmLK6TgeEjbYM-IO6~G0zrPqLaYVMnv9FqmRbVUn81OWKUdJ-JuiO27~1eVVyyGBrkncDJRNH2LDS1KBt~uS2a3tbjSkeh7I32UAK6lA4rFAB~1BS7BulOqKI3TtMfh1AMmDF~aVDLS13G1inig-QZkdmeMRxJSaciXPbTRRvnW7NeYuKQ28Lf7tAYc~t3-fEBYGXDcT0CPYgeYCUDQaYrd3HsJEqHhZDoN85t-9u~FvZJCnevBKkLb~IqZzeCgDDMg__&Key-Pair-Id=K3HTZ1D9IUG4TG",
   "kind": "dmg",
-  "urlIntel": "https://downloads.affinstatic.com/macos/publisher2/2.6.5/affinity-publisher-2.6.5.dmg?Expires=1797380760&Signature=IBye7m-3LD73Jg79Hh8Jc6L0uUVBy8RgULs0ipL6-KBM4SbLiDa5V6TeYPQy3ny4ys7L6d3nKjPsba8EuJ2~G5i~khIxB189kw2nfgTc2Q7E4jJej7hq9SIXETfsDNcN4eHRlFwXKCv25nIqoa0zbiWptpdWa2pzADhTpZwFe-lSjQjtk2Y~3-yZaVYcZgK-5AtaQ9Jn6uXR-IO7QUIxSK~~D8b3S3hSyw0h-frREuVhvRUt2euUsp-TE-zJXC98IDuOHcpj9JaPdy~mXrDYBqX-roKFaoSbrCCQRCTUVbtPyl~fVZYIKCkhQx6qc6Deli6WB7Q70h-uPi8Dtpn4gw__&Key-Pair-Id=K3HTZ1D9IUG4TG"
+  "urlIntel": "https://downloads.affinstatic.com/macos/publisher2/2.6.5/affinity-publisher-2.6.5.dmg?Expires=1797591373&Signature=kUF5iMx0zCeLLmJSFi74DEsnk5ov7mu~FPyAagleE39gw7zr0Hy5x9oXGQ2w779HmJerZb9u-DCtDFdg-Jsfvo3kvntAerYCIs1mdao0uxwy3nKTstyfeo60kgZ0J67iMYRa2rgOdn17hK-D6AFExl9wB8J7R5sAWEKmijTdJud6JGM4YMN5SYfgd0fAH2I7xg74m8qLkclWRTzX2VRyYNHFMJ63QE6Sx536vbqFIG1Lt2JAIfGdB5U-fEvcWI2bA92TJ2JTxZ8qPOQ2JJKW6f1hUroiDuZAkUctNK4Xt5dI5GQ7h~l73W~y00X-KdQGZNRn6S4-HVPi5Du3W5LYqg__&Key-Pair-Id=K3HTZ1D9IUG4TG"
  },
  {
   "id": "installomator/aftermath",
@@ -4118,10 +4124,10 @@
   "id": "installomator/aircall",
   "app": "Aircall Workspace.app",
   "team": "3ML357Q795",
-  "version": "1.19.10",
-  "url": "https://download-electron.aircall.io/aircall-workspace/Aircall-Workspace-1.19.10-arm64.pkg",
+  "version": "1.19.22",
+  "url": "https://download-electron.aircall.io/aircall-workspace/Aircall-Workspace-1.19.22-arm64.pkg",
   "kind": "pkg",
-  "urlIntel": "https://download-electron.aircall.io/aircall-workspace/Aircall-Workspace-1.19.10-x64.pkg"
+  "urlIntel": "https://download-electron.aircall.io/aircall-workspace/Aircall-Workspace-1.19.22-x64.pkg"
  },
  {
   "id": "installomator/airserver",
@@ -4298,10 +4304,10 @@
   "id": "installomator/antigravity",
   "app": "Antigravity.app",
   "team": "EQHXZ8M8AV",
-  "version": "2.41.1",
-  "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.1-6030960702128128/darwin-arm/Antigravity.dmg",
+  "version": "2.42.0",
+  "url": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.42.0-6194469217894400/darwin-arm/Antigravity.dmg",
   "kind": "dmg",
-  "urlIntel": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.41.1-6030960702128128/darwin-x64/Antigravity.dmg"
+  "urlIntel": "https://storage.googleapis.com/antigravity-public/antigravity-hub/2.42.0-6194469217894400/darwin-x64/Antigravity.dmg"
  },
  {
   "id": "installomator/anydesk",
@@ -4356,8 +4362,8 @@
   "id": "installomator/appautopatch4",
   "app": "App Auto-Patch.app",
   "team": "VRP7YQ5V7J",
-  "version": "160",
-  "url": "https://downloads.appautopatch.app/AppAutoPatch-4.1.0-160.pkg",
+  "version": "163",
+  "url": "https://downloads.appautopatch.app/AppAutoPatch-4.1.1-163.pkg",
   "kind": "pkg",
   "versionKey": "build"
  },
@@ -4381,7 +4387,7 @@
   "id": "installomator/arcbrowser",
   "app": "Arc.app",
   "team": "S6N382Y83G",
-  "version": "1.177.0",
+  "version": "1.178.2",
   "url": "https://releases.arc.net/release/Arc-latest.dmg",
   "kind": "dmg"
  },
@@ -4464,7 +4470,7 @@
   "id": "installomator/autodeskfusion360admininstall",
   "app": "Autodesk Fusion 360.app",
   "team": "XXKJ396S2Y",
-  "version": "2707.1.23",
+  "version": "2707.1.38",
   "url": "https://dl.appstreaming.autodesk.com/production/installers/Autodesk%20Fusion%20Admin%20Install.pkg",
   "kind": "pkg"
  },
@@ -4488,7 +4494,7 @@
   "id": "installomator/awscli2",
   "app": "AWSCLI.app",
   "team": "94KV3E626L",
-  "version": "2.44.1",
+  "version": "2.44.3",
   "url": "https://awscli.amazonaws.com/AWSCLIV2.pkg",
   "kind": "pkg"
  },
@@ -4496,10 +4502,10 @@
   "id": "installomator/awsvpnclient",
   "app": "AWS VPN Client.app",
   "team": "94KV3E626L",
-  "version": "6.3.3",
-  "url": "https://d3c4iklh14o4hj.cloudfront.net/OSX_ARM64/6.3.3/AWS_VPN_Client_ARM64.pkg",
+  "version": "6.4.0",
+  "url": "https://d3c4iklh14o4hj.cloudfront.net/OSX_ARM64/6.4.0/AWS_VPN_Client_ARM64.pkg",
   "kind": "pkg",
-  "urlIntel": "https://d3c4iklh14o4hj.cloudfront.net/OSX/6.3.3/AWS_VPN_Client.pkg"
+  "urlIntel": "https://d3c4iklh14o4hj.cloudfront.net/OSX/6.4.0/AWS_VPN_Client.pkg"
  },
  {
   "id": "installomator/axurerp10",
@@ -4556,7 +4562,7 @@
   "id": "installomator/beeperdesktop",
   "app": "Beeper Desktop.app",
   "team": "PZYM8XX95Q",
-  "version": "4.3.418",
+  "version": "4.3.446",
   "url": "https://api.beeper.com/desktop/download/macos/arm64/stable/com.automattic.beeper.desktop",
   "kind": "dmg",
   "urlIntel": "https://api.beeper.com/desktop/download/macos/x64/stable/com.automattic.beeper.desktop"
@@ -4573,8 +4579,8 @@
   "id": "installomator/betterzip",
   "app": "BetterZip.app",
   "team": "79RR9LPM2N",
-  "version": "6.2",
-  "url": "https://macitbetter.com/dl/BetterZip-6.2.zip",
+  "version": "6.2.1",
+  "url": "https://macitbetter.com/dl/BetterZip-6.2.1.zip",
   "kind": "zip"
  },
  {
@@ -4623,7 +4629,7 @@
   "id": "installomator/bitwarden",
   "app": "Bitwarden.app",
   "team": "LTZ2PFU5D6",
-  "version": "2026.11.1",
+  "version": "2026.11.2",
   "url": "https://vault.bitwarden.com/download/?app=desktop&platform=macos",
   "kind": "dmg"
  },
@@ -4661,6 +4667,14 @@
   "urlIntel": "https://ftp.nluug.nl/pub/graphics/blender/release/Blender4.5//blender-4.5.18-macos-x64.dmg"
  },
  {
+  "id": "installomator/blueprintconversionutility",
+  "app": "Blueprint Conversion Utility.app",
+  "team": "PU669FP3N7",
+  "version": "3.5.13",
+  "url": "https://github.com/jawheelr/Blueprint-Conversion-Utility/releases/download/v3.5.13/Blueprint-Conversion-Utility-3.5.13.pkg",
+  "kind": "pkg"
+ },
+ {
   "id": "installomator/boxdrive",
   "app": "Box.app",
   "team": "M683GB7CPW",
@@ -4672,10 +4686,10 @@
   "id": "installomator/brave",
   "app": "Brave Browser.app",
   "team": "KL8N8XSYF4",
-  "version": "1.101.63",
-  "url": "https://updates-cdn.bravesoftware.com/sparkle/Brave-Browser/stable-arm64/201.63/Brave-Browser-arm64.dmg",
+  "version": "1.101.66",
+  "url": "https://updates-cdn.bravesoftware.com/sparkle/Brave-Browser/stable-arm64/201.66/Brave-Browser-arm64.dmg",
   "kind": "dmg",
-  "urlIntel": "https://updates-cdn.bravesoftware.com/sparkle/Brave-Browser/stable/201.63/Brave-Browser-x64.dmg"
+  "urlIntel": "https://updates-cdn.bravesoftware.com/sparkle/Brave-Browser/stable/201.66/Brave-Browser-x64.dmg"
  },
  {
   "id": "installomator/bravepkg",
@@ -4698,33 +4712,33 @@
   "id": "installomator/bundle",
   "app": "Bundle.app",
   "team": "43WMWCXQQ9",
-  "version": "0.2.235",
-  "url": "https://bundle.direct/releases/desktop/0.2.235/Bundle_0.2.235_universal.dmg",
+  "version": "0.2.242",
+  "url": "https://bundle.direct/releases/desktop/0.2.242/Bundle_0.2.242_universal.dmg",
   "kind": "dmg"
  },
  {
   "id": "installomator/burpsuitecommunityedition",
   "app": "Burp Suite Community Edition.app",
   "team": "N82YM748DZ",
-  "version": "2026.12.3",
-  "url": "https://portswigger.net/burp/releases/startdownload/?product=community&version&=2026.12.3&type=macosarm64",
+  "version": "2026.12.4",
+  "url": "https://portswigger.net/burp/releases/startdownload/?product=community&version&=2026.12.4&type=macosarm64",
   "kind": "dmg",
-  "urlIntel": "https://portswigger.net/burp/releases/startdownload/?product=community&version&=2026.12.3&type=macosx"
+  "urlIntel": "https://portswigger.net/burp/releases/startdownload/?product=community&version&=2026.12.4&type=macosx"
  },
  {
   "id": "installomator/burpsuiteprofessional",
   "app": "Burp Suite Professional.app",
   "team": "N82YM748DZ",
-  "version": "2026.12.3",
-  "url": "https://portswigger.net/burp/releases/startdownload/?product=pro&version&=2026.12.3&type=macosarm64",
+  "version": "2026.12.4",
+  "url": "https://portswigger.net/burp/releases/startdownload/?product=pro&version&=2026.12.4&type=macosarm64",
   "kind": "dmg",
-  "urlIntel": "https://portswigger.net/burp/releases/startdownload/?product=pro&version&=2026.12.3&type=macosx"
+  "urlIntel": "https://portswigger.net/burp/releases/startdownload/?product=pro&version&=2026.12.4&type=macosx"
  },
  {
   "id": "installomator/busycal",
   "app": "BusyCal.app",
   "team": "N4RA379GBW",
-  "version": "2026.4.8",
+  "version": "2026.4.9",
   "url": "https://www.busymac.com/download/BusyCal.dmg",
   "kind": "dmg"
  },
@@ -4812,8 +4826,8 @@
   "id": "installomator/camtasia2025",
   "app": "Camtasia.app",
   "team": "7TQL462TU8",
-  "version": "2027.0.2",
-  "url": "https://download.techsmith.com/camtasiamac/releases/2027.0.2/camtasia.dmg",
+  "version": "2027.0.3",
+  "url": "https://download.techsmith.com/camtasiamac/releases/2027.0.3/camtasia.dmg",
   "kind": "dmg"
  },
  {
@@ -4853,8 +4867,8 @@
   "id": "installomator/captureone",
   "app": "Capture One.app",
   "team": "5WTDB5F65L",
-  "version": "16.9.2.24",
-  "url": "https://downloads.captureone.pro/d/mac/9659e3369467f8446ea3959313c0f70837ec62c9/CaptureOne.Mac.16.9.2.24.dmg",
+  "version": "16.9.3.21",
+  "url": "https://downloads.captureone.pro/d/mac/5b5829e7478dd7f7efde6cb5df1a51aa2a2148c3/CaptureOne.Mac.16.9.3.21.dmg",
   "kind": "dmg"
  },
  {
@@ -4885,8 +4899,8 @@
   "id": "installomator/chatgpt",
   "app": "ChatGPT.app",
   "team": "2DC432GLL2",
-  "version": "26.1212.32238",
-  "url": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1212.32238.zip",
+  "version": "26.1215.22330",
+  "url": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1215.22330.zip",
   "kind": "zip"
  },
  {
@@ -5234,9 +5248,9 @@
   "app": "Citrix Workspace.app",
   "team": "S272Y5R93J",
   "version": "26.11.0.27",
-  "url": "https://downloads.citrix.com/27532/CitrixWorkspaceApp.dmg?__gda__=exp=1797380500~acl=/*~hmac=abc942f4fa6743f3828d60652260ac8a863418b7f894f866f4584c5c3c0462f2",
+  "url": "https://downloads.citrix.com/27532/CitrixWorkspaceApp.dmg?__gda__=exp=1797590883~acl=/*~hmac=66056ae6132294deb46bfd89720a928f4d7ada379a836a0e870f6e7e72d177cc",
   "kind": "pkgInDmg",
-  "urlIntel": "https://downloads.citrix.com/27532/CitrixWorkspaceApp.dmg?__gda__=exp=1797380804~acl=/*~hmac=be9d765dc6d1a5fd3dde709c74a8e9230110ab27e6c175c9a809b9e00006c5c9"
+  "urlIntel": "https://downloads.citrix.com/27532/CitrixWorkspaceApp.dmg?__gda__=exp=1797591447~acl=/*~hmac=021b75c4e3aa1fd5402d8f44a382726d8784ba70dafff1601e77cc35c15a2a48"
  },
  {
   "id": "installomator/claricopilot",
@@ -5250,8 +5264,8 @@
   "id": "installomator/claudedesktop",
   "app": "Claude.app",
   "team": "Q6L2SF6YDW",
-  "version": "19.28495.1",
-  "url": "https://downloads.claude.ai/releases/darwin/universal/19.28495.1/Claude-be6e82c95ab7bafdada597dc61e8c231289b62a4.zip",
+  "version": "19.39161.1",
+  "url": "https://downloads.claude.ai/releases/darwin/universal/19.39161.1/Claude-9ab2d3fb0dee39a67278fb51fcc4e138527c5d7f.zip",
   "kind": "zip"
  },
  {
@@ -5283,7 +5297,7 @@
   "id": "installomator/clop",
   "app": "Clop.app",
   "team": "RDDXV84A73",
-  "version": "3.8.8",
+  "version": "3.8.9",
   "url": "https://files.lowtechguys.com/releases/Clop.dmg",
   "kind": "dmg"
  },
@@ -5341,9 +5355,9 @@
   "app": "Comet.app",
   "team": "7S8W4W365S",
   "version": "158.0.8127.331",
-  "url": "https://pplx-browser-binaries.a0adf9b772aecba4fa8883581f3c9180.r2.cloudflarestorage.com/158.0.8127.331/comet_latest.dmg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=e9bc7b1db0e6db5ae3d345b6e585cbea%2F20261215%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261215T232145Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=f8219da3a6deb44df3ae44d6173be4f67b96db1d31041ea5aeea62100b929f43",
+  "url": "https://pplx-browser-binaries.a0adf9b772aecba4fa8883581f3c9180.r2.cloudflarestorage.com/158.0.8127.331/comet_latest.dmg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=e9bc7b1db0e6db5ae3d345b6e585cbea%2F20261218%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261218T094815Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=a731dcb986cbd3e3dbab483646dcdddf581cbec4b2a99024132ce4ad8d43edcd",
   "kind": "dmg",
-  "urlIntel": "https://pplx-browser-binaries.a0adf9b772aecba4fa8883581f3c9180.r2.cloudflarestorage.com/158.0.8127.331/comet_latest.dmg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=e9bc7b1db0e6db5ae3d345b6e585cbea%2F20261215%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261215T232650Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=bb9894c6d5730844e504f2372b202daed1be102233f2a7995768825b29508bc2"
+  "urlIntel": "https://pplx-browser-binaries.a0adf9b772aecba4fa8883581f3c9180.r2.cloudflarestorage.com/158.0.8127.331/comet_latest.dmg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=e9bc7b1db0e6db5ae3d345b6e585cbea%2F20261218%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261218T095735Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=9fa2b20c56a9a75108320b22c255361d90a8e67d68326a38b16f1e536d36799c"
  },
  {
   "id": "installomator/comfyui",
@@ -5365,7 +5379,7 @@
   "id": "installomator/conductor",
   "app": "Conductor.app",
   "team": "27XN666UJ7",
-  "version": "0.105.0",
+  "version": "0.106.0",
   "url": "https://cdn.crabnebula.app/download/melty/conductor/latest/platform/dmg-aarch64",
   "kind": "dmg",
   "urlIntel": "https://cdn.crabnebula.app/download/melty/conductor/latest/platform/dmg-x86_64"
@@ -5382,8 +5396,8 @@
   "id": "installomator/container",
   "app": "container.app",
   "team": "UPBK2H6LZM",
-  "version": "1.7.1",
-  "url": "https://github.com/apple/container/releases/download/1.7.1/container-1.7.1-installer-signed.pkg",
+  "version": "1.8.0",
+  "url": "https://github.com/apple/container/releases/download/1.8.0/container-1.8.0-installer-signed.pkg",
   "kind": "pkg"
  },
  {
@@ -5459,8 +5473,8 @@
   "id": "installomator/cursorai",
   "app": "Grok Build.app",
   "team": "VDXQ22DGB9",
-  "version": "3.35.3",
-  "url": "https://downloads.cursor.com/production/a89e62f98472d4db3947d2db9fc07c5273e206e1/darwin/universal/GrokBuild-darwin-universal.dmg",
+  "version": "3.35.11",
+  "url": "https://downloads.cursor.com/production/5f33098fd15d430a926ed47b4670d4ee2d1ee805/darwin/universal/GrokBuild-darwin-universal.dmg",
   "kind": "dmg",
   "versionKey": "build"
  },
@@ -5468,8 +5482,8 @@
   "id": "installomator/cyberduck",
   "app": "Cyberduck.app",
   "team": "G69SCX94XU",
-  "version": "9.6.0",
-  "url": "https://update.cyberduck.io/release/Cyberduck-9.6.0.46406.zip",
+  "version": "9.7.0",
+  "url": "https://update.cyberduck.io/release/Cyberduck-9.7.0.46636.zip",
   "kind": "zip"
  },
  {
@@ -5619,7 +5633,7 @@
   "id": "installomator/dia",
   "app": "Dia.app",
   "team": "S6N382Y83G",
-  "version": "1.62.0",
+  "version": "1.62.2",
   "url": "https://releases.diabrowser.com/release/Dia-latest.dmg",
   "kind": "dmg"
  },
@@ -5644,7 +5658,7 @@
   "id": "installomator/discord",
   "app": "Discord.app",
   "team": "53Q6R32WPB",
-  "version": "0.0.427",
+  "version": "0.0.428",
   "url": "https://discordapp.com/api/download?platform=osx",
   "kind": "dmg"
  },
@@ -5652,7 +5666,7 @@
   "id": "installomator/discordcanary",
   "app": "Discord Canary.app",
   "team": "53Q6R32WPB",
-  "version": "0.0.1667",
+  "version": "0.0.1675",
   "url": "https://discord.com/api/download/canary?platform=osx",
   "kind": "dmg"
  },
@@ -5736,7 +5750,7 @@
   "id": "installomator/dropbox",
   "app": "Dropbox.app",
   "team": "G7HH3F8CAK",
-  "version": "283.4.6223",
+  "version": "282.4.9012",
   "url": "https://www.dropbox.com/download?plat=mac&full=1&arch=arm64",
   "kind": "dmg",
   "urlIntel": "https://www.dropbox.com/download?plat=mac&full=1"
@@ -5872,25 +5886,25 @@
   "id": "installomator/ecosiabrowser",
   "app": "Ecosia Browser.app",
   "team": "33YMRSYD2L",
-  "version": "159.3.8154.5",
-  "url": "https://df02732b5e02e1517101f7db3543d01b.eu.r2.cloudflarestorage.com/browser-app-cms-repo-eco/144548e4-670e-46ef-be30-8d14ad305f19/build/159.3.8154.5/EcosiaBrowser-159.3.8154.5_uni.dmg?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=bd9f723203c25e6c74c81a9c651b8e34%2F20261215%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261215T232206Z&X-Amz-SignedHeaders=host&X-Amz-Signature=10853329fd6fe83f9b7a3053b18e2572b07cb7775da2a979e1743b73c07a11b1",
+  "version": "159.3.8154.8",
+  "url": "https://df02732b5e02e1517101f7db3543d01b.eu.r2.cloudflarestorage.com/browser-app-cms-repo-eco/144548e4-670e-46ef-be30-8d14ad305f19/build/159.3.8154.8/EcosiaBrowser-159.3.8154.8_uni.dmg?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=bd9f723203c25e6c74c81a9c651b8e34%2F20261218%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261218T094906Z&X-Amz-SignedHeaders=host&X-Amz-Signature=7711c1c72a05b07bdc6e1518ba4e0e0ba6df15304265d06ae0eb645c0a8b72cf",
   "kind": "dmg",
-  "urlIntel": "https://df02732b5e02e1517101f7db3543d01b.eu.r2.cloudflarestorage.com/browser-app-cms-repo-eco/144548e4-670e-46ef-be30-8d14ad305f19/build/159.3.8154.5/EcosiaBrowser-159.3.8154.5_uni.dmg?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=bd9f723203c25e6c74c81a9c651b8e34%2F20261215%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261215T232712Z&X-Amz-SignedHeaders=host&X-Amz-Signature=8cd6f7c2948bd657346ee2e8a3ded62f45339b07e190c16400cc6a77ef112a81"
+  "urlIntel": "https://df02732b5e02e1517101f7db3543d01b.eu.r2.cloudflarestorage.com/browser-app-cms-repo-eco/144548e4-670e-46ef-be30-8d14ad305f19/build/159.3.8154.8/EcosiaBrowser-159.3.8154.8_uni.dmg?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=bd9f723203c25e6c74c81a9c651b8e34%2F20261218%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261218T095827Z&X-Amz-SignedHeaders=host&X-Amz-Signature=6670072bc04cde125202d9ca71645868211374682d9cc8f66f61eefdf59a15cc"
  },
  {
   "id": "installomator/editready",
   "app": "EditReady.app",
   "team": "A43D9X8EYU",
-  "version": "26.3.0",
-  "url": "https://updates.hedge.video/editready/macos/updates/production/EditReady_20261122162020_v26.3.0b1744/EditReady-1744.zip",
+  "version": "26.3.1",
+  "url": "https://updates.hedge.video/editready/macos/updates/production/EditReady_20261215164522_v26.3.1b1751/EditReady-1751.zip",
   "kind": "zip"
  },
  {
   "id": "installomator/edits",
   "app": "Edits.app",
   "team": "777W53UFB2",
-  "version": "458.2.0.37.214",
-  "url": "https://scontent-ord5-1.xx.fbcdn.net/v/t39.116104-6/10000000_2105439640107382_2607446613328899634_n.dmg/Edits-458.2.0.37.214.dmg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cd4ba4&_nc_ohc=jgd6jZIQRI4Q7kNvwExWZcs&_nc_oc=AdpL6hEuCyh9gCJKLvdz80IsSrMx9u3G05Aw-j35l4z3kpj1O_XdknD6SS3RymDz5BQ&_nc_zt=14&_nc_ht=scontent-ord5-1.xx&_nc_gid=KNI2Lg_tT6c6NgrP_e6oCA&_nc_ss=7030f&oh=00_AQXE14HtT7TIsl_BSehIJrKpPMNiPWatPNkclpLvbs8IJA&oe=6B27AC2A",
+  "version": "459.0.0.28.108",
+  "url": "https://scontent-iad6-1.xx.fbcdn.net/v/t39.116104-6/10000000_1119707851028485_2812397238005796573_n.dmg/Edits-459.0.0.28.108.dmg?_nc_cat=106&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cd4ba4&_nc_ohc=dWDT9LBKNtUQ7kNvwFpmaGV&_nc_oc=AdqLUhQraazQhWsj16Y2vhI12DcEazRvKmbTpCh6NSxtjIrrEHmSNqsbtHHRTAcFXVA&_nc_zt=14&_nc_ht=scontent-iad6-1.xx&_nc_gid=kHMsXWr4L3qO0d2Zc86ztg&_nc_ss=7030f&oh=00_AQX-kuH4A8c5CRqSBHtZdqvrVS3gzEyfJIuD5cJG1E25zg&oe=6B2AE8E4",
   "kind": "dmg"
  },
  {
@@ -5913,7 +5927,7 @@
   "id": "installomator/element",
   "app": "Element.app",
   "team": "7J4U792NQT",
-  "version": "1.12.37",
+  "version": "1.12.38",
   "url": "https://packages.element.io/desktop/install/macos/Element.dmg",
   "kind": "dmg"
  },
@@ -5978,7 +5992,7 @@
   "id": "installomator/epicgameslauncher",
   "app": "Epic Games Launcher.app",
   "team": "96DBZ92D3Y",
-  "version": "20.3.12",
+  "version": "20.3.13",
   "url": "https://launcher-public-service-prod06.ol.epicgames.com/launcher/api/installer/download/EpicGamesLauncher.dmg",
   "kind": "dmg"
  },
@@ -5990,6 +6004,15 @@
   "url": "https://storage.googleapis.com/es-plugin-builds/desktop/darwin/arm64/latest/Epidemic%20Sound-arm64.dmg",
   "kind": "dmg",
   "urlIntel": "https://storage.googleapis.com/es-plugin-builds/desktop/darwin/x64/latest/Epidemic%20Sound-x64.dmg"
+ },
+ {
+  "id": "installomator/eposconnect",
+  "app": "EPOS Connect.app",
+  "team": "8956A7Y69J",
+  "version": "52713",
+  "url": "https://www.eposaudio.com/globalassets/abc---master-blocks-uk-fallback/epos-build/epos/files/software/epos-connect/epos-connect-8.7.0/eposconnect_8.7.0.52713.pkg",
+  "kind": "pkg",
+  "versionKey": "build"
  },
  {
   "id": "installomator/escrowbuddy",
@@ -6120,7 +6143,7 @@
   "id": "installomator/figma",
   "app": "Figma.app",
   "team": "T8RA8NE3B7",
-  "version": "126.12.8",
+  "version": "126.13.7",
   "url": "https://desktop.figma.com/mac-arm/Figma.zip",
   "kind": "zip",
   "urlIntel": "https://desktop.figma.com/mac/Figma.zip"
@@ -6129,8 +6152,8 @@
   "id": "installomator/filemakerpro",
   "app": "FileMaker Pro.app",
   "team": "J6K4T76U7W",
-  "version": "26.1.1.54",
-  "url": "https://downloads.claris.com/esd/fmp_26.1.1.54.dmg",
+  "version": "26.0.1.51",
+  "url": "https://downloads.claris.com/esd/fmp_26.0.1.51.dmg",
   "kind": "dmg"
  },
  {
@@ -6153,8 +6176,8 @@
   "id": "installomator/filemakerpro22",
   "app": "FileMaker Pro.app",
   "team": "J6K4T76U7W",
-  "version": "22.0.7.704",
-  "url": "https://downloads.claris.com/esd/fmp_22.0.7.704.dmg",
+  "version": "22.0.6.601",
+  "url": "https://downloads.claris.com/esd/fmp_22.0.6.601.dmg",
   "kind": "dmg"
  },
  {
@@ -6210,7 +6233,7 @@
   "id": "installomator/firefoxdeveloperedition",
   "app": "Firefox Developer Edition.app",
   "team": "43AQ936H96",
-  "version": "163.0b4",
+  "version": "163.0b5",
   "url": "https://download.mozilla.org/?product=firefox-devedition-latest-ssl&os=osx&lang=en-US",
   "kind": "dmg"
  },
@@ -6235,10 +6258,9 @@
   "id": "installomator/flowjo",
   "app": "FlowJo 11.app",
   "team": "C79HU5AD9V",
-  "version": "11.2.0",
-  "url": "https://downloads.bdaccessportal.com/v11/mac/arm64/FlowJo-11.2.0-arm64.dmg",
-  "kind": "dmg",
-  "urlIntel": "https://downloads.bdaccessportal.com/v11/mac/x64/FlowJo-11.2.0-x64.dmg"
+  "version": "11.3.0",
+  "url": "https://downloads.bdaccessportal.com/v11/mac/arm64/FlowJo-11.3.0-arm64.dmg",
+  "kind": "dmg"
  },
  {
   "id": "installomator/flstudiomac",
@@ -6432,7 +6454,7 @@
   "id": "installomator/githubdesktop",
   "app": "GitHub Desktop.app",
   "team": "VEKTX9H2N7",
-  "version": "4.0.0",
+  "version": "4.0.1",
   "url": "https://central.github.com/deployments/desktop/desktop/latest/darwin-arm64",
   "kind": "zip",
   "urlIntel": "https://central.github.com/deployments/desktop/desktop/latest/darwin"
@@ -6516,7 +6538,7 @@
   "id": "installomator/googlechrome",
   "app": "Google Chrome.app",
   "team": "EQHXZ8M8AV",
-  "version": "159.0.8154.108",
+  "version": "159.0.8154.113",
   "url": "https://dl.google.com/chrome/mac/universal/stable/GGRO/googlechrome.dmg",
   "kind": "dmg"
  },
@@ -6524,7 +6546,7 @@
   "id": "installomator/googlechromecanary",
   "app": "Google Chrome Canary.app",
   "team": "EQHXZ8M8AV",
-  "version": "161.0.8219.4",
+  "version": "162.0.8224.0",
   "url": "https://dl.google.com/chrome/mac/universal/canary/googlechromecanary.dmg",
   "kind": "dmg"
  },
@@ -6549,7 +6571,7 @@
   "id": "installomator/googlegemini",
   "app": "Gemini.app",
   "team": "EQHXZ8M8AV",
-  "version": "1.156.8.1774",
+  "version": "1.159.4.1815",
   "url": "https://dl.google.com/release2/j33ro/release/Gemini.dmg",
   "kind": "dmg"
  },
@@ -6582,8 +6604,8 @@
   "id": "installomator/grammarly",
   "app": "Grammarly Desktop.app",
   "team": "W8F64X92K3",
-  "version": "1.218.0.0",
-  "url": "https://download-mac.grammarly.com/versions/1.218.0.0/Grammarly.dmg",
+  "version": "1.219.1.1",
+  "url": "https://download-mac.grammarly.com/versions/1.219.1.1/Grammarly.dmg",
   "kind": "dmg",
   "versionKey": "build",
   "installer": "Grammarly Installer.app"
@@ -6600,8 +6622,8 @@
   "id": "installomator/granola",
   "app": "Granola.app",
   "team": "QZ7DHHLN25",
-  "version": "7.934.3",
-  "url": "https://dr2v7l5emb758.cloudfront.net/7.934.3/Granola-7.934.3-mac-universal.dmg",
+  "version": "7.971.2",
+  "url": "https://dr2v7l5emb758.cloudfront.net/7.971.2/Granola-7.971.2-mac-universal.dmg",
   "kind": "dmg"
  },
  {
@@ -6616,10 +6638,10 @@
   "id": "installomator/grokbot",
   "app": "Grok Bot.app",
   "team": "DCNK4UB866",
-  "version": "1.11.3",
-  "url": "https://downloads.cursor.com/grokbot/stable/darwin-arm64/1.11.3/Grok_Bot_1.11.3.zip",
+  "version": "1.13.1",
+  "url": "https://downloads.cursor.com/grokbot/stable/darwin-arm64/1.13.1/Grok_Bot_1.13.1.zip",
   "kind": "zip",
-  "urlIntel": "https://downloads.cursor.com/grokbot/stable/darwin-x64/1.11.3/Grok_Bot_1.11.3_x64.zip"
+  "urlIntel": "https://downloads.cursor.com/grokbot/stable/darwin-x64/1.13.1/Grok_Bot_1.13.1_x64.zip"
  },
  {
   "id": "installomator/grooveomnidialerenterpriseedition",
@@ -6690,8 +6712,8 @@
   "id": "installomator/hudlstudio",
   "app": "Studio.app",
   "team": "2YLQ7PASUE",
-  "version": "2.5.0",
-  "url": "https://studio-releases.s3.amazonaws.com/Studio-2.5.0.dmg",
+  "version": "2.5.1",
+  "url": "https://studio-releases.s3.amazonaws.com/Studio-2.5.1.dmg",
   "kind": "dmg"
  },
  {
@@ -6714,8 +6736,8 @@
   "id": "installomator/idrive",
   "app": "IDrive.app",
   "team": "JWDCNYZ922",
-  "version": "4.0.1.3",
-  "url": "https://static.idriveonlinebackup.com/downloads/121326/IDrive.dmg",
+  "version": "4.0.1.4",
+  "url": "https://static.idriveonlinebackup.com/downloads/121626/IDrive.dmg",
   "kind": "pkgInDmg",
   "versionKey": "build"
  },
@@ -6756,8 +6778,8 @@
   "id": "installomator/incidentio",
   "app": "incident.io.app",
   "team": "2B35RJ426W",
-  "version": "1.4.21",
-  "url": "https://storage.googleapis.com/incident-io-production-downloads/incident.io-1.4.21.zip",
+  "version": "1.4.22",
+  "url": "https://storage.googleapis.com/incident-io-production-downloads/incident.io-1.4.22.zip",
   "kind": "zip"
  },
  {
@@ -6907,6 +6929,14 @@
   "versionKey": "build"
  },
  {
+  "id": "installomator/jamfcli",
+  "app": "jamf-cli.app",
+  "team": "483DWKW443",
+  "version": "1.39.0",
+  "url": "https://github.com/Jamf-Concepts/jamf-cli/releases/download/v1.39.0/jamf-cli-1.39.0.pkg",
+  "kind": "pkg"
+ },
+ {
   "id": "installomator/jamfconnect",
   "app": "Jamf Connect.app",
   "team": "483DWKW443",
@@ -6950,8 +6980,8 @@
   "id": "installomator/jamfsetupchecklist",
   "app": "Setup Checklist.app",
   "team": "483DWKW443",
-  "version": "1.1.1",
-  "url": "https://github.com/Jamf-Concepts/setup-checklist/releases/download/v1.1.1/Setup.Checklist-1.1.1-82.pkg",
+  "version": "1.1.2",
+  "url": "https://github.com/Jamf-Concepts/setup-checklist/releases/download/v1.1.2/Setup.Checklist-1.1.2-85.pkg",
   "kind": "pkg"
  },
  {
@@ -7002,7 +7032,7 @@
   "id": "installomator/jetbrainsclion",
   "app": "CLion.app",
   "team": "2ZEFAR8TH3",
-  "version": "2026.3.1",
+  "version": "2026.3.2",
   "url": "https://download.jetbrains.com/product?code=CL&latest&distribution=macM1",
   "kind": "dmg",
   "urlIntel": "https://download.jetbrains.com/product?code=CL&latest&distribution=mac"
@@ -7011,7 +7041,7 @@
   "id": "installomator/jetbrainsdatagrip",
   "app": "DataGrip.app",
   "team": "2ZEFAR8TH3",
-  "version": "2026.3.1",
+  "version": "2026.3.2",
   "url": "https://download.jetbrains.com/product?code=DG&latest&distribution=macM1",
   "kind": "dmg",
   "urlIntel": "https://download.jetbrains.com/product?code=DG&latest&distribution=mac"
@@ -7020,7 +7050,7 @@
   "id": "installomator/jetbrainsdataspell",
   "app": "DataSpell.app",
   "team": "2ZEFAR8TH3",
-  "version": "2026.1.3.2",
+  "version": "2026.1.3.3",
   "url": "https://download.jetbrains.com/product?code=DS&latest&distribution=macM1",
   "kind": "dmg",
   "urlIntel": "https://download.jetbrains.com/product?code=DS&latest&distribution=mac"
@@ -7029,7 +7059,7 @@
   "id": "installomator/jetbrainsgateway",
   "app": "JetBrains Gateway.app",
   "team": "2ZEFAR8TH3",
-  "version": "2026.3.1",
+  "version": "2026.3.2",
   "url": "https://download.jetbrains.com/product?code=GW&latest&distribution=macM1",
   "kind": "dmg",
   "urlIntel": "https://download.jetbrains.com/product?code=GW&latest&distribution=mac"
@@ -7038,7 +7068,7 @@
   "id": "installomator/jetbrainsgoland",
   "app": "GoLand.app",
   "team": "2ZEFAR8TH3",
-  "version": "2026.3.1",
+  "version": "2026.3.2",
   "url": "https://download.jetbrains.com/product?code=GO&latest&distribution=macM1",
   "kind": "dmg",
   "urlIntel": "https://download.jetbrains.com/product?code=GO&latest&distribution=mac"
@@ -7047,7 +7077,7 @@
   "id": "installomator/jetbrainsintellijidea",
   "app": "IntelliJ IDEA.app",
   "team": "2ZEFAR8TH3",
-  "version": "2026.3.1",
+  "version": "2026.3.2",
   "url": "https://download.jetbrains.com/product?code=II&latest&distribution=macM1",
   "kind": "dmg",
   "urlIntel": "https://download.jetbrains.com/product?code=II&latest&distribution=mac"
@@ -7056,7 +7086,7 @@
   "id": "installomator/jetbrainsphpstorm",
   "app": "PHPStorm.app",
   "team": "2ZEFAR8TH3",
-  "version": "2026.3.1",
+  "version": "2026.3.2",
   "url": "https://download.jetbrains.com/product?code=PS&latest&distribution=macM1",
   "kind": "dmg",
   "urlIntel": "https://download.jetbrains.com/product?code=PS&latest&distribution=mac"
@@ -7065,7 +7095,7 @@
   "id": "installomator/jetbrainspycharm",
   "app": "PyCharm.app",
   "team": "2ZEFAR8TH3",
-  "version": "2026.3.1",
+  "version": "2026.3.2",
   "url": "https://download.jetbrains.com/product?code=PCP&latest&distribution=macM1",
   "kind": "dmg",
   "urlIntel": "https://download.jetbrains.com/product?code=PCP&latest&distribution=mac"
@@ -7074,7 +7104,7 @@
   "id": "installomator/jetbrainsrider",
   "app": "Rider.app",
   "team": "2ZEFAR8TH3",
-  "version": "2026.3.1",
+  "version": "2026.3.2",
   "url": "https://download.jetbrains.com/product?code=RD&latest&distribution=macM1",
   "kind": "dmg",
   "urlIntel": "https://download.jetbrains.com/product?code=RD&latest&distribution=mac"
@@ -7083,7 +7113,7 @@
   "id": "installomator/jetbrainsrubymine",
   "app": "RubyMine.app",
   "team": "2ZEFAR8TH3",
-  "version": "2026.3.1",
+  "version": "2026.3.2",
   "url": "https://download.jetbrains.com/product?code=RM&latest&distribution=macM1",
   "kind": "dmg",
   "urlIntel": "https://download.jetbrains.com/product?code=RM&latest&distribution=mac"
@@ -7101,7 +7131,7 @@
   "id": "installomator/jetbrainswebstorm",
   "app": "Webstorm.app",
   "team": "2ZEFAR8TH3",
-  "version": "2026.3.1",
+  "version": "2026.3.2",
   "url": "https://download.jetbrains.com/product?code=WS&latest&distribution=macM1",
   "kind": "dmg",
   "urlIntel": "https://download.jetbrains.com/product?code=WS&latest&distribution=mac"
@@ -7202,16 +7232,16 @@
   "id": "installomator/kiro",
   "app": "Kiro.app",
   "team": "94KV3E626L",
-  "version": "1.7.43",
-  "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/1.7.43/kiro-ide-1.7.43-stable-darwin-arm64.zip",
+  "version": "1.7.54",
+  "url": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-arm64/signed/1.7.54/kiro-ide-1.7.54-stable-darwin-arm64.zip",
   "kind": "zip",
-  "urlIntel": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-x64/signed/1.7.43/kiro-ide-1.7.43-stable-darwin-x64.zip"
+  "urlIntel": "https://prod.download.desktop.kiro.dev/releases/stable/darwin-x64/signed/1.7.54/kiro-ide-1.7.54-stable-darwin-x64.zip"
  },
  {
   "id": "installomator/kirocli",
   "app": "Kiro CLI.app",
   "team": "94KV3E626L",
-  "version": "3.11.0",
+  "version": "3.12.1",
   "url": "https://desktop-release.q.us-east-1.amazonaws.com/latest/Kiro%20CLI.dmg",
   "kind": "dmg"
  },
@@ -7237,10 +7267,10 @@
   "id": "installomator/kommodoscreenrecorder",
   "app": "Kommodo Screen Recorder.app",
   "team": "3M6U87VP9P",
-  "version": "3.4.4",
-  "url": "https://releases.komododecks.com/prod/electron/3.4.4/kommodo-screen-recorder-3.4.4-arm.pkg",
+  "version": "3.4.5",
+  "url": "https://releases.komododecks.com/prod/electron/3.4.5/kommodo-screen-recorder-3.4.5-arm.pkg",
   "kind": "pkg",
-  "urlIntel": "https://releases.komododecks.com/prod/electron/3.4.4/kommodo-screen-recorder-3.4.4-intel.pkg"
+  "urlIntel": "https://releases.komododecks.com/prod/electron/3.4.5/kommodo-screen-recorder-3.4.5-intel.pkg"
  },
  {
   "id": "installomator/korgsoftwarepass",
@@ -7327,8 +7357,8 @@
   "id": "installomator/leexi",
   "app": "Leexi.app",
   "team": "STC2S2H6T4",
-  "version": "0.3.29",
-  "url": "https://download.leexi.ai/desktop-releases/Leexi-Mac-0.3.29-Installer.dmg",
+  "version": "0.4.0",
+  "url": "https://download.leexi.ai/desktop-releases/Leexi-Mac-0.4.0-Installer.dmg",
   "kind": "dmg"
  },
  {
@@ -7405,8 +7435,8 @@
   "id": "installomator/lifesize",
   "app": "Lifesize.app",
   "team": "L57M4NT7Y7",
-  "version": "3.0.20",
-  "url": "https://download.lifesizecloud.com/Lifesize-3.0.20.dmg",
+  "version": "3.0.21",
+  "url": "https://download.lifesizecloud.com/Lifesize-3.0.21.dmg",
   "kind": "dmg"
  },
  {
@@ -7421,7 +7451,7 @@
   "id": "installomator/lightkey",
   "app": "Lightkey.app",
   "team": "9466VHH352",
-  "version": "6.2",
+  "version": "6.2.1",
   "url": "https://lightkeyapp.com/en/download",
   "kind": "pkgInZip"
  },
@@ -7480,7 +7510,7 @@
   "id": "installomator/logitechoptionsplus",
   "app": "logioptionsplus_installer.app",
   "team": "QED4VVPZWA",
-  "version": "3.0.1033036",
+  "version": "3.10.1050079",
   "url": "https://download01.logi.com/web/ftp/pub/techsupport/optionsplus/logioptionsplus_installer.zip",
   "kind": "zip",
   "versionKey": "build"
@@ -7506,10 +7536,10 @@
   "id": "installomator/loom",
   "app": "Loom.app",
   "team": "QGD2ZPXZZG",
-  "version": "0.392.0",
-  "url": "https://cdn.loom.com/desktop-packages/Loom-0.392.0-arm64.dmg",
+  "version": "0.394.0",
+  "url": "https://cdn.loom.com/desktop-packages/Loom-0.394.0-arm64.dmg",
   "kind": "dmg",
-  "urlIntel": "https://cdn.loom.com/desktop-packages/Loom-0.392.0.dmg"
+  "urlIntel": "https://cdn.loom.com/desktop-packages/Loom-0.394.0.dmg"
  },
  {
   "id": "installomator/loopcloud",
@@ -7539,7 +7569,7 @@
   "id": "installomator/ltspice",
   "app": "LTspice.app",
   "team": "6ZM4J3A422",
-  "version": "26.0.2.1",
+  "version": "26.2.1.1",
   "url": "https://ltspice.analog.com/software/LTspice_26.pkg",
   "kind": "pkg",
   "versionKey": "build"
@@ -7670,7 +7700,7 @@
   "id": "installomator/maxqda26",
   "app": "MAXQDA.app",
   "team": "7ME932KUT6",
-  "version": "27.0.0",
+  "version": "27.0.1",
   "url": "https://updates.maxqda.de/MAXQDA/MAXQDA.dmg",
   "kind": "dmg"
  },
@@ -7727,7 +7757,7 @@
   "id": "installomator/microsoftautoupdate",
   "app": "Microsoft AutoUpdate.app",
   "team": "UBF8T346G9",
-  "version": "4.86.26110224",
+  "version": "4.87.26121439",
   "url": "https://go.microsoft.com/fwlink/?linkid=830196",
   "kind": "pkg",
   "versionKey": "build"
@@ -7744,8 +7774,8 @@
   "id": "installomator/microsoftcompanyportal",
   "app": "Company Portal.app",
   "team": "UBF8T346G9",
-  "version": "53.2611001.000",
-  "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/CompanyPortal_5.2611.22-Installer.pkg",
+  "version": "53.2612036.000",
+  "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/CompanyPortal_5.2611.30-Installer.pkg",
   "kind": "pkg",
   "versionKey": "build"
  },
@@ -7770,7 +7800,7 @@
   "id": "installomator/microsoftedge",
   "app": "Microsoft Edge.app",
   "team": "UBF8T346G9",
-  "version": "159.0.4402.55",
+  "version": "159.0.4402.70",
   "url": "https://go.microsoft.com/fwlink/?linkid=2093504",
   "kind": "pkg"
  },
@@ -7778,7 +7808,7 @@
   "id": "installomator/microsoftedgebeta",
   "app": "Microsoft Edge Beta.app",
   "team": "UBF8T346G9",
-  "version": "159.0.4402.48",
+  "version": "160.0.4443.21",
   "url": "https://go.microsoft.com/fwlink/?linkid=2099618",
   "kind": "pkg"
  },
@@ -7786,7 +7816,7 @@
   "id": "installomator/microsoftedgedev",
   "app": "Microsoft Edge Dev.app",
   "team": "UBF8T346G9",
-  "version": "161.0.4451.0",
+  "version": "161.0.4465.0",
   "url": "https://go.microsoft.com/fwlink/?linkid=2099619",
   "kind": "pkg"
  },
@@ -7794,8 +7824,8 @@
   "id": "installomator/microsoftexcel",
   "app": "Microsoft Excel.app",
   "team": "UBF8T346G9",
-  "version": "16.115.26112915",
-  "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_Excel_16.115.26112915_Installer.pkg",
+  "version": "16.118.26121439",
+  "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_Excel_16.118.26121439_Installer.pkg",
   "kind": "pkg",
   "versionKey": "build"
  },
@@ -7819,7 +7849,7 @@
   "id": "installomator/microsoftoffice365",
   "app": "MicrosoftOffice365.app",
   "team": "UBF8T346G9",
-  "version": "16.115.26112915",
+  "version": "16.118.26121439",
   "url": "https://go.microsoft.com/fwlink/?linkid=525133",
   "kind": "pkg"
  },
@@ -7835,8 +7865,8 @@
   "id": "installomator/microsoftonenote",
   "app": "Microsoft OneNote.app",
   "team": "UBF8T346G9",
-  "version": "16.115.26112915",
-  "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_OneNote_16.115.26112915_Updater.pkg",
+  "version": "16.118.26121439",
+  "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_OneNote_16.118.26121439_Updater.pkg",
   "kind": "pkg",
   "versionKey": "build"
  },
@@ -7844,8 +7874,8 @@
   "id": "installomator/microsoftoutlook",
   "app": "Microsoft Outlook.app",
   "team": "UBF8T346G9",
-  "version": "16.115.26112915",
-  "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_Outlook_16.115.26112915_Installer.pkg",
+  "version": "16.118.26121439",
+  "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_Outlook_16.118.26121439_Installer.pkg",
   "kind": "pkg",
   "versionKey": "build"
  },
@@ -7853,8 +7883,8 @@
   "id": "installomator/microsoftpowerpoint",
   "app": "Microsoft PowerPoint.app",
   "team": "UBF8T346G9",
-  "version": "16.115.26112915",
-  "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_PowerPoint_16.115.26112915_Installer.pkg",
+  "version": "16.118.26121439",
+  "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_PowerPoint_16.118.26121439_Installer.pkg",
   "kind": "pkg",
   "versionKey": "build"
  },
@@ -7913,17 +7943,17 @@
   "app": "Windows App Beta.app",
   "team": "UBF8T346G9",
   "version": "3163",
-  "url": "https://appcenter-filemanagement-distrib4ede6f06e-hqhrdcgha8f4cchs.z01.azurefd.net/eed09760-897c-43a6-a0d2-d0a1de755dbc/Windows%20App%20Beta.app.zip?skoid=05571020-ed2f-4af9-8176-0df11ddebe41&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-15T12%3A27%3A01Z&ske=2026-12-16T12%3A32%3A01Z&sks=b&skv=2026-06-06&sv=2026-06-06&st=2026-12-15T12%3A27%3A01Z&se=2026-12-16T12%3A32%3A01Z&sr=c&sp=r&sig=yhnnMPwbTvqSUhGJC5yVMBpTiwCqxpfWoMMJgHkCxsQ%3D",
+  "url": "https://appcenter-filemanagement-distrib4ede6f06e-hqhrdcgha8f4cchs.z01.azurefd.net/eed09760-897c-43a6-a0d2-d0a1de755dbc/Windows%20App%20Beta.app.zip?skoid=05571020-ed2f-4af9-8176-0df11ddebe41&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-18T04%3A07%3A17Z&ske=2026-12-19T04%3A12%3A17Z&sks=b&skv=2026-06-06&sv=2026-06-06&st=2026-12-18T04%3A07%3A17Z&se=2026-12-19T04%3A12%3A17Z&sr=c&sp=r&sig=Q8QTo2FG9MPq9BV0yGROApSmknPD8aAxTjxg0bUCW24%3D",
   "kind": "zip",
-  "urlIntel": "https://appcenter-filemanagement-distrib4ede6f06e-hqhrdcgha8f4cchs.z01.azurefd.net/eed09760-897c-43a6-a0d2-d0a1de755dbc/Windows%20App%20Beta.app.zip?skoid=05571020-ed2f-4af9-8176-0df11ddebe41&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-15T12%3A25%3A10Z&ske=2026-12-16T12%3A30%3A10Z&sks=b&skv=2026-06-06&sv=2026-06-06&st=2026-12-15T12%3A25%3A10Z&se=2026-12-16T12%3A30%3A10Z&sr=c&sp=r&sig=UJnmZgZ5HfvOJRb6%2FEtwNE%2FDtiPe7yJDN4mdl%2BoYSxM%3D",
+  "urlIntel": "https://appcenter-filemanagement-distrib4ede6f06e-hqhrdcgha8f4cchs.z01.azurefd.net/eed09760-897c-43a6-a0d2-d0a1de755dbc/Windows%20App%20Beta.app.zip?skoid=05571020-ed2f-4af9-8176-0df11ddebe41&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2026-12-18T04%3A05%3A03Z&ske=2026-12-19T04%3A10%3A03Z&sks=b&skv=2026-06-06&sv=2026-06-06&st=2026-12-18T04%3A05%3A03Z&se=2026-12-19T04%3A10%3A03Z&sr=c&sp=r&sig=x6nKui%2FSWxtWduyvKpdRffqF2WimUW0HcOfZHZ1Pmvk%3D",
   "versionKey": "build"
  },
  {
   "id": "installomator/microsoftword",
   "app": "Microsoft Word.app",
   "team": "UBF8T346G9",
-  "version": "16.115.26112915",
-  "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_Word_16.115.26112915_Installer.pkg",
+  "version": "16.118.26121439",
+  "url": "https://res.public.onecdn.static.microsoft/mro1cdnstorage/C1297A47-86C4-4C1F-97FA-950631F94777/MacAutoupdate/Microsoft_Word_16.118.26121439_Installer.pkg",
   "kind": "pkg",
   "versionKey": "build"
  },
@@ -8055,8 +8085,8 @@
   "id": "installomator/mountainduck",
   "app": "Mountain Duck.app",
   "team": "G69SCX94XU",
-  "version": "5.4.0",
-  "url": "https://dist.mountainduck.io/Mountain%20Duck-5.4.0.30093.zip",
+  "version": "5.5.0",
+  "url": "https://dist.mountainduck.io/Mountain%20Duck-5.5.0.30172.zip",
   "kind": "zip"
  },
  {
@@ -8071,8 +8101,8 @@
   "id": "installomator/munki",
   "app": "Munki.app",
   "team": "T4SK8ZXCXG",
-  "version": "7.4.2.5904",
-  "url": "https://github.com/macadmins/munki-builds/releases/download/v7.4.2.5904/munkitools-7.4.2.5904.pkg",
+  "version": "7.4.3.5906",
+  "url": "https://github.com/macadmins/munki-builds/releases/download/v7.4.3.5906/munkitools-7.4.3.5906.pkg",
   "kind": "pkg"
  },
  {
@@ -8128,17 +8158,17 @@
   "id": "installomator/netbird",
   "app": "NetBird.app",
   "team": "TA739QLA7A",
-  "version": "0.85.1",
-  "url": "https://github.com/netbirdio/netbird/releases/download/v0.85.1/netbird_0.85.1_darwin_arm64.pkg",
+  "version": "0.85.2",
+  "url": "https://github.com/netbirdio/netbird/releases/download/v0.85.2/netbird_0.85.2_darwin_arm64.pkg",
   "kind": "pkg",
-  "urlIntel": "https://github.com/netbirdio/netbird/releases/download/v0.85.1/netbird_0.85.1_darwin_amd64.pkg"
+  "urlIntel": "https://github.com/netbirdio/netbird/releases/download/v0.85.2/netbird_0.85.2_darwin_amd64.pkg"
  },
  {
   "id": "installomator/netnewswire",
   "app": "NetNewsWire.app",
   "team": "M8L2WTLA8W",
-  "version": "7.3.1",
-  "url": "https://github.com/Ranchero-Software/NetNewsWire/releases/download/mac-7.3.1/NetNewsWire7.3.1.zip",
+  "version": "7.4",
+  "url": "https://github.com/Ranchero-Software/NetNewsWire/releases/download/mac-7.4/NetNewsWire7.4.zip",
   "kind": "zip"
  },
  {
@@ -8226,7 +8256,7 @@
   "id": "installomator/numi",
   "app": "Numi.app",
   "team": "4BT8G3UCSZ",
-  "version": "3.34",
+  "version": "3.37",
   "url": "https://s1.numi.app/download",
   "kind": "dmg"
  },
@@ -8250,8 +8280,8 @@
   "id": "installomator/nvivo15",
   "app": "NVivo.app",
   "team": "8F4S7H8S59",
-  "version": "15.7.0",
-  "url": "https://download.qsrinternational.com/Software/NVivo15forMac/15.7.0.254/NVivo%20Desktop.dmg",
+  "version": "15.7.1",
+  "url": "https://download.qsrinternational.com/Software/NVivo15forMac/15.7.1.263/NVivo%20Desktop.dmg",
   "kind": "dmg"
  },
  {
@@ -8274,7 +8304,7 @@
   "id": "installomator/oktaverify",
   "app": "Okta Verify.app",
   "team": "B7F62B65BN",
-  "version": "9.75.2",
+  "version": "9.76.1",
   "url": "https://okta.okta.com/api/v1/artifacts/OKTA_VERIFY_MACOS/download?releaseChannel=GA&packageType=PKG",
   "kind": "pkg"
  },
@@ -8331,8 +8361,8 @@
   "id": "installomator/omnioutliner6",
   "app": "OmniOutliner.app",
   "team": "34YW5XSRB7",
-  "version": "6.3.1",
-  "url": "https://downloads.omnigroup.com/software/macOS/15/OmniOutliner-6.3.1.dmg",
+  "version": "6.4.1",
+  "url": "https://downloads.omnigroup.com/software/macOS/15/OmniOutliner-6.4.1.dmg",
   "kind": "dmg"
  },
  {
@@ -8363,8 +8393,8 @@
   "id": "installomator/omnissahorizonclient",
   "app": "Omnissa Horizon Client.app",
   "team": "S2ZMFGQM93",
-  "version": "8.20.0",
-  "url": "https://download3.omnissa.com/software/CART27FQ3_MAC_2609/Omnissa-Horizon-Client-2609-8.20.0-42259346108.dmg",
+  "version": "8.20.1",
+  "url": "https://download3.omnissa.com/software/CART27FQ3_MAC_2609.1/Omnissa-Horizon-Client-2609-8.20.1-49466562639.dmg",
   "kind": "pkgInDmg"
  },
  {
@@ -8396,8 +8426,8 @@
   "id": "installomator/opera",
   "app": "Opera.app",
   "team": "A2P9LX4JPN",
-  "version": "142.0.6098.32",
-  "url": "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.32/mac/Opera_142.0.6098.32_Setup.dmg",
+  "version": "142.0.6098.45",
+  "url": "https://get.geo.opera.com/pub/opera/desktop/142.0.6098.45/mac/Opera_142.0.6098.45_Setup.dmg",
   "kind": "dmg",
   "versionKey": "build"
  },
@@ -8405,8 +8435,8 @@
   "id": "installomator/operagx",
   "app": "Opera GX.app",
   "team": "A2P9LX4JPN",
-  "version": "142.0.6098.36",
-  "url": "https://get.geo.opera.com/pub/opera_gx/142.0.6098.36/mac/Opera_GX_142.0.6098.36_Setup.dmg",
+  "version": "142.0.6098.52",
+  "url": "https://get.geo.opera.com/pub/opera_gx/142.0.6098.52/mac/Opera_GX_142.0.6098.52_Setup.dmg",
   "kind": "dmg",
   "versionKey": "build"
  },
@@ -8489,8 +8519,8 @@
   "id": "installomator/pandoc",
   "app": "Pandoc.app",
   "team": "5U2WKE6DES",
-  "version": "3.14",
-  "url": "https://github.com/jgm/pandoc/releases/download/3.14/pandoc-3.14-arm64-macOS.pkg",
+  "version": "3.15",
+  "url": "https://github.com/jgm/pandoc/releases/download/3.15/pandoc-3.15-arm64-macOS.pkg",
   "kind": "pkg"
  },
  {
@@ -8653,7 +8683,7 @@
   "id": "installomator/postman",
   "app": "Postman.app",
   "team": "H7H8Q7M5CK",
-  "version": "12.41.1",
+  "version": "12.41.3",
   "url": "https://dl.pstmn.io/download/latest/osx_arm64",
   "kind": "zip",
   "urlIntel": "https://dl.pstmn.io/download/latest/osx_64"
@@ -8856,7 +8886,7 @@
   "id": "installomator/raycast",
   "app": "Raycast.app",
   "team": "SY64MV22J9",
-  "version": "2.17.1.0",
+  "version": "2.18.0.0",
   "url": "https://www.raycast.com/download",
   "kind": "dmg"
  },
@@ -8864,7 +8894,7 @@
   "id": "installomator/realvncconnect",
   "app": "RealVNC Connect.app",
   "team": "ZNCQ8JEH7X",
-  "version": "8.6.2",
+  "version": "8.7.0",
   "url": "https://downloads.realvnc.com/download/file/realvnc-connect/RealVNC-Connect-Latest-MacOSX-universal.pkg",
   "kind": "pkg"
  },
@@ -8928,6 +8958,14 @@
   "installer": "Maxon Redshift Installer.app"
  },
  {
+  "id": "installomator/refinitivworkspace",
+  "app": "Refinitiv Workspace.app",
+  "team": "YHNVBQZ486",
+  "version": "1.26.847",
+  "url": "https://cdn.refinitiv.com/public/packages/Workspace/RefinitivWorkspace-installer_1.26.847.dmg",
+  "kind": "dmg"
+ },
+ {
   "id": "installomator/relatel",
   "app": "Relatel.app",
   "team": "B9358QF55B",
@@ -8971,8 +9009,8 @@
   "id": "installomator/rhino7",
   "app": "Rhino 7.app",
   "team": "D6XDM4N99E",
-  "version": "7.38",
-  "url": "https://files.mcneel.com/rhino/7/mac/releases/rhino_7.38.24338.17002.dmg",
+  "version": "7.39",
+  "url": "https://files.mcneel.com/rhino/7/mac/releases/rhino_7.39.25314.15002.dmg",
   "kind": "dmg"
  },
  {
@@ -9012,15 +9050,15 @@
   "id": "installomator/rive",
   "app": "Rive.app",
   "team": "NJ3JMFUNS9",
-  "version": "0.9.1088",
-  "url": "https://releases.rive.app/macos/0.9.1088/Rive.dmg",
+  "version": "0.9.1224",
+  "url": "https://releases.rive.app/macos/0.9.1224/Rive.dmg",
   "kind": "dmg"
  },
  {
   "id": "installomator/riversidestudio",
   "app": "Riverside Studio.app",
   "team": "LH94UTHM4U",
-  "version": "1.36.0",
+  "version": "1.37.1",
   "url": "https://assets.riverside.fm/mac-desktop-app/current-release/RiversideStudio.dmg",
   "kind": "dmg"
  },
@@ -9061,8 +9099,8 @@
   "id": "installomator/rolle",
   "app": "rolle.app",
   "team": "AMR56F4NQB",
-  "version": "0.21.1",
-  "url": "https://github.com/nateships/rolle/releases/download/v0.21.1/rolle.pkg",
+  "version": "0.21.5",
+  "url": "https://github.com/nateships/rolle/releases/download/v0.21.5/rolle.pkg",
   "kind": "pkg"
  },
  {
@@ -9077,7 +9115,7 @@
   "id": "installomator/rstudio",
   "app": "RStudio.app",
   "team": "FYF2F5GFX4",
-  "version": "2026.11.1+204",
+  "version": "2026.12.0+298",
   "url": "https://rstudio.org/download/latest/stable/desktop/mac/RStudio-latest.dmg",
   "kind": "dmg"
  },
@@ -9159,8 +9197,8 @@
   "id": "installomator/seconddisplay",
   "app": "Second Display.app",
   "team": "Z26LH56G3H",
-  "version": "1.3.457",
-  "url": "https://storage.googleapis.com/seconddisplay-downloads/updates/SecondDisplay-1.3.457.dmg",
+  "version": "1.3.469",
+  "url": "https://storage.googleapis.com/seconddisplay-downloads/updates/SecondDisplay-1.3.469.dmg",
   "kind": "dmg"
  },
  {
@@ -9200,8 +9238,8 @@
   "id": "installomator/signal",
   "app": "Signal.app",
   "team": "U68MSDN6DR",
-  "version": "8.38.0",
-  "url": "https://updates.signal.org/desktop/signal-desktop-mac-universal-8.38.0.dmg",
+  "version": "8.39.1",
+  "url": "https://updates.signal.org/desktop/signal-desktop-mac-universal-8.39.1.dmg",
   "kind": "dmg"
  },
  {
@@ -9273,7 +9311,7 @@
   "id": "installomator/slashtype",
   "app": "Slashtype.app",
   "team": "ZX9KHY6763",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "url": "https://slashtype.co/download/Slashtype.dmg",
   "kind": "dmg"
  },
@@ -9281,8 +9319,8 @@
   "id": "installomator/slido",
   "app": "Slido.app",
   "team": "44X73QA89R",
-  "version": "3967",
-  "url": "https://download.slido.com/slido-for-mac/updates/SlidoForMac_r3967.dmg",
+  "version": "4282",
+  "url": "https://download.slido.com/slido-for-mac/updates/SlidoForMac_r4282.dmg",
   "kind": "dmg",
   "versionKey": "build"
  },
@@ -9371,7 +9409,7 @@
   "id": "installomator/snapapp",
   "app": "SnapApp.app",
   "team": "ZX9KHY6763",
-  "version": "0.3.39",
+  "version": "0.3.40",
   "url": "https://snapapp.im/downloads/snapapp-mac.zip",
   "kind": "zip"
  },
@@ -9446,8 +9484,8 @@
   "id": "installomator/spark",
   "app": "Spark Desktop.app",
   "team": "3L68KQB4HG",
-  "version": "3.33.3.141967",
-  "url": "https://downloads.sparkmailapp.com/Spark3/mac/dist/3.33.3.141967/Spark.dmg",
+  "version": "3.34.0.142143",
+  "url": "https://downloads.sparkmailapp.com/Spark3/mac/dist/3.34.0.142143/Spark.dmg",
   "kind": "dmg",
   "versionKey": "build"
  },
@@ -9463,8 +9501,8 @@
   "id": "installomator/splashtopstreamer",
   "app": "Splashtop Streamer.app",
   "team": "CPQQ3AW49Y",
-  "version": "3.8.6.3",
-  "url": "https://download.splashtop.com/csrs/Splashtop_Streamer_Mac_DEPLOY_INSTALLER_v3.8.6.3.dmg",
+  "version": "3.8.6.6",
+  "url": "https://download.splashtop.com/csrs/Splashtop_Streamer_Mac_DEPLOY_INSTALLER_v3.8.6.6.dmg",
   "kind": "pkgInDmg"
  },
  {
@@ -9480,7 +9518,7 @@
   "id": "installomator/spotify",
   "app": "Spotify.app",
   "team": "2FNC3A47ZF",
-  "version": "1.3.13.2972",
+  "version": "1.3.14.3042",
   "url": "https://download.scdn.co/SpotifyARM64.dmg",
   "kind": "dmg",
   "urlIntel": "https://download.scdn.co/Spotify.dmg"
@@ -9584,9 +9622,9 @@
   "app": "Strongsync.app",
   "team": "CH86M498V4",
   "version": "2026.12.11",
-  "url": "https://s3.amazonaws.com/files-com-public-builds/builds/ExpanDrive/2026.12.11.933/mac/ExpanDrive_2026.12.11.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAU5E2BGFBKFOVPYNZ%2F20261215%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261215T232500Z&amp;X-Amz-Expires=604800&amp;X-Amz-SignedHeaders=host&amp;response-content-disposition=inline%3B%20filename%2A%3DUTF-8%27%27ExpanDrive%2520v2026.12.11.zip&amp;response-content-type=application%2Fzip&amp;X-Amz-Signature=7a29d49f6c239e1be0d09611316b9b17dca7948ca4b4fd1db54a348220e69420",
+  "url": "https://s3.amazonaws.com/files-com-public-builds/builds/ExpanDrive/2026.12.11.933/mac/ExpanDrive_2026.12.11.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAU5E2BGFBKFOVPYNZ%2F20261218%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261218T095434Z&amp;X-Amz-Expires=604800&amp;X-Amz-SignedHeaders=host&amp;response-content-disposition=inline%3B%20filename%2A%3DUTF-8%27%27ExpanDrive%2520v2026.12.11.zip&amp;response-content-type=application%2Fzip&amp;X-Amz-Signature=73cf5854ffa2a9e68aa3646bc5e5c1e45001e2b661f69e3a4587ad45c93c3bc7",
   "kind": "dmg",
-  "urlIntel": "https://s3.amazonaws.com/files-com-public-builds/builds/ExpanDrive/2026.12.11.933/mac/ExpanDrive_2026.12.11.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAU5E2BGFBKFOVPYNZ%2F20261215%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261215T233001Z&amp;X-Amz-Expires=604800&amp;X-Amz-SignedHeaders=host&amp;response-content-disposition=inline%3B%20filename%2A%3DUTF-8%27%27ExpanDrive%2520v2026.12.11.zip&amp;response-content-type=application%2Fzip&amp;X-Amz-Signature=0a239d8bb487d21cd12787e0eae19f53f039906c7f7bc25f9ad0d4ab90586563",
+  "urlIntel": "https://s3.amazonaws.com/files-com-public-builds/builds/ExpanDrive/2026.12.11.933/mac/ExpanDrive_2026.12.11.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAU5E2BGFBKFOVPYNZ%2F20261218%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20261218T100354Z&amp;X-Amz-Expires=604800&amp;X-Amz-SignedHeaders=host&amp;response-content-disposition=inline%3B%20filename%2A%3DUTF-8%27%27ExpanDrive%2520v2026.12.11.zip&amp;response-content-type=application%2Fzip&amp;X-Amz-Signature=2d0dd95604dd9b51d3741ac57552b81d2a376aec46e9ded8fa582a488e821c1e",
   "versionKey": "build"
  },
  {
@@ -9601,7 +9639,7 @@
   "id": "installomator/sunsama",
   "app": "Sunsama.app",
   "team": "SDWNXU94HZ",
-  "version": "3.5.24",
+  "version": "3.5.27",
   "url": "https://desktop.sunsama.com/mac/dmg/arm64",
   "kind": "dmg",
   "urlIntel": "https://desktop.sunsama.com/mac/dmg/x64"
@@ -9610,7 +9648,7 @@
   "id": "installomator/superhuman",
   "app": "superhuman.app",
   "team": "6XHFYUTQGX",
-  "version": "1045.0.12",
+  "version": "1045.0.13",
   "url": "https://download.superhuman.com/Superhuman-arm64.dmg",
   "kind": "dmg",
   "urlIntel": "https://download.superhuman.com/Superhuman.dmg"
@@ -9619,10 +9657,10 @@
   "id": "installomator/superlogicalrex",
   "app": "Rex.app",
   "team": "AG92C3PT77",
-  "version": "1.0.0",
-  "url": "https://blob.superlogical.com/public/rex-app/stable-arm64/Rex-1.0.0-2275.dmg",
+  "version": "1.0.1",
+  "url": "https://blob.superlogical.com/public/rex-app/stable-arm64/Rex-1.0.1-2429.dmg",
   "kind": "dmg",
-  "urlIntel": "https://blob.superlogical.com/public/rex-app/stable-x86_64/Rex-1.0.0-2275.dmg"
+  "urlIntel": "https://blob.superlogical.com/public/rex-app/stable-x86_64/Rex-1.0.1-2429.dmg"
  },
  {
   "id": "installomator/superwhisper",
@@ -9805,8 +9843,8 @@
   "id": "installomator/tailscale",
   "app": "Tailscale.app",
   "team": "W5364U7YZB",
-  "version": "1.106.6",
-  "url": "https://pkgs.tailscale.com/stable/Tailscale-1.106.6-macos.zip",
+  "version": "1.106.7",
+  "url": "https://pkgs.tailscale.com/stable/Tailscale-1.106.7-macos.zip",
   "kind": "zip"
  },
  {
@@ -9846,8 +9884,8 @@
   "id": "installomator/techsmithaudiate",
   "app": "Audiate.app",
   "team": "7TQL462TU8",
-  "version": "2027.0.2",
-  "url": "https://cdn-audiate.cloud.techsmith.com/audiate/Audiate-darwin-universal-2027.0.2.dmg",
+  "version": "2027.0.3",
+  "url": "https://cdn-audiate.cloud.techsmith.com/audiate/Audiate-darwin-universal-2027.0.3.dmg",
   "kind": "dmg"
  },
  {
@@ -9920,8 +9958,8 @@
   "id": "installomator/textexpander",
   "app": "TextExpander.app",
   "team": "7PKJ6G4DXL",
-  "version": "8.6",
-  "url": "https://cdn.textexpander.com/electron-mac/908.6.999/TextExpander_8.6.dmg",
+  "version": "8.7",
+  "url": "https://cdn.textexpander.com/electron-mac/908.7.999/TextExpander_8.7.dmg",
   "kind": "dmg"
  },
  {
@@ -10025,10 +10063,10 @@
   "id": "installomator/topazgigapixel",
   "app": "Topaz Gigapixel.app",
   "team": "3G3JE37ZHF",
-  "version": "1.5.1",
-  "url": "https://downloads.topazlabs.com/deploy/TopazGigapixel/1.5.1/TopazGigapixel-1.5.1-arm64.pkg",
+  "version": "1.5.2",
+  "url": "https://downloads.topazlabs.com/deploy/TopazGigapixel/1.5.2/TopazGigapixel-1.5.2-arm64.pkg",
   "kind": "pkg",
-  "urlIntel": "https://downloads.topazlabs.com/deploy/TopazGigapixel/1.5.1/TopazGigapixel-1.5.1-x86_64.pkg"
+  "urlIntel": "https://downloads.topazlabs.com/deploy/TopazGigapixel/1.5.2/TopazGigapixel-1.5.2-x86_64.pkg"
  },
  {
   "id": "installomator/topazgigapixelai",
@@ -10042,10 +10080,10 @@
   "id": "installomator/topazphoto",
   "app": "Topaz Photo.app",
   "team": "3G3JE37ZHF",
-  "version": "1.8.2",
-  "url": "https://downloads.topazlabs.com/deploy/TopazPhoto/1.8.2/TopazPhoto-1.8.2-arm64.pkg",
+  "version": "1.8.3",
+  "url": "https://downloads.topazlabs.com/deploy/TopazPhoto/1.8.3/TopazPhoto-1.8.3-arm64.pkg",
   "kind": "pkg",
-  "urlIntel": "https://downloads.topazlabs.com/deploy/TopazPhoto/1.8.2/TopazPhoto-1.8.2-x86_64.pkg"
+  "urlIntel": "https://downloads.topazlabs.com/deploy/TopazPhoto/1.8.3/TopazPhoto-1.8.3-x86_64.pkg"
  },
  {
   "id": "installomator/topazphotoai",
@@ -10092,10 +10130,10 @@
   "id": "installomator/tourboxconsole",
   "app": "TourBox Console.app",
   "team": "8B253ZL4W9",
-  "version": "5.14.0",
-  "url": "https://cdn.tourboxtech.com/prod/console/TourBoxInstall5.14.0_arm64_261214181103.zip",
+  "version": "5.14.1",
+  "url": "https://cdn.tourboxtech.com/prod/console/TourBoxInstall5.14.1_arm64_261216192153.zip",
   "kind": "pkgInZip",
-  "urlIntel": "https://cdn.tourboxtech.com/prod/console/TourBoxInstall5.14.0_intel_261214181220.zip"
+  "urlIntel": "https://cdn.tourboxtech.com/prod/console/TourBoxInstall5.14.1_intel_261216192300.zip"
  },
  {
   "id": "installomator/tower",
@@ -10150,7 +10188,7 @@
   "id": "installomator/typinator",
   "app": "Typinator.app",
   "team": "TU7D9Y7GTQ",
-  "version": "10.3",
+  "version": "10.4",
   "url": "https://update.ergonis.com/downloads/products/typinator/Typinator.app.zip",
   "kind": "zip"
  },
@@ -10332,8 +10370,8 @@
   "id": "installomator/warp",
   "app": "Warp.app",
   "team": "2BBY89MBSN",
-  "version": "0.2026.12.09.08.19.01",
-  "url": "https://releases.warp.dev/stable/v0.2026.12.09.08.19.stable_01/Warp.dmg",
+  "version": "0.2026.12.16.08.18.00",
+  "url": "https://releases.warp.dev/stable/v0.2026.12.16.08.18.stable_00/Warp.dmg",
   "kind": "dmg"
  },
  {
@@ -10382,8 +10420,8 @@
   "id": "installomator/wechat",
   "app": "WeChat.app",
   "team": "5A4RE8SF68",
-  "version": "4.2.1.99",
-  "url": "https://dldir1v6.qq.com/weixin/Universal/Mac/xWeChatMac_universal_4.2.1.99_270691.dmg?t=1797342551",
+  "version": "4.2.1.100",
+  "url": "https://dldir1v6.qq.com/weixin/Universal/Mac/xWeChatMac_universal_4.2.1.100_270692.dmg?t=1797511315",
   "kind": "dmg"
  },
  {
@@ -10398,7 +10436,7 @@
   "id": "installomator/whatsapp",
   "app": "WhatsApp.app",
   "team": "57T9237FN3",
-  "version": "27.1.14",
+  "version": "27.1.19",
   "url": "https://web.whatsapp.com/desktop/mac_native/release/?configuration=Release",
   "kind": "dmg"
  },
@@ -10423,8 +10461,8 @@
   "id": "installomator/wireshark",
   "app": "Wireshark.app",
   "team": "7Z6EMTD2C6",
-  "version": "5.0.0",
-  "url": "https://2.na.dl.wireshark.org/osx/all-versions/Wireshark%205.0.0.dmg",
+  "version": "5.0.1",
+  "url": "https://2.na.dl.wireshark.org/osx/all-versions/Wireshark%205.0.1.dmg",
   "kind": "dmg"
  },
  {
@@ -10440,7 +10478,7 @@
   "id": "installomator/wisprflow",
   "app": "Wispr Flow.app",
   "team": "C9VQZ78H85",
-  "version": "1.6.1843",
+  "version": "1.6.1882",
   "url": "https://dl.wisprflow.ai/mac-apple/latest",
   "kind": "dmg",
   "urlIntel": "https://dl.wisprflow.ai/mac-intel/latest"
@@ -10449,7 +10487,7 @@
   "id": "installomator/workbrew",
   "app": "Workbrew.app",
   "team": "676JW3JDLF",
-  "version": "2.0.17",
+  "version": "2.1.0",
   "url": "https://console.workbrew.com/downloads/macos",
   "kind": "pkg"
  },
@@ -10631,8 +10669,8 @@
   "id": "installomator/zotero",
   "app": "Zotero.app",
   "team": "8LAYR367YV",
-  "version": "10.0.10",
-  "url": "https://www.zotero.org/download/client/dl?channel=release&platform=mac&version=10.0.10",
+  "version": "10.0.11",
+  "url": "https://www.zotero.org/download/client/dl?channel=release&platform=mac&version=10.0.11",
   "kind": "dmg"
  },
  {

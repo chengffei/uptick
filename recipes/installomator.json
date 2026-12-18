@@ -894,6 +894,12 @@
   "github": "ParetoSecurity/pareto-mac"
  },
  {
+  "id": "installomator/pdfcraft",
+  "app": "PdfCraft.app",
+  "team": "DJ6XS33FX8",
+  "github": "storytold/pdfcraft"
+ },
+ {
   "id": "installomator/pdfsam",
   "app": "PDFsam Basic.app",
   "team": "8XM3GHX436",
