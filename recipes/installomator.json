@@ -85,7 +85,7 @@
  },
  {
   "id": "installomator/balenaetcher",
-  "app": "balenaEtcher.app",
+  "app": "Etcher.app",
   "team": "66H43P8FRG",
   "github": "balena-io/etcher"
  },
