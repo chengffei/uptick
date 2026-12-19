@@ -71,3 +71,10 @@
 "Open App" = "App öffnen";
 "Update it in the app" = "In der App aktualisieren";
 "The vendor’s installer won’t run over an installed copy. The app updates itself." = "Der Installer des Herstellers läuft nicht über eine installierte Kopie. Die App aktualisiert sich selbst.";
+
+"Ignored" = "Ignoriert";
+"Uptick offers no updates for these. Right-click an app to stop ignoring it." = "Für diese Apps bietet Uptick keine Updates an. Klicke mit der rechten Maustaste auf eine App, um sie nicht mehr zu ignorieren.";
+"Skipping version %@" = "Version %@ übersprungen";
+"Stop Ignoring" = "Nicht mehr ignorieren";
+"Skip Version %@" = "Version %@ überspringen";
+"Ignore %@" = "%@ ignorieren";

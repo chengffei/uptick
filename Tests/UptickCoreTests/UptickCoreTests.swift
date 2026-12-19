@@ -527,3 +527,42 @@ final class SetappTests: XCTestCase {
         XCTAssertEqual(result.status, .selfUpdating)
     }
 }
+
+final class IgnoreListTests: XCTestCase {
+    func result(_ id: String, latest: String?, status: CheckResult.Status = .updateAvailable) -> CheckResult {
+        let app = InstalledApp(url: URL(fileURLWithPath: "/Applications/\(id).app"), name: id, bundleID: id,
+                               version: "1.0", build: nil, kind: .mac, isAppStore: false, appStoreItemID: nil,
+                               sparkleFeed: nil, electronFeed: nil)
+        return CheckResult(app: app, status: status, source: .homebrew, latest: latest, downloadURL: nil)
+    }
+
+    func testSkippedVersionHidesOnlyThatVersion() {
+        var list = IgnoreList()
+        list.skip("2.0", of: "a")
+        XCTAssertTrue(list.hides(result("a", latest: "2.0")))
+        XCTAssertFalse(list.hides(result("a", latest: "2.1")))
+        XCTAssertFalse(list.hides(result("b", latest: "2.0")))
+        // Once the app is on 2.0 the skip says nothing about it.
+        XCTAssertFalse(list.hides(result("a", latest: "2.0", status: .upToDate)))
+    }
+
+    func testIgnoredAppHidesEverythingUntilStopped() {
+        var list = IgnoreList()
+        list.skip("2.0", of: "a")
+        list.ignore("a")
+        XCTAssertTrue(list.hides(result("a", latest: "3.0")))
+        XCTAssertTrue(list.hides(result("a", latest: nil, status: .unknown)))
+        list.stopIgnoring("a")
+        XCTAssertFalse(list.hides(result("a", latest: "2.0")))
+    }
+
+    func testSavesAndLoads() throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + "/ignored.json")
+        defer { try? FileManager.default.removeItem(at: file.deletingLastPathComponent()) }
+        var list = IgnoreList()
+        list.ignore("a")
+        list.skip("2.0", of: "b")
+        try list.save(to: file)
+        XCTAssertEqual(IgnoreList.load(from: file), list)
+    }
+}

@@ -3,7 +3,7 @@ import Observation
 import UptickCore
 
 enum Group: CaseIterable {
-    case updates, review, current, selfUpdating, unknown
+    case updates, review, current, selfUpdating, unknown, ignored
 }
 
 /// What happened to one app after the user pressed its button.
@@ -210,10 +210,34 @@ final class AppModel {
         showStarPrompt = false
     }
 
+    /// Apps and versions the user chose not to be offered.
+    private(set) var ignored = IgnoreList.load()
+
+    func ignore(_ result: CheckResult) { changeIgnored { $0.ignore(result.app.bundleID) } }
+
+    func skipVersion(_ result: CheckResult) {
+        guard let latest = result.latest else { return }
+        changeIgnored { $0.skip(latest, of: result.app.bundleID) }
+    }
+
+    func stopIgnoring(_ result: CheckResult) { changeIgnored { $0.stopIgnoring(result.app.bundleID) } }
+
+    /// "Skipped 2.0" for a row hidden by a skipped version, nil for a whole ignored app.
+    func skippedVersion(_ result: CheckResult) -> String? {
+        ignored.apps.contains(result.app.bundleID) ? nil : ignored.skipped[result.app.bundleID]
+    }
+
+    private func changeIgnored(_ change: (inout IgnoreList) -> Void) {
+        change(&ignored)
+        try? ignored.save()
+    }
+
     func items(in group: Group) -> [CheckResult] {
         results.filter { result in
             guard result.status != .system, result.app.bundleID != Bundle.main.bundleIdentifier else { return false }
+            if ignored.hides(result) { return group == .ignored }
             switch group {
+            case .ignored: return false
             case .updates: return result.status == .updateAvailable && result.confident
             case .review: return result.status != .unknown && result.status != .selfUpdating && !result.confident
             case .current: return result.status == .upToDate && result.confident

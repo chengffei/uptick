@@ -71,3 +71,10 @@
 "Open App" = "打開應用程式";
 "Update it in the app" = "在應用程式裡更新";
 "The vendor’s installer won’t run over an installed copy. The app updates itself." = "廠商的安裝程式不能覆蓋已安裝的版本，這個應用程式會自己更新。";
+
+"Ignored" = "已忽略";
+"Uptick offers no updates for these. Right-click an app to stop ignoring it." = "Uptick 不會提示這些 App 的更新。按右鍵點 App 可取消忽略。";
+"Skipping version %@" = "已略過 %@";
+"Stop Ignoring" = "取消忽略";
+"Skip Version %@" = "略過版本 %@";
+"Ignore %@" = "忽略 %@";

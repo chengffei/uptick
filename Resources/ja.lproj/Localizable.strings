@@ -71,3 +71,10 @@
 "Open App" = "App を開く";
 "Update it in the app" = "App 内でアップデート";
 "The vendor’s installer won’t run over an installed copy. The app updates itself." = "開発元のインストーラは、インストール済みの App には使えません。この App は自動でアップデートします。";
+
+"Ignored" = "無視";
+"Uptick offers no updates for these. Right-click an app to stop ignoring it." = "これらの App のアップデートは表示しません。App を右クリックすると無視を解除できます。";
+"Skipping version %@" = "%@ をスキップ中";
+"Stop Ignoring" = "無視を解除";
+"Skip Version %@" = "バージョン %@ をスキップ";
+"Ignore %@" = "%@ を無視";

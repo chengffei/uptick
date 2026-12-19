@@ -71,3 +71,10 @@
 "Open App" = "앱 열기";
 "Update it in the app" = "앱에서 업데이트";
 "The vendor’s installer won’t run over an installed copy. The app updates itself." = "개발사 설치 프로그램은 이미 설치된 앱 위에 실행되지 않습니다. 이 앱은 스스로 업데이트합니다.";
+
+"Ignored" = "무시됨";
+"Uptick offers no updates for these. Right-click an app to stop ignoring it." = "이 앱들의 업데이트는 표시하지 않습니다. 앱을 오른쪽 클릭하면 무시를 해제할 수 있습니다.";
+"Skipping version %@" = "%@ 건너뜀";
+"Stop Ignoring" = "무시 해제";
+"Skip Version %@" = "버전 %@ 건너뛰기";
+"Ignore %@" = "%@ 무시";

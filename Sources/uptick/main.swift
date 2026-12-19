@@ -2,7 +2,7 @@ import Foundation
 import UptickCore
 
 // uptick                 list every app with its installed and latest version
-// uptick --updates       list only apps with an update
+// uptick --updates       list only apps with an update, leaving out ignored ones
 // uptick verify NAME...  download the update, read the app inside, and remember what it really is
 // uptick install NAME... install the update (old version goes to the Trash)
 // uptick feed NAME      print the raw update feed an app declares (for debugging sources)
@@ -103,6 +103,8 @@ if arguments.first == "install" {
 }
 
 let onlyUpdates = arguments.contains("--updates")
+// Apps and versions ignored in the app are left out of --updates too.
+let ignored = IgnoreList.load()
 
 func pad(_ s: String, _ width: Int) -> String {
     // CJK characters take two columns in a terminal.
@@ -111,7 +113,7 @@ func pad(_ s: String, _ width: Int) -> String {
 }
 
 let marks: [CheckResult.Status: String] = [.updateAvailable: "↑", .upToDate: "✓", .unknown: "?", .selfUpdating: "~", .system: "-"]
-for r in results where !onlyUpdates || r.status == .updateAvailable {
+for r in results where !onlyUpdates || (r.status == .updateAvailable && !ignored.hides(r)) {
     print(pad(marks[r.status]! + (r.confident ? "" : "?"), 3) + pad(r.app.name, 34) + pad(r.app.version, 16)
           + pad(r.latest ?? "", 16) + (r.source?.rawValue ?? ""))
 }

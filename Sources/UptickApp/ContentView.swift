@@ -7,6 +7,7 @@ struct ContentView: View {
     // UPTICK_SNAPSHOT_EXPANDED=1 opens the two groups that start collapsed for snapshots.
     @State private var showUnknown = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_EXPANDED"] != nil
     @State private var showSelfUpdating = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_EXPANDED"] != nil
+    @State private var showIgnored = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_EXPANDED"] != nil
 
     var body: some View {
         List {
@@ -18,6 +19,8 @@ struct ContentView: View {
                         footer: "These apps have their own updater, but publish no versions Uptick can read. Update them from inside the app.")
             collapsible(.unknown, title: "Not Found", expanded: $showUnknown,
                         footer: "No public update source knows these apps. Add a source you know, or right-click to ask for one with Request Support.")
+            collapsible(.ignored, title: "Ignored", expanded: $showIgnored,
+                        footer: "Uptick offers no updates for these. Right-click an app to stop ignoring it.")
         }
         .listStyle(.inset(alternatesRowBackgrounds: false))
         .opacity(model.isChecking && !model.results.isEmpty ? 0.45 : 1)
@@ -205,7 +208,10 @@ struct AppRow: View {
                 Text(result.app.name)
                     .font(.body.weight(.medium))
                     .lineLimit(1)
-                if case .failed(let message) = model.jobs[result.app.url] {
+                if group == .ignored {
+                    (model.skippedVersion(result).map { Text("Skipping version \($0)") } ?? Text("Ignored"))
+                        .font(.caption).foregroundStyle(.secondary)
+                } else if case .failed(let message) = model.jobs[result.app.url] {
                     Text(message).font(.caption).foregroundStyle(.red).fixedSize(horizontal: false, vertical: true)
                 } else if model.jobs[result.app.url] == .waitingToQuit {
                     Text("\(result.app.name) is still open. The update finishes as soon as you quit it.")
@@ -231,6 +237,15 @@ struct AppRow: View {
         }
         .padding(.vertical, 4)
         .contextMenu {
+            if group == .ignored {
+                Button("Stop Ignoring") { model.stopIgnoring(result) }
+            } else if model.jobs[result.app.url] == nil || model.jobs[result.app.url] == .alreadyCurrent {
+                if showsLatest, let latest = result.latest {
+                    Button("Skip Version \(latest)") { model.skipVersion(result) }
+                }
+                Button("Ignore \(result.app.name)") { model.ignore(result) }
+                Divider()
+            }
             if group == .unknown || group == .selfUpdating {
                 Button("Add Source…") { addingSource = true }
                 Button("Request Support") { model.requestSupport(for: result.app) }
@@ -332,7 +347,7 @@ struct AppRow: View {
                     button(result.source == .appStore ? "Open App Store" : "Update")
                 }
             case .review: button("Verify")
-            case .current: EmptyView()
+            case .current, .ignored: EmptyView()
             case .selfUpdating, .unknown:
                 Button("Add Source…") { addingSource = true }
                     .buttonStyle(.borderless)
