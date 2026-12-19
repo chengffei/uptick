@@ -152,6 +152,11 @@
       "@type": "HowToStep",
       "name": "또는 디스크 이미지",
       "text": "Uptick-0.8.0.dmg를 다운로드하고 Uptick을 응용 프로그램 폴더로 드래그합니다. 처음 실행할 때 경고를 닫은 뒤 시스템 설정 › 개인정보 보호 및 보안에서 그래도 열기를 클릭합니다."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "또는 Homebrew",
+      "text": "brew tap chengffei/tap, brew trust chengffei/tap, brew install --cask uptick 순서로 실행합니다. 서드파티 tap은 처음 한 번 신뢰해야 합니다. 처음 실행할 때는 디스크 이미지와 마찬가지로 그래도 열기가 필요합니다."
     }
   ]
 }
@@ -265,6 +270,7 @@
   .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .step { background: var(--card); border-radius: var(--radius); padding: 28px; }
   .step h3 { margin: 0 0 6px; font-size: 18px; }
+  .step.wide { grid-column: 1 / -1; }
   .step p { margin: 0 0 14px; color: var(--muted); font-size: 15.5px; }
   .step p:last-child { margin-bottom: 0; }
   .note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 22px; }
@@ -449,6 +455,21 @@
       <h3>명령줄에서도</h3>
       <p>같은 엔진을 CLI로. 터미널에서 업데이트를 나열하고, 하나를 확인하거나 설치합니다.</p>
     </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/></svg>
+      <h3>무시 또는 건너뛰기</h3>
+      <p>원하지 않는 업데이트는 앱 전체를 무시하거나 그 버전만 건너뛸 수 있습니다. 다음 버전은 평소처럼 알려 줍니다.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 4h4M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>
+      <h3>안 쓰는 앱 정리</h3>
+      <p>한 달 넘게 열지 않은 앱을 표시합니다. 바로 휴지통으로 옮기거나 Pearcleaner, AppCleaner에 넘길 수 있습니다.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.6 2.5 13.4 0 16M12 4c-2.5 2.6-2.5 13.4 0 16"/></svg>
+      <h3>App Store 지역</h3>
+      <p>새 버전이 미국 App Store에만 있으면 Uptick이 알려 줍니다. 사는 지역의 스토어에서 내려갔을 수 있습니다.</p>
+    </div>
   </div>
 </section>
 
@@ -487,6 +508,13 @@
       <h3>또는 디스크 이미지</h3>
       <p><a href="https://github.com/chengffei/uptick/releases/download/v0.8.0/Uptick-0.8.0.dmg">Uptick-0.8.0.dmg</a>를 다운로드하고 Uptick을 응용 프로그램 폴더로 드래그합니다.</p>
       <p>처음 실행할 때 경고를 닫은 뒤 시스템 설정 › 개인정보 보호 및 보안에서 그래도 열기를 클릭합니다.</p>
+    </div>
+    <div class="step wide">
+      <h3>또는 Homebrew</h3>
+      <pre>brew tap chengffei/tap
+brew trust chengffei/tap
+brew install --cask uptick</pre>
+      <p>서드파티 tap은 처음 한 번 신뢰해야 합니다. 처음 실행할 때는 디스크 이미지와 마찬가지로 그래도 열기가 필요합니다.</p>
     </div>
   </div>
   <p class="note">macOS 14 이상이 필요합니다. 설치 후에는 Uptick이 스스로 업데이트합니다.</p>

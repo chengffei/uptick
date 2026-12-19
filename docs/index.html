@@ -102,6 +102,11 @@
       "@type": "HowToStep",
       "name": "Or the disk image",
       "text": "Download Uptick-0.8.0.dmg and drag Uptick into Applications. On first launch, close the warning, then click Open Anyway in System Settings › Privacy & Security."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "Or Homebrew",
+      "text": "brew tap chengffei/tap, brew trust chengffei/tap, then brew install --cask uptick. Homebrew asks once to trust a third-party tap. The first launch needs Open Anyway, as with the disk image."
     }
   ]
 }
@@ -215,6 +220,7 @@
   .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .step { background: var(--card); border-radius: var(--radius); padding: 28px; }
   .step h3 { margin: 0 0 6px; font-size: 18px; }
+  .step.wide { grid-column: 1 / -1; }
   .step p { margin: 0 0 14px; color: var(--muted); font-size: 15.5px; }
   .step p:last-child { margin-bottom: 0; }
   .note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 22px; }
@@ -399,6 +405,21 @@
       <h3>Also on the command line</h3>
       <p>The same engine as a CLI: list updates, verify one, or install it from Terminal.</p>
     </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/></svg>
+      <h3>Ignore or skip</h3>
+      <p>Don’t want an update? Ignore the app, or skip just that version and hear about the next one.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 4h4M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>
+      <h3>Clear out old apps</h3>
+      <p>Rows show apps you haven’t opened in a month. Move one to the Trash, or hand it to Pearcleaner or AppCleaner.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.6 2.5 13.4 0 16M12 4c-2.5 2.6-2.5 13.4 0 16"/></svg>
+      <h3>App Store region</h3>
+      <p>When only the US App Store lists a newer version, Uptick says so. The app may be gone from your region’s store.</p>
+    </div>
   </div>
 </section>
 
@@ -437,6 +458,13 @@
       <h3>Or the disk image</h3>
       <p>Download <a href="https://github.com/chengffei/uptick/releases/download/v0.8.0/Uptick-0.8.0.dmg">Uptick-0.8.0.dmg</a> and drag Uptick into Applications.</p>
       <p>On first launch, close the warning, then click Open Anyway in System Settings › Privacy &amp; Security.</p>
+    </div>
+    <div class="step wide">
+      <h3>Or Homebrew</h3>
+      <pre>brew tap chengffei/tap
+brew trust chengffei/tap
+brew install --cask uptick</pre>
+      <p>Homebrew asks once to trust a third-party tap. The first launch needs Open Anyway, as with the disk image.</p>
     </div>
   </div>
   <p class="note">Requires macOS 14 or later. After that, Uptick updates itself.</p>

@@ -152,6 +152,11 @@
       "@type": "HowToStep",
       "name": "O la imagen de disco",
       "text": "Descarga Uptick-0.8.0.dmg y arrastra Uptick a Aplicaciones. La primera vez que lo abras, cierra el aviso y haz clic en «Abrir igualmente» en Ajustes del Sistema › Privacidad y seguridad."
+    },
+    {
+      "@type": "HowToStep",
+      "name": "O con Homebrew",
+      "text": "Ejecuta brew tap chengffei/tap, brew trust chengffei/tap y luego brew install --cask uptick. Homebrew pide una vez confiar en un tap de terceros. La primera vez hay que pulsar «Abrir igualmente», igual que con la imagen de disco."
     }
   ]
 }
@@ -265,6 +270,7 @@
   .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .step { background: var(--card); border-radius: var(--radius); padding: 28px; }
   .step h3 { margin: 0 0 6px; font-size: 18px; }
+  .step.wide { grid-column: 1 / -1; }
   .step p { margin: 0 0 14px; color: var(--muted); font-size: 15.5px; }
   .step p:last-child { margin-bottom: 0; }
   .note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 22px; }
@@ -449,6 +455,21 @@
       <h3>También en la línea de comandos</h3>
       <p>El mismo motor como CLI: lista actualizaciones, verifica una o instálala desde Terminal.</p>
     </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/></svg>
+      <h3>Ignorar u omitir</h3>
+      <p>¿No quieres una actualización? Ignora la app u omite solo esa versión; la siguiente se ofrecerá de nuevo.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 4h4M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>
+      <h3>Limpia apps viejas</h3>
+      <p>Se marcan las apps que no abres desde hace un mes. Trasládalas a la papelera o pásalas a Pearcleaner o AppCleaner.</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.6 2.5 13.4 0 16M12 4c-2.5 2.6-2.5 13.4 0 16"/></svg>
+      <h3>Región del App Store</h3>
+      <p>Si solo el App Store de EE. UU. tiene una versión más nueva, Uptick lo avisa. Puede que la app ya no esté en la tienda de tu región.</p>
+    </div>
   </div>
 </section>
 
@@ -487,6 +508,13 @@
       <h3>O la imagen de disco</h3>
       <p>Descarga <a href="https://github.com/chengffei/uptick/releases/download/v0.8.0/Uptick-0.8.0.dmg">Uptick-0.8.0.dmg</a> y arrastra Uptick a Aplicaciones.</p>
       <p>La primera vez que lo abras, cierra el aviso y haz clic en «Abrir igualmente» en Ajustes del Sistema › Privacidad y seguridad.</p>
+    </div>
+    <div class="step wide">
+      <h3>O con Homebrew</h3>
+      <pre>brew tap chengffei/tap
+brew trust chengffei/tap
+brew install --cask uptick</pre>
+      <p>Homebrew pide una vez confiar en un tap de terceros. La primera vez hay que pulsar «Abrir igualmente», igual que con la imagen de disco.</p>
     </div>
   </div>
   <p class="note">Requiere macOS 14 o posterior. Después, Uptick se actualiza solo.</p>

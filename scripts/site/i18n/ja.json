@@ -105,5 +105,14 @@
  "If Uptick can’t find an app, give it the app’s appcast or GitHub repository. It works on your Mac right away.": "Uptick が App を見つけられないときは、その appcast か GitHub リポジトリを入力。この Mac ですぐに使えます。",
  "Vendor installers": "開発元のインストーラ",
  "Some vendors ship an installer instead of the app, like Logitech G HUB. Uptick checks it comes from the same developer, then opens it.": "Logitech G HUB のように、App ではなくインストーラを配布する開発元もあります。Uptick は同じ開発元のものか確かめてから開きます。",
- "App Store, Sparkle, Electron, GitHub, Homebrew, Installomator": "App Store、Sparkle、Electron、GitHub、Homebrew、Installomator"
+ "App Store, Sparkle, Electron, GitHub, Homebrew, Installomator": "App Store、Sparkle、Electron、GitHub、Homebrew、Installomator",
+ "Or Homebrew": "または Homebrew",
+ "brew tap chengffei/tap, brew trust chengffei/tap, then brew install --cask uptick. Homebrew asks once to trust a third-party tap. The first launch needs Open Anyway, as with the disk image.": "brew tap chengffei/tap、brew trust chengffei/tap、brew install --cask uptick の順に実行します。サードパーティの tap は最初に一度だけ信頼する必要があります。初回起動時はディスクイメージと同じく「このまま開く」が必要です。",
+ "Ignore or skip": "無視とスキップ",
+ "Don’t want an update? Ignore the app, or skip just that version and hear about the next one.": "不要なアップデートは、App ごと無視するか、そのバージョンだけスキップできます。次のバージョンは通常どおり表示されます。",
+ "Clear out old apps": "使わない App の整理",
+ "Rows show apps you haven’t opened in a month. Move one to the Trash, or hand it to Pearcleaner or AppCleaner.": "1 か月以上開いていない App に印が付きます。そのままゴミ箱に入れるか、Pearcleaner や AppCleaner に渡せます。",
+ "App Store region": "App Store の地域",
+ "When only the US App Store lists a newer version, Uptick says so. The app may be gone from your region’s store.": "新しいバージョンが米国の App Store にしかない場合は、その旨を表示します。お住まいの地域のストアから削除された可能性があります。",
+ "Homebrew asks once to trust a third-party tap. The first launch needs Open Anyway, as with the disk image.": "サードパーティの tap は最初に一度だけ信頼する必要があります。初回起動時はディスクイメージと同じく「このまま開く」が必要です。"
 }

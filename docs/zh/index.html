@@ -146,6 +146,11 @@
       "@type": "HowToStep",
       "name": "或者用安装包",
       "text": "下载 Uptick-0.8.0.dmg，把 Uptick 拖进「应用程序」。 第一次打开时关掉警告，到「系统设置 › 隐私与安全性」点「仍要打开」。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "或者用 Homebrew",
+      "text": "依次运行 brew tap chengffei/tap、brew trust chengffei/tap、brew install --cask uptick。第三方 tap 要先信任一次。第一次打开同样要点「仍要打开」。"
     }
   ]
 }
@@ -259,6 +264,7 @@
   .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .step { background: var(--card); border-radius: var(--radius); padding: 28px; }
   .step h3 { margin: 0 0 6px; font-size: 18px; }
+  .step.wide { grid-column: 1 / -1; }
   .step p { margin: 0 0 14px; color: var(--muted); font-size: 15.5px; }
   .step p:last-child { margin-bottom: 0; }
   .note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 22px; }
@@ -443,6 +449,21 @@
       <h3>也有命令行</h3>
       <p>同一套引擎做成命令行：在终端里列出更新、核实或安装。</p>
     </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/></svg>
+      <h3>忽略或跳过</h3>
+      <p>不想要某个更新，可以忽略整个 app，或只跳过这一个版本，下个版本照常提示。</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 4h4M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>
+      <h3>清理不用的 app</h3>
+      <p>一个月以上没打开的 app 会标出来。可以直接移到废纸篓，或交给 Pearcleaner、AppCleaner 卸载。</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.6 2.5 13.4 0 16M12 4c-2.5 2.6-2.5 13.4 0 16"/></svg>
+      <h3>App Store 地区</h3>
+      <p>新版本只在美区 App Store 上架时，Uptick 会提示：这个 app 可能已经从你所在地区下架。</p>
+    </div>
   </div>
 </section>
 
@@ -481,6 +502,13 @@
       <h3>或者用安装包</h3>
       <p>下载 <a href="https://github.com/chengffei/uptick/releases/download/v0.8.0/Uptick-0.8.0.dmg">Uptick-0.8.0.dmg</a>，把 Uptick 拖进「应用程序」。</p>
       <p>第一次打开时关掉警告，到「系统设置 › 隐私与安全性」点「仍要打开」。</p>
+    </div>
+    <div class="step wide">
+      <h3>或者用 Homebrew</h3>
+      <pre>brew tap chengffei/tap
+brew trust chengffei/tap
+brew install --cask uptick</pre>
+      <p>第三方 tap 要先信任一次。第一次打开同样要点「仍要打开」。</p>
     </div>
   </div>
   <p class="note">需要 macOS 14 或更高。之后 Uptick 会自己更新。</p>

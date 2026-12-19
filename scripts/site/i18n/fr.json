@@ -105,5 +105,14 @@
  "If Uptick can’t find an app, give it the app’s appcast or GitHub repository. It works on your Mac right away.": "Si Uptick ne trouve pas une app, indiquez son appcast ou son dépôt GitHub. Cela fonctionne tout de suite sur votre Mac.",
  "Vendor installers": "Installateurs des éditeurs",
  "Some vendors ship an installer instead of the app, like Logitech G HUB. Uptick checks it comes from the same developer, then opens it.": "Certains éditeurs distribuent un installateur plutôt que l’app, comme Logitech G HUB. Uptick vérifie qu’il vient du même développeur, puis l’ouvre.",
- "App Store, Sparkle, Electron, GitHub, Homebrew, Installomator": "App Store, Sparkle, Electron, GitHub, Homebrew, Installomator"
+ "App Store, Sparkle, Electron, GitHub, Homebrew, Installomator": "App Store, Sparkle, Electron, GitHub, Homebrew, Installomator",
+ "Or Homebrew": "Ou avec Homebrew",
+ "brew tap chengffei/tap, brew trust chengffei/tap, then brew install --cask uptick. Homebrew asks once to trust a third-party tap. The first launch needs Open Anyway, as with the disk image.": "Lancez brew tap chengffei/tap, brew trust chengffei/tap, puis brew install --cask uptick. Homebrew demande une fois de faire confiance à un tap tiers. Au premier lancement, il faut cliquer sur Ouvrir quand même, comme avec l’image disque.",
+ "Ignore or skip": "Ignorer ou passer",
+ "Don’t want an update? Ignore the app, or skip just that version and hear about the next one.": "Une mise à jour ne vous intéresse pas ? Ignorez l’app, ou passez seulement cette version : la suivante sera proposée.",
+ "Clear out old apps": "Faire le tri",
+ "Rows show apps you haven’t opened in a month. Move one to the Trash, or hand it to Pearcleaner or AppCleaner.": "Les apps que vous n’avez pas ouvertes depuis un mois sont signalées. Placez-en une dans la corbeille, ou confiez-la à Pearcleaner ou AppCleaner.",
+ "App Store region": "Région de l’App Store",
+ "When only the US App Store lists a newer version, Uptick says so. The app may be gone from your region’s store.": "Quand seul l’App Store américain propose une version plus récente, Uptick l’indique. L’app a peut-être été retirée du Store de votre région.",
+ "Homebrew asks once to trust a third-party tap. The first launch needs Open Anyway, as with the disk image.": "Homebrew demande une fois de faire confiance à un tap tiers. Au premier lancement, il faut cliquer sur Ouvrir quand même, comme avec l’image disque."
 }

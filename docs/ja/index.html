@@ -152,6 +152,11 @@
       "@type": "HowToStep",
       "name": "またはディスクイメージで",
       "text": "Uptick-0.8.0.dmg をダウンロードし、Uptick を「アプリケーション」フォルダにドラッグします。初回起動時は警告を閉じ、「システム設定 › プライバシーとセキュリティ」で「このまま開く」をクリックします。"
+    },
+    {
+      "@type": "HowToStep",
+      "name": "または Homebrew",
+      "text": "brew tap chengffei/tap、brew trust chengffei/tap、brew install --cask uptick の順に実行します。サードパーティの tap は最初に一度だけ信頼する必要があります。初回起動時はディスクイメージと同じく「このまま開く」が必要です。"
     }
   ]
 }
@@ -265,6 +270,7 @@
   .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
   .step { background: var(--card); border-radius: var(--radius); padding: 28px; }
   .step h3 { margin: 0 0 6px; font-size: 18px; }
+  .step.wide { grid-column: 1 / -1; }
   .step p { margin: 0 0 14px; color: var(--muted); font-size: 15.5px; }
   .step p:last-child { margin-bottom: 0; }
   .note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 22px; }
@@ -449,6 +455,21 @@
       <h3>コマンドラインでも</h3>
       <p>同じエンジンを CLI としても使えます。ターミナルからアップデートの一覧、確認、インストールが可能です。</p>
     </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M6.5 6.5l11 11"/></svg>
+      <h3>無視とスキップ</h3>
+      <p>不要なアップデートは、App ごと無視するか、そのバージョンだけスキップできます。次のバージョンは通常どおり表示されます。</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 4h4M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>
+      <h3>使わない App の整理</h3>
+      <p>1 か月以上開いていない App に印が付きます。そのままゴミ箱に入れるか、Pearcleaner や AppCleaner に渡せます。</p>
+    </div>
+    <div class="card">
+      <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c2.5 2.6 2.5 13.4 0 16M12 4c-2.5 2.6-2.5 13.4 0 16"/></svg>
+      <h3>App Store の地域</h3>
+      <p>新しいバージョンが米国の App Store にしかない場合は、その旨を表示します。お住まいの地域のストアから削除された可能性があります。</p>
+    </div>
   </div>
 </section>
 
@@ -487,6 +508,13 @@
       <h3>またはディスクイメージで</h3>
       <p><a href="https://github.com/chengffei/uptick/releases/download/v0.8.0/Uptick-0.8.0.dmg">Uptick-0.8.0.dmg</a> をダウンロードし、Uptick を「アプリケーション」フォルダにドラッグします。</p>
       <p>初回起動時は警告を閉じ、「システム設定 › プライバシーとセキュリティ」で「このまま開く」をクリックします。</p>
+    </div>
+    <div class="step wide">
+      <h3>または Homebrew</h3>
+      <pre>brew tap chengffei/tap
+brew trust chengffei/tap
+brew install --cask uptick</pre>
+      <p>サードパーティの tap は最初に一度だけ信頼する必要があります。初回起動時はディスクイメージと同じく「このまま開く」が必要です。</p>
     </div>
   </div>
   <p class="note">macOS 14 以降が必要です。以降は Uptick が自分自身をアップデートします。</p>

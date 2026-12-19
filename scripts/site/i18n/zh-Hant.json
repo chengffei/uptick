@@ -105,5 +105,14 @@
  "If Uptick can’t find an app, give it the app’s appcast or GitHub repository. It works on your Mac right away.": "Uptick 找不到某個 app 時，填上它的 appcast 或 GitHub 儲存庫，本機馬上生效。",
  "Vendor installers": "廠商安裝程式",
  "Some vendors ship an installer instead of the app, like Logitech G HUB. Uptick checks it comes from the same developer, then opens it.": "有些廠商發的是安裝程式而不是 app 本身，例如羅技 G HUB。Uptick 核對是同一開發者後，替你打開它。",
- "App Store, Sparkle, Electron, GitHub, Homebrew, Installomator": "App Store、Sparkle、Electron、GitHub、Homebrew、Installomator"
+ "App Store, Sparkle, Electron, GitHub, Homebrew, Installomator": "App Store、Sparkle、Electron、GitHub、Homebrew、Installomator",
+ "Or Homebrew": "或者用 Homebrew",
+ "brew tap chengffei/tap, brew trust chengffei/tap, then brew install --cask uptick. Homebrew asks once to trust a third-party tap. The first launch needs Open Anyway, as with the disk image.": "依序執行 brew tap chengffei/tap、brew trust chengffei/tap、brew install --cask uptick。第三方 tap 要先信任一次。第一次打開同樣要按「強制打開」。",
+ "Ignore or skip": "忽略或略過",
+ "Don’t want an update? Ignore the app, or skip just that version and hear about the next one.": "不想要某個更新，可以忽略整個 App，或只略過這一個版本，下個版本照常提示。",
+ "Clear out old apps": "清理不用的 App",
+ "Rows show apps you haven’t opened in a month. Move one to the Trash, or hand it to Pearcleaner or AppCleaner.": "一個月以上沒打開的 App 會標出來。可以直接丟到垃圾桶，或交給 Pearcleaner、AppCleaner 解除安裝。",
+ "App Store region": "App Store 地區",
+ "When only the US App Store lists a newer version, Uptick says so. The app may be gone from your region’s store.": "新版本只在美國 App Store 上架時，Uptick 會提示：這個 App 可能已從你所在地區下架。",
+ "Homebrew asks once to trust a third-party tap. The first launch needs Open Anyway, as with the disk image.": "第三方 tap 要先信任一次。第一次打開同樣要按「強制打開」。"
 }

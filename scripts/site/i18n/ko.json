@@ -105,5 +105,14 @@
  "If Uptick can’t find an app, give it the app’s appcast or GitHub repository. It works on your Mac right away.": "Uptick이 앱을 찾지 못하면 그 앱의 appcast나 GitHub 저장소를 입력하세요. 이 Mac에서 바로 적용됩니다.",
  "Vendor installers": "개발사 설치 프로그램",
  "Some vendors ship an installer instead of the app, like Logitech G HUB. Uptick checks it comes from the same developer, then opens it.": "Logitech G HUB처럼 앱 대신 설치 프로그램을 배포하는 개발사도 있습니다. Uptick은 같은 개발사인지 확인한 뒤 열어 줍니다.",
- "App Store, Sparkle, Electron, GitHub, Homebrew, Installomator": "App Store, Sparkle, Electron, GitHub, Homebrew, Installomator"
+ "App Store, Sparkle, Electron, GitHub, Homebrew, Installomator": "App Store, Sparkle, Electron, GitHub, Homebrew, Installomator",
+ "Or Homebrew": "또는 Homebrew",
+ "brew tap chengffei/tap, brew trust chengffei/tap, then brew install --cask uptick. Homebrew asks once to trust a third-party tap. The first launch needs Open Anyway, as with the disk image.": "brew tap chengffei/tap, brew trust chengffei/tap, brew install --cask uptick 순서로 실행합니다. 서드파티 tap은 처음 한 번 신뢰해야 합니다. 처음 실행할 때는 디스크 이미지와 마찬가지로 그래도 열기가 필요합니다.",
+ "Ignore or skip": "무시 또는 건너뛰기",
+ "Don’t want an update? Ignore the app, or skip just that version and hear about the next one.": "원하지 않는 업데이트는 앱 전체를 무시하거나 그 버전만 건너뛸 수 있습니다. 다음 버전은 평소처럼 알려 줍니다.",
+ "Clear out old apps": "안 쓰는 앱 정리",
+ "Rows show apps you haven’t opened in a month. Move one to the Trash, or hand it to Pearcleaner or AppCleaner.": "한 달 넘게 열지 않은 앱을 표시합니다. 바로 휴지통으로 옮기거나 Pearcleaner, AppCleaner에 넘길 수 있습니다.",
+ "App Store region": "App Store 지역",
+ "When only the US App Store lists a newer version, Uptick says so. The app may be gone from your region’s store.": "새 버전이 미국 App Store에만 있으면 Uptick이 알려 줍니다. 사는 지역의 스토어에서 내려갔을 수 있습니다.",
+ "Homebrew asks once to trust a third-party tap. The first launch needs Open Anyway, as with the disk image.": "서드파티 tap은 처음 한 번 신뢰해야 합니다. 처음 실행할 때는 디스크 이미지와 마찬가지로 그래도 열기가 필요합니다."
 }
