@@ -22,6 +22,11 @@ enum Entry {
                 exit(0)
             }
             RunLoop.main.run()
+        } else if arguments.contains(BackgroundCheck.argument) {
+            // Started by the LaunchAgent: check, notify if there is news, exit. No window, no Dock icon.
+            BackgroundRun.main()
+        } else if let i = arguments.firstIndex(of: "--background-schedule"), i + 1 < arguments.count {
+            BackgroundRun.setSchedule(arguments[i + 1])
         } else if let i = arguments.firstIndex(of: "--snapshot"), i + 1 < arguments.count {
             Snapshot.run(to: URL(fileURLWithPath: arguments[i + 1]))
         } else {
@@ -49,6 +54,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         watchDock()
         Task.detached(priority: .utility) { PackageInspector.removeLeftovers() }
+        BackgroundAgent.restoreIfNeeded()
+        model.onChecked = { [model] in BackgroundAgent.markSeen(model.results, ignored: model.ignored) }
         model.onIdle = {
             if !NSApp.windows.contains(where: { $0.isVisible && $0.canBecomeMain }) { NSApp.terminate(nil) }
         }
@@ -74,6 +81,9 @@ struct UptickApp: App {
             CommandGroup(after: .appInfo) {
                 Button("Star Uptick on GitHub…") { NSWorkspace.shared.open(AppModel.repoURL) }
             }
+        }
+        Settings {
+            SettingsView()
         }
     }
 }
@@ -121,7 +131,10 @@ enum Snapshot {
             let size = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_SIZE"]?.split(separator: "x").compactMap { Double($0) }
             // UPTICK_SNAPSHOT_SHEET=AppName renders the Add Source sheet for that app instead.
             let sheetApp = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_SHEET"]
-            let root: AnyView = sheetApp.flatMap { name in model.results.first { $0.app.name == name } }
+            // UPTICK_SNAPSHOT_SETTINGS=daily renders the Settings window with that choice, changing nothing.
+            let settings = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_SETTINGS"]
+                .map { AnyView(SettingsView(schedule: BackgroundCheck.Schedule(rawValue: $0) ?? .off)) }
+            let root: AnyView = settings ?? sheetApp.flatMap { name in model.results.first { $0.app.name == name } }
                 .map { AnyView(AddSourceSheet(result: $0).environment(model)) } ?? AnyView(ContentView().environment(model))
             let host = NSHostingView(rootView: root)
             let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: size?.first ?? 720, height: size?.last ?? 900),

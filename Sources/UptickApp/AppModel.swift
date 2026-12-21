@@ -46,6 +46,8 @@ final class AppModel {
     @ObservationIgnored private var tasks: [URL: Task<Void, Never>] = [:]
     /// Called when the last download or install ends, so a closed window can quit the app.
     @ObservationIgnored var onIdle: (() -> Void)?
+    /// Called after each full check, so updates shown in the window are not announced again.
+    @ObservationIgnored var onChecked: (() -> Void)?
 
     /// A download or install is running. Waiting for an app to quit does not count.
     /// Update All counts as busy between apps, so closing the window does not quit after the first.
@@ -272,6 +274,7 @@ final class AppModel {
         awaitingRelaunch = Set(apps.map(\.url).filter(Self.isAwaitingRelaunch))
         selfUpdate = await ownUpdate
         lastChecked = Date()
+        onChecked?()
     }
 
     /// Runs `act(on:)` as a task of its own, so this row can be cancelled without the others.

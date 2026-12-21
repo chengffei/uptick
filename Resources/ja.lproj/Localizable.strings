@@ -78,3 +78,15 @@
 "Stop Ignoring" = "無視を解除";
 "Skip Version %@" = "バージョン %@ をスキップ";
 "Ignore %@" = "%@ を無視";
+
+"Check in the background" = "バックグラウンドで確認";
+"Off" = "オフ";
+"Every Day" = "毎日";
+"Every Week" = "毎週";
+"Background checks are turned off for Uptick in System Settings." = "システム設定で Uptick のバックグラウンド確認がオフになっています。";
+"Open Login Items…" = "ログイン項目を開く…";
+"Notifications are turned off for Uptick. Allow them in System Settings › Notifications." = "Uptick の通知がオフになっています。「システム設定 › 通知」で許可してください。";
+"macOS opens Uptick once a day at 10:00, or when the Mac next wakes. It checks, notifies you about new updates and quits. Nothing keeps running." = "macOS が 1 日 1 回、10:00 に Uptick を開きます。Mac がスリープ中なら次のスリープ解除時です。確認して、新しいアップデートがあれば通知し、終了します。常駐するものはありません。";
+"Background checks could not be turned on: %@" = "バックグラウンド確認をオンにできませんでした：%@";
+"1 update available" = "1 件のアップデートがあります";
+"%lld updates available" = "%lld 件のアップデートがあります";

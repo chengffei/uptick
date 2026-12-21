@@ -566,3 +566,93 @@ final class IgnoreListTests: XCTestCase {
         XCTAssertEqual(IgnoreList.load(from: file), list)
     }
 }
+
+final class BackgroundCheckTests: XCTestCase {
+    func result(_ id: String, latest: String?, status: CheckResult.Status = .updateAvailable,
+                confident: Bool = true) -> CheckResult {
+        let app = InstalledApp(url: URL(fileURLWithPath: "/Applications/\(id).app"), name: id, bundleID: id,
+                               version: "1.0", build: nil, kind: .mac, isAppStore: false, appStoreItemID: nil,
+                               sparkleFeed: nil, electronFeed: nil)
+        return CheckResult(app: app, status: status, source: .homebrew, latest: latest, downloadURL: nil, confident: confident)
+    }
+
+    func testFirstRunAnnouncesEveryConfirmedUpdate() {
+        let results = [result("a", latest: "2.0"), result("b", latest: "3.0"),
+                       result("c", latest: "1.0", status: .upToDate), result("d", latest: nil, status: .unknown),
+                       // Needs review: the window does not count it as an update either.
+                       result("e", latest: "9.0", confident: false)]
+        let notice = BackgroundCheck.notice(for: results, ignored: IgnoreList(), notified: NotifiedUpdates())
+        XCTAssertEqual(notice, UpdateNotice(names: ["a", "b"], newCount: 2))
+    }
+
+    func testSameSetOfVersionsIsNotAnnouncedTwice() {
+        let results = [result("a", latest: "2.0"), result("b", latest: "3.0")]
+        var notified = NotifiedUpdates()
+        notified.record(BackgroundCheck.pending(in: results, ignored: IgnoreList()))
+        XCTAssertNil(BackgroundCheck.notice(for: results, ignored: IgnoreList(), notified: notified))
+        // Fewer updates than before (one was installed) is nothing new.
+        XCTAssertNil(BackgroundCheck.notice(for: [results[0]], ignored: IgnoreList(), notified: notified))
+    }
+
+    func testNewVersionOrNewAppAnnouncesAgainWithNewOnesFirst() {
+        var notified = NotifiedUpdates()
+        notified.record([result("a", latest: "2.0"), result("b", latest: "3.0")])
+        // b moved on to 3.1, c is new, a is still waiting on the version already announced.
+        let results = [result("a", latest: "2.0"), result("b", latest: "3.1"), result("c", latest: "5.0")]
+        let notice = BackgroundCheck.notice(for: results, ignored: IgnoreList(), notified: notified)
+        XCTAssertEqual(notice, UpdateNotice(names: ["b", "c", "a"], newCount: 2))
+    }
+
+    func testIgnoredAppsAndSkippedVersionsNeverCount() {
+        var ignored = IgnoreList()
+        ignored.ignore("a")
+        ignored.skip("3.0", of: "b")
+        let results = [result("a", latest: "2.0"), result("b", latest: "3.0")]
+        XCTAssertNil(BackgroundCheck.notice(for: results, ignored: ignored, notified: NotifiedUpdates()))
+        XCTAssertTrue(BackgroundCheck.pending(in: results, ignored: ignored).isEmpty)
+        // The version after a skipped one is offered again; an ignored app stays quiet.
+        let later = [result("a", latest: "2.1"), result("b", latest: "3.1")]
+        XCTAssertEqual(BackgroundCheck.notice(for: later, ignored: ignored, notified: NotifiedUpdates()),
+                       UpdateNotice(names: ["b"], newCount: 1))
+    }
+
+    func testUptickItselfIsLeftOut() {
+        let results = [result("com.chengffei.uptick", latest: "2.0"), result("a", latest: "2.0")]
+        let notice = BackgroundCheck.notice(for: results, ignored: IgnoreList(), notified: NotifiedUpdates(),
+                                            ownBundleID: "com.chengffei.uptick")
+        XCTAssertEqual(notice?.names, ["a"])
+    }
+
+    func testAnnouncedVersionSurvivesADayWithoutItsSource() {
+        var notified = NotifiedUpdates()
+        notified.record([result("a", latest: "2.0")])
+        // The source failed today, so nothing is pending and nothing is recorded.
+        notified.record(BackgroundCheck.pending(in: [result("a", latest: nil, status: .unknown)], ignored: IgnoreList()))
+        XCTAssertNil(BackgroundCheck.notice(for: [result("a", latest: "2.0")], ignored: IgnoreList(), notified: notified))
+    }
+
+    func testNotifiedSavesAndLoads() throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString + "/notified.json")
+        defer { try? FileManager.default.removeItem(at: file.deletingLastPathComponent()) }
+        XCTAssertEqual(NotifiedUpdates.load(from: file), NotifiedUpdates())
+        var notified = NotifiedUpdates()
+        notified.record([result("a", latest: "2.0")])
+        try notified.save(to: file)
+        XCTAssertEqual(NotifiedUpdates.load(from: file), notified)
+        XCTAssertEqual(NotifiedUpdates.load(from: file).versions, ["a": "2.0"])
+    }
+
+    func testWeeklyRunsOnTheSeventhCalendarDay() {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "Asia/Shanghai")!
+        func date(_ day: Int, _ hour: Int) -> Date {
+            calendar.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour))!
+        }
+        XCTAssertFalse(BackgroundCheck.isDue(.off, last: nil, now: date(1, 10), calendar: calendar))
+        XCTAssertTrue(BackgroundCheck.isDue(.daily, last: date(1, 10), now: date(1, 11), calendar: calendar))
+        XCTAssertTrue(BackgroundCheck.isDue(.weekly, last: nil, now: date(1, 10), calendar: calendar))
+        // The last run was late in the day (the Mac was asleep at 10:00).
+        XCTAssertFalse(BackgroundCheck.isDue(.weekly, last: date(1, 21), now: date(7, 10), calendar: calendar))
+        XCTAssertTrue(BackgroundCheck.isDue(.weekly, last: date(1, 21), now: date(8, 10), calendar: calendar))
+    }
+}

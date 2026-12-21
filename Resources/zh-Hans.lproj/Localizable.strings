@@ -78,3 +78,15 @@
 "Stop Ignoring" = "取消忽略";
 "Skip Version %@" = "跳过版本 %@";
 "Ignore %@" = "忽略 %@";
+
+"Check in the background" = "后台检查";
+"Off" = "关闭";
+"Every Day" = "每天";
+"Every Week" = "每周";
+"Background checks are turned off for Uptick in System Settings." = "系统设置里关掉了 Uptick 的后台检查。";
+"Open Login Items…" = "打开登录项…";
+"Notifications are turned off for Uptick. Allow them in System Settings › Notifications." = "Uptick 的通知被关掉了。请到「系统设置 › 通知」里允许。";
+"macOS opens Uptick once a day at 10:00, or when the Mac next wakes. It checks, notifies you about new updates and quits. Nothing keeps running." = "macOS 每天 10:00 打开一次 Uptick，Mac 当时在睡眠就等下次唤醒。它检查完，有新的更新就通知你，然后退出，不留任何常驻进程。";
+"Background checks could not be turned on: %@" = "后台检查没能打开：%@";
+"1 update available" = "有 1 个更新";
+"%lld updates available" = "有 %lld 个更新";

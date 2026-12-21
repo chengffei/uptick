@@ -35,6 +35,9 @@ cp Resources/Info.plist "$APP/Contents/Info.plist"
 cp -R Resources/*.lproj Resources/AppIcon.icns "$APP/Contents/Resources/"
 # Offline fallback for the recipe index Uptick downloads before each check.
 cp recipes/index.json "$APP/Contents/Resources/recipes.json"
+# The background-check agent. SMAppService looks for it here; nothing is installed outside the app.
+mkdir -p "$APP/Contents/Library/LaunchAgents"
+cp Resources/LaunchAgents/*.plist "$APP/Contents/Library/LaunchAgents/"
 
 # A stable signing identity keeps macOS permissions (App Management) across rebuilds.
 IDENTITY=$(security find-identity -v -p codesigning | grep -o '"Apple Development[^"]*"' | head -1 | tr -d '"')

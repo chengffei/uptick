@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- Registered with SMAppService only while background checks are turned on in Settings.
+	     launchd starts Uptick once a day; it checks, posts at most one notification and exits.
+	     A Mac asleep at 10:00 runs it on waking. Weekly is decided inside the run. -->
+	<key>Label</key>
+	<string>com.chengffei.uptick.background-check</string>
+	<key>BundleProgram</key>
+	<string>Contents/MacOS/Uptick</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>Uptick</string>
+		<string>--background-check</string>
+	</array>
+	<key>StartCalendarInterval</key>
+	<dict>
+		<key>Hour</key>
+		<integer>10</integer>
+		<key>Minute</key>
+		<integer>0</integer>
+	</dict>
+	<key>ProcessType</key>
+	<string>Background</string>
+</dict>
+</plist>

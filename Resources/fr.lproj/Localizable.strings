@@ -78,3 +78,15 @@
 "Stop Ignoring" = "Ne plus ignorer";
 "Skip Version %@" = "Ignorer la version %@";
 "Ignore %@" = "Ignorer %@";
+
+"Check in the background" = "Vérifier en arrière-plan";
+"Off" = "Désactivé";
+"Every Day" = "Chaque jour";
+"Every Week" = "Chaque semaine";
+"Background checks are turned off for Uptick in System Settings." = "La vérification en arrière-plan d’Uptick est désactivée dans Réglages Système.";
+"Open Login Items…" = "Ouvrir les éléments d’ouverture…";
+"Notifications are turned off for Uptick. Allow them in System Settings › Notifications." = "Les notifications sont désactivées pour Uptick. Autorisez-les dans Réglages Système › Notifications.";
+"macOS opens Uptick once a day at 10:00, or when the Mac next wakes. It checks, notifies you about new updates and quits. Nothing keeps running." = "macOS ouvre Uptick une fois par jour à 10:00, ou au prochain réveil du Mac. Uptick vérifie, vous signale les nouvelles mises à jour et se ferme. Rien ne reste en cours d’exécution.";
+"Background checks could not be turned on: %@" = "Impossible d’activer la vérification en arrière-plan : %@";
+"1 update available" = "1 mise à jour disponible";
+"%lld updates available" = "%lld mises à jour disponibles";

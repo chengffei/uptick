@@ -78,3 +78,15 @@
 "Stop Ignoring" = "무시 해제";
 "Skip Version %@" = "버전 %@ 건너뛰기";
 "Ignore %@" = "%@ 무시";
+
+"Check in the background" = "백그라운드에서 확인";
+"Off" = "끔";
+"Every Day" = "매일";
+"Every Week" = "매주";
+"Background checks are turned off for Uptick in System Settings." = "시스템 설정에서 Uptick의 백그라운드 확인이 꺼져 있습니다.";
+"Open Login Items…" = "로그인 항목 열기…";
+"Notifications are turned off for Uptick. Allow them in System Settings › Notifications." = "Uptick의 알림이 꺼져 있습니다. '시스템 설정 › 알림'에서 허용하십시오.";
+"macOS opens Uptick once a day at 10:00, or when the Mac next wakes. It checks, notifies you about new updates and quits. Nothing keeps running." = "macOS가 하루에 한 번 10:00에 Uptick을 엽니다. Mac이 잠자기 중이면 다음에 깨어날 때 엽니다. 확인한 뒤 새 업데이트가 있으면 알리고 종료합니다. 계속 실행되는 것은 없습니다.";
+"Background checks could not be turned on: %@" = "백그라운드 확인을 켤 수 없습니다: %@";
+"1 update available" = "업데이트 1개 사용 가능";
+"%lld updates available" = "업데이트 %lld개 사용 가능";
