@@ -1,0 +1,429 @@
+{
+ "app": "Uptick",
+ "repo": "uptick",
+ "checked": "2026-12-21",
+ "pages": [
+  {
+   "slug": "macupdater",
+   "name": "MacUpdater",
+   "names": [
+    "MacUpdater",
+    "CoreCode"
+   ],
+   "sources": [
+    {
+     "label": [
+      "CoreCode’s MacUpdater page",
+      "CoreCode 的 MacUpdater 页面"
+     ],
+     "url": "https://www.corecode.io/macupdater/"
+    },
+    {
+     "label": [
+      "TidBITS on MacUpdater’s shutdown",
+      "TidBITS 关于 MacUpdater 停更的报道"
+     ],
+     "url": "https://talk.tidbits.com/t/macupdater-shuts-down-leaving-users-searching-for-alternatives/32642"
+    }
+   ],
+   "meta_title": [
+    "Uptick — A Free, Open-Source Alternative to MacUpdater for Mac",
+    "Uptick — 免费开源的 MacUpdater 替代品，适用于 Mac"
+   ],
+   "description": [
+    "MacUpdater ended on 1 January 2026. Uptick is a free, open-source app updater for Mac: it finds updates for the apps you have, checks each download and installs it.",
+    "MacUpdater 已于 2026 年 1 月 1 日停止。Uptick 是免费开源的 Mac 应用更新工具：找出已装 app 的更新，核对每个下载包，再装好。"
+   ],
+   "title": [
+    "A free, open-source alternative to MacUpdater for Mac",
+    "免费开源的 MacUpdater 替代品，适用于 Mac"
+   ],
+   "lead": [
+    "MacUpdater’s developer ended it on 1 January 2026. Uptick does the same job and is still being developed.",
+    "MacUpdater 的开发者已在 2026 年 1 月 1 日结束这款产品。Uptick 做同一件事，并且还在持续开发。"
+   ],
+   "who": [
+    "This page is for people who relied on MacUpdater to keep their Mac apps current and want something that is still maintained. Like MacUpdater, Uptick lists the apps that have updates and installs them. It gets version information from each app’s own update channel and from public lists, not from a hand-checked database, so its coverage is not the same as MacUpdater’s was.",
+    "如果你过去靠 MacUpdater 给 Mac 上的 app 保持更新，现在想找一个还有人维护的工具，这一页就是写给你的。和 MacUpdater 一样，Uptick 列出有更新的 app 并装好。它的版本信息来自各个 app 自己的更新渠道和公开清单，不是人工核对的数据库，所以能覆盖的 app 和当年的 MacUpdater 不完全一样。"
+   ],
+   "table": [
+    [
+     [
+      "Status",
+      "状态"
+     ],
+     [
+      "In active development",
+      "持续开发中"
+     ],
+     [
+      "Ended on 1 January 2026; its developer says there will be no MacUpdater 4",
+      "2026 年 1 月 1 日结束；开发者表示不会有 MacUpdater 4"
+     ]
+    ],
+    [
+     [
+      "Price",
+      "价格"
+     ],
+     [
+      "Free",
+      "免费"
+     ],
+     [
+      "Version 3.5 is now free to use, with the former Pro features, and unsupported",
+      "3.5 版现在可免费使用，含原 Pro 功能，不再提供支持"
+     ]
+    ],
+    [
+     [
+      "Source code",
+      "源代码"
+     ],
+     [
+      "Public on GitHub, GPL-3.0",
+      "在 GitHub 公开，GPL-3.0"
+     ],
+     [
+      "Offered by its developer for acquisition or licensing",
+      "开发者正在寻求出售或授权"
+     ]
+    ],
+    [
+     [
+      "Where versions come from",
+      "版本信息来源"
+     ],
+     [
+      "App Store, Sparkle, Electron feeds, GitHub releases, Homebrew casks, Installomator recipes",
+      "App Store、Sparkle、Electron 更新源、GitHub 发布、Homebrew cask、Installomator 配方"
+     ],
+     [
+      "Its own database; its developer says daily maintenance has stopped and updates are no longer verified",
+      "自建数据库；开发者表示已停止每日维护，不再核实更新"
+     ]
+    ],
+    [
+     [
+      "Checks before installing",
+      "安装前核对"
+     ],
+     [
+      "Same bundle ID, same developer team ID, valid signature",
+      "bundle ID 一致、开发者 Team ID 一致、签名有效"
+     ],
+     [
+      "Not stated on its page",
+      "页面未说明"
+     ]
+    ],
+    [
+     [
+      "Requires",
+      "系统要求"
+     ],
+     [
+      "macOS 14 or later",
+      "macOS 14 或更高"
+     ],
+     [
+      "macOS 13 or later",
+      "macOS 13 或更高"
+     ]
+    ]
+   ],
+   "points": [
+    [
+     [
+      "It asks each app’s own update channel",
+      "直接问每个 app 自己的更新渠道"
+     ],
+     [
+      "Uptick reads the version of every app in your Applications folders, then asks the App Store, the app’s Sparkle or Electron feed, GitHub, Homebrew’s cask list and Installomator recipes. There is no Uptick server, no account and no telemetry.",
+      "Uptick 读取「应用程序」文件夹里每个 app 的版本，再去问 App Store、app 自己的 Sparkle 或 Electron 更新源、GitHub、Homebrew 的 cask 清单和 Installomator 配方。没有 Uptick 服务器，不用账号，不收集数据。"
+     ]
+    ],
+    [
+     [
+      "It checks every download",
+      "每个下载包都核对"
+     ],
+     [
+      "Before it replaces an app, Uptick requires the same bundle ID, the same developer team and a valid signature. The old copy goes to the Trash, and is put back if copying fails.",
+      "替换 app 之前，Uptick 要求 bundle ID 一致、开发者团队一致、签名有效。旧版本移到废纸篓，复制失败就放回原处。"
+     ]
+    ],
+    [
+     [
+      "Anyone can add an app",
+      "谁都可以添加 app"
+     ],
+     [
+      "Recipes live in the public repository and are downloaded on every check. Add Source takes an appcast or a GitHub repository and works on your Mac at once.",
+      "配方放在公开仓库里，每次检查都会重新下载。「添加来源」填入 appcast 或 GitHub 仓库，在你的 Mac 上立刻生效。"
+     ]
+    ]
+   ],
+   "better": [
+    [
+     "MacUpdater 3.5 still does what you need. It is free to use now, though its developer no longer maintains or supports it.",
+     "MacUpdater 3.5 还够你用。它现在可以免费使用，只是开发者不再维护，也不提供支持。"
+    ],
+    [
+     "You counted on its hand-checked database. Its developer describes real-time updates for 6,800 apps and version information for another 100,000. Uptick has no such database: an app none of its sources know is listed as not found, and results it is unsure of go under Needs a Look.",
+     "你看重它人工核对的数据库。开发者称它能实时更新 6,800 个 app，另有 10 万个 app 的版本信息。Uptick 没有这样的数据库：所有来源都不认识的 app 会列为查不到，拿不准的结果放在「需确认」里。"
+    ],
+    [
+     "Your Mac runs macOS 13. MacUpdater 3.5 supports it; Uptick needs macOS 14.",
+     "你的 Mac 是 macOS 13。MacUpdater 3.5 支持，Uptick 需要 macOS 14。"
+    ]
+   ],
+   "faq": [
+    [
+     [
+      "Is Uptick a replacement for MacUpdater?",
+      "Uptick 能替代 MacUpdater 吗？"
+     ],
+     [
+      "Yes. MacUpdater stopped development in January 2026. Uptick does the same job: it lists which of your apps have updates and installs them. It is free and open source.",
+      "可以。MacUpdater 已在 2026 年 1 月停止开发。Uptick 做同一件事：列出哪些 app 有更新并装好。它免费开源。"
+     ]
+    ],
+    [
+     [
+      "Can Uptick update App Store apps?",
+      "Uptick 能更新 App Store 的 app 吗？"
+     ],
+     [
+      "It finds their updates and opens the App Store page. macOS no longer lets other apps install App Store updates.",
+      "它能查到更新，并打开 App Store 页面。macOS 已不允许其他 app 安装 App Store 的更新。"
+     ]
+    ],
+    [
+     [
+      "What if Uptick doesn’t find one of my apps?",
+      "Uptick 查不到我的某个 app 怎么办？"
+     ],
+     [
+      "Click Add Source next to the app and enter its appcast URL or GitHub repository; it works on your Mac at once. Request Support opens a prefilled GitHub issue so the app can be added for everyone.",
+      "点 app 旁边的「添加来源」，填入它的 appcast 地址或 GitHub 仓库，在你的 Mac 上立刻生效。「请求支持」会打开一个填好的 GitHub issue，让所有人都能用上。"
+     ]
+    ]
+   ]
+  },
+  {
+   "slug": "latest",
+   "name": "Latest",
+   "names": [
+    "Latest"
+   ],
+   "sources": [
+    {
+     "label": [
+      "the Latest repository, README and release notes",
+      "Latest 的仓库、README 与发布说明"
+     ],
+     "url": "https://github.com/mangerlahn/Latest"
+    }
+   ],
+   "meta_title": [
+    "Uptick — An Open-Source Alternative to Latest for Mac App Updates",
+    "Uptick — 开源的 Latest 替代品，更新 Mac 上的 app"
+   ],
+   "description": [
+    "Uptick and Latest are both free, open-source app updaters for Mac. Uptick adds Electron, GitHub and Installomator sources and checks each download before installing it.",
+    "Uptick 和 Latest 都是免费开源的 Mac 应用更新工具。Uptick 多了 Electron、GitHub、Installomator 几个来源，安装前还会核对每个下载包。"
+   ],
+   "title": [
+    "A free, open-source alternative to Latest for Mac",
+    "免费开源的 Latest 替代品，适用于 Mac"
+   ],
+   "lead": [
+    "Both are free and GPL-3.0. Uptick looks in more places and checks each download before it installs it.",
+    "两个都免费，都是 GPL-3.0。Uptick 查的来源更多，安装前会核对每个下载包。"
+   ],
+   "who": [
+    "This page is for people who use Latest and want updates for apps it doesn’t cover, or a release newer than its last stable one. Latest and Uptick do the same job: both list the apps that have updates and install them, and both are free and open source. If Latest already finds everything you use, there is little reason to switch.",
+    "如果你在用 Latest，想让它查不到的 app 也能更新，或者想要比它最后一个正式版更新的版本，这一页就是写给你的。Latest 和 Uptick 做的是同一件事：列出有更新的 app 并装好，都免费开源。如果 Latest 已经能查到你用的全部 app，就没什么必要换。"
+   ],
+   "table": [
+    [
+     [
+      "Price · License",
+      "价格 · 协议"
+     ],
+     [
+      "Free · GPL-3.0",
+      "免费 · GPL-3.0"
+     ],
+     [
+      "Free · GPL-3.0",
+      "免费 · GPL-3.0"
+     ]
+    ],
+    [
+     [
+      "Releases",
+      "版本"
+     ],
+     [
+      "Version {version}; in active development",
+      "版本 {version}，持续开发中"
+     ],
+     [
+      "Last stable release 0.11, June 2025; 0.12 beta 2, February 2026",
+      "正式版停在 0.11（2025 年 6 月）；0.12 beta 2（2026 年 2 月）"
+     ]
+    ],
+    [
+     [
+      "Update sources",
+      "更新来源"
+     ],
+     [
+      "App Store, Sparkle, Electron feeds, GitHub releases, Homebrew casks, Installomator recipes",
+      "App Store、Sparkle、Electron 更新源、GitHub 发布、Homebrew cask、Installomator 配方"
+     ],
+     [
+      "App Store, Sparkle, Homebrew",
+      "App Store、Sparkle、Homebrew"
+     ]
+    ],
+    [
+     [
+      "App Store updates",
+      "App Store 更新"
+     ],
+     [
+      "Opens the App Store page",
+      "打开 App Store 页面"
+     ],
+     [
+      "Installs them itself; since macOS 26.1, 15.7.2 and 14.8.2 this needs 0.12 beta 2 and its helper",
+      "自己安装；macOS 26.1、15.7.2、14.8.2 起要用 0.12 beta 2 并装辅助程序"
+     ]
+    ],
+    [
+     [
+      "Checks downloads before installing",
+      "安装前核对下载包"
+     ],
+     [
+      "Bundle ID, team ID, signature",
+      "bundle ID、Team ID、签名"
+     ],
+     [
+      "Not stated",
+      "未说明"
+     ]
+    ],
+    [
+     [
+      "Command line",
+      "命令行"
+     ],
+     [
+      "Yes",
+      "有"
+     ],
+     [
+      "Requested, not built",
+      "有人提需求，未实现"
+     ]
+    ],
+    [
+     [
+      "Requires",
+      "系统要求"
+     ],
+     [
+      "macOS 14 or later",
+      "macOS 14 或更高"
+     ],
+     [
+      "macOS 10.15 or later",
+      "macOS 10.15 或更高"
+     ]
+    ]
+   ],
+   "points": [
+    [
+     [
+      "More places to look",
+      "查的来源更多"
+     ],
+     [
+      "Besides the App Store, Sparkle and Homebrew, Uptick reads Electron update feeds, GitHub releases through short recipes, and about 1,000 Installomator recipes resolved daily.",
+      "除了 App Store、Sparkle 和 Homebrew，Uptick 还读 Electron 更新源，用简短的配方查 GitHub 发布，另有约 1,000 条每天解析的 Installomator 配方。"
+     ]
+    ],
+    [
+     [
+      "It checks every download",
+      "每个下载包都核对"
+     ],
+     [
+      "Before it replaces an app, Uptick requires the same bundle ID, the same developer team and a valid signature. The old copy goes to the Trash, and is put back if copying fails.",
+      "替换 app 之前，Uptick 要求 bundle ID 一致、开发者团队一致、签名有效。旧版本移到废纸篓，复制失败就放回原处。"
+     ]
+    ],
+    [
+     [
+      "Unsure results are labelled",
+      "拿不准的会标出来"
+     ],
+     [
+      "When a source numbers versions differently from the app, Uptick lists the app under Needs a Look. Verify downloads the package, reads its real version and remembers it.",
+      "来源的版本号和 app 自己的对不上时，Uptick 把它列在「需确认」。点「核实」会下载安装包，读出真实版本并记住。"
+     ]
+    ]
+   ],
+   "better": [
+    [
+     "Your Mac runs macOS 10.15 to 13. Latest supports those versions; Uptick needs macOS 14.",
+     "你的 Mac 是 macOS 10.15 到 13。Latest 支持这些版本，Uptick 需要 macOS 14。"
+    ],
+    [
+     "You want App Store updates installed without leaving the updater. Latest does that; Uptick only opens the App Store page.",
+     "你想不离开更新工具就装好 App Store 的更新。Latest 可以，Uptick 只会打开 App Store 页面。"
+    ],
+    [
+     "Latest already finds every app you use. Then you gain nothing by switching.",
+     "Latest 已经能查到你用的每个 app。那换过来没有好处。"
+    ]
+   ],
+   "faq": [
+    [
+     [
+      "What does Uptick find that Latest doesn’t?",
+      "哪些更新 Uptick 查得到而 Latest 查不到？"
+     ],
+     [
+      "Latest’s README lists the Mac App Store and Sparkle, and its release notes add a Homebrew check. Uptick also reads Electron update feeds, GitHub releases and about 1,000 Installomator recipes, so it finds updates for apps that use none of the first three.",
+      "Latest 的 README 列了 Mac App Store 和 Sparkle，发布说明里又加了 Homebrew 检查。Uptick 另外还读 Electron 更新源、GitHub 发布和约 1,000 条 Installomator 配方，所以前三种都不用的 app 也查得到。"
+     ]
+    ],
+    [
+     [
+      "Can I keep Latest and try Uptick beside it?",
+      "可以留着 Latest，同时试试 Uptick 吗？"
+     ],
+     [
+      "Yes. The two don’t depend on each other, and Uptick changes nothing on your Mac until you click Update.",
+      "可以。两者互不依赖，在你点「更新」之前，Uptick 不会改动 Mac 上的任何东西。"
+     ]
+    ],
+    [
+     [
+      "Is Uptick notarized by Apple?",
+      "Uptick 经过 Apple 公证吗？"
+     ],
+     [
+      "No. Uptick is signed but not notarized. The one-line install on the home page avoids the warning; with the disk image you allow it once in System Settings › Privacy & Security.",
+      "没有。Uptick 有签名，但没有公证。用主页上的一行命令安装不会弹警告；用磁盘映像安装时，要在「系统设置 › 隐私与安全性」里放行一次。"
+     ]
+    ]
+   ]
+  }
+ ]
+}

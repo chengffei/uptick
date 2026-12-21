@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uptick — An Open-Source Alternative to Latest for Mac App Updates</title>
+<meta name="description" content="Uptick and Latest are both free, open-source app updaters for Mac. Uptick adds Electron, GitHub and Installomator sources and checks each download before installing it.">
+<link rel="canonical" href="https://chengffei.github.io/uptick/alternatives/latest/">
+<link rel="alternate" hreflang="en" href="https://chengffei.github.io/uptick/alternatives/latest/">
+<link rel="alternate" hreflang="zh-Hans" href="https://chengffei.github.io/uptick/zh/alternatives/latest/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chengffei.github.io/uptick/zh-hant/alternatives/latest/">
+<link rel="alternate" hreflang="ja" href="https://chengffei.github.io/uptick/ja/alternatives/latest/">
+<link rel="alternate" hreflang="ko" href="https://chengffei.github.io/uptick/ko/alternatives/latest/">
+<link rel="alternate" hreflang="fr" href="https://chengffei.github.io/uptick/fr/alternatives/latest/">
+<link rel="alternate" hreflang="de" href="https://chengffei.github.io/uptick/de/alternatives/latest/">
+<link rel="alternate" hreflang="es" href="https://chengffei.github.io/uptick/es/alternatives/latest/">
+<link rel="alternate" hreflang="x-default" href="https://chengffei.github.io/uptick/alternatives/latest/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Uptick">
+<meta property="og:url" content="https://chengffei.github.io/uptick/alternatives/latest/">
+<meta property="og:title" content="Uptick — An Open-Source Alternative to Latest for Mac App Updates">
+<meta property="og:description" content="Uptick and Latest are both free, open-source app updaters for Mac. Uptick adds Electron, GitHub and Installomator sources and checks each download before installing it.">
+<meta property="og:image" content="https://chengffei.github.io/uptick/images/og.png">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_TW">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:locale:alternate" content="de_DE">
+<meta property="og:locale:alternate" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Uptick — An Open-Source Alternative to Latest for Mac App Updates">
+<meta name="twitter:description" content="Uptick and Latest are both free, open-source app updaters for Mac. Uptick adds Electron, GitHub and Installomator sources and checks each download before installing it.">
+<meta name="twitter:image" content="https://chengffei.github.io/uptick/images/og.png">
+<link rel="icon" type="image/png" sizes="64x64" href="../../images/favicon.png">
+<link rel="apple-touch-icon" href="../../images/apple-touch-icon.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Uptick",
+  "description": "A free, open-source Mac app updater. It finds updates for installed apps from the Mac App Store, Sparkle feeds, Electron update feeds, GitHub releases, Homebrew Cask and Installomator, verifies each download, and installs it.",
+  "applicationCategory": "UtilitiesApplication",
+  "applicationSubCategory": "Software updater",
+  "operatingSystem": "macOS 14 or later",
+  "softwareVersion": "0.8.0",
+  "dateModified": "2026-12-19",
+  "downloadUrl": "https://github.com/chengffei/uptick/releases/download/v0.8.0/Uptick-0.8.0.dmg",
+  "inLanguage": "en",
+  "url": "https://chengffei.github.io/uptick/",
+  "screenshot": "https://chengffei.github.io/uptick/images/app.png",
+  "image": "https://chengffei.github.io/uptick/images/icon.png",
+  "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+  "isAccessibleForFree": true,
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  },
+  "author": {
+    "@type": "Person",
+    "name": "Felix",
+    "url": "https://github.com/chengffei"
+  },
+  "codeRepository": "https://github.com/chengffei/uptick"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does Uptick find that Latest doesn’t?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Latest’s README lists the Mac App Store and Sparkle, and its release notes add a Homebrew check. Uptick also reads Electron update feeds, GitHub releases and about 1,000 Installomator recipes, so it finds updates for apps that use none of the first three."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I keep Latest and try Uptick beside it?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The two don’t depend on each other, and Uptick changes nothing on your Mac until you click Update."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is Uptick notarized by Apple?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Uptick is signed but not notarized. The one-line install on the home page avoids the warning; with the disk image you allow it once in System Settings › Privacy & Security."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --paper: #f5f5f7;
+    --card: #ffffff;
+    --ink: #1d1d1f;
+    --muted: #6e6e73;
+    --line: rgba(0, 0, 0, .08);
+    --green: #248a3d;
+    --night: #1c1c26;
+    --radius: 18px;
+    color-scheme: light;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--green); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  img { max-width: 100%; height: auto; display: block; }
+
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(245, 245, 247, .82);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; color: var(--ink); }
+  .brand:hover { text-decoration: none; }
+  .brand img { width: 28px; height: 28px; }
+  .nav-links { display: flex; align-items: center; gap: 20px; font-size: 15px; }
+  .nav-links a { color: var(--ink); }
+
+  .lang-toggle {
+    display: inline-block; text-decoration: none;
+    font: inherit; font-size: 13px; color: var(--muted);
+    background: none; border: 1px solid var(--line); border-radius: 999px;
+    padding: 4px 12px; cursor: pointer;
+  }
+  .lang-toggle:hover { color: var(--ink); border-color: rgba(0,0,0,.18); text-decoration: none; }
+  .langs { position: relative; }
+  .langs summary { list-style: none; cursor: pointer; }
+  .langs summary::-webkit-details-marker { display: none; }
+  .langs summary::after { content: " ▾"; font-size: 11px; }
+  .langs-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; min-width: 140px; display: flex; flex-direction: column; padding: 6px; background: #fff; border: 1px solid rgba(0,0,0,.08); border-radius: 12px; box-shadow: 0 10px 32px rgba(0,0,0,.12); }
+  .langs-menu a { display: block; padding: 7px 12px; border-radius: 8px; font-size: 14px; white-space: nowrap; color: #1d1d1f !important; text-decoration: none; }
+  .langs-menu a:hover { background: #f5f5f7; }
+  .hero { text-align: center; padding: 88px 24px 56px; }
+  .hero .icon { width: 144px; height: 144px; margin: 0 auto 24px; }
+  .narrow { max-width: 760px; }
+  .definition { font-size: 19px; line-height: 1.7; margin: 0; text-align: left; }
+  .eyebrow { margin: 0 0 14px; font-size: 15px; font-weight: 600; letter-spacing: .02em; color: var(--green); }
+  h1 {
+    font-size: clamp(40px, 7vw, 68px); line-height: 1.08; letter-spacing: -.02em;
+    margin: 0 0 18px; font-weight: 700;
+  }
+  .lead { font-size: clamp(18px, 2.4vw, 22px); color: var(--muted); margin: 0 auto 36px; max-width: 640px; }
+  .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 26px; border-radius: 999px; font-size: 17px; font-weight: 500;
+  }
+  .btn:hover { text-decoration: none; }
+  .btn-primary { background: var(--night); color: #fff; }
+  .btn-primary:hover { background: #000; }
+  .btn-secondary { color: var(--ink); border: 1px solid rgba(0,0,0,.15); }
+  .btn-secondary:hover { background: rgba(0,0,0,.03); }
+  .meta { margin-top: 16px; font-size: 14px; color: var(--muted); }
+
+  .window {
+    margin: 0 auto; max-width: 820px; border-radius: 14px; overflow: hidden; background: #fff;
+    box-shadow: 0 30px 80px rgba(20, 30, 60, .14), 0 0 0 1px rgba(0,0,0,.06);
+  }
+  .titlebar {
+    display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 18px;
+    background: #ececee; border-bottom: 1px solid var(--line); font-size: 14px;
+  }
+  .titlebar i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .titlebar i:nth-child(1) { background: #ff5f57; }
+  .titlebar i:nth-child(2) { background: #febc2e; }
+  .titlebar i:nth-child(3) { background: #28c840; }
+  .titlebar b { margin-left: 14px; font-weight: 600; }
+  .titlebar span { color: var(--muted); margin-left: 8px; }
+  .titlebar .tb { margin-left: auto; border: 1px solid rgba(0,0,0,.12); border-radius: 7px; padding: 3px 10px; background: #fff; }
+
+  section.wrap { padding-top: 112px; }
+  h2 {
+    font-size: clamp(30px, 4.4vw, 44px); line-height: 1.15; letter-spacing: -.015em;
+    margin: 0 0 14px; text-align: center; font-weight: 700;
+  }
+  .section-lead { text-align: center; color: var(--muted); margin: 0 auto 48px; max-width: 620px; font-size: 19px; }
+
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .card { background: var(--card); border-radius: var(--radius); padding: 28px; }
+  .card .glyph { width: 36px; height: 36px; color: var(--green); margin-bottom: 14px; }
+  .card h3 { margin: 0 0 6px; font-size: 19px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+  .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .step { background: var(--card); border-radius: var(--radius); padding: 28px; }
+  .step h3 { margin: 0 0 6px; font-size: 18px; }
+  .step.wide { grid-column: 1 / -1; }
+  .step p { margin: 0 0 14px; color: var(--muted); font-size: 15.5px; }
+  .step p:last-child { margin-bottom: 0; }
+  .note { text-align: center; color: var(--muted); font-size: 14px; margin-top: 22px; }
+  pre {
+    margin: 0 0 14px; padding: 16px 18px; overflow-x: auto;
+    background: var(--paper); border-radius: 12px;
+    font: 13.5px/1.6 "SF Mono", Menlo, monospace; color: var(--ink);
+  }
+  section > pre { max-width: 640px; margin: 0 auto 28px; background: var(--card); }
+
+  .table-scroll { overflow-x: auto; }
+  table.compare { width: 100%; max-width: 1000px; margin: 0 auto; border-collapse: collapse; background: var(--card); border-radius: var(--radius); overflow: hidden; }
+  table.compare th { padding: 16px 18px; text-align: left; font-size: 15px; border-bottom: 1px solid var(--line); }
+  table.compare td { padding: 16px 18px; text-align: left; font-size: 15px; border-bottom: 1px solid var(--line); }
+  table.compare tr:last-child td { border-bottom: none; }
+  table.compare td:first-child { color: var(--muted); }
+  table.compare th:nth-child(2), table.compare td:nth-child(2) { background: rgba(36, 138, 61, .07); font-weight: 600; }
+
+  .faq { max-width: 760px; margin: 0 auto; }
+  .faq details { background: var(--card); border-radius: 14px; padding: 18px 24px; margin-bottom: 12px; }
+  .faq summary { cursor: pointer; font-weight: 600; font-size: 17px; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; float: right; color: var(--muted); font-weight: 400; }
+  .faq details[open] summary::after { content: "–"; }
+  .faq p { margin: 10px 0 0; color: var(--muted); font-size: 16px; }
+
+  footer.wrap { padding-top: 96px; padding-bottom: 56px; text-align: center; color: var(--muted); font-size: 14px; }
+  footer p { margin: 6px 0; }
+
+  @media (max-width: 820px) {
+    .grid, .steps { grid-template-columns: minmax(0, 1fr); }
+    .hero { padding: 56px 24px 40px; }
+    section.wrap { padding-top: 80px; }
+    .nav-links .hide-sm { display: none; }
+    .titlebar span, .titlebar .tb { display: none; }
+  }
+/* glass:start 玻璃质感层，和 Leaf 官网同一配方（2026-12-21）。改这里不如改生成脚本 apply.py */
+:root {
+  --paper: #f4f6f8;
+  --glass: rgba(255, 255, 255, .42);
+  --glass-strong: rgba(255, 255, 255, .72);
+  --glass-blur: blur(28px) saturate(180%);
+  --glass-edge: rgba(255, 255, 255, .75);
+  --glass-shadow: inset 0 1px 0 rgba(255,255,255,.95), inset 0 -1px 0 rgba(255,255,255,.3), 0 10px 36px rgba(20, 40, 60, .08), 0 1px 2px rgba(20, 40, 60, .05);
+  --accent-rgb: 36,138,61;
+}
+html, body { background: var(--paper) !important; }
+body { min-height: 100vh; }
+/* 环境光：固定在视口后面的淡色光团，玻璃面板靠它显出颜色 */
+body::before {
+  content: ""; position: fixed; inset: -20vmax; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(42vmax 34vmax at 12% 18%, rgba(100,200,140, .46), transparent 68%),
+    radial-gradient(38vmax 32vmax at 90% 10%, rgba(120,175,245, .38), transparent 68%),
+    radial-gradient(36vmax 30vmax at 55% 55%, rgba(100,200,140, .18), transparent 70%),
+    radial-gradient(44vmax 36vmax at 85% 85%, rgba(100,200,140, .34), transparent 68%),
+    radial-gradient(34vmax 30vmax at 8% 88%, rgba(165,150,245, .28), transparent 68%);
+  filter: blur(8px);
+}
+.band, .band.alt, section.alt { background: transparent !important; }
+nav, nav.top {
+  background: rgba(255, 255, 255, .42) !important;
+  -webkit-backdrop-filter: var(--glass-blur) !important; backdrop-filter: var(--glass-blur) !important;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .6);
+}
+.card, .step, .faq details, table, .langs-menu, .btn-secondary {
+  background: var(--glass) !important;
+  -webkit-backdrop-filter: var(--glass-blur); backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-edge) !important;
+  box-shadow: var(--glass-shadow) !important;
+}
+.card, .step { border-radius: 22px !important; }
+.faq details { border-radius: 18px !important; }
+table { border-collapse: separate !important; border-spacing: 0; border-radius: 22px !important; overflow: hidden; }
+.langs-menu { background: var(--glass-strong) !important; border-radius: 16px !important; animation: glass-in .14s ease-out; }
+@keyframes glass-in { from { opacity: 0; transform: translateY(-4px); } }
+.langs-menu a:hover { background: rgba(0, 0, 0, .05) !important; }
+.btn { transition: transform .15s ease, box-shadow .2s ease, background-color .2s ease; }
+.btn:active { transform: scale(.97); }
+.btn-primary {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, .2), rgba(0, 0, 0, .1)) !important;
+  border: 1px solid rgba(255, 255, 255, .25) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -1px 0 rgba(0,0,0,.12), 0 8px 24px rgba(var(--accent-rgb), .28) !important;
+}
+.btn-primary:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.5), inset 0 -1px 0 rgba(0,0,0,.12), 0 10px 30px rgba(var(--accent-rgb), .36) !important; }
+.btn-secondary:hover { background: var(--glass-strong) !important; }
+.shot { box-shadow: 0 40px 100px rgba(20, 40, 60, .18), 0 0 0 1px rgba(255,255,255,.7), 0 0 0 9px rgba(255,255,255,.28) !important; }
+kbd { background: rgba(255, 255, 255, .7) !important; }
+/* 语言按钮：和导航文字同色同号，地球图标加细箭头，不加边框 */
+.lang-toggle {
+  display: inline-flex !important; align-items: center; gap: 5px;
+  color: var(--ink, #1d1d1f) !important; font-size: 15px !important;
+  border: 0 !important; background: none !important; border-radius: 8px !important;
+  padding: 4px 6px !important; margin: 0 -6px; text-decoration: none !important; cursor: pointer;
+}
+.lang-toggle:hover, .langs[open] .lang-toggle { color: rgb(var(--accent-rgb)) !important; }
+.langs summary::after { content: none !important; }
+.lang-toggle svg { flex: none; }
+.lang-toggle .globe { width: 15px; height: 15px; }
+.lang-toggle .chevron { width: 9px; height: 9px; opacity: .55; transition: transform .2s ease; }
+.langs[open] .chevron { transform: rotate(180deg); }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card, .step, .faq details, table, .langs-menu, .btn-secondary { background: rgba(255, 255, 255, .9) !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  body::before { display: none; }
+  .card, .step, .faq details, table, .langs-menu, .btn-secondary, nav, nav.top { background: #fff !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+}
+/* glass:end */
+</style>
+<style>
+  /* Only what the alternative pages add; everything above is the home page's own CSS. */
+  .alt-hero { padding-bottom: 8px; }
+  .alt-hero .icon { width: 96px; height: 96px; margin: 0 auto 22px; }
+  h1.alt-title {
+    font-size: clamp(30px, 4.8vw, 48px); line-height: 1.14; letter-spacing: -.02em;
+    margin: 0 auto 18px; max-width: 860px; font-weight: 700; text-wrap: balance;
+  }
+  .alt-hero .lead { max-width: 700px; }
+  section.wrap.alt-section { padding-top: 76px; padding-bottom: 0; }
+  .alt-section h2 { font-size: clamp(25px, 3.4vw, 34px); margin-bottom: 26px; text-align: center; }
+  .alt-who { max-width: 760px; margin: 0 auto; font-size: 18px; line-height: 1.7; color: var(--ink); }
+  .alt-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .alt-grid .card h3 { margin: 0 0 8px; font-size: 19px; line-height: 1.35; }
+  .alt-grid .card p { margin: 0; color: var(--muted); font-size: 15.5px; }
+  ul.alt-better { max-width: 760px; margin: 0 auto; padding: 14px 28px 14px 46px; border-radius: 22px; list-style: disc; }
+  ul.alt-better li { margin: 12px 0; font-size: 16.5px; line-height: 1.6; }
+  table.compare { width: 100%; max-width: 920px; margin: 0 auto; }
+  table.compare th, table.compare td {
+    padding: 15px 18px; text-align: left; font-size: 15px; line-height: 1.5; vertical-align: top;
+    color: var(--ink); border-bottom: 1px solid rgba(0, 0, 0, .06);
+  }
+  table.compare tr:last-child td { border-bottom: none; }
+  table.compare td:first-child { color: var(--muted); width: 22%; white-space: normal; }
+  table.compare td:last-child { text-align: left; color: var(--ink); }
+  table.compare th:nth-child(2), table.compare td:nth-child(2) { font-weight: 600; width: 39%; }
+  .alt-note { max-width: 760px; margin: 22px auto 0; text-align: center; color: var(--muted); font-size: 14px; }
+  .alt-cta { text-align: center; }
+  .alt-cta p { max-width: 620px; margin: 0 auto 28px; color: var(--muted); font-size: 18px; }
+  footer.alt-footer { padding: 88px 24px 56px; text-align: center; color: var(--muted); font-size: 14px; background: transparent; border: 0; }
+  footer.alt-footer p { margin: 6px auto; max-width: 760px; }
+  @media (max-width: 820px) {
+    .alt-grid { grid-template-columns: 1fr; }
+    section.wrap.alt-section { padding-top: 56px; }
+    table.compare th, table.compare td { padding: 12px 12px; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="../../"><img src="../../images/favicon.png" width="28" height="28" alt="">Uptick</a>
+    <div class="nav-links">
+      <a class="hide-sm" href="../../">Uptick home page</a>
+      <a class="hide-sm" href="https://github.com/chengffei/uptick">GitHub</a>
+      <details class="langs"><summary class="lang-toggle" aria-label="Language"><svg class="globe" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.8" ry="6.4"/><path d="M1.6 8h12.8M2.6 4.8h10.8M2.6 11.2h10.8"/></g></svg><span>English</span><svg class="chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.8l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="langs-menu"><a href="https://chengffei.github.io/uptick/alternatives/latest/" hreflang="en" lang="en" aria-current="page">English</a><a href="https://chengffei.github.io/uptick/zh/alternatives/latest/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="https://chengffei.github.io/uptick/zh-hant/alternatives/latest/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="https://chengffei.github.io/uptick/ja/alternatives/latest/" hreflang="ja" lang="ja">日本語</a><a href="https://chengffei.github.io/uptick/ko/alternatives/latest/" hreflang="ko" lang="ko">한국어</a><a href="https://chengffei.github.io/uptick/fr/alternatives/latest/" hreflang="fr" lang="fr">Français</a><a href="https://chengffei.github.io/uptick/de/alternatives/latest/" hreflang="de" lang="de">Deutsch</a><a href="https://chengffei.github.io/uptick/es/alternatives/latest/" hreflang="es" lang="es">Español</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<main>
+<header class="hero wrap alt-hero">
+  <img class="icon" src="../../images/icon-256.png" width="96" height="96" alt="">
+  <p class="eyebrow">Uptick · free and open source</p>
+  <h1 class="alt-title">A free, open-source alternative to Latest for Mac</h1>
+  <p class="lead">Both are free and GPL-3.0. Uptick looks in more places and checks each download before it installs it.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="../../#install">Download Uptick</a>
+    <a class="btn btn-secondary" href="../../">See everything Uptick does</a>
+  </div>
+</header>
+
+<section class="wrap alt-section">
+  <h2>Who this page is for</h2>
+  <p class="alt-who">This page is for people who use Latest and want updates for apps it doesn’t cover, or a release newer than its last stable one. Latest and Uptick do the same job: both list the apps that have updates and install them, and both are free and open source. If Latest already finds everything you use, there is little reason to switch.</p>
+</section>
+
+<section class="wrap alt-section">
+  <h2>Uptick and Latest side by side</h2>
+  <div class="table-scroll">
+    <table class="compare">
+      <thead><tr><th></th><th>Uptick</th><th>Latest</th></tr></thead>
+      <tbody><tr><td>Price · License</td><td>Free · GPL-3.0</td><td>Free · GPL-3.0</td></tr><tr><td>Releases</td><td>Version 0.8.0; in active development</td><td>Last stable release 0.11, June 2025; 0.12 beta 2, February 2026</td></tr><tr><td>Update sources</td><td>App Store, Sparkle, Electron feeds, GitHub releases, Homebrew casks, Installomator recipes</td><td>App Store, Sparkle, Homebrew</td></tr><tr><td>App Store updates</td><td>Opens the App Store page</td><td>Installs them itself; since macOS 26.1, 15.7.2 and 14.8.2 this needs 0.12 beta 2 and its helper</td></tr><tr><td>Checks downloads before installing</td><td>Bundle ID, team ID, signature</td><td>Not stated</td></tr><tr><td>Command line</td><td>Yes</td><td>Requested, not built</td></tr><tr><td>Requires</td><td>macOS 14 or later</td><td>macOS 10.15 or later</td></tr></tbody>
+    </table>
+  </div>
+  <p class="alt-note">Checked on 21 December 2026 against <a href="https://github.com/mangerlahn/Latest" rel="nofollow">the Latest repository, README and release notes</a>.</p>
+</section>
+
+<section class="wrap alt-section">
+  <h2>What Uptick does differently</h2>
+  <div class="alt-grid"><div class="card"><h3>More places to look</h3><p>Besides the App Store, Sparkle and Homebrew, Uptick reads Electron update feeds, GitHub releases through short recipes, and about 1,000 Installomator recipes resolved daily.</p></div><div class="card"><h3>It checks every download</h3><p>Before it replaces an app, Uptick requires the same bundle ID, the same developer team and a valid signature. The old copy goes to the Trash, and is put back if copying fails.</p></div><div class="card"><h3>Unsure results are labelled</h3><p>When a source numbers versions differently from the app, Uptick lists the app under Needs a Look. Verify downloads the package, reads its real version and remembers it.</p></div></div>
+</section>
+
+<section class="wrap alt-section">
+  <h2>Where Latest is the better choice</h2>
+  <ul class="alt-better card"><li>Your Mac runs macOS 10.15 to 13. Latest supports those versions; Uptick needs macOS 14.</li><li>You want App Store updates installed without leaving the updater. Latest does that; Uptick only opens the App Store page.</li><li>Latest already finds every app you use. Then you gain nothing by switching.</li></ul>
+</section>
+
+<section class="wrap alt-section alt-cta">
+  <h2>Try Uptick</h2>
+  <p>Free and open source. The home page has screenshots, install steps and the full feature list.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="../../#install">Download Uptick</a>
+    <a class="btn btn-secondary" href="../../">Uptick home page</a>
+  </div>
+</section>
+
+<section class="wrap alt-section">
+  <h2>Questions</h2>
+  <div class="faq"><details><summary>What does Uptick find that Latest doesn’t?</summary><p>Latest’s README lists the Mac App Store and Sparkle, and its release notes add a Homebrew check. Uptick also reads Electron update feeds, GitHub releases and about 1,000 Installomator recipes, so it finds updates for apps that use none of the first three.</p></details><details><summary>Can I keep Latest and try Uptick beside it?</summary><p>Yes. The two don’t depend on each other, and Uptick changes nothing on your Mac until you click Update.</p></details><details><summary>Is Uptick notarized by Apple?</summary><p>No. Uptick is signed but not notarized. The one-line install on the home page avoids the warning; with the disk image you allow it once in System Settings › Privacy &amp; Security.</p></details></div>
+</section>
+</main>
+
+<footer class="wrap alt-footer">
+  <p>The product names mentioned here (Latest) belong to their owners. Uptick is an independent project and is not affiliated with them.</p>
+  <p>Uptick is open source under the GPL-3.0 · <a href="../../">Uptick home page</a> · <a href="https://github.com/chengffei/uptick">GitHub</a></p>
+  <p>Made by <a href="https://github.com/chengffei">Felix Atelier</a> · Version 0.8.0 · Last updated <time datetime="2026-12-19">19 December 2026</time></p>
+</footer>
+
+</body>
+</html>
