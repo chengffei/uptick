@@ -114,5 +114,7 @@
  "Rows show apps you haven’t opened in a month. Move one to the Trash, or hand it to Pearcleaner or AppCleaner.": "한 달 넘게 열지 않은 앱을 표시합니다. 바로 휴지통으로 옮기거나 Pearcleaner, AppCleaner에 넘길 수 있습니다.",
  "App Store region": "App Store 지역",
  "When only the US App Store lists a newer version, Uptick says so. The app may be gone from your region’s store.": "새 버전이 미국 App Store에만 있으면 Uptick이 알려 줍니다. 사는 지역의 스토어에서 내려갔을 수 있습니다.",
- "Homebrew asks once to trust a third-party tap. The first launch needs Open Anyway, as with the disk image.": "서드파티 tap은 처음 한 번 신뢰해야 합니다. 처음 실행할 때는 디스크 이미지와 마찬가지로 그래도 열기가 필요합니다."
+ "Homebrew asks once to trust a third-party tap. The first launch needs Open Anyway, as with the disk image.": "서드파티 tap은 처음 한 번 신뢰해야 합니다. 처음 실행할 때는 디스크 이미지와 마찬가지로 그래도 열기가 필요합니다.",
+ "Free now, no longer supported": "현재 무료, 지원 종료",
+ "MacUpdater’s price rechecked on 21 December 2026 on <a href=\"https://www.corecode.io/macupdater/\">its own site</a>.": "MacUpdater의 가격은 2026년 12월 21일에 <a href=\"https://www.corecode.io/macupdater/\">공식 사이트</a>에서 다시 확인했습니다."
 }

@@ -114,5 +114,7 @@
  "Rows show apps you haven’t opened in a month. Move one to the Trash, or hand it to Pearcleaner or AppCleaner.": "一個月以上沒打開的 App 會標出來。可以直接丟到垃圾桶，或交給 Pearcleaner、AppCleaner 解除安裝。",
  "App Store region": "App Store 地區",
  "When only the US App Store lists a newer version, Uptick says so. The app may be gone from your region’s store.": "新版本只在美國 App Store 上架時，Uptick 會提示：這個 App 可能已從你所在地區下架。",
- "Homebrew asks once to trust a third-party tap. The first launch needs Open Anyway, as with the disk image.": "第三方 tap 要先信任一次。第一次打開同樣要按「強制打開」。"
+ "Homebrew asks once to trust a third-party tap. The first launch needs Open Anyway, as with the disk image.": "第三方 tap 要先信任一次。第一次打開同樣要按「強制打開」。",
+ "Free now, no longer supported": "現已免費，不再提供支援",
+ "MacUpdater’s price rechecked on 21 December 2026 on <a href=\"https://www.corecode.io/macupdater/\">its own site</a>.": "MacUpdater 的價格於 2026 年 12 月 21 日依<a href=\"https://www.corecode.io/macupdater/\">其官網</a>重新核對。"
 }

@@ -114,5 +114,7 @@
  "Rows show apps you haven’t opened in a month. Move one to the Trash, or hand it to Pearcleaner or AppCleaner.": "Se marcan las apps que no abres desde hace un mes. Trasládalas a la papelera o pásalas a Pearcleaner o AppCleaner.",
  "App Store region": "Región del App Store",
  "When only the US App Store lists a newer version, Uptick says so. The app may be gone from your region’s store.": "Si solo el App Store de EE. UU. tiene una versión más nueva, Uptick lo avisa. Puede que la app ya no esté en la tienda de tu región.",
- "Homebrew asks once to trust a third-party tap. The first launch needs Open Anyway, as with the disk image.": "Homebrew pide una vez confiar en un tap de terceros. La primera vez hay que pulsar «Abrir igualmente», igual que con la imagen de disco."
+ "Homebrew asks once to trust a third-party tap. The first launch needs Open Anyway, as with the disk image.": "Homebrew pide una vez confiar en un tap de terceros. La primera vez hay que pulsar «Abrir igualmente», igual que con la imagen de disco.",
+ "Free now, no longer supported": "Ahora gratis, sin soporte",
+ "MacUpdater’s price rechecked on 21 December 2026 on <a href=\"https://www.corecode.io/macupdater/\">its own site</a>.": "Precio de MacUpdater comprobado de nuevo el 21 de diciembre de 2026 en <a href=\"https://www.corecode.io/macupdater/\">su propio sitio</a>."
 }

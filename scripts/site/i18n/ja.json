@@ -114,5 +114,7 @@
  "Rows show apps you haven’t opened in a month. Move one to the Trash, or hand it to Pearcleaner or AppCleaner.": "1 か月以上開いていない App に印が付きます。そのままゴミ箱に入れるか、Pearcleaner や AppCleaner に渡せます。",
  "App Store region": "App Store の地域",
  "When only the US App Store lists a newer version, Uptick says so. The app may be gone from your region’s store.": "新しいバージョンが米国の App Store にしかない場合は、その旨を表示します。お住まいの地域のストアから削除された可能性があります。",
- "Homebrew asks once to trust a third-party tap. The first launch needs Open Anyway, as with the disk image.": "サードパーティの tap は最初に一度だけ信頼する必要があります。初回起動時はディスクイメージと同じく「このまま開く」が必要です。"
+ "Homebrew asks once to trust a third-party tap. The first launch needs Open Anyway, as with the disk image.": "サードパーティの tap は最初に一度だけ信頼する必要があります。初回起動時はディスクイメージと同じく「このまま開く」が必要です。",
+ "Free now, no longer supported": "現在は無料、サポート終了",
+ "MacUpdater’s price rechecked on 21 December 2026 on <a href=\"https://www.corecode.io/macupdater/\">its own site</a>.": "MacUpdater の価格は 2026年12月21日に<a href=\"https://www.corecode.io/macupdater/\">公式サイト</a>で再確認しました。"
 }
