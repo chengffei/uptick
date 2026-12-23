@@ -176,6 +176,32 @@ final class CaskTests: XCTestCase {
         XCTAssertTrue(Installer.supportsMac([arm], on: .init(majorVersion: 26, arm64: true)))
     }
 
+    func testMajorJumpIsTrustedOnceHistoryMatches() {
+        func result(_ installed: String, _ latest: String, source: UpdateSource = .sparkle) -> CheckResult {
+            let app = InstalledApp(url: URL(fileURLWithPath: "/Applications/Muse.app"), name: "Muse", bundleID: "com.x",
+                                   version: installed, build: nil, kind: .mac, isAppStore: false, appStoreItemID: nil,
+                                   sparkleFeed: nil, electronFeed: nil)
+            return CheckResult(app: app, status: Version(installed) < Version(latest) ? .updateAvailable : .upToDate,
+                               source: source, latest: latest, downloadURL: nil, confident: false)
+        }
+        // Nothing inspected yet: ask.
+        XCTAssertFalse(LearnedVersions().apply(to: result("18.2", "20.1")).confident)
+
+        var muse = LearnedVersions()
+        muse.record(bundleID: "com.x", advertised: "17.2", contains: .init(version: "17.2", build: "1"))
+        muse.record(bundleID: "com.x", advertised: "18.2", contains: .init(version: "18.2", build: "2"))
+        let trusted = muse.apply(to: result("18.2", "20.1"))
+        XCTAssertTrue(trusted.confident)
+        XCTAssertEqual(trusted.status, .updateAvailable)
+        // A source behind the installed copy, and the App Store's shared iPhone records, still ask.
+        XCTAssertFalse(muse.apply(to: result("20.1", "18.3")).confident)
+        XCTAssertFalse(muse.apply(to: result("18.2", "20.1", source: .appStore)).confident)
+
+        // One mismatch (Lark: the source says 8.3, the package 147.0) and the numbers cannot be compared.
+        muse.record(bundleID: "com.x", advertised: "8.3", contains: .init(version: "147.0", build: "3"))
+        XCTAssertFalse(muse.apply(to: result("18.2", "20.1")).confident)
+    }
+
     func testSelfUpdateTellsCurrentFromFailed() {
         let uptick = app("Uptick.app", id: "com.chengffei.uptick")
         guard case .current = SelfUpdate.outcome(app: uptick, latest: uptick.version) else { return XCTFail("not current") }
