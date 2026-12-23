@@ -1,6 +1,8 @@
 "Updates" = "Actualizaciones";
 "Needs a Look" = "Por revisar";
 "Up to Date" = "Al día";
+"Expanded" = "Expandido";
+"Collapsed" = "Contraído";
 "Not Found" = "No encontradas";
 "These versions may not compare correctly. Verify downloads the update and reads its real version; nothing is installed." = "Puede que estas versiones no se comparen bien. «Verificar» descarga la actualización y lee su versión real; no se instala nada.";
 "Checking…" = "Comprobando…";

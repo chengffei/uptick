@@ -14,13 +14,16 @@ struct ContentView: View {
             section(.updates, title: "Updates", footer: nil)
             section(.review, title: "Needs a Look",
                     footer: "These versions may not compare correctly. Verify downloads the update and reads its real version; nothing is installed.")
-            collapsible(.current, title: "Up to Date", expanded: $showCurrent, footer: nil)
-            collapsible(.selfUpdating, title: "Updates Itself", expanded: $showSelfUpdating,
-                        footer: "These apps have their own updater, but publish no versions Uptick can read. Update them from inside the app.")
-            collapsible(.unknown, title: "Not Found", expanded: $showUnknown,
-                        footer: "No public update source knows these apps. Add a source you know, or right-click to ask for one with Request Support.")
-            collapsible(.ignored, title: "Ignored", expanded: $showIgnored,
-                        footer: "Uptick offers no updates for these. Right-click an app to stop ignoring it.")
+            // One quiet block below the updates: nothing in it needs doing.
+            Section {
+                collapsible(.current, title: "Up to Date", expanded: $showCurrent, note: nil)
+                collapsible(.selfUpdating, title: "Updates Itself", expanded: $showSelfUpdating,
+                            note: "These apps have their own updater, but publish no versions Uptick can read. Update them from inside the app.")
+                collapsible(.unknown, title: "Not Found", expanded: $showUnknown,
+                            note: "No public update source knows these apps. Add a source you know, or right-click to ask for one with Request Support.")
+                collapsible(.ignored, title: "Ignored", expanded: $showIgnored,
+                            note: "Uptick offers no updates for these. Right-click an app to stop ignoring it.")
+            }
         }
         .listStyle(.inset(alternatesRowBackgrounds: false))
         .opacity(model.isChecking && !model.results.isEmpty ? 0.45 : 1)
@@ -80,19 +83,42 @@ struct ContentView: View {
         }
     }
 
+    /// A one-line row that opens its group. The chevron sits in the icon column and the title in
+    /// the name column; the note explaining the group only shows once it is open.
     @ViewBuilder
     private func collapsible(_ group: Group, title: LocalizedStringKey, expanded: Binding<Bool>,
-                             footer: LocalizedStringKey?) -> some View {
+                             note: LocalizedStringKey?) -> some View {
         let items = model.items(in: group)
         if !items.isEmpty {
-            Section {
-                DisclosureGroup(isExpanded: expanded) {
-                    ForEach(items, id: \.app.url) { AppRow(result: $0, group: group) }
-                } label: {
-                    header(title, count: items.count)
+            Button {
+                withAnimation(.easeInOut(duration: 0.2)) { expanded.wrappedValue.toggle() }
+            } label: {
+                VStack(alignment: .leading, spacing: 2) {
+                    HStack(spacing: 12) {
+                        Image(systemName: "chevron.right")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .rotationEffect(.degrees(expanded.wrappedValue ? 90 : 0))
+                            .frame(width: 32)
+                        Text(title).fontWeight(expanded.wrappedValue ? .semibold : .regular)
+                        Spacer()
+                        Text(verbatim: "\(items.count)").monospacedDigit().foregroundStyle(.secondary)
+                    }
+                    if let note, expanded.wrappedValue {
+                        Text(note).font(.caption).foregroundStyle(.secondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.leading, 44)
+                    }
                 }
-            } footer: {
-                if let footer { Text(footer) }
+                .padding(.vertical, 4)
+                .padding(.top, expanded.wrappedValue ? 12 : 0)
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityValue(expanded.wrappedValue ? Text("Expanded") : Text("Collapsed"))
+            .listRowSeparator(.hidden)
+            if expanded.wrappedValue {
+                ForEach(items, id: \.app.url) { AppRow(result: $0, group: group) }
             }
         }
     }

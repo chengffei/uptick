@@ -1,6 +1,8 @@
 "Updates" = "可更新";
 "Needs a Look" = "需确认";
 "Up to Date" = "已是最新";
+"Expanded" = "已展开";
+"Collapsed" = "已收起";
 "Not Found" = "查不到";
 "These versions may not compare correctly. Verify downloads the update and reads its real version; nothing is installed." = "这些 app 的版本号写法和来源对不上。点「核实」会下载更新包读出真实版本，不会安装。";
 "Checking…" = "正在检查…";

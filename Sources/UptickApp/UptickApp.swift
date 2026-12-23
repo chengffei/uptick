@@ -142,7 +142,8 @@ enum Snapshot {
             let host = NSHostingView(rootView: root)
             let window = NSWindow(contentRect: NSRect(x: 0, y: 0, width: size?.first ?? 720, height: size?.last ?? 900),
                                   styleMask: [.titled], backing: .buffered, defer: false)
-            window.appearance = NSAppearance(named: .aqua)
+            // UPTICK_SNAPSHOT_DARK=1 renders dark mode.
+            window.appearance = NSAppearance(named: ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_DARK"] == nil ? .aqua : .darkAqua)
             window.contentView = host
             host.layoutSubtreeIfNeeded()
             try? await Task.sleep(nanoseconds: midCheck ? 100_000_000 : 1_000_000_000)

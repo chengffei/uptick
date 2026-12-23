@@ -1,6 +1,8 @@
 "Updates" = "アップデート";
 "Needs a Look" = "要確認";
 "Up to Date" = "最新";
+"Expanded" = "展開";
+"Collapsed" = "折りたたみ";
 "Not Found" = "見つかりません";
 "These versions may not compare correctly. Verify downloads the update and reads its real version; nothing is installed." = "これらのバージョンは正しく比較できない可能性があります。「確認」を押すとアップデートをダウンロードして実際のバージョンを読み取ります。インストールはしません。";
 "Checking…" = "確認中…";
