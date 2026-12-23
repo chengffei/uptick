@@ -48,6 +48,7 @@
 "The download contains a different app (%@)." = "다운로드한 파일이 다른 앱(%@)입니다. 중단했습니다.";
 "The download is signed by another developer (%@)." = "다운로드한 파일이 다른 개발자(%@)의 서명입니다. 중단했습니다.";
 "The download's code signature is not valid." = "다운로드한 파일의 코드 서명이 유효하지 않습니다. 중단했습니다.";
+"The downloaded app cannot run on an Intel Mac." = "다운로드한 앱은 Intel 기반 Mac에서 실행할 수 없습니다.";
 "The app did not quit. Quit it and try again." = "앱이 종료되지 않았습니다. 직접 종료한 뒤 다시 시도하십시오.";
 "macOS did not allow Uptick to change this app. Turn on Uptick under Privacy & Security › App Management." = "macOS가 Uptick의 이 앱 변경을 허용하지 않았습니다. '개인정보 보호 및 보안 › 앱 관리'에서 Uptick을 켜십시오.";
 "Copying the new version failed: %@" = "새 버전 복사 실패: %@";
