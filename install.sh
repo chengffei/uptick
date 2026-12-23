@@ -32,7 +32,10 @@ APP="$WORK/unzipped/Uptick.app"
 codesign --verify --deep --strict "$APP" 2>/dev/null || { echo "error: invalid code signature" >&2; exit 1; }
 [ "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP/Contents/Info.plist")" = "$BUNDLE_ID" ] \
     || { echo "error: unexpected bundle ID" >&2; exit 1; }
-codesign -dv "$APP" 2>&1 | grep -q "TeamIdentifier=$TEAM_ID" || { echo "error: unexpected signer" >&2; exit 1; }
+# Read all of codesign's output before matching: piping it into grep -q can kill codesign with
+# SIGPIPE, which pipefail then reports as a mismatch.
+SIGNER=$(codesign -dv "$APP" 2>&1 | sed -n 's/^TeamIdentifier=//p')
+[ "$SIGNER" = "$TEAM_ID" ] || { echo "error: unexpected signer (${SIGNER:-none})" >&2; exit 1; }
 
 pkill -x Uptick 2>/dev/null && sleep 1 || true
 rm -rf "$DEST/Uptick.app"
