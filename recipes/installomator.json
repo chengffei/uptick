@@ -170,12 +170,6 @@
   "github": "IntelliScape/caffeine"
  },
  {
-  "id": "installomator/calibre",
-  "app": "calibre.app",
-  "team": "NTY7FVCEKP",
-  "github": "kovidgoyal/calibre"
- },
- {
   "id": "installomator/calibriteprofiler",
   "app": "calibrite PROFILER.app",
   "team": "5C392763F5",
