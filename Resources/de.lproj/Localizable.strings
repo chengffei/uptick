@@ -48,6 +48,7 @@
 "The download contains a different app (%@)." = "Der Download enthält eine andere App (%@).";
 "The download is signed by another developer (%@)." = "Der Download ist von einem anderen Entwickler signiert (%@).";
 "The download's code signature is not valid." = "Die Codesignatur des Downloads ist ungültig.";
+"The downloaded app cannot run on an Intel Mac." = "Die geladene App kann auf einem Intel-Mac nicht ausgeführt werden.";
 "The app did not quit. Quit it and try again." = "Die App wurde nicht beendet. Beende sie und versuche es erneut.";
 "macOS did not allow Uptick to change this app. Turn on Uptick under Privacy & Security › App Management." = "macOS hat Uptick nicht erlaubt, diese App zu ändern. Aktiviere Uptick unter „Datenschutz & Sicherheit › App-Verwaltung“.";
 "Copying the new version failed: %@" = "Kopieren der neuen Version fehlgeschlagen: %@";

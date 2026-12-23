@@ -1,5 +1,28 @@
 import Foundation
 
+struct MacPlatform {
+    let majorVersion: Int
+    let arm64: Bool
+
+    static let current: MacPlatform = {
+        #if arch(arm64)
+        let arm64 = true
+        #else
+        // An Intel build of Uptick can itself be running under Rosetta.
+        var translated: Int32 = 0
+        var size = MemoryLayout.size(ofValue: translated)
+        let arm64 = sysctlbyname("sysctl.proc_translated", &translated, &size, nil, 0) == 0 && translated == 1
+        #endif
+        return MacPlatform(majorVersion: ProcessInfo.processInfo.operatingSystemVersion.majorVersion, arm64: arm64)
+    }()
+
+    /// Homebrew uses the bare macOS name for Intel and an arm64_ prefix for Apple silicon.
+    var caskTag: String? {
+        let releases = [14: "sonoma", 15: "sequoia", 26: "tahoe", 27: "golden_gate"]
+        return releases[majorVersion].map { arm64 ? "arm64_" + $0 : $0 }
+    }
+}
+
 public struct Cask: Equatable, Sendable {
     public let token: String
     public let version: String
@@ -46,6 +69,10 @@ public struct CaskIndex: Sendable {
     public static let remote = URL(string: "https://formulae.brew.sh/api/cask.json")!
 
     public init(json: Data) throws {
+        try self.init(json: json, platform: .current)
+    }
+
+    init(json: Data, platform: MacPlatform) throws {
         guard let list = try JSONSerialization.jsonObject(with: json) as? [[String: Any]] else {
             throw CocoaError(.coderReadCorrupt)
         }
@@ -53,7 +80,20 @@ public struct CaskIndex: Sendable {
         var packages: [String: [Cask]] = [:]
         var pkgApps: [String: [Cask]] = [:]
         var zapIDs: [String: [Cask]] = [:]
-        for entry in list {
+        let tag = platform.caskTag
+        for var entry in list {
+            // Variations are partial overrides. Apply the exact tag before indexing any
+            // fields, since a different download can also have a different version or app.
+            if let tag {
+                if let supported = entry["supported_platforms"] as? [String], !supported.contains(tag) { continue }
+                if let variations = entry["variations"] as? [String: Any],
+                   let override = variations[tag] as? [String: Any] {
+                    entry.merge(override) { _, value in value }
+                }
+            }
+            if let dependencies = entry["depends_on"] as? [String: Any],
+               let arch = dependencies["arch"] as? [[String: Any]], !arch.isEmpty,
+               !arch.contains(where: { $0["type"] as? String == (platform.arm64 ? "arm" : "intel") }) { continue }
             guard let token = entry["token"] as? String, let version = entry["version"] as? String else { continue }
             let artifacts = entry["artifacts"] as? [[String: Any]] ?? []
             var names: [String] = []

@@ -48,6 +48,7 @@
 "The download contains a different app (%@)." = "ダウンロードの中身が別の App（%@）でした。中止しました。";
 "The download is signed by another developer (%@)." = "ダウンロードが別の開発元（%@）の署名です。中止しました。";
 "The download's code signature is not valid." = "ダウンロードのコード署名が無効です。中止しました。";
+"The downloaded app cannot run on an Intel Mac." = "ダウンロードしたアプリは Intel 搭載 Mac では実行できません。";
 "The app did not quit. Quit it and try again." = "App が終了しませんでした。手動で終了してからもう一度お試しください。";
 "macOS did not allow Uptick to change this app. Turn on Uptick under Privacy & Security › App Management." = "macOS が Uptick によるこの App の変更を許可しませんでした。「プライバシーとセキュリティ › App 管理」で Uptick をオンにしてください。";
 "Copying the new version failed: %@" = "新しいバージョンのコピーに失敗しました：%@";

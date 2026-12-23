@@ -115,6 +115,67 @@ final class CaskTests: XCTestCase {
                      build: nil, kind: .mac, isAppStore: false, appStoreItemID: nil, sparkleFeed: nil, electronFeed: nil)
     }
 
+    func testLibreOfficeDownloadAndFallbackUseThisMac() async throws {
+        let data = Data("""
+        [{"token":"libreoffice","version":"26.8.4","url":"https://x/aarch64.dmg",
+          "artifacts":[{"app":["LibreOffice.app"]}],
+          "supported_platforms":["tahoe","arm64_tahoe","sequoia"],
+          "variations":{"tahoe":{"url":"https://x/x86-64.dmg"},"sequoia":{"url":"https://x/older.dmg"},
+                        "x86_64_linux":{"url":"https://x/linux.tar.gz"}}}]
+        """.utf8)
+        let office = app("LibreOffice.app", id: "org.libreoffice.script")
+        let intel = try CaskIndex(json: data, platform: .init(majorVersion: 26, arm64: false))
+        let apple = try CaskIndex(json: data, platform: .init(majorVersion: 26, arm64: true))
+        XCTAssertEqual(apple.cask(for: office)?.downloadURL?.lastPathComponent, "aarch64.dmg")
+        let checker = Checker()
+        let result = await checker.check(office, store: [:], casks: intel)
+        XCTAssertEqual(result.source, .homebrew)
+        XCTAssertEqual(result.latest, "26.8.4")
+        XCTAssertEqual(result.downloadURL?.lastPathComponent, "x86-64.dmg")
+
+        var recipe = Recipe(id: office.bundleID)
+        recipe.version = "26.8.4.1"
+        recipe.url = URL(string: "https://x/mirror.dmg")
+        let mirror = await checker.check(office, store: [:], casks: intel, recipes: RecipeIndex([recipe]))
+        XCTAssertEqual(mirror.downloadURL, recipe.url)
+        XCTAssertEqual(mirror.fallbackDownloadURL, result.downloadURL)
+    }
+
+    func testAppliesPlatformFieldsBeforeIndexing() throws {
+        let data = Data("""
+        [{"token":"foo","version":"3","url":"https://x/foo.dmg","artifacts":[{"app":["Foo.app"]}],
+          "variations":{"arm64_sequoia":{"version":"2","disabled":true,"artifacts":[{"app":["Older.app"]}]}}}]
+        """.utf8)
+        let index = try CaskIndex(json: data, platform: .init(majorVersion: 15, arm64: true))
+        XCTAssertNil(index.cask(for: app("Foo.app", id: "org.foo")))
+        let older = try XCTUnwrap(index.cask(for: app("Older.app", id: "org.foo")))
+        XCTAssertTrue(older.disabled)
+        XCTAssertEqual(older.version, "2")
+        XCTAssertEqual(older.downloadURL?.lastPathComponent, "foo.dmg")
+    }
+
+    func testIntelExcludesUnsupportedCasksAndKeepsUniversalDownloads() throws {
+        let data = Data("""
+        [{"token":"arm","version":"1","supported_platforms":["arm64_sonoma"],"artifacts":[{"app":["Arm.app"]}]},
+         {"token":"arm2","version":"1","depends_on":{"arch":[{"type":"arm","bits":64}]},"artifacts":[{"app":["Arm2.app"]}]},
+         {"token":"both","version":"1","url":"https://x/universal.dmg","supported_platforms":["sonoma","arm64_sonoma"],
+          "artifacts":[{"app":["Both.app"]}]}]
+        """.utf8)
+        let index = try CaskIndex(json: data, platform: .init(majorVersion: 14, arm64: false))
+        XCTAssertNil(index.cask(for: app("Arm.app", id: "org.arm")))
+        XCTAssertNil(index.cask(for: app("Arm2.app", id: "org.arm2")))
+        XCTAssertEqual(index.cask(for: app("Both.app", id: "org.both"))?.downloadURL?.lastPathComponent, "universal.dmg")
+    }
+
+    func testRejectsAppleSiliconOnlyAppsOnIntel() {
+        let intel = MacPlatform(majorVersion: 26, arm64: false)
+        let x86 = NSNumber(value: CPU_TYPE_X86_64), arm = NSNumber(value: CPU_TYPE_ARM64)
+        XCTAssertFalse(Installer.supportsMac([arm], on: intel))
+        XCTAssertTrue(Installer.supportsMac([x86], on: intel))
+        XCTAssertTrue(Installer.supportsMac([x86, arm], on: intel))
+        XCTAssertTrue(Installer.supportsMac([arm], on: .init(majorVersion: 26, arm64: true)))
+    }
+
     func testPrefersBundleIDMention() throws {
         let index = try CaskIndex(json: Data(json.utf8))
         XCTAssertEqual(index.cask(for: app("Foo.app", id: "com.other.foo"))?.token, "other-foo")

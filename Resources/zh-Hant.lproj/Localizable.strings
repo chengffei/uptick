@@ -48,6 +48,7 @@
 "The download contains a different app (%@)." = "下載到的是另一個 app（%@），已停止。";
 "The download is signed by another developer (%@)." = "下載包的開發者簽名不一致（%@），已停止。";
 "The download's code signature is not valid." = "下載包的程式碼簽名無效，已停止。";
+"The downloaded app cannot run on an Intel Mac." = "下載的 App 無法在配備 Intel 處理器的 Mac 上執行。";
 "The app did not quit. Quit it and try again." = "這個 app 沒能結束，請手動結束後重試。";
 "macOS did not allow Uptick to change this app. Turn on Uptick under Privacy & Security › App Management." = "系統不允許 Uptick 修改這個 app。請到「隱私權與安全性 › App 管理」裡打開 Uptick。";
 "Copying the new version failed: %@" = "複製新版本失敗：%@";
