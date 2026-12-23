@@ -62,6 +62,13 @@
 "Checking apps…" = "App を確認中…";
 "Uptick %@ is available" = "Uptick %@ が利用可能です";
 "Update and Relaunch" = "アップデートして再起動";
+"Check for Uptick Updates…" = "Uptick のアップデートを確認…";
+"You have version %@." = "現在のバージョンは %@ です。";
+"Later" = "あとで";
+"Uptick is up to date" = "Uptick は最新です";
+"Version %@ is the latest version." = "%@ が最新バージョンです。";
+"Uptick could not check for updates" = "アップデートを確認できませんでした";
+"GitHub could not be reached. Check your internet connection and try again." = "GitHub に接続できませんでした。インターネット接続を確認して、もう一度お試しください。";
 "Uptick has updated %lld apps for you" = "Uptick で %lld 個の App をアップデートしました";
 "If it saves you time, a star on GitHub helps other Mac users find it." = "時間の節約になったら、GitHub でスターを付けてください。ほかの Mac ユーザーが見つけやすくなります。";
 "Star on GitHub" = "スターを付ける";

@@ -415,6 +415,38 @@ final class AppModel {
         ready = [:]
     }
 
+    private(set) var isCheckingSelf = false
+
+    /// The menu command. The check that runs with every refresh only shows a bar when there is
+    /// news; this one always answers, including when GitHub cannot be reached.
+    func checkForSelfUpdate() async {
+        guard !isCheckingSelf, !isBusy else { return }
+        isCheckingSelf = true
+        defer { isCheckingSelf = false }
+        let outcome = await SelfUpdate.outcome()
+        let alert = NSAlert()
+        switch outcome {
+        case .available(let update):
+            selfUpdate = update
+            alert.messageText = String(format: NSLocalizedString("Uptick %@ is available", comment: ""), update.latest ?? "")
+            alert.informativeText = String(format: NSLocalizedString("You have version %@.", comment: ""), update.app.version)
+            alert.addButton(withTitle: NSLocalizedString("Update and Relaunch", comment: ""))
+            alert.addButton(withTitle: NSLocalizedString("Later", comment: ""))
+            // An update of another app may have started while GitHub was answering; relaunching
+            // would cut it off, so then the bar in the window is left to offer this one.
+            if alert.runModal() == .alertFirstButtonReturn, !isBusy { await updateSelf() }
+        case .current:
+            let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+            alert.messageText = NSLocalizedString("Uptick is up to date", comment: "")
+            alert.informativeText = String(format: NSLocalizedString("Version %@ is the latest version.", comment: ""), version)
+            alert.runModal()
+        case .failed:
+            alert.messageText = NSLocalizedString("Uptick could not check for updates", comment: "")
+            alert.informativeText = NSLocalizedString("GitHub could not be reached. Check your internet connection and try again.", comment: "")
+            alert.runModal()
+        }
+    }
+
     /// Replaces Uptick's own files, then starts the new copy and quits this one.
     func updateSelf() async {
         guard let update = selfUpdate else { return }

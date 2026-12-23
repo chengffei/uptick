@@ -176,6 +176,15 @@ final class CaskTests: XCTestCase {
         XCTAssertTrue(Installer.supportsMac([arm], on: .init(majorVersion: 26, arm64: true)))
     }
 
+    func testSelfUpdateTellsCurrentFromFailed() {
+        let uptick = app("Uptick.app", id: "com.chengffei.uptick")
+        guard case .current = SelfUpdate.outcome(app: uptick, latest: uptick.version) else { return XCTFail("not current") }
+        guard case .failed = SelfUpdate.outcome(app: uptick, latest: nil) else { return XCTFail("not failed") }
+        guard case .available(let update) = SelfUpdate.outcome(app: uptick, latest: "99.0") else { return XCTFail("no update") }
+        XCTAssertEqual(update.latest, "99.0")
+        XCTAssertEqual(update.downloadURL?.path, "/chengffei/uptick/releases/download/v99.0/Uptick.zip")
+    }
+
     func testPrefersBundleIDMention() throws {
         let index = try CaskIndex(json: Data(json.utf8))
         XCTAssertEqual(index.cask(for: app("Foo.app", id: "com.other.foo"))?.token, "other-foo")

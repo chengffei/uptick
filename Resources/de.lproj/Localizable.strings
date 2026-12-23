@@ -62,6 +62,13 @@
 "Checking apps…" = "Apps werden geprüft …";
 "Uptick %@ is available" = "Uptick %@ ist verfügbar";
 "Update and Relaunch" = "Aktualisieren und neu starten";
+"Check for Uptick Updates…" = "Nach Uptick-Updates suchen …";
+"You have version %@." = "Du hast Version %@.";
+"Later" = "Später";
+"Uptick is up to date" = "Uptick ist aktuell";
+"Version %@ is the latest version." = "Version %@ ist die neueste Version.";
+"Uptick could not check for updates" = "Uptick konnte nicht nach Updates suchen";
+"GitHub could not be reached. Check your internet connection and try again." = "GitHub ist nicht erreichbar. Prüfe deine Internetverbindung und versuche es erneut.";
 "Uptick has updated %lld apps for you" = "Uptick hat schon %lld Apps für dich aktualisiert";
 "If it saves you time, a star on GitHub helps other Mac users find it." = "Wenn Uptick dir Zeit spart, gib ihm einen Stern auf GitHub. So finden es auch andere Mac-Nutzer.";
 "Star on GitHub" = "Stern geben";

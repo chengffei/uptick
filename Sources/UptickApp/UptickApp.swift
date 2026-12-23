@@ -79,6 +79,9 @@ struct UptickApp: App {
         .defaultSize(width: 720, height: 640)
         .commands {
             CommandGroup(after: .appInfo) {
+                // Named in full: "Check for Updates…" alone could mean the apps in the list.
+                Button("Check for Uptick Updates…") { Task { await model.checkForSelfUpdate() } }
+                    .disabled(model.isCheckingSelf || model.isBusy)
                 Button("Star Uptick on GitHub…") { NSWorkspace.shared.open(AppModel.repoURL) }
             }
         }

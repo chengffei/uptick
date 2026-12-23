@@ -62,6 +62,13 @@
 "Checking apps…" = "正在检查 app…";
 "Uptick %@ is available" = "Uptick %@ 已发布";
 "Update and Relaunch" = "更新并重启";
+"Check for Uptick Updates…" = "检查 Uptick 更新…";
+"You have version %@." = "当前版本是 %@。";
+"Later" = "稍后";
+"Uptick is up to date" = "Uptick 已是最新版本";
+"Version %@ is the latest version." = "%@ 就是最新版本。";
+"Uptick could not check for updates" = "没能检查更新";
+"GitHub could not be reached. Check your internet connection and try again." = "连不上 GitHub。请检查网络后重试。";
 "Uptick has updated %lld apps for you" = "Uptick 已经帮你更新了 %lld 个 app";
 "If it saves you time, a star on GitHub helps other Mac users find it." = "如果它帮你省了时间，去 GitHub 点个 Star，能让更多 Mac 用户发现它。";
 "Star on GitHub" = "去点 Star";

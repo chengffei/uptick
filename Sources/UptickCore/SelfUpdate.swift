@@ -16,12 +16,28 @@ public enum SelfUpdate {
         return String(tag.dropFirst())
     }
 
-    /// An update for the running copy of Uptick, or nil when it is current.
+    /// What a check the user asked for has to tell apart: "current" and "could not find out".
+    public enum Outcome: Sendable {
+        case available(CheckResult)
+        case current
+        case failed
+    }
+
+    /// An update for the running copy of Uptick, or nil when it is current or GitHub did not answer.
     public static func check(bundle: Bundle = .main, session: URLSession = .shared) async -> CheckResult? {
-        guard let app = AppScanner.read(bundle.bundleURL),
-              let latest = await latestVersion(session: session),
-              Version(app.version) < Version(latest) else { return nil }
-        return CheckResult(app: app, status: .updateAvailable, source: .github, latest: latest,
-                           downloadURL: URL(string: "https://github.com/\(repo)/releases/download/v\(latest)/Uptick.zip"))
+        guard case .available(let update) = await outcome(bundle: bundle, session: session) else { return nil }
+        return update
+    }
+
+    public static func outcome(bundle: Bundle = .main, session: URLSession = .shared) async -> Outcome {
+        outcome(app: AppScanner.read(bundle.bundleURL), latest: await latestVersion(session: session))
+    }
+
+    static func outcome(app: InstalledApp?, latest: String?) -> Outcome {
+        guard let app, let latest else { return .failed }
+        guard Version(app.version) < Version(latest) else { return .current }
+        return .available(CheckResult(
+            app: app, status: .updateAvailable, source: .github, latest: latest,
+            downloadURL: URL(string: "https://github.com/\(repo)/releases/download/v\(latest)/Uptick.zip")))
     }
 }

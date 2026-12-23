@@ -62,6 +62,13 @@
 "Checking apps…" = "앱 확인 중…";
 "Uptick %@ is available" = "Uptick %@ 사용 가능";
 "Update and Relaunch" = "업데이트 후 다시 실행";
+"Check for Uptick Updates…" = "Uptick 업데이트 확인…";
+"You have version %@." = "현재 버전은 %@입니다.";
+"Later" = "나중에";
+"Uptick is up to date" = "Uptick이 최신 버전입니다";
+"Version %@ is the latest version." = "%@이(가) 최신 버전입니다.";
+"Uptick could not check for updates" = "업데이트를 확인할 수 없습니다";
+"GitHub could not be reached. Check your internet connection and try again." = "GitHub에 연결할 수 없습니다. 인터넷 연결을 확인한 뒤 다시 시도하십시오.";
 "Uptick has updated %lld apps for you" = "Uptick으로 앱 %lld개를 업데이트했습니다";
 "If it saves you time, a star on GitHub helps other Mac users find it." = "시간을 아껴 드렸다면 GitHub에서 별을 눌러 주세요. 더 많은 Mac 사용자가 찾을 수 있습니다.";
 "Star on GitHub" = "별 주기";
