@@ -62,7 +62,7 @@
 "Checking apps…" = "App を確認中…";
 "Uptick %@ is available" = "Uptick %@ が利用可能です";
 "Update and Relaunch" = "アップデートして再起動";
-"Check for Uptick Updates…" = "Uptick のアップデートを確認…";
+"Check for Updates…" = "アップデートを確認…";
 "You have version %@." = "現在のバージョンは %@ です。";
 "Later" = "あとで";
 "Uptick is up to date" = "Uptick は最新です";

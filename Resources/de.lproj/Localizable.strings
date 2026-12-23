@@ -62,7 +62,7 @@
 "Checking apps…" = "Apps werden geprüft …";
 "Uptick %@ is available" = "Uptick %@ ist verfügbar";
 "Update and Relaunch" = "Aktualisieren und neu starten";
-"Check for Uptick Updates…" = "Nach Uptick-Updates suchen …";
+"Check for Updates…" = "Nach Updates suchen …";
 "You have version %@." = "Du hast Version %@.";
 "Later" = "Später";
 "Uptick is up to date" = "Uptick ist aktuell";

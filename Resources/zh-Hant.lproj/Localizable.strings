@@ -62,7 +62,7 @@
 "Checking apps…" = "正在檢查 app…";
 "Uptick %@ is available" = "Uptick %@ 已發布";
 "Update and Relaunch" = "更新並重新啟動";
-"Check for Uptick Updates…" = "檢查 Uptick 更新…";
+"Check for Updates…" = "檢查更新…";
 "You have version %@." = "目前版本是 %@。";
 "Later" = "稍後";
 "Uptick is up to date" = "Uptick 已是最新版本";
