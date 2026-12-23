@@ -48,6 +48,7 @@
 "The download contains a different app (%@)." = "下载到的是另一个 app（%@），已停止。";
 "The download is signed by another developer (%@)." = "下载包的开发者签名不一致（%@），已停止。";
 "The download's code signature is not valid." = "下载包的代码签名无效，已停止。";
+"The downloaded app cannot run on an Intel Mac." = "下载的应用无法在搭载 Intel 处理器的 Mac 上运行。";
 "The app did not quit. Quit it and try again." = "这个 app 没能退出，请手动退出后重试。";
 "macOS did not allow Uptick to change this app. Turn on Uptick under Privacy & Security › App Management." = "系统不允许 Uptick 修改这个 app。请到「隐私与安全性 › App 管理」里打开 Uptick。";
 "Copying the new version failed: %@" = "复制新版本失败：%@";

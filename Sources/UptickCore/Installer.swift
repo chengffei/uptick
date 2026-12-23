@@ -53,6 +53,7 @@ public enum InstallError: Error, LocalizedError {
     case wrongApp(String)
     case differentDeveloper(String?)
     case invalidSignature
+    case incompatibleArchitecture
     case stillRunning
     /// macOS blocked the change. The fix is System Settings › Privacy & Security › App Management.
     case notPermitted
@@ -68,6 +69,7 @@ public enum InstallError: Error, LocalizedError {
         case .wrongApp(let id): return text("The download contains a different app (%@).", id)
         case .differentDeveloper(let team): return text("The download is signed by another developer (%@).", team ?? "unsigned")
         case .invalidSignature: return text("The download's code signature is not valid.")
+        case .incompatibleArchitecture: return text("The downloaded app cannot run on an Intel Mac.")
         case .stillRunning: return text("The app did not quit. Quit it and try again.")
         case .notPermitted: return text("macOS did not allow Uptick to change this app. Turn on Uptick under Privacy & Security › App Management.")
         case .copyFailed(let message): return text("Copying the new version failed: %@", message)
@@ -119,6 +121,10 @@ public enum Installer {
             return .openedInstaller(try await openInstaller(file, name: url.lastPathComponent))
         } catch InspectError.innerPackage(let pkg) {
             return .openedInstaller(try await openInstaller(pkg, name: pkg.lastPathComponent))
+        }
+        guard supportsMac(Bundle(url: package.app)?.executableArchitectures) else {
+            package.close()
+            throw InstallError.incompatibleArchitecture
         }
         if let installerName = result.installerApp, package.app.lastPathComponent == installerName,
            package.info.bundleID != result.app.bundleID {
@@ -207,6 +213,13 @@ public enum Installer {
         return NSWorkspace.shared.runningApplications.filter {
             $0.bundleURL?.resolvingSymlinksInPath().standardizedFileURL.path == path
         }
+    }
+
+    /// Reject a known-incompatible binary before launching an installer or replacing an app.
+    /// Script launchers can have no Mach-O slices, and Apple silicon can run Intel apps via Rosetta.
+    static func supportsMac(_ architectures: [NSNumber]?, on platform: MacPlatform = .current) -> Bool {
+        guard !platform.arm64, let architectures, !architectures.isEmpty else { return true }
+        return architectures.contains { $0.int32Value == CPU_TYPE_X86_64 }
     }
 
     static func isValidlySigned(_ app: URL) -> Bool {

@@ -167,6 +167,15 @@ final class CaskTests: XCTestCase {
         XCTAssertEqual(index.cask(for: app("Both.app", id: "org.both"))?.downloadURL?.lastPathComponent, "universal.dmg")
     }
 
+    func testRejectsAppleSiliconOnlyAppsOnIntel() {
+        let intel = MacPlatform(majorVersion: 26, arm64: false)
+        let x86 = NSNumber(value: CPU_TYPE_X86_64), arm = NSNumber(value: CPU_TYPE_ARM64)
+        XCTAssertFalse(Installer.supportsMac([arm], on: intel))
+        XCTAssertTrue(Installer.supportsMac([x86], on: intel))
+        XCTAssertTrue(Installer.supportsMac([x86, arm], on: intel))
+        XCTAssertTrue(Installer.supportsMac([arm], on: .init(majorVersion: 26, arm64: true)))
+    }
+
     func testPrefersBundleIDMention() throws {
         let index = try CaskIndex(json: Data(json.utf8))
         XCTAssertEqual(index.cask(for: app("Foo.app", id: "com.other.foo"))?.token, "other-foo")
