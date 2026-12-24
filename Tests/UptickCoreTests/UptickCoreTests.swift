@@ -202,6 +202,19 @@ final class CaskTests: XCTestCase {
         XCTAssertFalse(muse.apply(to: result("18.2", "20.1")).confident)
     }
 
+    func testInstalledUpdateLeavesUpdates() {
+        func muse(_ version: String) -> InstalledApp {
+            InstalledApp(url: URL(fileURLWithPath: "/Applications/Muse.app"), name: "Muse", bundleID: "com.x", version: version,
+                         build: nil, kind: .mac, isAppStore: false, appStoreItemID: nil, sparkleFeed: nil, electronFeed: nil)
+        }
+        let row = CheckResult(app: muse("18.2"), status: .updateAvailable, source: .sparkle, latest: "20.1", downloadURL: nil, confident: false)
+        let done = row.afterInstalling(muse("20.1"))
+        XCTAssertEqual(done.status, .upToDate)
+        XCTAssertTrue(done.confident)
+        XCTAssertEqual(done.app.version, "20.1")
+        XCTAssertEqual(done.source, .sparkle)
+    }
+
     func testSelfUpdateTellsCurrentFromFailed() {
         let uptick = app("Uptick.app", id: "com.chengffei.uptick")
         guard case .current = SelfUpdate.outcome(app: uptick, latest: uptick.version) else { return XCTFail("not current") }

@@ -1,5 +1,6 @@
 import AppKit
 import Observation
+import SwiftUI
 import UptickCore
 
 enum Group: CaseIterable {
@@ -387,6 +388,7 @@ final class AppModel {
             update.discard()
             remember(result, info)
             jobs[url] = .installed(info.version)
+            Task { await settle(result) }
             noteInstalledUpdate()
         } catch InstallError.stillRunning {
             ready[url] = update
@@ -400,6 +402,19 @@ final class AppModel {
             ready[url] = nil
             update.discard()
             jobs[url] = .failed(error.localizedDescription)
+        }
+    }
+
+    /// Leaves "Updated to 2.0" up long enough to read, then moves the row from Updates to Up to Date.
+    private func settle(_ result: CheckResult) async {
+        let url = result.app.url
+        try? await Task.sleep(for: .seconds(2))
+        // A refresh in the meantime has already sorted the row, and may have cleared the job.
+        guard case .installed = jobs[url], let app = await Task.detached(operation: { AppScanner.read(url) }).value,
+              case .installed = jobs[url], let index = results.firstIndex(where: { $0.app.url == url }) else { return }
+        withAnimation(.easeInOut(duration: 0.3)) {
+            results[index] = results[index].afterInstalling(app)
+            jobs[url] = nil
         }
     }
 

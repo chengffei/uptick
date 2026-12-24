@@ -43,6 +43,12 @@ public struct CheckResult: Sendable {
     /// False when the answer rests on data known to be shaky: an App Store record shared with the
     /// iPhone app, or installed and latest versions that disagree on the major number.
     public var confident: Bool = true
+
+    /// This row once its update is in place, with the app as it now is on disk.
+    public func afterInstalling(_ app: InstalledApp) -> CheckResult {
+        CheckResult(app: app, status: .upToDate, source: source, latest: latest, downloadURL: downloadURL,
+                    fallbackDownloadURL: fallbackDownloadURL, releaseDate: releaseDate)
+    }
 }
 
 public struct Checker {
