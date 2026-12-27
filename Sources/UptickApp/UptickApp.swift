@@ -74,7 +74,7 @@ struct UptickApp: App {
         Window("Uptick", id: "main") {
             ContentView()
                 .environment(model)
-                .frame(minWidth: 560, minHeight: 420)
+                .frame(minWidth: 700, minHeight: 420)
         }
         .defaultSize(width: 720, height: 640)
         .commands {
@@ -83,6 +83,10 @@ struct UptickApp: App {
                 Button("Check for Updates…") { Task { await model.checkForSelfUpdate() } }
                     .disabled(model.isCheckingSelf || model.isBusy)
                 Button("Star Uptick on GitHub…") { NSWorkspace.shared.open(AppModel.repoURL) }
+            }
+            // There is no help book, so the standard item would only say so.
+            CommandGroup(replacing: .help) {
+                Button("Report a Problem…") { model.reportProblem() }
             }
         }
         Settings {

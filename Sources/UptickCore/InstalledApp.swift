@@ -26,6 +26,11 @@ public struct InstalledApp: Sendable {
     /// Claude Code's URL handler set it and have none.
     public var backgroundOnly: Bool = false
 
+    /// The name Finder shows ("Logitech G HUB" for lghub.app). For people only: matching against
+    /// Homebrew and recipes goes by `name`, the file name.
+    public var localizedName: String? = nil
+    public var displayName: String { localizedName ?? name }
+
     public var fileName: String { url.lastPathComponent }
     /// A Setapp build, which Setapp itself keeps up to date.
     public var isSetapp: Bool {
@@ -93,6 +98,13 @@ enum SimpleYAML {
     }
 }
 
+/// Finder may be set to show extensions, so ".app" is taken off here.
+func finderName(_ url: URL) -> String? {
+    let shown = FileManager.default.displayName(atPath: url.path)
+    let name = shown.hasSuffix(".app") ? String(shown.dropLast(4)) : shown
+    return name.isEmpty ? nil : name
+}
+
 func lastUsedDate(_ url: URL) -> Date? {
     guard let item = MDItemCreateWithURL(nil, url as CFURL) else { return nil }
     return MDItemCopyAttribute(item, kMDItemLastUsedDate) as? Date
@@ -156,7 +168,8 @@ public enum AppScanner {
                 kind: .iosWrapper, isAppStore: true,
                 appStoreItemID: (meta["itemId"] as? NSNumber)?.intValue,
                 sparkleFeed: nil, electronFeed: nil,
-                lastUsed: lastUsedDate(url)
+                lastUsed: lastUsedDate(url),
+                localizedName: finderName(url)
             )
         }
 
@@ -183,7 +196,8 @@ public enum AppScanner {
             sparkleFeed: feed, electronFeed: electron,
             hasOwnUpdater: hasUpdater(contents),
             lastUsed: lastUsedDate(url),
-            backgroundOnly: info["LSBackgroundOnly"] as? Bool == true
+            backgroundOnly: info["LSBackgroundOnly"] as? Bool == true,
+            localizedName: finderName(url)
         )
     }
 }

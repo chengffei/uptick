@@ -70,7 +70,7 @@ public enum BackgroundCheck {
         let fresh = waiting.filter { !notified.includes($0) }
         guard !fresh.isEmpty else { return nil }
         let known = waiting.filter { notified.includes($0) }
-        return UpdateNotice(names: (fresh + known).map(\.app.name), newCount: fresh.count)
+        return UpdateNotice(names: (fresh + known).map(\.app.displayName), newCount: fresh.count)
     }
 
     /// launchd wakes Uptick once a day whatever the schedule; a weekly schedule lets the

@@ -764,4 +764,22 @@ final class BackgroundCheckTests: XCTestCase {
         XCTAssertFalse(BackgroundCheck.isDue(.weekly, last: date(1, 21), now: date(7, 10), calendar: calendar))
         XCTAssertTrue(BackgroundCheck.isDue(.weekly, last: date(1, 21), now: date(8, 10), calendar: calendar))
     }
+
+    func testSourceBehindInstalledIsToldApartFromNoSource() {
+        func result(_ status: CheckResult.Status, source: UpdateSource?, latest: String?) -> CheckResult {
+            let app = InstalledApp(url: URL(fileURLWithPath: "/Applications/A.app"), name: "A", bundleID: "a", version: "5.4.3",
+                                   build: nil, kind: .mac, isAppStore: false, appStoreItemID: nil, sparkleFeed: nil, electronFeed: nil)
+            return CheckResult(app: app, status: status, source: source, latest: latest, downloadURL: nil)
+        }
+        XCTAssertTrue(result(.unknown, source: .sparkle, latest: "5.4.2").sourceIsBehind)
+        XCTAssertFalse(result(.unknown, source: nil, latest: nil).sourceIsBehind)
+        XCTAssertFalse(result(.upToDate, source: .sparkle, latest: "5.4.3").sourceIsBehind)
+    }
+
+    func testDisplayNameHasNoExtensionAndFallsBackToFileName() {
+        XCTAssertEqual(finderName(URL(fileURLWithPath: "/nowhere/Some Tool.app")), "Some Tool")
+        let app = InstalledApp(url: URL(fileURLWithPath: "/nowhere/lghub.app"), name: "lghub", bundleID: "a", version: "1",
+                               build: nil, kind: .mac, isAppStore: false, appStoreItemID: nil, sparkleFeed: nil, electronFeed: nil)
+        XCTAssertEqual(app.displayName, "lghub")
+    }
 }

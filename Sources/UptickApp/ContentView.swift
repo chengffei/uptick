@@ -3,29 +3,23 @@ import UptickCore
 
 struct ContentView: View {
     @Environment(AppModel.self) private var model
-    @AppStorage("showUpToDate") private var showCurrent = true
-    // UPTICK_SNAPSHOT_EXPANDED=1 opens the two groups that start collapsed for snapshots.
-    @State private var showUnknown = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_EXPANDED"] != nil
-    @State private var showSelfUpdating = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_EXPANDED"] != nil
-    @State private var showIgnored = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_EXPANDED"] != nil
-
+    // UPTICK_SNAPSHOT_EXPANDED=1 opens All Apps for snapshots, =unchecked only the apps Uptick cannot check.
     @State private var page: Page = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_EXPANDED"] != nil ? .all : .updates
-    /// Set by "8 apps can’t be checked", so All Apps opens at those groups.
-    @State private var scrollTarget: Group?
+    @State private var filter: AllAppsView.Filter =
+        ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_EXPANDED"] == "unchecked" ? .unchecked : .all
 
     /// Updates holds only what needs doing; All Apps is the inventory.
     enum Page { case updates, all }
 
     var body: some View {
         content
-            .opacity(model.isChecking && !model.results.isEmpty ? 0.45 : 1)
-            .animation(.easeInOut(duration: 0.2), value: model.isChecking)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(Color(nsColor: .textBackgroundColor))
+            .overlay(alignment: .top) {
+                if model.isChecking { CheckingLine(progress: model.progress) }
+            }
             .safeAreaInset(edge: .top, spacing: 0) {
-                if model.isChecking {
-                    CheckingBar(progress: model.progress)
-                } else if let update = model.selfUpdate {
+                if let update = model.selfUpdate {
                     SelfUpdateBar(version: update.latest ?? "", job: model.selfUpdateJob) {
                         Task { await model.updateSelf() }
                     }
@@ -44,29 +38,30 @@ struct ContentView: View {
                     .fixedSize()
                 }
                 ToolbarItem(placement: .primaryAction) {
-                    if model.isChecking {
-                        ProgressView().controlSize(.small).padding(.horizontal, 6)
-                    } else {
-                        Button {
-                            Task { await model.refresh() }
-                        } label: {
-                            Label("Check Again", systemImage: "arrow.clockwise")
-                        }
-                        .help("Check Again")
+                    Button {
+                        Task { await model.refresh() }
+                    } label: {
+                        Label("Check Again", systemImage: "arrow.clockwise")
                     }
+                    .help("Check Again")
+                    .disabled(model.isChecking)
                 }
             }
             .task {
                 if model.results.isEmpty { await model.refresh() }
             }
+            .modifier(AppDialogs())
     }
 
     @ViewBuilder
     private var content: some View {
-        if page == .all {
-            allApps
-        } else if model.lastChecked == nil {
-            Color.clear
+        if model.lastChecked == nil {
+            VStack(spacing: 12) {
+                ProgressView()
+                checkingText.foregroundStyle(.secondary)
+            }
+        } else if page == .all {
+            AllAppsView(filter: $filter)
         } else if updateCount == 0, model.items(in: .review).isEmpty, waitingForRelaunch.isEmpty {
             allClear
         } else {
@@ -91,7 +86,7 @@ struct ContentView: View {
             HStack(spacing: 12) {
                 VStack(alignment: .leading, spacing: 2) {
                     headline.font(.title.bold())
-                    lastChecked.foregroundStyle(.secondary)
+                    lastChecked.monospacedDigit().foregroundStyle(.secondary)
                 }
                 Spacer()
                 if model.hasInstallableUpdates {
@@ -138,7 +133,7 @@ struct ContentView: View {
                 .accessibilityHidden(true)
                 .padding(.bottom, 16)
             headline.font(.title.bold()).multilineTextAlignment(.center)
-            lastChecked.foregroundStyle(.secondary).padding(.top, 4)
+            lastChecked.monospacedDigit().foregroundStyle(.secondary).padding(.top, 4)
             uncheckedLink.padding(.top, 16)
         }
         .padding(20)
@@ -157,50 +152,27 @@ struct ContentView: View {
     }
 
     private var lastChecked: Text {
+        if model.isChecking { return checkingText }
         guard let date = model.lastChecked else { return Text(verbatim: "") }
         return Text("Last checked \(date.formatted(date: .omitted, time: .shortened))")
+    }
+
+    private var checkingText: Text {
+        guard model.progress.done > 0 else { return Text("Fetching update sources…") }
+        return Text("Checking apps…") + Text(verbatim: " \(model.progress.done) / \(model.progress.total)")
     }
 
     @ViewBuilder
     private var uncheckedLink: some View {
         if uncheckedCount > 0 {
             Button {
-                showSelfUpdating = true
-                showUnknown = true
-                scrollTarget = model.items(in: .selfUpdating).isEmpty ? .unknown : .selfUpdating
+                filter = .unchecked
                 page = .all
             } label: {
                 uncheckedCount == 1 ? Text("1 app can’t be checked") : Text("\(uncheckedCount) apps can’t be checked")
             }
             .buttonStyle(.plain)
             .foregroundStyle(Color.uptickGreen)
-        }
-    }
-
-    // MARK: All Apps
-
-    private var allApps: some View {
-        ScrollViewReader { proxy in
-            List {
-                collapsible(.current, title: "Up to Date", expanded: $showCurrent, note: nil)
-                collapsible(.selfUpdating, title: "Updates Itself", expanded: $showSelfUpdating,
-                            note: "These apps have their own updater, but publish no versions Uptick can read. Update them from inside the app.")
-                collapsible(.unknown, title: "Not Found", expanded: $showUnknown,
-                            note: "No public update source knows these apps. Add a source you know, or right-click to ask for one with Request Support.")
-                collapsible(.ignored, title: "Ignored", expanded: $showIgnored,
-                            note: "Uptick offers no updates for these. Right-click an app to stop ignoring it.")
-            }
-            .listStyle(.inset(alternatesRowBackgrounds: false))
-            .task(id: scrollTarget) {
-                guard let target = scrollTarget else { return }
-                // The first scroll works from estimated row heights and stops short; by the second
-                // the rows around the target are laid out.
-                for _ in 0..<2 {
-                    try? await Task.sleep(for: .milliseconds(60))
-                    proxy.scrollTo(target, anchor: .top)
-                }
-                scrollTarget = nil
-            }
         }
     }
 
@@ -218,47 +190,6 @@ struct ContentView: View {
                 }
             } header: {
                 header(title, count: items.count)
-            }
-        }
-    }
-
-    /// A one-line row that opens its group. The chevron sits in the icon column and the title in
-    /// the name column; the note explaining the group only shows once it is open.
-    @ViewBuilder
-    private func collapsible(_ group: Group, title: LocalizedStringKey, expanded: Binding<Bool>,
-                             note: LocalizedStringKey?) -> some View {
-        let items = model.items(in: group)
-        if !items.isEmpty {
-            Button {
-                withAnimation(.easeInOut(duration: 0.2)) { expanded.wrappedValue.toggle() }
-            } label: {
-                VStack(alignment: .leading, spacing: 2) {
-                    HStack(spacing: 12) {
-                        Image(systemName: "chevron.right")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(.secondary)
-                            .rotationEffect(.degrees(expanded.wrappedValue ? 90 : 0))
-                            .frame(width: 32)
-                        Text(title).fontWeight(expanded.wrappedValue ? .semibold : .regular)
-                        Spacer()
-                        Text(verbatim: "\(items.count)").monospacedDigit().foregroundStyle(.secondary)
-                    }
-                    if let note, expanded.wrappedValue {
-                        Text(note).font(.caption).foregroundStyle(.secondary)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .padding(.leading, 44)
-                    }
-                }
-                .padding(.vertical, 4)
-                .padding(.top, expanded.wrappedValue ? 12 : 0)
-                .contentShape(Rectangle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityValue(expanded.wrappedValue ? Text("Expanded") : Text("Collapsed"))
-            .listRowSeparator(.hidden)
-            .id(group)
-            if expanded.wrappedValue {
-                ForEach(items, id: \.app.url) { AppRow(result: $0, group: group) }
             }
         }
     }
@@ -281,31 +212,22 @@ extension Color {
     })
 }
 
-/// Shown above the list while checking: what is happening and how far along it is.
-struct CheckingBar: View {
+/// A thin line across the top while checking. It lies over the page, so nothing moves when it
+/// comes and goes; the text under the headline says what is happening.
+struct CheckingLine: View {
     let progress: (done: Int, total: Int)
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                Text(progress.done == 0 ? "Fetching update sources…" : "Checking apps…")
-                    .font(.callout.weight(.medium))
-                Spacer()
-                if progress.total > 0 {
-                    Text(verbatim: "\(progress.done) / \(progress.total)")
-                        .font(.callout.monospacedDigit())
-                        .foregroundStyle(.secondary)
-                }
-            }
-            if progress.done == 0 {
-                ProgressView().progressViewStyle(.linear)
-            } else {
-                ProgressView(value: Double(progress.done), total: Double(max(progress.total, 1)))
-            }
+        // A sliver from the start: fetching the sources takes a moment before the first app is done.
+        let fraction = max(0.04, Double(progress.done) / Double(max(progress.total, 1)))
+        GeometryReader { space in
+            Color.uptickGreen.frame(width: space.size.width * fraction)
         }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 12)
-        .background(.bar)
+        .frame(height: 2)
+        .animation(.easeOut(duration: 0.2), value: fraction)
+        .accessibilityElement()
+        .accessibilityLabel(Text("Checking apps…"))
+        .accessibilityValue(Text(fraction, format: .percent.precision(.fractionLength(0))))
     }
 }
 
@@ -358,117 +280,173 @@ struct SelfUpdateBar: View {
     }
 }
 
+struct AppIcon: View {
+    let app: InstalledApp
+    let size: CGFloat
+
+    var body: some View {
+        Image(nsImage: NSWorkspace.shared.icon(forFile: app.url.path))
+            .resizable()
+            .frame(width: size, height: size)
+            .accessibilityHidden(true)
+    }
+}
+
+/// Everything else that can be done with an app: the same list on right-click and behind "…".
+struct AppMenu: View {
+    @Environment(AppModel.self) private var model
+    let result: CheckResult
+    let group: Group
+
+    var body: some View {
+        let job = model.jobs[result.app.url]
+        if group == .ignored {
+            Button("Stop Ignoring") { model.stopIgnoring(result) }
+        } else if job == nil || job == .alreadyCurrent {
+            if group == .updates || group == .review, let latest = result.latest {
+                Button("Skip Version \(latest)") { model.skipVersion(result) }
+            }
+            Button("Ignore \(result.app.displayName)") { model.ignore(result) }
+            Divider()
+        }
+        if group == .unknown || group == .selfUpdating {
+            Button("Add Source…") { model.addingSource = result }
+            Button("Request Support") { model.requestSupport(for: result.app) }
+        }
+        if model.localRecipeIDs.contains(result.app.bundleID) {
+            Button("Share Source on GitHub…") { model.shareSource(for: result) }
+            Button("Remove My Source") { Task { await model.removeSource(for: result) } }
+        }
+        if job != .working {
+            Divider()
+            Button("Move to Trash…") { model.confirmingTrash = result }
+            if let uninstaller = model.uninstaller {
+                Button("Uninstall with \(uninstaller.name)…") { model.openInUninstaller(result) }
+            }
+        }
+    }
+}
+
+struct MoreButton: View {
+    let result: CheckResult
+    let group: Group
+
+    var body: some View {
+        Menu {
+            AppMenu(result: result, group: group)
+        } label: {
+            Image(systemName: "ellipsis")
+        }
+        .menuStyle(.borderlessButton)
+        .menuIndicator(.hidden)
+        .foregroundStyle(.secondary)
+        .fixedSize()
+        .help("More")
+        .accessibilityLabel(Text("More"))
+    }
+}
+
+/// The sheet and questions `AppMenu` and the rows ask for. They hang on the window, because a
+/// table row can scroll away while its question is open.
+private struct AppDialogs: ViewModifier {
+    @Environment(AppModel.self) private var model
+
+    func body(content: Content) -> some View {
+        content
+            .confirmationDialog("Move \(model.confirmingTrash?.app.displayName ?? "") to the Trash?",
+                                isPresented: shown(\.confirmingTrash), presenting: model.confirmingTrash) { result in
+                Button("Move to Trash", role: .destructive) { Task { await model.moveToTrash(result) } }
+            } message: { _ in
+                Text("Uptick quits it first. Its settings and caches stay behind; an uninstaller can remove them.")
+            }
+            .background {
+                // A second dialog on the same view would replace the first.
+                Color.clear.confirmationDialog("Force \(model.confirmingForceQuit?.app.displayName ?? "") to quit?",
+                                               isPresented: shown(\.confirmingForceQuit), presenting: model.confirmingForceQuit) { result in
+                    Button("Force Quit and Update", role: .destructive) { model.forceQuitAndUpdate(result) }
+                } message: { _ in
+                    Text("You will lose any unsaved changes.")
+                }
+            }
+            .sheet(isPresented: shown(\.addingSource)) {
+                if let result = model.addingSource { AddSourceSheet(result: result) }
+            }
+    }
+
+    private func shown(_ path: ReferenceWritableKeyPath<AppModel, CheckResult?>) -> Binding<Bool> {
+        Binding { model[keyPath: path] != nil } set: { if !$0 { model[keyPath: path] = nil } }
+    }
+}
+
+/// A row on the Updates page: the app, what changes, and the button to do it.
 struct AppRow: View {
     @Environment(AppModel.self) private var model
     let result: CheckResult
     let group: Group
-    @State private var addingSource = false
-    @State private var confirmingTrash = false
-    @State private var confirmingForceQuit = false
-
-    /// "Opened 8mo ago", only for apps unused for a month or more.
-    private var lastOpened: Text? {
-        guard let date = result.app.lastUsed, Date().timeIntervalSince(date) >= 30 * 86_400 else { return nil }
-        return Text("Opened \(Self.ago(date))")
-    }
-
-    private var hasOwnSource: Bool { model.localRecipeIDs.contains(result.app.bundleID) }
 
     var body: some View {
         HStack(spacing: 12) {
-            Image(nsImage: NSWorkspace.shared.icon(forFile: result.app.url.path))
-                .resizable()
-                .frame(width: 32, height: 32)
-            VStack(alignment: .leading, spacing: 2) {
-                Text(result.app.name)
-                    .font(.body.weight(.medium))
-                    .lineLimit(1)
-                if group == .ignored {
-                    (model.skippedVersion(result).map { Text("Skipping version \($0)") } ?? Text("Ignored"))
-                        .font(.caption).foregroundStyle(.secondary)
-                } else if case .failed(let message) = model.jobs[result.app.url] {
-                    Text(message).font(.caption).foregroundStyle(.red).fixedSize(horizontal: false, vertical: true)
-                } else if model.jobs[result.app.url] == .waitingToQuit {
-                    Text("\(result.app.name) is still open. The update finishes as soon as you quit it.")
-                        .font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
-                } else if result.storeRegion != nil, group == .updates || group == .review {
-                    Text("Only the US App Store lists this version. The app may have been removed from your region's store.")
-                        .font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
-                } else if model.awaitingRelaunch.contains(result.app.url) {
-                    Text("Updated on disk. The running copy is older until you relaunch it.")
-                        .font(.caption).foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
-                } else if let source = result.source {
-                    let via = hasOwnSource ? Text("via \(source.rawValue) (your source)") : Text("via \(source.rawValue)")
-                    [released, lastOpened].compactMap { $0 }.reduce(via) { $0 + Text(verbatim: " · ") + $1 }
-                        .font(.caption).foregroundStyle(.secondary)
-                        .help(result.releaseDate.map { Text("Released \($0.formatted(date: .long, time: .shortened))") } ?? Text(verbatim: ""))
-                } else if let lastOpened {
-                    lastOpened.font(.caption).foregroundStyle(.secondary)
+            AppIcon(app: result.app, size: 40)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(result.app.displayName).font(.body.weight(.semibold)).lineLimit(1)
+                facts.font(.callout.monospacedDigit()).foregroundStyle(.secondary).lineLimit(1)
+                    .help(details)
+                if let warning {
+                    warning.text.font(.callout).foregroundStyle(warning.color)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             Spacer(minLength: 12)
-            versions
-            action.frame(minWidth: 96, alignment: .trailing)
+            action
+            MoreButton(result: result, group: group)
         }
-        .padding(.vertical, 4)
-        .contextMenu {
-            if group == .ignored {
-                Button("Stop Ignoring") { model.stopIgnoring(result) }
-            } else if model.jobs[result.app.url] == nil || model.jobs[result.app.url] == .alreadyCurrent {
-                if showsLatest, let latest = result.latest {
-                    Button("Skip Version \(latest)") { model.skipVersion(result) }
-                }
-                Button("Ignore \(result.app.name)") { model.ignore(result) }
-                Divider()
-            }
-            if group == .unknown || group == .selfUpdating {
-                Button("Add Source…") { addingSource = true }
-                Button("Request Support") { model.requestSupport(for: result.app) }
-            }
-            if hasOwnSource {
-                Button("Share Source on GitHub…") { model.shareSource(for: result) }
-                Button("Remove My Source") { Task { await model.removeSource(for: result) } }
-            }
-            if model.jobs[result.app.url] != .working {
-                Divider()
-                Button("Move to Trash…") { confirmingTrash = true }
-                if let uninstaller = model.uninstaller {
-                    Button("Uninstall with \(uninstaller.name)…") { model.openInUninstaller(result) }
-                }
-            }
-        }
-        .confirmationDialog("Move \(result.app.name) to the Trash?", isPresented: $confirmingTrash) {
-            Button("Move to Trash", role: .destructive) { Task { await model.moveToTrash(result) } }
-        } message: {
-            Text("Uptick quits it first. Its settings and caches stay behind; an uninstaller can remove them.")
-        }
-        .confirmationDialog("Force \(result.app.name) to quit?", isPresented: $confirmingForceQuit) {
-            Button("Force Quit and Update", role: .destructive) { model.forceQuitAndUpdate(result) }
-        } message: {
-            Text("You will lose any unsaved changes.")
-        }
-        .sheet(isPresented: $addingSource) {
-            AddSourceSheet(result: result)
-        }
+        .padding(.vertical, 6)
+        .contextMenu { AppMenu(result: result, group: group) }
     }
 
-    private var versions: some View {
+    /// "1.5.2 → 1.5.3 · Released 2d ago · Opened 3mo ago"
+    private var facts: Text {
+        var parts = [versions]
+        if showsLatest, let date = result.releaseDate { parts.append(Text("Released \(Self.ago(date))")) }
+        // Only for apps unused for a month or more: a hint that the update may not be worth it.
+        if let date = result.app.lastUsed, Date().timeIntervalSince(date) >= 30 * 86_400 {
+            parts.append(Text("Opened \(Self.ago(date))"))
+        }
+        return parts.dropFirst().reduce(parts[0]) { $0 + Text(verbatim: " · ") + $1 }
+    }
+
+    private var versions: Text {
         let installed = result.app.version.isEmpty ? "–" : result.app.version
-        return Text(verbatim: showsLatest ? "\(model.installedVersion(result.app))  →  \(result.latest!)" : installed)
-            .font(.callout.monospacedDigit())
-            .foregroundStyle(.secondary)
-            .lineLimit(1)
+        guard showsLatest, let latest = result.latest else { return Text(verbatim: installed) }
+        return Text(verbatim: "\(model.installedVersion(result.app)) → ") + Text(verbatim: latest).foregroundStyle(.primary)
+    }
+
+    /// Where the version came from and the full release date, on hover.
+    private var details: String {
+        let released = result.releaseDate.map {
+            String(format: NSLocalizedString("Released %@", comment: ""), $0.formatted(date: .long, time: .shortened))
+        }
+        return [model.sourceName(result), released].compactMap { $0 }.joined(separator: "\n")
+    }
+
+    private var warning: (text: Text, color: Color)? {
+        let job = model.jobs[result.app.url]
+        if case .failed(let message) = job { return (Text(message), .red) }
+        if job == .waitingToQuit {
+            return (Text("\(result.app.displayName) is still open. The update finishes as soon as you quit it."), .orange)
+        }
+        if result.storeRegion != nil, showsLatest {
+            return (Text("Only the US App Store lists this version. The app may have been removed from your region's store."), .orange)
+        }
+        if model.awaitingRelaunch.contains(result.app.url) {
+            return (Text("Updated on disk. The running copy is older until you relaunch it."), .orange)
+        }
+        return nil
     }
 
     private var showsLatest: Bool { (group == .updates || group == .review) && result.latest != nil }
 
-    /// "Released 3 days ago", on the source line, for rows offering a newer version whose source dates it.
-    private var released: Text? {
-        guard showsLatest, let date = result.releaseDate else { return nil }
-        return Text("Released \(Self.ago(date))")
-    }
-
-    /// "13h ago", "2mo ago": the source line holds up to three facts, so keep each short.
+    /// "13h ago", "2mo ago": short, as a line holds up to three facts.
     /// French abbreviates to "-13 h", which reads as a negative number; it keeps "il y a 13 h".
     static func ago(_ date: Date) -> String {
         let formatter = RelativeDateTimeFormatter()
@@ -501,9 +479,9 @@ struct AppRow: View {
             Text("Update it in the app").font(.callout).foregroundStyle(.secondary)
         case .waitingToQuit:
             HStack(spacing: 6) {
-                Button("Cancel") { model.cancel(result) }.controlSize(.small)
+                Button("Cancel") { model.cancel(result) }
                 if model.refusesToQuit.contains(result.app.url) {
-                    Button("Force Quit and Update") { confirmingForceQuit = true }.controlSize(.small)
+                    Button("Force Quit and Update") { model.confirmingForceQuit = result }
                 } else {
                     button("Quit and Update")
                 }
@@ -511,7 +489,7 @@ struct AppRow: View {
         case .failed:
             button("Retry")
         case nil where model.awaitingRelaunch.contains(result.app.url) && group != .updates:
-            Button("Relaunch") { Task { await model.relaunch(result) } }.controlSize(.small)
+            Button("Relaunch") { Task { await model.relaunch(result) } }
         case nil:
             switch group {
             case .updates:
@@ -522,12 +500,7 @@ struct AppRow: View {
                     button(result.source == .appStore ? "Open App Store" : "Update")
                 }
             case .review: button("Verify")
-            case .current, .ignored: EmptyView()
-            case .selfUpdating, .unknown:
-                Button("Add Source…") { addingSource = true }
-                    .buttonStyle(.borderless)
-                    .controlSize(.small)
-                    .foregroundStyle(.secondary)
+            case .current, .selfUpdating, .unknown, .ignored: EmptyView()
             }
         }
     }
@@ -592,7 +565,7 @@ struct AddSourceSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Add an Update Source for \(result.app.name)").font(.headline)
+            Text("Add an Update Source for \(result.app.displayName)").font(.headline)
             TextField("Appcast URL or GitHub repository", text: $input)
                 .textFieldStyle(.roundedBorder)
                 .onSubmit(save)

@@ -114,6 +114,20 @@ final class AppModel {
     static let starPromptThreshold = 3
     static let repoURL = URL(string: "https://github.com/chengffei/uptick")!
 
+    /// The app whose Add Source sheet, or whose Move to Trash or Force Quit question, is open.
+    var addingSource: CheckResult?
+    var confirmingTrash: CheckResult?
+    var confirmingForceQuit: CheckResult?
+
+    /// Opens a GitHub issue that already names the Uptick and macOS versions.
+    func reportProblem() {
+        let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
+        let os = ProcessInfo.processInfo.operatingSystemVersion
+        var parts = URLComponents(url: Self.repoURL.appendingPathComponent("issues/new"), resolvingAgainstBaseURL: false)!
+        parts.queryItems = [.init(name: "body", value: "\n\nUptick \(version), macOS \(os.majorVersion).\(os.minorVersion).\(os.patchVersion)")]
+        if let url = parts.url { NSWorkspace.shared.open(url) }
+    }
+
     /// Opens a pre-filled "Add an app" issue, so a recipe can be written for it.
     func requestSupport(for app: InstalledApp, recipe: Recipe? = nil) {
         var parts = URLComponents(url: Self.repoURL.appendingPathComponent("issues/new"), resolvingAgainstBaseURL: false)!
@@ -265,6 +279,7 @@ final class AppModel {
         results = await Checker(learned: learned).check(apps) { done, total in
             Task { @MainActor in self.progress = (max(self.progress.done, done), total) }
         }
+        results.sort { $0.app.displayName.localizedStandardCompare($1.app.displayName) == .orderedAscending }
         // Rows still downloading, installing or waiting for their app to quit carry on;
         // only finished jobs are cleared.
         jobs = jobs.filter { $0.value == .working || $0.value == .waitingToQuit }

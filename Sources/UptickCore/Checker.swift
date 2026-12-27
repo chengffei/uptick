@@ -44,6 +44,10 @@ public struct CheckResult: Sendable {
     /// iPhone app, or installed and latest versions that disagree on the major number.
     public var confident: Bool = true
 
+    /// A source was found, but it serves something older than what is installed, so it cannot say
+    /// whether a newer version exists. See `LearnedVersions.apply`.
+    public var sourceIsBehind: Bool { status == .unknown && source != nil && latest != nil }
+
     /// This row once its update is in place, with the app as it now is on disk.
     public func afterInstalling(_ app: InstalledApp) -> CheckResult {
         CheckResult(app: app, status: .upToDate, source: source, latest: latest, downloadURL: downloadURL,
