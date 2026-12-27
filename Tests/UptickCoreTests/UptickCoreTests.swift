@@ -782,4 +782,20 @@ final class BackgroundCheckTests: XCTestCase {
                                build: nil, kind: .mac, isAppStore: false, appStoreItemID: nil, sparkleFeed: nil, electronFeed: nil)
         XCTAssertEqual(app.displayName, "lghub")
     }
+
+    func testSteamClientVersionComesFromNewestInstalledManifest() throws {
+        let manifest = { (v: String) in "\"osx\"\n{\n\t\"version\"\t\t\"\(v)\"\n\t\"ostype\"\t\t\"macos1015\"\n}" }
+        XCTAssertEqual(SteamClient.version(inManifest: manifest("1797911173")), "1797911173")
+        XCTAssertNil(SteamClient.version(inManifest: "<html></html>"))
+
+        let folder = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: folder) }
+        XCTAssertNil(SteamClient.installedVersion(in: folder))
+        for (name, version) in [("a.manifest", "1781041600"), ("b.manifest", "1788652215"), ("b", "1797911173")] {
+            try manifest(version).write(to: folder.appendingPathComponent(name), atomically: true, encoding: .utf8)
+        }
+        // "b" is downloaded but not applied, so it does not count.
+        XCTAssertEqual(SteamClient.installedVersion(in: folder), "1788652215")
+    }
 }

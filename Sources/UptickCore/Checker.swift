@@ -7,6 +7,7 @@ public enum UpdateSource: String, Sendable {
     case homebrew = "Homebrew"
     case github = "GitHub"
     case installomator = "Installomator"
+    case steam = "Steam"
 }
 
 public struct CheckResult: Sendable {
@@ -110,6 +111,8 @@ public struct Checker {
         if app.isSetapp {
             return CheckResult(app: app, status: .selfUpdating, source: nil, latest: nil, downloadURL: nil)
         }
+        // Homebrew only knows the launcher's version, so it must not answer for Steam.
+        if app.bundleID == SteamClient.bundleID { return await checkSteam(app) }
         if app.isAppStore, let record = store[app.bundleID] {
             // Only the desktopSoftware entity is reliable for Mac apps; the macSoftware fallback can
             // return the iPhone version of a universal purchase (百度网盘 8.9.7 vs 13.36.0).
@@ -187,6 +190,19 @@ public struct Checker {
         }
         return CheckResult(app: app, status: app.hasOwnUpdater ? .selfUpdating : .unknown,
                            source: nil, latest: nil, downloadURL: nil)
+    }
+
+    private func checkSteam(_ app: InstalledApp) async -> CheckResult {
+        // "6.1" means the client is not there yet: Steam fetches the newest one on first launch.
+        guard app.version.count >= 10, let data = try? await fetch(SteamClient.remote),
+              let latest = SteamClient.version(inManifest: String(decoding: data, as: UTF8.self)) else {
+            return CheckResult(app: app, status: .selfUpdating, source: nil, latest: nil, downloadURL: nil)
+        }
+        var result = compare(app, latest: latest, source: .steam)
+        result.confident = true  // Build times, so the whole number is the "major" version.
+        result.releaseDate = TimeInterval(latest).map(Date.init(timeIntervalSince1970:))
+        result.updatesInApp = true
+        return result
     }
 
     public func check(_ app: InstalledApp, recipe: Recipe) async -> CheckResult? {

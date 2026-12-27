@@ -495,7 +495,8 @@ struct AppRow: View {
             case .updates:
                 if result.updatesInApp {
                     button("Open App")
-                        .help("The vendor’s installer won’t run over an installed copy. The app updates itself.")
+                        .help(result.installerApp == nil ? "Update it in the app"
+                              : "The vendor’s installer won’t run over an installed copy. The app updates itself.")
                 } else {
                     button(result.source == .appStore ? "Open App Store" : "Update")
                 }

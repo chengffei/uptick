@@ -188,7 +188,7 @@ public enum AppScanner {
         let short = (info["CFBundleShortVersionString"] as? String).flatMap { $0.isEmpty ? nil : $0 }
         return InstalledApp(
             url: url, name: name, bundleID: bundleID,
-            version: short ?? build ?? "",
+            version: (bundleID == SteamClient.bundleID ? SteamClient.installedVersion() : nil) ?? short ?? build ?? "",
             build: build,
             kind: .mac,
             isAppStore: fm.fileExists(atPath: contents.appendingPathComponent("_MASReceipt/receipt").path),
