@@ -33,18 +33,18 @@ final class ProgressTileView: NSView {
 
     override func draw(_ dirtyRect: NSRect) {
         NSApp.applicationIconImage?.draw(in: bounds)
-        // Inside the icon's rounded square, near its bottom edge.
-        let width = bounds.width * 0.58, height = max(bounds.height * 0.07, 6)
-        let track = NSRect(x: bounds.midX - width / 2, y: bounds.height * 0.165, width: width, height: height)
+        // Inside the rounded square, between its bottom edge and the arrow.
+        let width = bounds.width * 0.58, height = max(bounds.height * 0.06, 6)
+        let track = NSRect(x: bounds.midX - width / 2, y: bounds.height * 0.135, width: width, height: height)
         let radius = height / 2
-        // The icon is near-black, so the empty track is a light tint, not a dark one.
+        // The icon is dark, so the empty track is a light tint, not a dark one.
         NSColor.white.withAlphaComponent(0.22).setFill()
         NSBezierPath(roundedRect: track, xRadius: radius, yRadius: radius).fill()
         let inner = track.insetBy(dx: 1.5, dy: 1.5)
         let filled = NSRect(x: inner.minX, y: inner.minY,
                             width: max(inner.width * fraction, inner.height), height: inner.height)
         // The icon's own arrow green.
-        NSColor(red: 0x32 / 255, green: 0xD7 / 255, blue: 0x4B / 255, alpha: 1).setFill()
+        NSColor(red: 0x8F / 255, green: 0xE8 / 255, blue: 0x63 / 255, alpha: 1).setFill()
         NSBezierPath(roundedRect: filled, xRadius: inner.height / 2, yRadius: inner.height / 2).fill()
     }
 }
