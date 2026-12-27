@@ -82,7 +82,7 @@ private struct StatusLine: View {
     @ViewBuilder
     private var indicator: some View {
         if let fraction {
-            ProgressView(value: fraction).tint(.uptickGreen).frame(width: 90)
+            ProgressView(value: fraction).tint(.uptickGreenLine).frame(width: 90)
         } else if isChecking {
             ProgressView().controlSize(.small)
         }
@@ -220,7 +220,7 @@ struct UpdatesView: View {
             if model.hasInstallableUpdates, pending.count > 1 {
                 Spacer(minLength: 0)
                 Button { Task { await model.updateAll() } } label: {
-                    Text("Update All").fontWeight(.medium).lineLimit(1).padding(.horizontal, 14)
+                    Text("Update All").fontWeight(.medium).foregroundStyle(Color.uptickGreenText).lineLimit(1).padding(.horizontal, 14)
                 }
                 .prominentButton()
                 .disabled(model.isChecking)

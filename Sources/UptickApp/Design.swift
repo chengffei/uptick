@@ -6,22 +6,25 @@ import SwiftUI
 //   macOS 26 and later, standard ones before that.
 // - Green means there is something to do. When there is not, nothing asks for a click.
 
+/// One hue, the pale blue-green of celadon glaze. Fills are light with dark text of the same hue,
+/// never white on a saturated green.
 extension Color {
-    /// The arrow in the icon, dark enough for white text on top.
-    static let uptickGreen = Color(nsColor: NSColor(name: nil) { appearance in
-        appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
-            ? NSColor(srgbRed: 0.19, green: 0.62, blue: 0.31, alpha: 1)
-            : NSColor(srgbRed: 0.14, green: 0.54, blue: 0.24, alpha: 1)
-    })
-}
+    /// Behind a button's text.
+    static let uptickGreen = adaptive(light: 0xB3DDCE, dark: 0x2F6154)
+    /// Tint for Liquid Glass, which makes a color stronger than it is: paler and grayer than the fill.
+    static let uptickGreenGlass = adaptive(light: 0xC3DDD4, dark: 0x33594F)
+    /// Text on that, and on the window.
+    static let uptickGreenText = adaptive(light: 0x1C5C4A, dark: 0xB2E3D3)
+    /// Thin shapes that need to stand out from the window: the progress bar.
+    static let uptickGreenLine = adaptive(light: 0x6FB8A0, dark: 0x7CC4AD)
 
-extension Color {
-    /// The same green as text, lighter in dark mode so it stays readable.
-    static let uptickGreenText = Color(nsColor: NSColor(name: nil) { appearance in
-        appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
-            ? NSColor(srgbRed: 0.36, green: 0.82, blue: 0.49, alpha: 1)
-            : NSColor(srgbRed: 0.10, green: 0.46, blue: 0.19, alpha: 1)
-    })
+    private static func adaptive(light: Int, dark: Int) -> Color {
+        Color(nsColor: NSColor(name: nil) { appearance in
+            let hex = appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? dark : light
+            return NSColor(srgbRed: CGFloat(hex >> 16) / 255, green: CGFloat(hex >> 8 & 0xFF) / 255,
+                           blue: CGFloat(hex & 0xFF) / 255, alpha: 1)
+        })
+    }
 }
 
 extension View {
@@ -35,11 +38,11 @@ extension View {
         }
     }
 
-    /// The page's one tinted button.
+    /// The page's one tinted button. Its label sets `uptickGreenText`: the style would pick black or white.
     @ViewBuilder
     func prominentButton() -> some View {
         if #available(macOS 26, *) {
-            buttonStyle(.glassProminent).tint(.uptickGreen)
+            buttonStyle(.glassProminent).tint(.uptickGreenGlass)
         } else {
             buttonStyle(.borderedProminent).tint(.uptickGreen)
         }
@@ -71,10 +74,10 @@ struct UpdateButtonStyle: ButtonStyle {
         configuration.label
             .font(isAlone ? .title3.weight(.semibold) : .body.weight(.medium))
             .lineLimit(1)
-            .foregroundStyle(isAlone ? Color.white : .uptickGreenText)
+            .foregroundStyle(Color.uptickGreenText)
             .padding(.horizontal, isAlone ? 30 : 13)
             .padding(.vertical, isAlone ? 9 : 5)
-            .background(Color.uptickGreen.opacity(isAlone ? 1 : 0.15), in: .capsule)
+            .background(Color.uptickGreen.opacity(isAlone ? 1 : 0.5), in: .capsule)
             .contentShape(.capsule)
             .opacity(isEnabled ? (configuration.isPressed ? 0.7 : 1) : 0.4)
     }
