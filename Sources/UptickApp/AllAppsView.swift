@@ -6,48 +6,23 @@ struct AllAppsView: View {
     enum Filter { case all, unchecked, ignored }
 
     @Environment(AppModel.self) private var model
-    @Binding var filter: Filter
+    let filter: Filter
     @State private var search = ""
     @State private var selection: URL?
     @State private var order = [KeyPathComparator(\AppEntry.name, comparator: .localizedStandard)]
-    @FocusState private var searching: Bool
 
     var body: some View {
-        let entries = model.entries
-        let unchecked = entries.filter(\.isUnchecked).count
-        let ignored = entries.filter { $0.group == .ignored }.count
-        VStack(alignment: .leading, spacing: 0) {
-            HStack(spacing: 12) {
-                Picker("View", selection: $filter) {
-                    Text("All \(entries.count)").tag(Filter.all)
-                    Text("Can’t Check \(unchecked)").tag(Filter.unchecked)
-                    Text("Ignored \(ignored)").tag(Filter.ignored)
+        table(shown(model.entries))
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if let note {
+                    Text(note)
+                        .font(.callout).foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(.horizontal, 20)
+                        .padding(.vertical, 10)
                 }
-                .pickerStyle(.segmented)
-                .labelsHidden()
-                .fixedSize()
-                Spacer(minLength: 0)
-                TextField("Search", text: $search)
-                    .textFieldStyle(.roundedBorder)
-                    .frame(minWidth: 90, maxWidth: 200)
-                    .focused($searching)
-                    .onExitCommand { search = "" }
-                    .background {
-                        Button("Search") { searching = true }.keyboardShortcut("f").opacity(0).accessibilityHidden(true)
-                    }
             }
-            .padding(.horizontal, 20)
-            .padding(.vertical, 12)
-            if let note {
-                Text(note)
-                    .font(.callout).foregroundStyle(.secondary)
-                    // Not fixedSize: that would make the window as tall as this text at its narrowest.
-                    .layoutPriority(1)
-                    .padding(.horizontal, 20)
-                    .padding(.bottom, 10)
-            }
-            table(shown(entries))
-        }
+            .searchable(text: $search, placement: .toolbar, prompt: Text("Search"))
     }
 
     private var note: LocalizedStringKey? {
@@ -77,7 +52,7 @@ struct AllAppsView: View {
                     AppIcon(app: entry.result.app, size: 24)
                     Text(entry.name).lineLimit(1)
                 }
-                .padding(.vertical, 2)
+                .padding(.vertical, 4)
             }
             .width(min: 130, ideal: 170)
             TableColumn("Version") { entry in
@@ -105,6 +80,7 @@ struct AllAppsView: View {
             }
             .width(24)
         }
+        .tableStyle(.inset(alternatesRowBackgrounds: false))
         .contextMenu(forSelectionType: URL.self) { urls in
             if let entry = rows.first(where: { urls.contains($0.id) }) {
                 AppMenu(result: entry.result, group: entry.group)

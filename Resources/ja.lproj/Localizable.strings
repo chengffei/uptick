@@ -93,7 +93,6 @@
 "Background checks could not be turned on: %@" = "バックグラウンド確認をオンにできませんでした：%@";
 "1 update available" = "1 件のアップデートがあります";
 "%lld updates available" = "%lld 件のアップデートがあります";
-"View" = "表示";
 "All Apps" = "すべてのアプリ";
 "1 app is up to date" = "1 個のアプリは最新です";
 "%lld apps are up to date" = "%lld 個のアプリは最新です";
@@ -101,9 +100,6 @@
 "%lld apps can’t be checked" = "%lld 個のアプリは確認できません";
 "No apps could be checked" = "確認できたアプリがありません";
 "Relaunch to Finish" = "再起動して完了";
-"All %lld" = "すべて %lld";
-"Can’t Check %lld" = "確認不可 %lld";
-"Ignored %lld" = "無視 %lld";
 "Search" = "検索";
 "Name" = "名前";
 "Version" = "バージョン";
@@ -117,3 +113,5 @@
 "Uptick can’t read the latest version of these apps. Some update themselves. If you know a source, choose Add Source… from an app’s menu." = "これらのアプリの最新バージョンは Uptick では読み取れません。自動でアップデートするものもあります。入手元を知っている場合は、アプリのメニューから「ソースを追加…」を選んでください。";
 "More" = "その他";
 "Report a Problem…" = "問題を報告…";
+"Can’t Check" = "確認不可";
+"Library" = "ライブラリ";

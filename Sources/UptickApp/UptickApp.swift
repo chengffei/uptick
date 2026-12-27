@@ -53,6 +53,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        // UPTICK_SNAPSHOT_DARK=1 opens the real window in dark mode, for screenshots with glass.
+        if ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_DARK"] != nil { NSApp.appearance = NSAppearance(named: .darkAqua) }
         watchDock()
         Task.detached(priority: .utility) { PackageInspector.removeLeftovers() }
         BackgroundAgent.restoreIfNeeded()
@@ -75,15 +77,21 @@ struct UptickApp: App {
         Window("Uptick", id: "main") {
             ContentView()
                 .environment(model)
-                .frame(minWidth: 700, minHeight: 420)
+                .frame(minWidth: 920, minHeight: 460)
         }
-        .defaultSize(width: 720, height: 640)
+        .defaultSize(width: 960, height: 640)
         .commands {
             CommandGroup(after: .appInfo) {
                 // Uptick itself, in the usual place under About. The apps in the list have Check Again.
                 Button("Check for Updates…") { Task { await model.checkForSelfUpdate() } }
                     .disabled(model.isCheckingSelf || model.isBusy)
                 Button("Star Uptick on GitHub…") { NSWorkspace.shared.open(AppModel.repoURL) }
+            }
+            CommandGroup(before: .toolbar) {
+                Button("Check Again") { Task { await model.refresh() } }
+                    .keyboardShortcut("r")
+                    .disabled(model.isChecking)
+                Divider()
             }
             // There is no help book, so the standard item would only say so.
             CommandGroup(replacing: .help) {

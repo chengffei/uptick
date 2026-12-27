@@ -93,7 +93,6 @@
 "Background checks could not be turned on: %@" = "后台检查没能打开：%@";
 "1 update available" = "有 1 个更新";
 "%lld updates available" = "有 %lld 个更新";
-"View" = "显示";
 "All Apps" = "全部应用";
 "1 app is up to date" = "1 个 app 已是最新";
 "%lld apps are up to date" = "%lld 个 app 已是最新";
@@ -101,9 +100,6 @@
 "%lld apps can’t be checked" = "%lld 个 app 无法检查";
 "No apps could be checked" = "没有查到任何 app 的版本";
 "Relaunch to Finish" = "重启后生效";
-"All %lld" = "全部 %lld";
-"Can’t Check %lld" = "无法检查 %lld";
-"Ignored %lld" = "已忽略 %lld";
 "Search" = "搜索";
 "Name" = "名称";
 "Version" = "版本";
@@ -117,3 +113,5 @@
 "Uptick can’t read the latest version of these apps. Some update themselves. If you know a source, choose Add Source… from an app’s menu." = "Uptick 读不到这些 app 的最新版本，其中一些会自行更新。如果你知道来源，可在 app 的菜单里选「添加来源…」。";
 "More" = "更多";
 "Report a Problem…" = "反馈问题…";
+"Can’t Check" = "无法检查";
+"Library" = "资料库";

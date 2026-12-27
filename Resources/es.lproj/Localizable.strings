@@ -93,7 +93,6 @@
 "Background checks could not be turned on: %@" = "No se pudo activar la comprobación en segundo plano: %@";
 "1 update available" = "1 actualización disponible";
 "%lld updates available" = "%lld actualizaciones disponibles";
-"View" = "Visualización";
 "All Apps" = "Todas las apps";
 "1 app is up to date" = "1 app está al día";
 "%lld apps are up to date" = "%lld apps están al día";
@@ -101,9 +100,6 @@
 "%lld apps can’t be checked" = "%lld apps no se pueden comprobar";
 "No apps could be checked" = "No se pudo comprobar ninguna app";
 "Relaunch to Finish" = "Reabrir para terminar";
-"All %lld" = "Todas %lld";
-"Can’t Check %lld" = "Sin comprobar %lld";
-"Ignored %lld" = "Ignoradas %lld";
 "Search" = "Buscar";
 "Name" = "Nombre";
 "Version" = "Versión";
@@ -117,3 +113,5 @@
 "Uptick can’t read the latest version of these apps. Some update themselves. If you know a source, choose Add Source… from an app’s menu." = "Uptick no puede leer la última versión de estas apps. Algunas se actualizan solas. Si conoces una fuente, elige «Añadir fuente…» en el menú de la app.";
 "More" = "Más";
 "Report a Problem…" = "Informar de un problema…";
+"Can’t Check" = "Sin comprobar";
+"Library" = "Biblioteca";

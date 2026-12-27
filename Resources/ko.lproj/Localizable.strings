@@ -93,7 +93,6 @@
 "Background checks could not be turned on: %@" = "백그라운드 확인을 켤 수 없습니다: %@";
 "1 update available" = "업데이트 1개 사용 가능";
 "%lld updates available" = "업데이트 %lld개 사용 가능";
-"View" = "보기";
 "All Apps" = "모든 앱";
 "1 app is up to date" = "앱 1개가 최신 상태입니다";
 "%lld apps are up to date" = "앱 %lld개가 최신 상태입니다";
@@ -101,9 +100,6 @@
 "%lld apps can’t be checked" = "앱 %lld개를 확인할 수 없음";
 "No apps could be checked" = "확인할 수 있는 앱이 없습니다";
 "Relaunch to Finish" = "다시 실행하여 완료";
-"All %lld" = "전체 %lld";
-"Can’t Check %lld" = "확인 불가 %lld";
-"Ignored %lld" = "무시됨 %lld";
 "Search" = "검색";
 "Name" = "이름";
 "Version" = "버전";
@@ -117,3 +113,5 @@
 "Uptick can’t read the latest version of these apps. Some update themselves. If you know a source, choose Add Source… from an app’s menu." = "Uptick이 이 앱들의 최신 버전을 읽을 수 없습니다. 일부는 자체적으로 업데이트됩니다. 출처를 알고 있다면 앱 메뉴에서 ‘소스 추가…’를 선택하세요.";
 "More" = "더 보기";
 "Report a Problem…" = "문제 신고…";
+"Can’t Check" = "확인 불가";
+"Library" = "보관함";
