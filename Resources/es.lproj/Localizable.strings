@@ -100,3 +100,11 @@
 "Background checks could not be turned on: %@" = "No se pudo activar la comprobación en segundo plano: %@";
 "1 update available" = "1 actualización disponible";
 "%lld updates available" = "%lld actualizaciones disponibles";
+"View" = "Visualización";
+"All Apps" = "Todas las apps";
+"1 app is up to date" = "1 app está al día";
+"%lld apps are up to date" = "%lld apps están al día";
+"1 app can’t be checked" = "1 app no se puede comprobar";
+"%lld apps can’t be checked" = "%lld apps no se pueden comprobar";
+"No apps could be checked" = "No se pudo comprobar ninguna app";
+"Relaunch to Finish" = "Reabrir para terminar";

@@ -16,14 +16,19 @@ done
 
 # SwiftPM from Command Line Tools lacks the SwiftUI macro plugins; use Xcode's toolchain.
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
+# SwiftPM records the deployment target as the SDK version, and macOS then draws the app in the
+# look of that old release. Record the SDK really used; the minimum macOS stays the same.
+MIN=$(/usr/libexec/PlistBuddy -c 'Print :LSMinimumSystemVersion' Resources/Info.plist)
+SDK=$(xcrun --sdk macosx --show-sdk-version)
+LINK=(-Xlinker -platform_version -Xlinker macos -Xlinker "$MIN" -Xlinker "$SDK")
 if [ "$UNIVERSAL" = 1 ]; then
-    swift build -c "$CONFIG" --product UptickApp --arch arm64 --arch x86_64
+    swift build -c "$CONFIG" --product UptickApp --arch arm64 --arch x86_64 "${LINK[@]}"
     CAP="$(tr '[:lower:]' '[:upper:]' <<< "${CONFIG:0:1}")${CONFIG:1}"
     # Xcode 26+ puts multi-arch products here; older toolchains used .build/apple/.
     BIN=".build/out/Products/$CAP/UptickApp"
     [ -f "$BIN" ] || BIN=".build/apple/Products/$CAP/UptickApp"
 else
-    swift build -c "$CONFIG" --product UptickApp
+    swift build -c "$CONFIG" --product UptickApp "${LINK[@]}"
     BIN=".build/$CONFIG/UptickApp"
 fi
 

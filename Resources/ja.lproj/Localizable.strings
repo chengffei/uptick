@@ -100,3 +100,11 @@
 "Background checks could not be turned on: %@" = "バックグラウンド確認をオンにできませんでした：%@";
 "1 update available" = "1 件のアップデートがあります";
 "%lld updates available" = "%lld 件のアップデートがあります";
+"View" = "表示";
+"All Apps" = "すべてのアプリ";
+"1 app is up to date" = "1 個のアプリは最新です";
+"%lld apps are up to date" = "%lld 個のアプリは最新です";
+"1 app can’t be checked" = "1 個のアプリは確認できません";
+"%lld apps can’t be checked" = "%lld 個のアプリは確認できません";
+"No apps could be checked" = "確認できたアプリがありません";
+"Relaunch to Finish" = "再起動して完了";

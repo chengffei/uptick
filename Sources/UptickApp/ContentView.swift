@@ -9,13 +9,179 @@ struct ContentView: View {
     @State private var showSelfUpdating = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_EXPANDED"] != nil
     @State private var showIgnored = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_EXPANDED"] != nil
 
+    @State private var page: Page = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_EXPANDED"] != nil ? .all : .updates
+    /// Set by "8 apps can’t be checked", so All Apps opens at those groups.
+    @State private var scrollTarget: Group?
+
+    /// Updates holds only what needs doing; All Apps is the inventory.
+    enum Page { case updates, all }
+
     var body: some View {
-        List {
-            section(.updates, title: "Updates", footer: nil)
-            section(.review, title: "Needs a Look",
-                    footer: "These versions may not compare correctly. Verify downloads the update and reads its real version; nothing is installed.")
-            // One quiet block below the updates: nothing in it needs doing.
-            Section {
+        content
+            .opacity(model.isChecking && !model.results.isEmpty ? 0.45 : 1)
+            .animation(.easeInOut(duration: 0.2), value: model.isChecking)
+            .frame(maxWidth: .infinity, maxHeight: .infinity)
+            .background(Color(nsColor: .textBackgroundColor))
+            .safeAreaInset(edge: .top, spacing: 0) {
+                if model.isChecking {
+                    CheckingBar(progress: model.progress)
+                } else if let update = model.selfUpdate {
+                    SelfUpdateBar(version: update.latest ?? "", job: model.selfUpdateJob) {
+                        Task { await model.updateSelf() }
+                    }
+                } else if model.showStarPrompt {
+                    StarPromptBar(star: model.starOnGitHub, dismiss: model.dismissStarPrompt)
+                }
+            }
+            .toolbar {
+                ToolbarItem(placement: .principal) {
+                    Picker("View", selection: $page) {
+                        Text("Updates").tag(Page.updates)
+                        Text("All Apps").tag(Page.all)
+                    }
+                    .pickerStyle(.segmented)
+                    .labelsHidden()
+                    .fixedSize()
+                }
+                ToolbarItem(placement: .primaryAction) {
+                    if model.isChecking {
+                        ProgressView().controlSize(.small).padding(.horizontal, 6)
+                    } else {
+                        Button {
+                            Task { await model.refresh() }
+                        } label: {
+                            Label("Check Again", systemImage: "arrow.clockwise")
+                        }
+                        .help("Check Again")
+                    }
+                }
+            }
+            .task {
+                if model.results.isEmpty { await model.refresh() }
+            }
+    }
+
+    @ViewBuilder
+    private var content: some View {
+        if page == .all {
+            allApps
+        } else if model.lastChecked == nil {
+            Color.clear
+        } else if updateCount == 0, model.items(in: .review).isEmpty, waitingForRelaunch.isEmpty {
+            allClear
+        } else {
+            updates
+        }
+    }
+
+    // MARK: Updates
+
+    private var updateCount: Int { model.items(in: .updates).count }
+    private var currentCount: Int { model.items(in: .current).count }
+    private var uncheckedCount: Int { model.items(in: .selfUpdating).count + model.items(in: .unknown).count }
+
+    /// Already updated on disk, but the running copy is still the old one.
+    private var waitingForRelaunch: [CheckResult] {
+        (model.items(in: .current) + model.items(in: .selfUpdating) + model.items(in: .unknown))
+            .filter { model.awaitingRelaunch.contains($0.app.url) }
+    }
+
+    private var updates: some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 2) {
+                    headline.font(.title.bold())
+                    lastChecked.foregroundStyle(.secondary)
+                }
+                Spacer()
+                if model.hasInstallableUpdates {
+                    Button("Update All") { Task { await model.updateAll() } }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.large)
+                        .tint(.uptickGreen)
+                        .disabled(model.isChecking)
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 16)
+            List {
+                Section {
+                    ForEach(model.items(in: .updates), id: \.app.url) { AppRow(result: $0, group: .updates) }
+                }
+                section(.review, title: "Needs a Look",
+                        footer: "These versions may not compare correctly. Verify downloads the update and reads its real version; nothing is installed.")
+                if !waitingForRelaunch.isEmpty {
+                    Section {
+                        ForEach(waitingForRelaunch, id: \.app.url) { AppRow(result: $0, group: .current) }
+                    } header: {
+                        header("Relaunch to Finish", count: waitingForRelaunch.count)
+                    }
+                }
+                HStack(spacing: 16) {
+                    if updateCount > 0, currentCount > 0 { upToDate.foregroundStyle(.secondary) }
+                    uncheckedLink
+                }
+                .padding(.vertical, 8)
+                .listRowSeparator(.hidden)
+            }
+            .listStyle(.inset(alternatesRowBackgrounds: false))
+        }
+    }
+
+    /// Nothing to do: say so, instead of leaving an empty list to interpret.
+    private var allClear: some View {
+        VStack(spacing: 0) {
+            Image(systemName: currentCount > 0 ? "checkmark.circle.fill" : "questionmark.circle.fill")
+                .font(.system(size: 64))
+                .symbolRenderingMode(.palette)
+                .foregroundStyle(.white, currentCount > 0 ? Color.uptickGreen : Color.secondary)
+                .accessibilityHidden(true)
+                .padding(.bottom, 16)
+            headline.font(.title.bold()).multilineTextAlignment(.center)
+            lastChecked.foregroundStyle(.secondary).padding(.top, 4)
+            uncheckedLink.padding(.top, 16)
+        }
+        .padding(20)
+    }
+
+    private var headline: Text {
+        switch updateCount {
+        case 0: currentCount > 0 ? upToDate : Text("No apps could be checked")
+        case 1: Text("1 update available")
+        case let count: Text("\(count) updates available")
+        }
+    }
+
+    private var upToDate: Text {
+        currentCount == 1 ? Text("1 app is up to date") : Text("\(currentCount) apps are up to date")
+    }
+
+    private var lastChecked: Text {
+        guard let date = model.lastChecked else { return Text(verbatim: "") }
+        return Text("Last checked \(date.formatted(date: .omitted, time: .shortened))")
+    }
+
+    @ViewBuilder
+    private var uncheckedLink: some View {
+        if uncheckedCount > 0 {
+            Button {
+                showSelfUpdating = true
+                showUnknown = true
+                scrollTarget = model.items(in: .selfUpdating).isEmpty ? .unknown : .selfUpdating
+                page = .all
+            } label: {
+                uncheckedCount == 1 ? Text("1 app can’t be checked") : Text("\(uncheckedCount) apps can’t be checked")
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(Color.uptickGreen)
+        }
+    }
+
+    // MARK: All Apps
+
+    private var allApps: some View {
+        ScrollViewReader { proxy in
+            List {
                 collapsible(.current, title: "Up to Date", expanded: $showCurrent, note: nil)
                 collapsible(.selfUpdating, title: "Updates Itself", expanded: $showSelfUpdating,
                             note: "These apps have their own updater, but publish no versions Uptick can read. Update them from inside the app.")
@@ -24,49 +190,18 @@ struct ContentView: View {
                 collapsible(.ignored, title: "Ignored", expanded: $showIgnored,
                             note: "Uptick offers no updates for these. Right-click an app to stop ignoring it.")
             }
-        }
-        .listStyle(.inset(alternatesRowBackgrounds: false))
-        .opacity(model.isChecking && !model.results.isEmpty ? 0.45 : 1)
-        .animation(.easeInOut(duration: 0.2), value: model.isChecking)
-        .safeAreaInset(edge: .top, spacing: 0) {
-            if model.isChecking {
-                CheckingBar(progress: model.progress)
-            } else if let update = model.selfUpdate {
-                SelfUpdateBar(version: update.latest ?? "", job: model.selfUpdateJob) {
-                    Task { await model.updateSelf() }
+            .listStyle(.inset(alternatesRowBackgrounds: false))
+            .task(id: scrollTarget) {
+                guard let target = scrollTarget else { return }
+                // The first scroll works from estimated row heights and stops short; by the second
+                // the rows around the target are laid out.
+                for _ in 0..<2 {
+                    try? await Task.sleep(for: .milliseconds(60))
+                    proxy.scrollTo(target, anchor: .top)
                 }
-            } else if model.showStarPrompt {
-                StarPromptBar(star: model.starOnGitHub, dismiss: model.dismissStarPrompt)
+                scrollTarget = nil
             }
         }
-        .navigationSubtitle(subtitle)
-        .toolbar {
-            ToolbarItemGroup {
-                if model.isChecking {
-                    ProgressView().controlSize(.small).padding(.horizontal, 6)
-                } else {
-                    Button {
-                        Task { await model.refresh() }
-                    } label: {
-                        Label("Check Again", systemImage: "arrow.clockwise")
-                    }
-                    .help("Check Again")
-                }
-                Button("Update All") {
-                    Task { await model.updateAll() }
-                }
-                .disabled(!model.hasInstallableUpdates || model.isChecking)
-            }
-        }
-        .task {
-            if model.results.isEmpty { await model.refresh() }
-        }
-    }
-
-    private var subtitle: Text {
-        if model.isChecking { return Text("Checking…") }
-        guard let date = model.lastChecked else { return Text(verbatim: "") }
-        return Text("Last checked \(date.formatted(date: .omitted, time: .shortened))")
     }
 
     @ViewBuilder
@@ -75,10 +210,14 @@ struct ContentView: View {
         if !items.isEmpty {
             Section {
                 ForEach(items, id: \.app.url) { AppRow(result: $0, group: group) }
+                // A row, not a section footer: the list cuts a footer off after one line.
+                if let footer {
+                    Text(footer).font(.caption).foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .listRowSeparator(.hidden)
+                }
             } header: {
                 header(title, count: items.count)
-            } footer: {
-                if let footer { Text(footer) }
             }
         }
     }
@@ -117,6 +256,7 @@ struct ContentView: View {
             .buttonStyle(.plain)
             .accessibilityValue(expanded.wrappedValue ? Text("Expanded") : Text("Collapsed"))
             .listRowSeparator(.hidden)
+            .id(group)
             if expanded.wrappedValue {
                 ForEach(items, id: \.app.url) { AppRow(result: $0, group: group) }
             }
@@ -130,6 +270,15 @@ struct ContentView: View {
         }
         .font(.headline)
     }
+}
+
+extension Color {
+    /// The arrow in the icon, dark enough for white text on top.
+    static let uptickGreen = Color(nsColor: NSColor(name: nil) { appearance in
+        appearance.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua
+            ? NSColor(srgbRed: 0.19, green: 0.62, blue: 0.31, alpha: 1)
+            : NSColor(srgbRed: 0.14, green: 0.54, blue: 0.24, alpha: 1)
+    })
 }
 
 /// Shown above the list while checking: what is happening and how far along it is.
@@ -385,7 +534,7 @@ struct AppRow: View {
 
     private func button(_ title: LocalizedStringKey) -> some View {
         Button(title) { model.start(result) }
-            .controlSize(.small)
+            .controlSize(.regular)
             .disabled(model.isChecking)
     }
 }

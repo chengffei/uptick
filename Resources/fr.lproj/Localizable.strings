@@ -100,3 +100,11 @@
 "Background checks could not be turned on: %@" = "Impossible d’activer la vérification en arrière-plan : %@";
 "1 update available" = "1 mise à jour disponible";
 "%lld updates available" = "%lld mises à jour disponibles";
+"View" = "Présentation";
+"All Apps" = "Toutes les apps";
+"1 app is up to date" = "1 app est à jour";
+"%lld apps are up to date" = "%lld apps sont à jour";
+"1 app can’t be checked" = "1 app ne peut pas être vérifiée";
+"%lld apps can’t be checked" = "%lld apps ne peuvent pas être vérifiées";
+"No apps could be checked" = "Aucune app n’a pu être vérifiée";
+"Relaunch to Finish" = "Relancer pour terminer";

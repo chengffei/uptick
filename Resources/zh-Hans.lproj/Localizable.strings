@@ -100,3 +100,11 @@
 "Background checks could not be turned on: %@" = "后台检查没能打开：%@";
 "1 update available" = "有 1 个更新";
 "%lld updates available" = "有 %lld 个更新";
+"View" = "显示";
+"All Apps" = "全部应用";
+"1 app is up to date" = "1 个 app 已是最新";
+"%lld apps are up to date" = "%lld 个 app 已是最新";
+"1 app can’t be checked" = "1 个 app 无法检查";
+"%lld apps can’t be checked" = "%lld 个 app 无法检查";
+"No apps could be checked" = "没有查到任何 app 的版本";
+"Relaunch to Finish" = "重启后生效";
