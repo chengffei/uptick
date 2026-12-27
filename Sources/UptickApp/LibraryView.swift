@@ -25,6 +25,8 @@ struct LibraryView: View {
 
     var body: some View {
         let rows = shown(model.entries)
+        VStack(spacing: 0) {
+        header(count: rows.count)
         ScrollView {
             LazyVStack(spacing: 0) {
                 if let note {
@@ -40,12 +42,13 @@ struct LibraryView: View {
                 }
             }
             .padding(.horizontal, 20)
-            .padding(.bottom, 16)
+            .padding(.vertical, 8)
         }
+        .softEdges()
         .overlay {
             if rows.isEmpty, !search.isEmpty { ContentUnavailableView.search(text: search) }
         }
-        .pinnedHeader { header(count: rows.count) }
+        }
     }
 
     private func header(count: Int) -> some View {
@@ -102,7 +105,7 @@ struct LibraryView: View {
         }
         .padding(.horizontal, 16)
         .padding(.top, 2)
-        .padding(.bottom, 10)
+        .padding(.bottom, 2)
     }
 
     private var note: LocalizedStringKey? {

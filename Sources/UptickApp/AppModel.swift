@@ -28,6 +28,8 @@ final class AppModel {
     private(set) var lastChecked: Date?
     /// Apps checked so far in the current run, and how many there are.
     private(set) var progress = (done: 0, total: 0)
+    /// Every app on this Mac, known before the check of their versions ends.
+    private(set) var installed: [InstalledApp] = []
     private(set) var jobs: [URL: Job] = [:] {
         didSet { trackBatch(oldValue) }
     }
@@ -275,6 +277,7 @@ final class AppModel {
         defer { isChecking = false }
         async let ownUpdate = SelfUpdate.check()
         let apps = await Task.detached { AppScanner.scan() }.value
+        installed = apps.sorted { $0.displayName.localizedStandardCompare($1.displayName) == .orderedAscending }
         progress = (0, apps.count)
         results = await Checker(learned: learned).check(apps) { done, total in
             Task { @MainActor in self.progress = (max(self.progress.done, done), total) }

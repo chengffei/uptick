@@ -1,12 +1,10 @@
 import SwiftUI
 
-// Uptick is a utility you open, act in and close: one small upright window, one column, the
-// buttons at its foot. No sidebar, no toolbar, no table. Its look follows Apple's Liquid Glass guidance:
-// - Glass is for what floats over the content: the buttons at the foot and the notice above them.
-//   Rows and cards are content and use a standard material, never glass.
-// - Glass needs something behind it: a soft light at the top, in the green of the icon.
-// - Green marks the next step: Check Again, Update All or an update's own button. One solid button at a time.
-// macOS 14 and 15 have no Liquid Glass and get the standard materials and buttons.
+// Uptick is a utility you open, act in and close: one small upright window, one thought at a time.
+// - The apps' own icons are the only decoration. No cards, badges or drawn symbols beside them.
+// - The window itself is glass over the desktop; the buttons at its foot are Liquid Glass on
+//   macOS 26 and later, standard ones before that.
+// - Green means there is something to do. When there is not, nothing asks for a click.
 
 extension Color {
     /// The arrow in the icon, dark enough for white text on top.
@@ -27,11 +25,6 @@ extension Color {
 }
 
 extension View {
-    /// A group of rows in the content layer.
-    func card() -> some View {
-        background(.thinMaterial, in: .rect(cornerRadius: 16, style: .continuous))
-    }
-
     /// A bar that floats over the page.
     @ViewBuilder
     func floatingGlass() -> some View {
@@ -57,78 +50,44 @@ extension View {
         if #available(macOS 26, *) { buttonStyle(.glass) } else { buttonStyle(.bordered) }
     }
 
-    /// Keeps a header in place above a scrolling page.
-    @ViewBuilder
-    func pinnedHeader(@ViewBuilder _ header: () -> some View) -> some View {
-        if #available(macOS 26, *) {
-            modifier(PinnedHeader(header: header()))
-        } else {
-            safeAreaInset(edge: .top, spacing: 0) { header().background(.bar) }
+    /// Rows fade at the top and bottom of a list instead of being cut off.
+    func softEdges() -> some View {
+        mask {
+            VStack(spacing: 0) {
+                LinearGradient(colors: [.clear, .black], startPoint: .top, endPoint: .bottom).frame(height: 10)
+                Color.black
+                LinearGradient(colors: [.black, .clear], startPoint: .top, endPoint: .bottom).frame(height: 18)
+            }
         }
     }
 }
 
-/// The button of an update: green text on a light green capsule, or solid green when it is the only one.
+/// The button of an update: a light green capsule in a list, large and solid when it is the only one.
 struct UpdateButtonStyle: ButtonStyle {
-    let filled: Bool
+    let isAlone: Bool
     @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .fontWeight(.medium)
+            .font(isAlone ? .title3.weight(.semibold) : .body.weight(.medium))
             .lineLimit(1)
-            .foregroundStyle(filled ? Color.white : .uptickGreenText)
-            .padding(.horizontal, 12)
-            .padding(.vertical, 5)
-            .background(Color.uptickGreen.opacity(filled ? 1 : 0.15), in: .capsule)
+            .foregroundStyle(isAlone ? Color.white : .uptickGreenText)
+            .padding(.horizontal, isAlone ? 30 : 13)
+            .padding(.vertical, isAlone ? 9 : 5)
+            .background(Color.uptickGreen.opacity(isAlone ? 1 : 0.15), in: .capsule)
             .contentShape(.capsule)
             .opacity(isEnabled ? (configuration.isPressed ? 0.7 : 1) : 0.4)
     }
 }
 
-/// Once the page scrolls, rows blur out under the header instead of showing through it.
-@available(macOS 26, *)
-private struct PinnedHeader<Header: View>: ViewModifier {
-    let header: Header
-    @State private var scrolled = false
-
-    func body(content: Content) -> some View {
-        content
-            .onScrollGeometryChange(for: Bool.self) { $0.contentOffset.y + $0.contentInsets.top > 4 } action: { scrolled = $1 }
-            .safeAreaInset(edge: .top, spacing: 0) {
-                header.background {
-                    Rectangle()
-                        .fill(.regularMaterial)
-                        .mask(LinearGradient(stops: [.init(color: .black, location: 0.8), .init(color: .clear, location: 1)],
-                                             startPoint: .top, endPoint: .bottom))
-                        .padding(.bottom, -14)
-                        .ignoresSafeArea()
-                        .opacity(scrolled ? 1 : 0)
-                        .animation(.easeOut(duration: 0.15), value: scrolled)
-                        .allowsHitTesting(false)
-                }
-            }
+/// The desktop, blurred, behind the whole window.
+struct WindowGlass: NSViewRepresentable {
+    func makeNSView(context: Context) -> NSVisualEffectView {
+        let view = NSVisualEffectView()
+        view.material = .popover
+        view.blendingMode = .behindWindow
+        return view
     }
-}
 
-/// Soft light at the top of the Updates page, for the glass above it to pick up.
-struct Ambient: View {
-    @Environment(\.colorScheme) private var scheme
-
-    var body: some View {
-        GeometryReader { space in
-            HStack(spacing: 0) {
-                Ellipse().fill(Color.teal)
-                Ellipse().fill(Color.green)
-                Ellipse().fill(Color.mint)
-            }
-            .frame(width: space.size.width, height: 200)
-            .blur(radius: 60)
-            .opacity(scheme == .dark ? 0.22 : 0.2)
-            .offset(y: -110)
-        }
-        .clipped()
-        .allowsHitTesting(false)
-        .accessibilityHidden(true)
-    }
+    func updateNSView(_ view: NSVisualEffectView, context: Context) {}
 }
