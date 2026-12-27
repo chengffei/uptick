@@ -44,9 +44,9 @@
   "applicationCategory": "UtilitiesApplication",
   "applicationSubCategory": "软件更新工具",
   "operatingSystem": "macOS 14 或更高",
-  "softwareVersion": "0.9.1",
-  "dateModified": "2026-12-24",
-  "downloadUrl": "https://github.com/chengffei/uptick/releases/download/v0.9.1/Uptick-0.9.1.dmg",
+  "softwareVersion": "0.10.0",
+  "dateModified": "2026-12-27",
+  "downloadUrl": "https://github.com/chengffei/uptick/releases/download/v0.10.0/Uptick-0.10.0.dmg",
   "inLanguage": "zh-Hans",
   "url": "https://chengffei.github.io/uptick/zh/",
   "screenshot": "https://chengffei.github.io/uptick/images/app-zh.png",
@@ -93,7 +93,7 @@
       "name": "Uptick 查不到我的某个 app 怎么办？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "点 app 旁边的「添加来源」，填入它的 appcast 地址或 GitHub 仓库，在你的 Mac 上立刻生效。「请求支持」会打开一个填好的 GitHub issue，让所有人都能用上。"
+        "text": "在 app 的菜单里选「添加来源」，填入它的下载页、appcast 地址或 GitHub 仓库，在你的 Mac 上立刻生效。「请求支持」会打开一个填好的 GitHub issue，让所有人都能用上。"
       }
     }
   ]
@@ -176,21 +176,9 @@
   .btn-secondary:hover { background: rgba(0,0,0,.03); }
   .meta { margin-top: 16px; font-size: 14px; color: var(--muted); }
 
-  .window {
-    margin: 0 auto; max-width: 820px; border-radius: 14px; overflow: hidden; background: #fff;
-    box-shadow: 0 30px 80px rgba(20, 30, 60, .14), 0 0 0 1px rgba(0,0,0,.06);
-  }
-  .titlebar {
-    display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 18px;
-    background: #ececee; border-bottom: 1px solid var(--line); font-size: 14px;
-  }
-  .titlebar i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-  .titlebar i:nth-child(1) { background: #ff5f57; }
-  .titlebar i:nth-child(2) { background: #febc2e; }
-  .titlebar i:nth-child(3) { background: #28c840; }
-  .titlebar b { margin-left: 14px; font-weight: 600; }
-  .titlebar span { color: var(--muted); margin-left: 8px; }
-  .titlebar .tb { margin-left: auto; border: 1px solid rgba(0,0,0,.12); border-radius: 7px; padding: 3px 10px; background: #fff; }
+  /* A real window screenshot, transparent around its rounded corners. */
+  .window { margin: 0 auto; max-width: 400px; }
+  .window img { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 48px rgba(20, 30, 60, .18)) drop-shadow(0 0 1px rgba(0,0,0,.25)); }
 
   section.wrap { padding-top: 112px; }
   h2 {
@@ -243,7 +231,6 @@
     .hero { padding: 56px 24px 40px; }
     section.wrap { padding-top: 80px; }
     .nav-links .hide-sm { display: none; }
-    .titlebar span, .titlebar .tb { display: none; }
   }
 /* glass:start 玻璃质感层，和 Leaf 官网同一配方（2026-12-21）。改这里不如改生成脚本 apply.py */
 :root {
@@ -400,7 +387,7 @@ kbd { background: rgba(255, 255, 255, .7) !important; }
 
 <section class="wrap alt-section">
   <h2>Uptick 的不同之处</h2>
-  <div class="alt-grid"><div class="card"><h3>直接问每个 app 自己的更新渠道</h3><p>Uptick 读取「应用程序」文件夹里每个 app 的版本，再去问 App Store、app 自己的 Sparkle 或 Electron 更新源、GitHub、Homebrew 的 cask 清单和 Installomator 配方。没有 Uptick 服务器，不用账号，不收集数据。</p></div><div class="card"><h3>每个下载包都核对</h3><p>替换 app 之前，Uptick 要求 bundle ID 一致、开发者团队一致、签名有效。旧版本移到废纸篓，复制失败就放回原处。</p></div><div class="card"><h3>谁都可以添加 app</h3><p>配方放在公开仓库里，每次检查都会重新下载。「添加来源」填入 appcast 或 GitHub 仓库，在你的 Mac 上立刻生效。</p></div></div>
+  <div class="alt-grid"><div class="card"><h3>直接问每个 app 自己的更新渠道</h3><p>Uptick 读取「应用程序」文件夹里每个 app 的版本，再去问 App Store、app 自己的 Sparkle 或 Electron 更新源、GitHub、Homebrew 的 cask 清单和 Installomator 配方。没有 Uptick 服务器，不用账号，不收集数据。</p></div><div class="card"><h3>每个下载包都核对</h3><p>替换 app 之前，Uptick 要求 bundle ID 一致、开发者团队一致、签名有效。旧版本移到废纸篓，复制失败就放回原处。</p></div><div class="card"><h3>谁都可以添加 app</h3><p>配方放在公开仓库里，每次检查都会重新下载。「添加来源」填入下载页、appcast 或 GitHub 仓库，在你的 Mac 上立刻生效。</p></div></div>
 </section>
 
 <section class="wrap alt-section">
@@ -419,14 +406,14 @@ kbd { background: rgba(255, 255, 255, .7) !important; }
 
 <section class="wrap alt-section">
   <h2>常见问题</h2>
-  <div class="faq"><details><summary>Uptick 能替代 MacUpdater 吗？</summary><p>可以。MacUpdater 已在 2026 年 1 月停止开发。Uptick 做同一件事：列出哪些 app 有更新并装好。它免费开源。</p></details><details><summary>Uptick 能更新 App Store 的 app 吗？</summary><p>它能查到更新，并打开 App Store 页面。macOS 已不允许其他 app 安装 App Store 的更新。</p></details><details><summary>Uptick 查不到我的某个 app 怎么办？</summary><p>点 app 旁边的「添加来源」，填入它的 appcast 地址或 GitHub 仓库，在你的 Mac 上立刻生效。「请求支持」会打开一个填好的 GitHub issue，让所有人都能用上。</p></details></div>
+  <div class="faq"><details><summary>Uptick 能替代 MacUpdater 吗？</summary><p>可以。MacUpdater 已在 2026 年 1 月停止开发。Uptick 做同一件事：列出哪些 app 有更新并装好。它免费开源。</p></details><details><summary>Uptick 能更新 App Store 的 app 吗？</summary><p>它能查到更新，并打开 App Store 页面。macOS 已不允许其他 app 安装 App Store 的更新。</p></details><details><summary>Uptick 查不到我的某个 app 怎么办？</summary><p>在 app 的菜单里选「添加来源」，填入它的下载页、appcast 地址或 GitHub 仓库，在你的 Mac 上立刻生效。「请求支持」会打开一个填好的 GitHub issue，让所有人都能用上。</p></details></div>
 </section>
 </main>
 
 <footer class="wrap alt-footer">
   <p>文中提到的产品名称（MacUpdater、CoreCode）归各自所有者所有。Uptick 是独立项目，与它们没有关联。</p>
   <p>Uptick 以 GPL-3.0 协议开源 · <a href="../../../zh/">Uptick 主页</a> · <a href="https://github.com/chengffei/uptick">GitHub</a></p>
-  <p>作者 <a href="https://github.com/chengffei">Felix Atelier</a> · 版本 0.9.1 · 最后更新 <time datetime="2026-12-24">2026 年 12 月 24 日</time></p>
+  <p>作者 <a href="https://github.com/chengffei">Felix Atelier</a> · 版本 0.10.0 · 最后更新 <time datetime="2026-12-27">2026 年 12 月 27 日</time></p>
 </footer>
 
 </body>

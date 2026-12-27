@@ -44,9 +44,9 @@
   "applicationCategory": "UtilitiesApplication",
   "applicationSubCategory": "Software updater",
   "operatingSystem": "macOS 14 or later",
-  "softwareVersion": "0.9.1",
-  "dateModified": "2026-12-24",
-  "downloadUrl": "https://github.com/chengffei/uptick/releases/download/v0.9.1/Uptick-0.9.1.dmg",
+  "softwareVersion": "0.10.0",
+  "dateModified": "2026-12-27",
+  "downloadUrl": "https://github.com/chengffei/uptick/releases/download/v0.10.0/Uptick-0.10.0.dmg",
   "inLanguage": "en",
   "url": "https://chengffei.github.io/uptick/",
   "screenshot": "https://chengffei.github.io/uptick/images/app.png",
@@ -93,7 +93,7 @@
       "name": "What if Uptick doesn’t find one of my apps?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Click Add Source next to the app and enter its appcast URL or GitHub repository; it works on your Mac at once. Request Support opens a prefilled GitHub issue so the app can be added for everyone."
+        "text": "Choose Add Source from the app’s menu and enter its download page, appcast URL or GitHub repository; it works on your Mac at once. Request Support opens a prefilled GitHub issue so the app can be added for everyone."
       }
     }
   ]
@@ -176,21 +176,9 @@
   .btn-secondary:hover { background: rgba(0,0,0,.03); }
   .meta { margin-top: 16px; font-size: 14px; color: var(--muted); }
 
-  .window {
-    margin: 0 auto; max-width: 820px; border-radius: 14px; overflow: hidden; background: #fff;
-    box-shadow: 0 30px 80px rgba(20, 30, 60, .14), 0 0 0 1px rgba(0,0,0,.06);
-  }
-  .titlebar {
-    display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 18px;
-    background: #ececee; border-bottom: 1px solid var(--line); font-size: 14px;
-  }
-  .titlebar i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-  .titlebar i:nth-child(1) { background: #ff5f57; }
-  .titlebar i:nth-child(2) { background: #febc2e; }
-  .titlebar i:nth-child(3) { background: #28c840; }
-  .titlebar b { margin-left: 14px; font-weight: 600; }
-  .titlebar span { color: var(--muted); margin-left: 8px; }
-  .titlebar .tb { margin-left: auto; border: 1px solid rgba(0,0,0,.12); border-radius: 7px; padding: 3px 10px; background: #fff; }
+  /* A real window screenshot, transparent around its rounded corners. */
+  .window { margin: 0 auto; max-width: 400px; }
+  .window img { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 48px rgba(20, 30, 60, .18)) drop-shadow(0 0 1px rgba(0,0,0,.25)); }
 
   section.wrap { padding-top: 112px; }
   h2 {
@@ -243,7 +231,6 @@
     .hero { padding: 56px 24px 40px; }
     section.wrap { padding-top: 80px; }
     .nav-links .hide-sm { display: none; }
-    .titlebar span, .titlebar .tb { display: none; }
   }
 /* glass:start 玻璃质感层，和 Leaf 官网同一配方（2026-12-21）。改这里不如改生成脚本 apply.py */
 :root {
@@ -400,7 +387,7 @@ kbd { background: rgba(255, 255, 255, .7) !important; }
 
 <section class="wrap alt-section">
   <h2>What Uptick does differently</h2>
-  <div class="alt-grid"><div class="card"><h3>It asks each app’s own update channel</h3><p>Uptick reads the version of every app in your Applications folders, then asks the App Store, the app’s Sparkle or Electron feed, GitHub, Homebrew’s cask list and Installomator recipes. There is no Uptick server, no account and no telemetry.</p></div><div class="card"><h3>It checks every download</h3><p>Before it replaces an app, Uptick requires the same bundle ID, the same developer team and a valid signature. The old copy goes to the Trash, and is put back if copying fails.</p></div><div class="card"><h3>Anyone can add an app</h3><p>Recipes live in the public repository and are downloaded on every check. Add Source takes an appcast or a GitHub repository and works on your Mac at once.</p></div></div>
+  <div class="alt-grid"><div class="card"><h3>It asks each app’s own update channel</h3><p>Uptick reads the version of every app in your Applications folders, then asks the App Store, the app’s Sparkle or Electron feed, GitHub, Homebrew’s cask list and Installomator recipes. There is no Uptick server, no account and no telemetry.</p></div><div class="card"><h3>It checks every download</h3><p>Before it replaces an app, Uptick requires the same bundle ID, the same developer team and a valid signature. The old copy goes to the Trash, and is put back if copying fails.</p></div><div class="card"><h3>Anyone can add an app</h3><p>Recipes live in the public repository and are downloaded on every check. Add Source takes a download page, an appcast or a GitHub repository and works on your Mac at once.</p></div></div>
 </section>
 
 <section class="wrap alt-section">
@@ -419,14 +406,14 @@ kbd { background: rgba(255, 255, 255, .7) !important; }
 
 <section class="wrap alt-section">
   <h2>Questions</h2>
-  <div class="faq"><details><summary>Is Uptick a replacement for MacUpdater?</summary><p>Yes. MacUpdater stopped development in January 2026. Uptick does the same job: it lists which of your apps have updates and installs them. It is free and open source.</p></details><details><summary>Can Uptick update App Store apps?</summary><p>It finds their updates and opens the App Store page. macOS no longer lets other apps install App Store updates.</p></details><details><summary>What if Uptick doesn’t find one of my apps?</summary><p>Click Add Source next to the app and enter its appcast URL or GitHub repository; it works on your Mac at once. Request Support opens a prefilled GitHub issue so the app can be added for everyone.</p></details></div>
+  <div class="faq"><details><summary>Is Uptick a replacement for MacUpdater?</summary><p>Yes. MacUpdater stopped development in January 2026. Uptick does the same job: it lists which of your apps have updates and installs them. It is free and open source.</p></details><details><summary>Can Uptick update App Store apps?</summary><p>It finds their updates and opens the App Store page. macOS no longer lets other apps install App Store updates.</p></details><details><summary>What if Uptick doesn’t find one of my apps?</summary><p>Choose Add Source from the app’s menu and enter its download page, appcast URL or GitHub repository; it works on your Mac at once. Request Support opens a prefilled GitHub issue so the app can be added for everyone.</p></details></div>
 </section>
 </main>
 
 <footer class="wrap alt-footer">
   <p>The product names mentioned here (MacUpdater and CoreCode) belong to their owners. Uptick is an independent project and is not affiliated with them.</p>
   <p>Uptick is open source under the GPL-3.0 · <a href="../../">Uptick home page</a> · <a href="https://github.com/chengffei/uptick">GitHub</a></p>
-  <p>Made by <a href="https://github.com/chengffei">Felix Atelier</a> · Version 0.9.1 · Last updated <time datetime="2026-12-24">24 December 2026</time></p>
+  <p>Made by <a href="https://github.com/chengffei">Felix Atelier</a> · Version 0.10.0 · Last updated <time datetime="2026-12-27">27 December 2026</time></p>
 </footer>
 
 </body>

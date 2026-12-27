@@ -159,8 +159,8 @@
       "谁都可以添加 app"
      ],
      [
-      "Recipes live in the public repository and are downloaded on every check. Add Source takes an appcast or a GitHub repository and works on your Mac at once.",
-      "配方放在公开仓库里，每次检查都会重新下载。「添加来源」填入 appcast 或 GitHub 仓库，在你的 Mac 上立刻生效。"
+      "Recipes live in the public repository and are downloaded on every check. Add Source takes a download page, an appcast or a GitHub repository and works on your Mac at once.",
+      "配方放在公开仓库里，每次检查都会重新下载。「添加来源」填入下载页、appcast 或 GitHub 仓库，在你的 Mac 上立刻生效。"
      ]
     ]
    ],
@@ -205,8 +205,8 @@
       "Uptick 查不到我的某个 app 怎么办？"
      ],
      [
-      "Click Add Source next to the app and enter its appcast URL or GitHub repository; it works on your Mac at once. Request Support opens a prefilled GitHub issue so the app can be added for everyone.",
-      "点 app 旁边的「添加来源」，填入它的 appcast 地址或 GitHub 仓库，在你的 Mac 上立刻生效。「请求支持」会打开一个填好的 GitHub issue，让所有人都能用上。"
+      "Choose Add Source from the app’s menu and enter its download page, appcast URL or GitHub repository; it works on your Mac at once. Request Support opens a prefilled GitHub issue so the app can be added for everyone.",
+      "在 app 的菜单里选「添加来源」，填入它的下载页、appcast 地址或 GitHub 仓库，在你的 Mac 上立刻生效。「请求支持」会打开一个填好的 GitHub issue，让所有人都能用上。"
      ]
     ]
    ]

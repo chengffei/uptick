@@ -6,9 +6,10 @@ Uptick reads the version of every app in /Applications and ~/Applications and as
 
 ## Key facts
 
-- Sources: Mac App Store lookup (Mac record, not the iPhone one), Sparkle appcasts (compared by build number), Electron update feeds (latest-mac.yml, chip-specific download), GitHub releases through short recipes kept in the repository, Homebrew's public cask list (including .pkg casks), about 1,000 Installomator recipes resolved daily on GitHub Actions (Uptick never runs their scripts)
+- Sources: Mac App Store lookup (Mac record, not the iPhone one), Sparkle appcasts (compared by build number), Electron update feeds (latest-mac.yml, chip-specific download), GitHub releases and vendor download pages through short recipes kept in the repository, Homebrew's public cask list (including .pkg casks), about 1,000 Installomator recipes resolved daily on GitHub Actions (Uptick never runs their scripts)
 - Recipes are downloaded on every check, so a newly added app works for every user without an app update
-- Missing app: Add Source… takes an appcast or GitHub repository and works on that Mac at once; Request Support opens a prefilled GitHub issue
+- Missing app: Add Source… (in each app’s menu) takes a download page, an appcast or a GitHub repository and works on that Mac at once; Request Support opens a prefilled GitHub issue
+- Interface: one small window that lists only what needs updating, with Check Again and Update All at the bottom; All Apps lists every app with search, sorting and filters (Can’t Check, Ignored)
 - Each row shows the release date when the source gives one, and when the app was last opened (after 30 days)
 - Dock icon shows a progress bar while updates run and a badge with the number of pending updates
 - Vendor installer apps (for example Logitech G HUB) are checked for the same developer team and a valid signature, then opened from Downloads
@@ -16,14 +17,14 @@ Uptick reads the version of every app in /Applications and ~/Applications and as
 - Installing: downloads the update, requires the same bundle ID, the same developer team ID and a valid signature, quits the app, moves the old copy to the Trash and copies the new one in; restores the old copy if copying fails
 - App Store apps: Uptick opens the App Store page; macOS no longer lets other apps install App Store updates
 - .pkg installers: saved to Downloads and opened in Installer
-- Ignore: right-click an app to ignore it, or skip only the version on offer (the next version is offered again); ignored apps move to a collapsed Ignored group and stay out of Update All, the Dock badge and uptick --updates
+- Ignore: right-click an app to ignore it, or skip only the version on offer (the next version is offered again); ignored apps are kept under All Apps › Ignored and stay out of Update All, the Dock badge and uptick --updates
 - Old apps: rows show when an app was last opened (after 30 days); Move to Trash quits the app and moves it to the Trash; Pearcleaner or AppCleaner, if installed, can remove leftovers
 - App Store region: when only the US App Store lists a newer version, the row says the app may have been removed from the user's regional store
 - Relaunch: detects apps updated on disk whose running copy is older (for example Chrome) and offers to relaunch
 - Self-update: checks GitHub releases and offers Update and Relaunch
 - Network: the update sources above and GitHub; nothing else
 - Install: one-line script (curl -fsSL https://raw.githubusercontent.com/chengffei/uptick/main/install.sh | bash) a disk image, or Homebrew (brew tap chengffei/tap, brew trust chengffei/tap, brew install --cask uptick); signed but not notarized
-- Languages: English, Simplified Chinese, Traditional Chinese, Japanese, Korean, German, French, Spanish
+- Languages (follows the system, or chosen in Settings): English, Simplified Chinese, Traditional Chinese, Japanese, Korean, German, French, Spanish
 - Price: free; source code under GPL-3.0
 
 ## Links

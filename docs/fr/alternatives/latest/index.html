@@ -44,9 +44,9 @@
   "applicationCategory": "UtilitiesApplication",
   "applicationSubCategory": "Outil de mise à jour de logiciels",
   "operatingSystem": "macOS 14 ou plus récent",
-  "softwareVersion": "0.9.1",
-  "dateModified": "2026-12-24",
-  "downloadUrl": "https://github.com/chengffei/uptick/releases/download/v0.9.1/Uptick-0.9.1.dmg",
+  "softwareVersion": "0.10.0",
+  "dateModified": "2026-12-27",
+  "downloadUrl": "https://github.com/chengffei/uptick/releases/download/v0.10.0/Uptick-0.10.0.dmg",
   "inLanguage": "fr",
   "url": "https://chengffei.github.io/uptick/fr/",
   "screenshot": "https://chengffei.github.io/uptick/images/app-fr.png",
@@ -176,21 +176,9 @@
   .btn-secondary:hover { background: rgba(0,0,0,.03); }
   .meta { margin-top: 16px; font-size: 14px; color: var(--muted); }
 
-  .window {
-    margin: 0 auto; max-width: 820px; border-radius: 14px; overflow: hidden; background: #fff;
-    box-shadow: 0 30px 80px rgba(20, 30, 60, .14), 0 0 0 1px rgba(0,0,0,.06);
-  }
-  .titlebar {
-    display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 18px;
-    background: #ececee; border-bottom: 1px solid var(--line); font-size: 14px;
-  }
-  .titlebar i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-  .titlebar i:nth-child(1) { background: #ff5f57; }
-  .titlebar i:nth-child(2) { background: #febc2e; }
-  .titlebar i:nth-child(3) { background: #28c840; }
-  .titlebar b { margin-left: 14px; font-weight: 600; }
-  .titlebar span { color: var(--muted); margin-left: 8px; }
-  .titlebar .tb { margin-left: auto; border: 1px solid rgba(0,0,0,.12); border-radius: 7px; padding: 3px 10px; background: #fff; }
+  /* A real window screenshot, transparent around its rounded corners. */
+  .window { margin: 0 auto; max-width: 400px; }
+  .window img { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 48px rgba(20, 30, 60, .18)) drop-shadow(0 0 1px rgba(0,0,0,.25)); }
 
   section.wrap { padding-top: 112px; }
   h2 {
@@ -243,7 +231,6 @@
     .hero { padding: 56px 24px 40px; }
     section.wrap { padding-top: 80px; }
     .nav-links .hide-sm { display: none; }
-    .titlebar span, .titlebar .tb { display: none; }
   }
 /* glass:start 玻璃质感层，和 Leaf 官网同一配方（2026-12-21）。改这里不如改生成脚本 apply.py */
 :root {
@@ -392,7 +379,7 @@ kbd { background: rgba(255, 255, 255, .7) !important; }
   <div class="table-scroll">
     <table class="compare">
       <thead><tr><th></th><th>Uptick</th><th>Latest</th></tr></thead>
-      <tbody><tr><td>Prix · Licence</td><td>Gratuit · GPL-3.0</td><td>Gratuit · GPL-3.0</td></tr><tr><td>Versions</td><td>Version 0.9.1 ; en développement actif</td><td>Dernière version stable 0.11, juin 2025 ; 0.12 bêta 2, février 2026</td></tr><tr><td>Sources de mises à jour</td><td>App Store, Sparkle, flux Electron, releases GitHub, casks Homebrew, recettes Installomator</td><td>App Store, Sparkle, Homebrew</td></tr><tr><td>Mises à jour de l’App Store</td><td>Ouvre la page de l’App Store</td><td>Les installe lui-même ; depuis macOS 26.1, 15.7.2 et 14.8.2, il faut la 0.12 bêta 2 et son utilitaire d’aide</td></tr><tr><td>Vérifie les téléchargements avant installation</td><td>Identifiant de paquet, d’équipe, signature</td><td>Non précisé</td></tr><tr><td>Ligne de commande</td><td>Oui</td><td>Demandée, non réalisée</td></tr><tr><td>Configuration requise</td><td>macOS 14 ou version ultérieure</td><td>macOS 10.15 ou version ultérieure</td></tr></tbody>
+      <tbody><tr><td>Prix · Licence</td><td>Gratuit · GPL-3.0</td><td>Gratuit · GPL-3.0</td></tr><tr><td>Versions</td><td>Version 0.10.0 ; en développement actif</td><td>Dernière version stable 0.11, juin 2025 ; 0.12 bêta 2, février 2026</td></tr><tr><td>Sources de mises à jour</td><td>App Store, Sparkle, flux Electron, releases GitHub, casks Homebrew, recettes Installomator</td><td>App Store, Sparkle, Homebrew</td></tr><tr><td>Mises à jour de l’App Store</td><td>Ouvre la page de l’App Store</td><td>Les installe lui-même ; depuis macOS 26.1, 15.7.2 et 14.8.2, il faut la 0.12 bêta 2 et son utilitaire d’aide</td></tr><tr><td>Vérifie les téléchargements avant installation</td><td>Identifiant de paquet, d’équipe, signature</td><td>Non précisé</td></tr><tr><td>Ligne de commande</td><td>Oui</td><td>Demandée, non réalisée</td></tr><tr><td>Configuration requise</td><td>macOS 14 ou version ultérieure</td><td>macOS 10.15 ou version ultérieure</td></tr></tbody>
     </table>
   </div>
   <p class="alt-note">Vérifié le 21 décembre 2026 auprès de : <a href="https://github.com/mangerlahn/Latest" rel="nofollow">le dépôt de Latest, son README et ses notes de version</a>.</p>
@@ -426,7 +413,7 @@ kbd { background: rgba(255, 255, 255, .7) !important; }
 <footer class="wrap alt-footer">
   <p>Les noms de produits cités ici (Latest) appartiennent à leurs propriétaires. Uptick est un projet indépendant, sans lien avec eux.</p>
   <p>Uptick est open source sous licence GPL-3.0 · <a href="../../../fr/">Page d’accueil de Uptick</a> · <a href="https://github.com/chengffei/uptick">GitHub</a></p>
-  <p>Créé par <a href="https://github.com/chengffei">Felix Atelier</a> · Version 0.9.1 · Dernière mise à jour <time datetime="2026-12-24">24 décembre 2026</time></p>
+  <p>Créé par <a href="https://github.com/chengffei">Felix Atelier</a> · Version 0.10.0 · Dernière mise à jour <time datetime="2026-12-27">27 décembre 2026</time></p>
 </footer>
 
 </body>

@@ -49,9 +49,9 @@
   "applicationCategory": "UtilitiesApplication",
   "applicationSubCategory": "Software-Updater",
   "operatingSystem": "macOS 14 oder neuer",
-  "softwareVersion": "0.9.1",
-  "dateModified": "2026-12-24",
-  "downloadUrl": "https://github.com/chengffei/uptick/releases/download/v0.9.1/Uptick-0.9.1.dmg",
+  "softwareVersion": "0.10.0",
+  "dateModified": "2026-12-27",
+  "downloadUrl": "https://github.com/chengffei/uptick/releases/download/v0.10.0/Uptick-0.10.0.dmg",
   "inLanguage": "de",
   "url": "https://chengffei.github.io/uptick/de/",
   "screenshot": "https://chengffei.github.io/uptick/images/app-de.png",
@@ -114,7 +114,7 @@
       "name": "Was, wenn Uptick eine App nicht findet?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Klicke daneben auf „Quelle hinzufügen …“ und gib den Appcast oder das GitHub-Repository der App ein. Das gilt sofort auf deinem Mac. Du kannst auch auf GitHub um Unterstützung bitten: Sobald ein Rezept dazukommt, findet jedes Uptick die App ohne App-Update."
+        "text": "Wähle im Menü der App „Quelle hinzufügen …“ und gib die Download-Seite, den Appcast oder das GitHub-Repository der App ein. Das gilt sofort auf deinem Mac. Du kannst auch auf GitHub um Unterstützung bitten: Sobald ein Rezept dazukommt, findet jedes Uptick die App ohne App-Update."
       }
     },
     {
@@ -151,7 +151,7 @@
     {
       "@type": "HowToStep",
       "name": "Oder das Disk-Image",
-      "text": "Lade Uptick-0.9.1.dmg und zieh Uptick in den Ordner „Programme“. Schließe beim ersten Start die Warnung und klicke dann in „Systemeinstellungen › Datenschutz & Sicherheit“ auf „Dennoch öffnen“."
+      "text": "Lade Uptick-0.10.0.dmg und zieh Uptick in den Ordner „Programme“. Schließe beim ersten Start die Warnung und klicke dann in „Systemeinstellungen › Datenschutz & Sicherheit“ auf „Dennoch öffnen“."
     },
     {
       "@type": "HowToStep",
@@ -238,21 +238,9 @@
   .btn-secondary:hover { background: rgba(0,0,0,.03); }
   .meta { margin-top: 16px; font-size: 14px; color: var(--muted); }
 
-  .window {
-    margin: 0 auto; max-width: 820px; border-radius: 14px; overflow: hidden; background: #fff;
-    box-shadow: 0 30px 80px rgba(20, 30, 60, .14), 0 0 0 1px rgba(0,0,0,.06);
-  }
-  .titlebar {
-    display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 18px;
-    background: #ececee; border-bottom: 1px solid var(--line); font-size: 14px;
-  }
-  .titlebar i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-  .titlebar i:nth-child(1) { background: #ff5f57; }
-  .titlebar i:nth-child(2) { background: #febc2e; }
-  .titlebar i:nth-child(3) { background: #28c840; }
-  .titlebar b { margin-left: 14px; font-weight: 600; }
-  .titlebar span { color: var(--muted); margin-left: 8px; }
-  .titlebar .tb { margin-left: auto; border: 1px solid rgba(0,0,0,.12); border-radius: 7px; padding: 3px 10px; background: #fff; }
+  /* A real window screenshot, transparent around its rounded corners. */
+  .window { margin: 0 auto; max-width: 400px; }
+  .window img { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 48px rgba(20, 30, 60, .18)) drop-shadow(0 0 1px rgba(0,0,0,.25)); }
 
   section.wrap { padding-top: 112px; }
   h2 {
@@ -305,7 +293,6 @@
     .hero { padding: 56px 24px 40px; }
     section.wrap { padding-top: 80px; }
     .nav-links .hide-sm { display: none; }
-    .titlebar span, .titlebar .tb { display: none; }
   }
 /* glass:start 玻璃质感层，和 Leaf 官网同一配方（2026-12-21）。改这里不如改生成脚本 apply.py */
 :root {
@@ -411,14 +398,13 @@ kbd { background: rgba(255, 255, 255, .7) !important; }
     <a class="btn btn-secondary" href="https://github.com/chengffei/uptick">Auf GitHub ansehen</a>
   </div>
   <p class="meta">
-    Kostenlos und Open Source · Kein Konto, keine Telemetrie · macOS 14 oder neuer · Version 0.9.1
+    Kostenlos und Open Source · Kein Konto, keine Telemetrie · macOS 14 oder neuer · Version 0.10.0
   </p>
 </header>
 
 <div class="wrap">
   <div class="window">
-    <div class="titlebar"><i></i><i></i><i></i><b>Uptick</b><span>Zuletzt geprüft 16:30</span><span class="tb">Alle aktualisieren</span></div>
-    <img src="../images/app-de.png" width="1560" height="1176" alt="Uptick-Fenster mit einer Liste von Apps mit Updates, jeweils mit installierter und neuester Version und der Taste „Aktualisieren“ oder „App Store öffnen“, darunter die aktuellen Apps" loading="eager">
+    <img src="../images/app-de.png" width="800" height="1040" alt="Uptick-Fenster: Apps mit Updates, jeweils mit installierter und neuer Version und der Taste „Aktualisieren“, darunter „Erneut prüfen“ und „Alle aktualisieren“" loading="eager">
   </div>
 </div>
 
@@ -477,7 +463,7 @@ kbd { background: rgba(255, 255, 255, .7) !important; }
     <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 8v8"/><path d="M18 10c0 4-6 3-10 7"/></svg>
       <h3>GitHub-Releases</h3>
-      <p>Apps, die auf GitHub erscheinen, bekommen ein kurzes Rezept. Neue Rezepte erreichen jedes Uptick ohne App-Update.</p>
+      <p>Apps, die auf GitHub erscheinen, bekommen ein kurzes Rezept, ebenso einige, die es nur auf der eigenen Website gibt. Neue Rezepte erreichen jedes Uptick ohne App-Update.</p>
     </div>
     <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12l-1 11H7z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></svg>
@@ -516,7 +502,7 @@ kbd { background: rgba(255, 255, 255, .7) !important; }
     <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg>
       <h3>Eigene Quelle hinzufügen</h3>
-      <p>Findet Uptick eine App nicht, gib ihren Appcast oder ihr GitHub-Repository ein. Das gilt sofort auf deinem Mac.</p>
+      <p>Findet Uptick eine App nicht, gib ihre Download-Seite, ihren Appcast oder ihr GitHub-Repository ein. Das gilt sofort auf deinem Mac.</p>
     </div>
     <div class="card">
       <svg class="glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M12 12v8M4 8l8 4 8-4"/></svg>
@@ -580,7 +566,7 @@ kbd { background: rgba(255, 255, 255, .7) !important; }
     </div>
     <div class="step">
       <h3>Oder das Disk-Image</h3>
-      <p>Lade <a href="https://github.com/chengffei/uptick/releases/download/v0.9.1/Uptick-0.9.1.dmg">Uptick-0.9.1.dmg</a> und zieh Uptick in den Ordner „Programme“.</p>
+      <p>Lade <a href="https://github.com/chengffei/uptick/releases/download/v0.10.0/Uptick-0.10.0.dmg">Uptick-0.10.0.dmg</a> und zieh Uptick in den Ordner „Programme“.</p>
       <p>Schließe beim ersten Start die Warnung und klicke dann in „Systemeinstellungen › Datenschutz &amp; Sicherheit“ auf „Dennoch öffnen“.</p>
     </div>
     <div class="step wide">
@@ -612,7 +598,7 @@ scripts/bundle.sh --open</pre>
     <details><summary>Woher bekommt Uptick die Versionsinfos?</summary><p>Aus dem eigenen Update-Kanal jeder App: der App-Store-Abfrage von Apple, dem Sparkle-Feed der App, ihrem Electron-Update-Feed oder ihren GitHub-Releases, danach aus Homebrews öffentlicher Cask-Liste und den Installomator-Rezepten. Es gibt keinen Uptick-Server.</p></details>
     <details><summary>Sammelt Uptick Daten?</summary><p>Nein. Es gibt kein Konto und keine Telemetrie. Uptick fragt nur die oben genannten Quellen nach Versionsnummern, lädt die Updates, die du auswählst, und sucht auf GitHub nach neuen Versionen von sich selbst.</p></details>
     <details><summary>Warum öffnen App-Store-Apps den App Store?</summary><p>Neuere macOS-Versionen lassen andere Apps keine App-Store-Updates mehr installieren. Deshalb öffnet Uptick die Seite der App, und der App Store übernimmt das Update.</p></details>
-    <details><summary>Was, wenn Uptick eine App nicht findet?</summary><p>Klicke daneben auf „Quelle hinzufügen …“ und gib den Appcast oder das GitHub-Repository der App ein. Das gilt sofort auf deinem Mac. Du kannst auch auf GitHub um Unterstützung bitten: Sobald ein Rezept dazukommt, findet jedes Uptick die App ohne App-Update.</p></details>
+    <details><summary>Was, wenn Uptick eine App nicht findet?</summary><p>Wähle im Menü der App „Quelle hinzufügen …“ und gib die Download-Seite, den Appcast oder das GitHub-Repository der App ein. Das gilt sofort auf deinem Mac. Du kannst auch auf GitHub um Unterstützung bitten: Sobald ein Rezept dazukommt, findet jedes Uptick die App ohne App-Update.</p></details>
     <details><summary>Was bedeutet „Zu prüfen“?</summary><p>Die Quelle nummeriert Versionen anders als die App, daher ist Uptick nicht sicher, ob der Vergleich stimmt. „Prüfen“ lädt das Update, liest die echte Version aus und merkt sie sich.</p></details>
     <details><summary>Warum meldet macOS, dass der Entwickler nicht überprüft werden kann?</summary><p>Uptick ist signiert, aber nicht von Apple beglaubigt. Installiere es mit dem Einzeiler, um die Meldung zu vermeiden, oder öffne die Version aus dem Disk-Image einmal und klicke in „Systemeinstellungen › Datenschutz &amp; Sicherheit“ auf „Dennoch öffnen“.</p></details>
   </div>
@@ -624,7 +610,7 @@ scripts/bundle.sh --open</pre>
   <p class="more-apps">Weitere kostenlose Open-Source-Mac-Apps von Felix: <a href="../../clip/de/">Clip</a> (Screenshots, Bildschirmaufnahme und OCR) und <a href="../../leaf/de/">Leaf</a> (E-Book-Reader im Kindle-Stil)</p>
   <p>Uptick ist Open Source unter der GPL-3.0-Lizenz</p>
   <p><a href="https://github.com/chengffei/uptick">github.com/chengffei/uptick</a></p>
-  <p>Gemacht von <a href="https://github.com/chengffei">Felix Atelier</a> · Version 0.9.1 · Zuletzt aktualisiert <time datetime="2026-12-24">24. Dezember 2026</time></p>
+  <p>Gemacht von <a href="https://github.com/chengffei">Felix Atelier</a> · Version 0.10.0 · Zuletzt aktualisiert <time datetime="2026-12-27">27. Dezember 2026</time></p>
 </footer>
 
 </body>

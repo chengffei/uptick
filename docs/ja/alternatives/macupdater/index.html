@@ -44,9 +44,9 @@
   "applicationCategory": "UtilitiesApplication",
   "applicationSubCategory": "ソフトウェアアップデータ",
   "operatingSystem": "macOS 14 以降",
-  "softwareVersion": "0.9.1",
-  "dateModified": "2026-12-24",
-  "downloadUrl": "https://github.com/chengffei/uptick/releases/download/v0.9.1/Uptick-0.9.1.dmg",
+  "softwareVersion": "0.10.0",
+  "dateModified": "2026-12-27",
+  "downloadUrl": "https://github.com/chengffei/uptick/releases/download/v0.10.0/Uptick-0.10.0.dmg",
   "inLanguage": "ja",
   "url": "https://chengffei.github.io/uptick/ja/",
   "screenshot": "https://chengffei.github.io/uptick/images/app-ja.png",
@@ -93,7 +93,7 @@
       "name": "Uptick が App を見つけられないときは？",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "その App の横の「ソースを追加…」をクリックし、appcast の URL か GitHub リポジトリを入力します。この Mac ですぐに使えます。「サポートを依頼」は入力済みの GitHub issue を開くので、全員がその App を使えるようにできます。"
+        "text": "その App のメニューで「入手元を追加…」を選び、ダウンロードページ、appcast の URL、GitHub リポジトリのいずれかを入力します。この Mac ですぐに使えます。「サポートを依頼」は入力済みの GitHub issue を開くので、全員がその App を使えるようにできます。"
       }
     }
   ]
@@ -176,21 +176,9 @@
   .btn-secondary:hover { background: rgba(0,0,0,.03); }
   .meta { margin-top: 16px; font-size: 14px; color: var(--muted); }
 
-  .window {
-    margin: 0 auto; max-width: 820px; border-radius: 14px; overflow: hidden; background: #fff;
-    box-shadow: 0 30px 80px rgba(20, 30, 60, .14), 0 0 0 1px rgba(0,0,0,.06);
-  }
-  .titlebar {
-    display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 18px;
-    background: #ececee; border-bottom: 1px solid var(--line); font-size: 14px;
-  }
-  .titlebar i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-  .titlebar i:nth-child(1) { background: #ff5f57; }
-  .titlebar i:nth-child(2) { background: #febc2e; }
-  .titlebar i:nth-child(3) { background: #28c840; }
-  .titlebar b { margin-left: 14px; font-weight: 600; }
-  .titlebar span { color: var(--muted); margin-left: 8px; }
-  .titlebar .tb { margin-left: auto; border: 1px solid rgba(0,0,0,.12); border-radius: 7px; padding: 3px 10px; background: #fff; }
+  /* A real window screenshot, transparent around its rounded corners. */
+  .window { margin: 0 auto; max-width: 400px; }
+  .window img { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 48px rgba(20, 30, 60, .18)) drop-shadow(0 0 1px rgba(0,0,0,.25)); }
 
   section.wrap { padding-top: 112px; }
   h2 {
@@ -243,7 +231,6 @@
     .hero { padding: 56px 24px 40px; }
     section.wrap { padding-top: 80px; }
     .nav-links .hide-sm { display: none; }
-    .titlebar span, .titlebar .tb { display: none; }
   }
 /* glass:start 玻璃质感层，和 Leaf 官网同一配方（2026-12-21）。改这里不如改生成脚本 apply.py */
 :root {
@@ -400,7 +387,7 @@ kbd { background: rgba(255, 255, 255, .7) !important; }
 
 <section class="wrap alt-section">
   <h2>Uptick の違い</h2>
-  <div class="alt-grid"><div class="card"><h3>各 App 自身のアップデート経路に問い合わせる</h3><p>Uptick は「アプリケーション」フォルダにあるすべての App のバージョンを読み取り、App Store、App 自身の Sparkle または Electron のフィード、GitHub、Homebrew の cask 一覧、Installomator のレシピに問い合わせます。Uptick のサーバもアカウントもなく、テレメトリも送りません。</p></div><div class="card"><h3>ダウンロードを毎回検証</h3><p>App を置き換える前に、Uptick はバンドル ID と開発元チームが同じで、署名が有効であることを求めます。古いコピーはゴミ箱に移し、コピーに失敗した場合は元に戻します。</p></div><div class="card"><h3>誰でも App を追加できる</h3><p>レシピは公開リポジトリにあり、確認のたびにダウンロードされます。「ソースを追加…」に appcast か GitHub リポジトリを入力すれば、その Mac ですぐに使えます。</p></div></div>
+  <div class="alt-grid"><div class="card"><h3>各 App 自身のアップデート経路に問い合わせる</h3><p>Uptick は「アプリケーション」フォルダにあるすべての App のバージョンを読み取り、App Store、App 自身の Sparkle または Electron のフィード、GitHub、Homebrew の cask 一覧、Installomator のレシピに問い合わせます。Uptick のサーバもアカウントもなく、テレメトリも送りません。</p></div><div class="card"><h3>ダウンロードを毎回検証</h3><p>App を置き換える前に、Uptick はバンドル ID と開発元チームが同じで、署名が有効であることを求めます。古いコピーはゴミ箱に移し、コピーに失敗した場合は元に戻します。</p></div><div class="card"><h3>誰でも App を追加できる</h3><p>レシピは公開リポジトリにあり、確認のたびにダウンロードされます。「入手元を追加…」にダウンロードページ、appcast、GitHub リポジトリのいずれかを入力すれば、その Mac ですぐに使えます。</p></div></div>
 </section>
 
 <section class="wrap alt-section">
@@ -419,14 +406,14 @@ kbd { background: rgba(255, 255, 255, .7) !important; }
 
 <section class="wrap alt-section">
   <h2>よくある質問</h2>
-  <div class="faq"><details><summary>Uptick は MacUpdater の代わりになりますか？</summary><p>はい。MacUpdater は 2026 年 1 月に開発を終了しました。Uptick は同じ役割を果たします。どの App にアップデートがあるかを一覧にし、インストールします。無料・オープンソースです。</p></details><details><summary>Uptick は App Store の App をアップデートできますか？</summary><p>アップデートを見つけて、App Store のページを開きます。macOS は、ほかの App が App Store のアップデートをインストールすることを認めなくなりました。</p></details><details><summary>Uptick が App を見つけられないときは？</summary><p>その App の横の「ソースを追加…」をクリックし、appcast の URL か GitHub リポジトリを入力します。この Mac ですぐに使えます。「サポートを依頼」は入力済みの GitHub issue を開くので、全員がその App を使えるようにできます。</p></details></div>
+  <div class="faq"><details><summary>Uptick は MacUpdater の代わりになりますか？</summary><p>はい。MacUpdater は 2026 年 1 月に開発を終了しました。Uptick は同じ役割を果たします。どの App にアップデートがあるかを一覧にし、インストールします。無料・オープンソースです。</p></details><details><summary>Uptick は App Store の App をアップデートできますか？</summary><p>アップデートを見つけて、App Store のページを開きます。macOS は、ほかの App が App Store のアップデートをインストールすることを認めなくなりました。</p></details><details><summary>Uptick が App を見つけられないときは？</summary><p>その App のメニューで「入手元を追加…」を選び、ダウンロードページ、appcast の URL、GitHub リポジトリのいずれかを入力します。この Mac ですぐに使えます。「サポートを依頼」は入力済みの GitHub issue を開くので、全員がその App を使えるようにできます。</p></details></div>
 </section>
 </main>
 
 <footer class="wrap alt-footer">
   <p>ここに記載した製品名（MacUpdater、CoreCode）は各所有者のものです。Uptick は独立したプロジェクトで、これらとは関係ありません。</p>
   <p>Uptick は GPL-3.0 のオープンソースです · <a href="../../../ja/">Uptick のホームページ</a> · <a href="https://github.com/chengffei/uptick">GitHub</a></p>
-  <p>作者 <a href="https://github.com/chengffei">Felix Atelier</a> · バージョン 0.9.1 · 最終更新 <time datetime="2026-12-24">2026年12月24日</time></p>
+  <p>作者 <a href="https://github.com/chengffei">Felix Atelier</a> · バージョン 0.10.0 · 最終更新 <time datetime="2026-12-27">2026年12月27日</time></p>
 </footer>
 
 </body>

@@ -44,9 +44,9 @@
   "applicationCategory": "UtilitiesApplication",
   "applicationSubCategory": "소프트웨어 업데이터",
   "operatingSystem": "macOS 14 이상",
-  "softwareVersion": "0.9.1",
-  "dateModified": "2026-12-24",
-  "downloadUrl": "https://github.com/chengffei/uptick/releases/download/v0.9.1/Uptick-0.9.1.dmg",
+  "softwareVersion": "0.10.0",
+  "dateModified": "2026-12-27",
+  "downloadUrl": "https://github.com/chengffei/uptick/releases/download/v0.10.0/Uptick-0.10.0.dmg",
   "inLanguage": "ko",
   "url": "https://chengffei.github.io/uptick/ko/",
   "screenshot": "https://chengffei.github.io/uptick/images/app-ko.png",
@@ -93,7 +93,7 @@
       "name": "Uptick이 내 앱을 찾지 못하면 어떻게 하나요?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "앱 옆의 ‘소스 추가…’를 클릭하고 appcast URL이나 GitHub 저장소를 입력하세요. 이 Mac에서 바로 적용됩니다. ‘지원 요청’은 내용이 채워진 GitHub 이슈를 열어, 모두가 그 앱을 쓸 수 있게 합니다."
+        "text": "앱 메뉴에서 ‘소스 추가…’를 선택하고 다운로드 페이지나 appcast URL, GitHub 저장소를 입력하세요. 이 Mac에서 바로 적용됩니다. ‘지원 요청’은 내용이 채워진 GitHub 이슈를 열어, 모두가 그 앱을 쓸 수 있게 합니다."
       }
     }
   ]
@@ -176,21 +176,9 @@
   .btn-secondary:hover { background: rgba(0,0,0,.03); }
   .meta { margin-top: 16px; font-size: 14px; color: var(--muted); }
 
-  .window {
-    margin: 0 auto; max-width: 820px; border-radius: 14px; overflow: hidden; background: #fff;
-    box-shadow: 0 30px 80px rgba(20, 30, 60, .14), 0 0 0 1px rgba(0,0,0,.06);
-  }
-  .titlebar {
-    display: flex; align-items: center; gap: 8px; height: 52px; padding: 0 18px;
-    background: #ececee; border-bottom: 1px solid var(--line); font-size: 14px;
-  }
-  .titlebar i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
-  .titlebar i:nth-child(1) { background: #ff5f57; }
-  .titlebar i:nth-child(2) { background: #febc2e; }
-  .titlebar i:nth-child(3) { background: #28c840; }
-  .titlebar b { margin-left: 14px; font-weight: 600; }
-  .titlebar span { color: var(--muted); margin-left: 8px; }
-  .titlebar .tb { margin-left: auto; border: 1px solid rgba(0,0,0,.12); border-radius: 7px; padding: 3px 10px; background: #fff; }
+  /* A real window screenshot, transparent around its rounded corners. */
+  .window { margin: 0 auto; max-width: 400px; }
+  .window img { display: block; width: 100%; height: auto; filter: drop-shadow(0 24px 48px rgba(20, 30, 60, .18)) drop-shadow(0 0 1px rgba(0,0,0,.25)); }
 
   section.wrap { padding-top: 112px; }
   h2 {
@@ -243,7 +231,6 @@
     .hero { padding: 56px 24px 40px; }
     section.wrap { padding-top: 80px; }
     .nav-links .hide-sm { display: none; }
-    .titlebar span, .titlebar .tb { display: none; }
   }
 /* glass:start 玻璃质感层，和 Leaf 官网同一配方（2026-12-21）。改这里不如改生成脚本 apply.py */
 :root {
@@ -400,7 +387,7 @@ kbd { background: rgba(255, 255, 255, .7) !important; }
 
 <section class="wrap alt-section">
   <h2>Uptick의 다른 점</h2>
-  <div class="alt-grid"><div class="card"><h3>각 앱의 자체 업데이트 채널에 묻습니다</h3><p>Uptick은 응용 프로그램 폴더에 있는 모든 앱의 버전을 읽은 뒤 App Store, 앱의 Sparkle 또는 Electron 피드, GitHub, Homebrew의 cask 목록, Installomator 레시피에 묻습니다. Uptick 서버도, 계정도, 원격 측정도 없습니다.</p></div><div class="card"><h3>모든 다운로드를 검사합니다</h3><p>앱을 교체하기 전에 Uptick은 번들 ID와 개발자 팀이 같고 서명이 유효한지 확인합니다. 이전 사본은 휴지통으로 옮기고, 복사에 실패하면 되돌려 놓습니다.</p></div><div class="card"><h3>누구나 앱을 추가할 수 있습니다</h3><p>레시피는 공개 저장소에 있고 확인할 때마다 다운로드됩니다. ‘소스 추가…’에 appcast나 GitHub 저장소를 입력하면 그 Mac에서 바로 적용됩니다.</p></div></div>
+  <div class="alt-grid"><div class="card"><h3>각 앱의 자체 업데이트 채널에 묻습니다</h3><p>Uptick은 응용 프로그램 폴더에 있는 모든 앱의 버전을 읽은 뒤 App Store, 앱의 Sparkle 또는 Electron 피드, GitHub, Homebrew의 cask 목록, Installomator 레시피에 묻습니다. Uptick 서버도, 계정도, 원격 측정도 없습니다.</p></div><div class="card"><h3>모든 다운로드를 검사합니다</h3><p>앱을 교체하기 전에 Uptick은 번들 ID와 개발자 팀이 같고 서명이 유효한지 확인합니다. 이전 사본은 휴지통으로 옮기고, 복사에 실패하면 되돌려 놓습니다.</p></div><div class="card"><h3>누구나 앱을 추가할 수 있습니다</h3><p>레시피는 공개 저장소에 있고 확인할 때마다 다운로드됩니다. ‘소스 추가…’에 다운로드 페이지나 appcast, GitHub 저장소를 입력하면 그 Mac에서 바로 적용됩니다.</p></div></div>
 </section>
 
 <section class="wrap alt-section">
@@ -419,14 +406,14 @@ kbd { background: rgba(255, 255, 255, .7) !important; }
 
 <section class="wrap alt-section">
   <h2>자주 묻는 질문</h2>
-  <div class="faq"><details><summary>Uptick이 MacUpdater를 대신할 수 있나요?</summary><p>네. MacUpdater는 2026년 1월에 개발을 중단했습니다. Uptick은 같은 일을 합니다. 어떤 앱에 업데이트가 있는지 나열하고 설치합니다. 무료 오픈 소스입니다.</p></details><details><summary>Uptick으로 App Store 앱을 업데이트할 수 있나요?</summary><p>업데이트를 찾아 App Store 페이지를 엽니다. macOS는 이제 다른 앱이 App Store 업데이트를 설치하는 것을 허용하지 않습니다.</p></details><details><summary>Uptick이 내 앱을 찾지 못하면 어떻게 하나요?</summary><p>앱 옆의 ‘소스 추가…’를 클릭하고 appcast URL이나 GitHub 저장소를 입력하세요. 이 Mac에서 바로 적용됩니다. ‘지원 요청’은 내용이 채워진 GitHub 이슈를 열어, 모두가 그 앱을 쓸 수 있게 합니다.</p></details></div>
+  <div class="faq"><details><summary>Uptick이 MacUpdater를 대신할 수 있나요?</summary><p>네. MacUpdater는 2026년 1월에 개발을 중단했습니다. Uptick은 같은 일을 합니다. 어떤 앱에 업데이트가 있는지 나열하고 설치합니다. 무료 오픈 소스입니다.</p></details><details><summary>Uptick으로 App Store 앱을 업데이트할 수 있나요?</summary><p>업데이트를 찾아 App Store 페이지를 엽니다. macOS는 이제 다른 앱이 App Store 업데이트를 설치하는 것을 허용하지 않습니다.</p></details><details><summary>Uptick이 내 앱을 찾지 못하면 어떻게 하나요?</summary><p>앱 메뉴에서 ‘소스 추가…’를 선택하고 다운로드 페이지나 appcast URL, GitHub 저장소를 입력하세요. 이 Mac에서 바로 적용됩니다. ‘지원 요청’은 내용이 채워진 GitHub 이슈를 열어, 모두가 그 앱을 쓸 수 있게 합니다.</p></details></div>
 </section>
 </main>
 
 <footer class="wrap alt-footer">
   <p>여기에 언급된 제품명(MacUpdater, CoreCode)은 각 소유자의 것입니다. Uptick은(는) 이들과 관련이 없는 독립 프로젝트입니다.</p>
   <p>Uptick은(는) GPL-3.0 오픈 소스입니다 · <a href="../../../ko/">Uptick 홈페이지</a> · <a href="https://github.com/chengffei/uptick">GitHub</a></p>
-  <p>만든 이 <a href="https://github.com/chengffei">Felix Atelier</a> · 버전 0.9.1 · 마지막 업데이트 <time datetime="2026-12-24">2026년 12월 24일</time></p>
+  <p>만든 이 <a href="https://github.com/chengffei">Felix Atelier</a> · 버전 0.10.0 · 마지막 업데이트 <time datetime="2026-12-27">2026년 12월 27일</time></p>
 </footer>
 
 </body>
