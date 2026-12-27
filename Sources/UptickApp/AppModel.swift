@@ -142,7 +142,7 @@ final class AppModel {
         ]
         if let recipe {
             parts.queryItems! += [
-                .init(name: "source", value: recipe.github.map { "https://github.com/\($0)" } ?? (recipe.sparkle ?? recipe.page)?.absoluteString),
+                .init(name: "source", value: recipe.github.map { "https://github.com/\($0)" } ?? (recipe.sparkle ?? recipe.page ?? recipe.link)?.absoluteString),
                 .init(name: "recipe", value: recipe.yaml)
             ]
         }
@@ -190,13 +190,13 @@ final class AppModel {
     /// Checks the source once and saves it only if a version could be read.
     /// Returns an error message to show, or nil when the source was saved.
     func addSource(_ input: String, for result: CheckResult) async -> String? {
-        let recipe: Recipe
+        let typed: Recipe
         do {
-            recipe = try Recipe.from(input: input, for: result.app)
+            typed = try Recipe.from(input: input, for: result.app)
         } catch {
             return error.localizedDescription
         }
-        guard await Checker(learned: learned).check(result.app, recipe: recipe) != nil else {
+        guard let recipe = await Checker(learned: learned).workingRecipe(typed, for: result.app) else {
             return NSLocalizedString("Uptick could not read a version from this source.", comment: "")
         }
         do {
@@ -428,7 +428,7 @@ final class AppModel {
         let url = result.app.url
         try? await Task.sleep(for: .seconds(2))
         // A refresh in the meantime has already sorted the row, and may have cleared the job.
-        guard case .installed = jobs[url], let app = await Task.detached(operation: { AppScanner.read(url) }).value,
+        guard case .installed = jobs[url], let app = await Task.detached(operation: { AppScanner.read(url, rule: result.app.versionRule) }).value,
               case .installed = jobs[url], let index = results.firstIndex(where: { $0.app.url == url }) else { return }
         withAnimation(.easeInOut(duration: 0.3)) {
             results[index] = results[index].afterInstalling(app)

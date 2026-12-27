@@ -1,0 +1,4 @@
+id: com.quark.desktop
+name: Quark
+link: https://download.quark.cn/download/quarkmac?platform=mac
+match: QuarkMac_V([0-9.]+)_

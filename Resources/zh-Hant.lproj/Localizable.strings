@@ -24,11 +24,11 @@
 "Cancel" = "取消";
 "Add Source…" = "新增來源…";
 "Add an Update Source for %@" = "為 %@ 新增更新來源";
-"Appcast URL or GitHub repository" = "Appcast 網址或 GitHub 儲存庫";
-"For example https://example.com/appcast.xml or owner/repo. The source is used only on this Mac." = "例如 https://example.com/appcast.xml 或 owner/repo。只在這台 Mac 上使用。";
+"Download page, appcast or GitHub repository" = "下載頁、appcast 或 GitHub 儲存庫";
+"For example https://example.com/download or owner/repo. The source is used only on this Mac." = "例如 https://example.com/download 或 owner/repo。只在這台 Mac 上使用。";
 "Check and Save" = "檢查並儲存";
 "Uptick could not read a version from this source." = "無法從這個來源讀取版本。";
-"Enter an appcast URL (https://…) or a GitHub repository (owner/repo)." = "請輸入 appcast 網址（https://…）或 GitHub 儲存庫（owner/repo）。";
+"Enter a download page or appcast (https://…), or a GitHub repository (owner/repo)." = "請輸入下載頁或 appcast 網址（https://…），或 GitHub 儲存庫（owner/repo）。";
 "Share Source on GitHub…" = "在 GitHub 上分享來源…";
 "Remove My Source" = "移除我的來源";
 "Opened %@" = "%@打開";

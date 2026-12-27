@@ -117,6 +117,7 @@ public enum Installer {
         let package: PreparedPackage
         do {
             package = try PackageInspector.prepare(file)
+            package.apply(result.app.versionRule)
         } catch InspectError.unsupportedFormat("pkg") {
             return .openedInstaller(try await openInstaller(file, name: url.lastPathComponent))
         } catch InspectError.innerPackage(let pkg) {
@@ -173,7 +174,7 @@ public enum Installer {
         // The app's own Sparkle updater may hold the same update and install it on quit (WeChat).
         // Let it finish, or both would swap the bundle at once.
         if quitRunning { try await waitForOwnUpdater(app.bundleID) }
-        if !isInstalled(update.package.info, at: app.url) {
+        if !isInstalled(update.package.info, at: app.url, rule: app.versionRule) {
             try replace(app.url, with: update.package.app)
         }
         if wasRunning {
@@ -193,8 +194,8 @@ public enum Installer {
     }
 
     /// The app on disk is already this version or newer.
-    static func isInstalled(_ info: InspectedApp, at url: URL) -> Bool {
-        guard let app = AppScanner.read(url), app.bundleID == info.bundleID else { return false }
+    static func isInstalled(_ info: InspectedApp, at url: URL, rule: VersionRule? = nil) -> Bool {
+        guard let app = AppScanner.read(url, rule: rule), app.bundleID == info.bundleID else { return false }
         if Version(app.version) == Version(info.version) {
             return !(Version(app.build ?? "") < Version(info.build ?? ""))
         }

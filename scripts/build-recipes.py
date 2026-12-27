@@ -10,9 +10,15 @@ A recipe is flat `key: value` lines (no nesting, no lists):
     github  owner/repo: the latest release is the update
     sparkle an appcast URL, for apps that set their feed at run time
     page    the vendor's download page, for apps published nowhere else
-    match   with page: regular expression for the download link; its first group is the version
+    link    a download link that redirects to a file with the version in its name
+    match   with page or link: regular expression for the download; its first group is the version
+    follow  "electron": the group of match is an electron-updater folder with latest-mac.yml
+    headers optional, sent for page: "name: value, name: value"; {arch} becomes arm64 or x64
+    installed, installedMatch
+            the file inside the app that holds its real version, when Info.plist does not, and the
+            regular expression whose first group is that version; may stand without a source
     asset   optional regular expression the download's file name must match
-Exactly one of github, sparkle and page.
+At most one of github, sparkle, page and link.
 
 recipes/installomator-resolved.json (written daily by the Installomator workflow) is appended
 too: each entry carries a version and download already resolved, so Uptick runs no shell.
@@ -32,7 +38,8 @@ INDEX = RECIPES / "index.json"
 IMPORTED = RECIPES / "installomator.json"
 RESOLVED = RECIPES / "installomator-resolved.json"
 GITHUB_APPS = RECIPES / "github-apps.json"
-KEYS = ["id", "name", "github", "sparkle", "page", "match", "asset"]
+KEYS = ["id", "name", "github", "sparkle", "page", "link", "match", "follow", "headers", "asset",
+        "installed", "installedMatch"]
 
 
 def parse(path):
@@ -55,14 +62,21 @@ def parse(path):
 def validate(path, r):
     if r.get("id") != path.stem:
         raise ValueError(f"id must equal the file name ({path.stem})")
-    if sum(k in r for k in ("github", "sparkle", "page")) != 1:
-        raise ValueError("needs exactly one of github, sparkle and page")
-    if ("page" in r) != ("match" in r):
-        raise ValueError("page and match go together")
-    if "page" in r and not r["page"].startswith("https://"):
-        raise ValueError("page must be an https URL")
-    if "match" in r and re.compile(r["match"]).groups < 1:
-        raise ValueError("match needs a group around the version")
+    sources = sum(k in r for k in ("github", "sparkle", "page", "link"))
+    if sources > 1 or (sources == 0 and "installed" not in r):
+        raise ValueError("needs exactly one of github, sparkle, page and link, or only installed")
+    if ("page" in r or "link" in r) != ("match" in r):
+        raise ValueError("match goes with page or link")
+    if ("installed" in r) != ("installedMatch" in r):
+        raise ValueError("installed and installedMatch go together")
+    for key in ("page", "link"):
+        if key in r and not r[key].startswith("https://"):
+            raise ValueError(f"{key} must be an https URL")
+    for key in ("match", "installedMatch"):
+        if key in r and re.compile(r[key]).groups < 1:
+            raise ValueError(f"{key} needs a group around the version")
+    if r.get("follow", "electron") != "electron":
+        raise ValueError("follow can only be electron")
     if "github" in r and not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", r["github"]):
         raise ValueError("github must be owner/repo")
     if "sparkle" in r and not r["sparkle"].startswith("https://"):

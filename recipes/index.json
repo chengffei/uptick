@@ -42,15 +42,49 @@
   "github": "chengffei/winnow"
  },
  {
+  "id": "com.cvte.MAXHUBShare",
+  "name": "MAXHUB",
+  "link": "https://myou.cvte.com/redirect?tag=c7eafd5021f4bf403a6a338edda743b4b939b75f_MAXHUB",
+  "match": "-([0-9]+(?:\\.[0-9]+)+)-[0-9a-z]+\\.dmg",
+  "installed": "Contents/Resources/VersionConfig.json",
+  "installedMatch": "\"version\":\\s*\"([0-9.]+)\""
+ },
+ {
+  "id": "com.electron.lark",
+  "name": "Feishu",
+  "installed": "Contents/Frameworks/*.framework/Versions/Current/Resources/manifest.json",
+  "installedMatch": "\"appVersion\":\\s*\"([0-9.]+)\""
+ },
+ {
   "id": "com.follow.clash",
   "name": "FlClash",
   "github": "chen08209/FlClash",
   "asset": "-macos-.*\\.dmg$"
  },
  {
+  "id": "com.larksuite.larkApp",
+  "name": "Lark",
+  "installed": "Contents/Frameworks/*.framework/Versions/Current/Resources/manifest.json",
+  "installedMatch": "\"appVersion\":\\s*\"([0-9.]+)\""
+ },
+ {
   "id": "com.lifedever.pastememo",
   "name": "PasteMemo",
   "github": "lifedever/PasteMemo-app"
+ },
+ {
+  "id": "com.mac123.mfy",
+  "name": "123云盘",
+  "page": "https://api.123pan.cn/api/version_upgrade",
+  "match": "\"url\":\"(https://[^\"]+)\"",
+  "follow": "electron",
+  "headers": "platform: pc_darwin_{arch}, app-version: 1"
+ },
+ {
+  "id": "com.quark.desktop",
+  "name": "Quark",
+  "link": "https://download.quark.cn/download/quarkmac?platform=mac",
+  "match": "QuarkMac_V([0-9.]+)_"
  },
  {
   "id": "com.spektralab.mac",

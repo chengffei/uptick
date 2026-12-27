@@ -1,0 +1,6 @@
+id: com.cvte.MAXHUBShare
+name: MAXHUB
+link: https://myou.cvte.com/redirect?tag=c7eafd5021f4bf403a6a338edda743b4b939b75f_MAXHUB
+match: -([0-9]+(?:\.[0-9]+)+)-[0-9a-z]+\.dmg
+installed: Contents/Resources/VersionConfig.json
+installedMatch: '"version":\s*"([0-9.]+)"'

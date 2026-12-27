@@ -1,0 +1,6 @@
+id: com.mac123.mfy
+name: 123云盘
+page: https://api.123pan.cn/api/version_upgrade
+headers: "platform: pc_darwin_{arch}, app-version: 1"
+match: '"url":"(https://[^"]+)"'
+follow: electron

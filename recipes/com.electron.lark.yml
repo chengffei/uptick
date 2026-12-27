@@ -1,0 +1,4 @@
+id: com.electron.lark
+name: Feishu
+installed: Contents/Frameworks/*.framework/Versions/Current/Resources/manifest.json
+installedMatch: '"appVersion":\s*"([0-9.]+)"'

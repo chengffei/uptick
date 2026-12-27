@@ -750,11 +750,11 @@ struct AddSourceSheet: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("Add an Update Source for \(result.app.displayName)").font(.headline)
-            TextField("Appcast URL or GitHub repository", text: $input)
+            TextField("Download page, appcast or GitHub repository", text: $input)
                 .textFieldStyle(.roundedBorder)
                 .onSubmit(save)
             // A plain String, so the example URL is not turned into a link.
-            Text(NSLocalizedString("For example https://example.com/appcast.xml or owner/repo. The source is used only on this Mac.", comment: ""))
+            Text(NSLocalizedString("For example https://example.com/download or owner/repo. The source is used only on this Mac.", comment: ""))
                 .font(.caption).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
             if let error {

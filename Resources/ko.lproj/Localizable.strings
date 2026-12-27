@@ -24,11 +24,11 @@
 "Cancel" = "취소";
 "Add Source…" = "소스 추가…";
 "Add an Update Source for %@" = "%@의 업데이트 소스 추가";
-"Appcast URL or GitHub repository" = "Appcast URL 또는 GitHub 저장소";
-"For example https://example.com/appcast.xml or owner/repo. The source is used only on this Mac." = "예: https://example.com/appcast.xml 또는 owner/repo. 이 Mac에서만 사용됩니다.";
+"Download page, appcast or GitHub repository" = "다운로드 페이지, appcast 또는 GitHub 저장소";
+"For example https://example.com/download or owner/repo. The source is used only on this Mac." = "예: https://example.com/download 또는 owner/repo. 이 Mac에서만 사용됩니다.";
 "Check and Save" = "확인 후 저장";
 "Uptick could not read a version from this source." = "이 소스에서 버전을 읽을 수 없습니다.";
-"Enter an appcast URL (https://…) or a GitHub repository (owner/repo)." = "appcast URL(https://…) 또는 GitHub 저장소(owner/repo)를 입력하세요.";
+"Enter a download page or appcast (https://…), or a GitHub repository (owner/repo)." = "다운로드 페이지나 appcast URL(https://…) 또는 GitHub 저장소(owner/repo)를 입력하세요.";
 "Share Source on GitHub…" = "GitHub에서 소스 공유…";
 "Remove My Source" = "내 소스 제거";
 "Opened %@" = "%@ 실행";

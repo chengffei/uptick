@@ -11,7 +11,7 @@ public struct InstalledApp: Sendable {
     public let url: URL
     public let name: String
     public let bundleID: String
-    public let version: String
+    public internal(set) var version: String
     public let build: String?
     public let kind: Kind
     public let isAppStore: Bool
@@ -25,6 +25,18 @@ public struct InstalledApp: Sendable {
     /// LSBackgroundOnly: no window or menu. BetterDisplay sets it and has a feed; helpers such as
     /// Claude Code's URL handler set it and have none.
     public var backgroundOnly: Bool = false
+
+    /// Where the real version was read from, if a recipe says Info.plist does not hold it.
+    public internal(set) var versionRule: VersionRule? = nil
+
+    /// The same app with its version read by `rule`; unchanged when that finds nothing.
+    func applying(_ rule: VersionRule?) -> InstalledApp {
+        guard let rule, let real = rule.version(in: url) else { return self }
+        var app = self
+        app.version = real
+        app.versionRule = rule
+        return app
+    }
 
     /// The name Finder shows ("Logitech G HUB" for lghub.app). For people only: matching against
     /// Homebrew and recipes goes by `name`, the file name.
@@ -154,6 +166,9 @@ public enum AppScanner {
         return apps.sorted { $0.name.localizedStandardCompare($1.name) == .orderedAscending }
     }
 
+    /// Reads one app again, with the rule that gave its version before.
+    public static func read(_ url: URL, rule: VersionRule?) -> InstalledApp? { read(url)?.applying(rule) }
+
     public static func read(_ url: URL) -> InstalledApp? {
         let fm = FileManager.default
         let name = url.deletingPathExtension().lastPathComponent
@@ -185,7 +200,7 @@ public enum AppScanner {
 
         let build = info["CFBundleVersion"] as? String
         // Steam writes only CFBundleVersion; without a short version use it for display too.
-        let short = releaseVersion(bundleID: bundleID, info: info, contents: contents)
+        let short = (info["CFBundleShortVersionString"] as? String).flatMap { $0.isEmpty ? nil : $0 }
         return InstalledApp(
             url: url, name: name, bundleID: bundleID,
             version: (bundleID == SteamClient.bundleID ? SteamClient.installedVersion() : nil) ?? short ?? build ?? "",

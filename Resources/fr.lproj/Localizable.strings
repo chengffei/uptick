@@ -24,11 +24,11 @@
 "Cancel" = "Annuler";
 "Add Source…" = "Ajouter une source…";
 "Add an Update Source for %@" = "Ajouter une source de mises à jour pour %@";
-"Appcast URL or GitHub repository" = "URL d’appcast ou dépôt GitHub";
-"For example https://example.com/appcast.xml or owner/repo. The source is used only on this Mac." = "Par exemple https://example.com/appcast.xml ou owner/repo. La source ne sert que sur ce Mac.";
+"Download page, appcast or GitHub repository" = "Page de téléchargement, appcast ou dépôt GitHub";
+"For example https://example.com/download or owner/repo. The source is used only on this Mac." = "Par exemple https://example.com/download ou owner/repo. La source ne sert que sur ce Mac.";
 "Check and Save" = "Vérifier et enregistrer";
 "Uptick could not read a version from this source." = "Impossible de lire une version depuis cette source.";
-"Enter an appcast URL (https://…) or a GitHub repository (owner/repo)." = "Saisissez une URL d’appcast (https://…) ou un dépôt GitHub (owner/repo).";
+"Enter a download page or appcast (https://…), or a GitHub repository (owner/repo)." = "Saisissez une page de téléchargement ou un appcast (https://…), ou un dépôt GitHub (owner/repo).";
 "Share Source on GitHub…" = "Partager la source sur GitHub…";
 "Remove My Source" = "Retirer ma source";
 "Opened %@" = "Ouverte %@";

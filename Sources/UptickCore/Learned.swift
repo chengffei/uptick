@@ -25,12 +25,7 @@ public struct LearnedVersions: Codable, Sendable {
 
     public static func load(from file: URL = defaultFile) -> LearnedVersions {
         guard let data = try? Data(contentsOf: file) else { return LearnedVersions() }
-        var learned = (try? JSONDecoder().decode(LearnedVersions.self, from: data)) ?? LearnedVersions()
-        // Recorded when Lark's Chromium version was still taken for its release number.
-        for id in LarkClient.bundleIDs {
-            learned.entries[id] = learned.entries[id]?.filter { Version($0.key) == Version($0.value.version) }
-        }
-        return learned
+        return (try? JSONDecoder().decode(LearnedVersions.self, from: data)) ?? LearnedVersions()
     }
 
     public func save(to file: URL = defaultFile) throws {
@@ -63,7 +58,11 @@ public struct LearnedVersions: Codable, Sendable {
     public func apply(to result: CheckResult) -> CheckResult {
         guard let latest = result.latest else { return result }
         var updated = result
-        guard let entry = entries[result.app.bundleID]?[latest] else {
+        let entry = entries[result.app.bundleID]?[latest].flatMap { entry in
+            // Recorded before a recipe told where the real version is (Lark's 147.x): not comparable.
+            result.app.versionRule != nil && Version(entry.version) != Version(latest) ? nil : entry
+        }
+        guard let entry else {
             // Muse goes 17.2, 18.2, 20.1: a new major each time is its normal numbering, so do not
             // ask again. Only for something newer; an old feed (CleanShot's v3) must not pass as current.
             if !result.confident, result.source != .appStore, result.status == .updateAvailable,

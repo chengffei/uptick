@@ -1,0 +1,4 @@
+id: com.larksuite.larkApp
+name: Lark
+installed: Contents/Frameworks/*.framework/Versions/Current/Resources/manifest.json
+installedMatch: '"appVersion":\s*"([0-9.]+)"'

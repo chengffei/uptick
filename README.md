@@ -96,7 +96,14 @@ github: chen08209/FlClash
 asset: -macos-.*\.dmg$
 ```
 
-One of `github` (owner/repo), `sparkle` (an appcast URL) or `page` (the vendor's https download page) is required. `page` needs `match`, a regular expression for the download link whose first group is the version; `asset` is an optional regular expression for releases with several files. Run `python3 scripts/build-recipes.py` to validate it.
+Name one source:
+
+- `github`: owner/repo. `asset` is an optional regular expression for releases with several files.
+- `sparkle`: an appcast URL.
+- `page`: the vendor's https download page. `match` is a regular expression for the download link; its first group is the version.
+- `link`: an https download link that redirects to a file with the version in its name. `match` reads that name.
+
+If the app keeps its real version outside `Info.plist`, `installed` names the file inside the app (`*` is a wildcard) and `installedMatch` finds the version in it. These two can also stand alone, as in [`com.electron.lark.yml`](recipes/com.electron.lark.yml). `headers` and `follow` are described in `scripts/build-recipes.py`. Run `python3 scripts/build-recipes.py` to validate it.
 
 ## License
 

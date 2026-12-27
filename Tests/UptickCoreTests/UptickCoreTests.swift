@@ -800,26 +800,50 @@ final class BackgroundCheckTests: XCTestCase {
     }
 }
 
-final class HiddenVersionTests: XCTestCase {
-    func testLarkVersionComesFromItsManifest() {
-        XCTAssertEqual(LarkClient.version(inManifest: Data(#"{"appId":1161,"appVersion":"8.12.7"}"#.utf8)), "8.12.7")
-        XCTAssertNil(LarkClient.version(inManifest: Data(#"{"appVersion":""}"#.utf8)))
+final class VersionRuleTests: XCTestCase {
+    /// A Lark whose Info.plist holds the Chromium version, as the real one does.
+    func fakeLark(_ release: String) throws -> URL {
+        let app = FileManager.default.temporaryDirectory.appendingPathComponent("uptick-test-\(UUID().uuidString)/Lark.app")
+        let resources = app.appendingPathComponent("Contents/Frameworks/Lark Framework.framework/Versions/Current/Resources")
+        try FileManager.default.createDirectory(at: resources, withIntermediateDirectories: true)
+        try Data(#"{"appId":1161,"appVersion":"\#(release)"}"#.utf8).write(to: resources.appendingPathComponent("manifest.json"))
+        let info: NSDictionary = ["CFBundleIdentifier": "com.electron.lark", "CFBundleShortVersionString": "147.0.7727.149",
+                                  "CFBundleVersion": "7727.149"]
+        try info.write(to: app.appendingPathComponent("Contents/Info.plist"))
+        return app
     }
 
-    func testLarkEntriesFromBeforeTheManifestAreDropped() throws {
-        let file = FileManager.default.temporaryDirectory.appendingPathComponent("uptick-test-\(UUID().uuidString).json")
-        defer { try? FileManager.default.removeItem(at: file) }
+    let rule = VersionRule(file: "Contents/Frameworks/*.framework/Versions/Current/Resources/manifest.json",
+                           match: #""appVersion":\s*"([0-9.]+)""#)
+
+    func testReadsTheVersionInsideTheApp() throws {
+        let app = try fakeLark("8.12.7")
+        defer { try? FileManager.default.removeItem(at: app.deletingLastPathComponent()) }
+        XCTAssertEqual(AppScanner.read(app)?.version, "147.0.7727.149")
+        XCTAssertEqual(AppScanner.read(app, rule: rule)?.version, "8.12.7")
+        let missing = VersionRule(file: "Contents/none.json", match: "(1)")
+        XCTAssertEqual(AppScanner.read(app, rule: missing)?.version, "147.0.7727.149")
+        XCTAssertNil(VersionRule(file: "../x", match: "(1)").version(in: app))
+        // The installer must see the same number, or it would take 8.12.8 for not newer.
+        let package = PreparedPackage(app: app, info: try PackageInspector.read(app), work: app, mount: nil)
+        package.apply(rule)
+        XCTAssertEqual(package.info.version, "8.12.7")
+        XCTAssertTrue(Installer.isInstalled(package.info, at: app, rule: rule))
+    }
+
+    func testEntriesLearnedBeforeTheRuleAreIgnored() throws {
+        let url = try fakeLark("8.12.7")
+        defer { try? FileManager.default.removeItem(at: url.deletingLastPathComponent()) }
+        let app = try XCTUnwrap(AppScanner.read(url, rule: rule))
         var learned = LearnedVersions()
-        learned.record(bundleID: "com.electron.lark", advertised: "8.12.7", contains: .init(version: "147.0.7727.149", build: "7727.149"))
-        learned.record(bundleID: "com.electron.lark", advertised: "8.12.8", contains: .init(version: "8.12.8", build: "7727.149"))
-        learned.record(bundleID: "com.x", advertised: "8.3", contains: .init(version: "147.0", build: "3"))
-        try learned.save(to: file)
-        let loaded = LearnedVersions.load(from: file)
-        XCTAssertEqual(loaded.entries["com.electron.lark"]?.keys.sorted(), ["8.12.8"])
-        XCTAssertNotNil(loaded.entries["com.x"]?["8.3"])
+        learned.record(bundleID: app.bundleID, advertised: "8.12.8", contains: .init(version: "147.0.7727.149", build: "7727.149"))
+        let result = learned.apply(to: CheckResult(app: app, status: .updateAvailable, source: .homebrew, latest: "8.12.8", downloadURL: nil))
+        XCTAssertEqual(result.status, .updateAvailable)
     }
+}
 
-    func testDownloadPage() throws {
+final class DownloadPageTests: XCTestCase {
+    func testPicksTheNewestLink() throws {
         let recipe = try XCTUnwrap(Recipe.parse("id: a.b\npage: https://x.com/d.html\nmatch: /app/mac_v([0-9.]+)\\.dmg\n"))
         XCTAssertEqual(Recipe.parse(recipe.yaml), recipe)
         let html = #"<a href="/app/win_v2.0.40.exe"><a href="/app/mac_v2.0.9.dmg"><a href="/app/mac_v2.0.30.dmg">"#
@@ -827,5 +851,37 @@ final class HiddenVersionTests: XCTestCase {
         XCTAssertEqual(found?.version, "2.0.30")
         XCTAssertEqual(found?.url.absoluteString, "https://x.com/app/mac_v2.0.30.dmg")
         XCTAssertNil(DownloadPage.latest(in: "<p>gone</p>", page: recipe.page!, match: recipe.match!))
+    }
+
+    func testPatternsSurviveTheNextRelease() throws {
+        let pairs = [
+            ("QuarkMac_V7.7.0.1113_mac_(Build2657224).dmg", "QuarkMac_V7.8.1.20_mac_(Build2700001).dmg", "7.8.1.20"),
+            ("5bfb9-6.7.9.23-b0d92.dmg", "77a01-6.8.0.1-c44e1.dmg", "6.8.0.1"),
+            ("Foo-1.2-arm64.dmg", "Foo-1.3-arm64.dmg", "1.3")
+        ]
+        for (old, new, version) in pairs {
+            let pattern = try XCTUnwrap(DownloadPage.pattern(forFile: old))
+            XCTAssertEqual(DownloadPage.groups(pattern, in: new).first?.group, version, pattern)
+        }
+        let arm = try XCTUnwrap(DownloadPage.pattern(forFile: "Foo-1.2-arm64.dmg"))
+        XCTAssertTrue(DownloadPage.groups(arm, in: "Foo-1.3-x64.dmg").isEmpty)
+        XCTAssertNil(DownloadPage.pattern(forFile: "Foo.dmg"))
+    }
+
+    func testGuessesTheMacDownloadOnAPage() throws {
+        let html = #"<a href="https://x.com/foo_win_2.0.zip"><a href="/dl/Foo-2.1-x64.dmg"><a href="/dl/Foo-2.1-arm64.dmg"><a href="/a.zip">"#
+        for (arm64, file) in [(true, "Foo-2.1-arm64.dmg"), (false, "Foo-2.1-x64.dmg")] {
+            let match = try XCTUnwrap(DownloadPage.guessMatch(in: html, appName: "Foo", arm64: arm64))
+            let found = DownloadPage.latest(in: html, page: URL(string: "https://x.com/")!, match: match)
+            XCTAssertEqual(found?.version, "2.1")
+            XCTAssertEqual(found?.url.absoluteString, "https://x.com/dl/\(file)")
+        }
+        XCTAssertNil(DownloadPage.guessMatch(in: #"<a href="foo-2.1.exe"><a href="foo-2.1.zip">"#, appName: "Foo", arm64: true))
+    }
+
+    func testHeaders() {
+        let recipe = Recipe.parse("id: a.b\nheaders: \"platform: pc_darwin_{arch}, app-version: 1\"\n")
+        XCTAssertEqual(recipe?.headerFields(arm64: true), ["platform": "pc_darwin_arm64", "app-version": "1"])
+        XCTAssertEqual(recipe?.headerFields(arm64: false)["platform"], "pc_darwin_x64")
     }
 }

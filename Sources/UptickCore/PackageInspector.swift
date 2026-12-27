@@ -4,7 +4,7 @@ import Security
 /// The app found inside a downloaded update.
 public struct InspectedApp: Sendable {
     public let bundleID: String
-    public let version: String
+    public internal(set) var version: String
     public let build: String?
     public let teamID: String?
 }
@@ -42,7 +42,7 @@ public enum InspectError: Error, LocalizedError, CustomStringConvertible {
 /// An unpacked update: the app inside a zip or a mounted dmg. Call `close()` when done.
 public final class PreparedPackage {
     public let app: URL
-    public let info: InspectedApp
+    public private(set) var info: InspectedApp
     let work: URL
     let mount: URL?
 
@@ -51,6 +51,11 @@ public final class PreparedPackage {
         self.info = info
         self.work = work
         self.mount = mount
+    }
+
+    /// Reads the version where the installed copy's was read.
+    func apply(_ rule: VersionRule?) {
+        if let version = rule?.version(in: app) { info.version = version }
     }
 
     public func close() {
@@ -62,10 +67,11 @@ public final class PreparedPackage {
 /// Downloads an update package (zip or dmg), finds the app inside, and reads its identity.
 public enum PackageInspector {
     /// Reads what an update contains without installing anything.
-    public static func inspect(_ url: URL, session: URLSession = .shared) async throws -> InspectedApp {
+    public static func inspect(_ url: URL, rule: VersionRule? = nil, session: URLSession = .shared) async throws -> InspectedApp {
         let file = try await download(url, session: session)
         let package = try prepare(file)
         defer { package.close() }
+        package.apply(rule)
         return package.info
     }
 
@@ -205,8 +211,7 @@ public enum PackageInspector {
         guard let info = NSDictionary(contentsOf: app.appendingPathComponent("Contents/Info.plist")) as? [String: Any],
               let bundleID = info["CFBundleIdentifier"] as? String else { throw InspectError.noApp }
         return InspectedApp(bundleID: bundleID,
-                            version: releaseVersion(bundleID: bundleID, info: info,
-                                                    contents: app.appendingPathComponent("Contents")) ?? "",
+                            version: info["CFBundleShortVersionString"] as? String ?? "",
                             build: info["CFBundleVersion"] as? String,
                             teamID: teamID(of: app))
     }

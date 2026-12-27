@@ -24,11 +24,11 @@
 "Cancel" = "キャンセル";
 "Add Source…" = "ソースを追加…";
 "Add an Update Source for %@" = "%@ のアップデートソースを追加";
-"Appcast URL or GitHub repository" = "Appcast の URL または GitHub リポジトリ";
-"For example https://example.com/appcast.xml or owner/repo. The source is used only on this Mac." = "例：https://example.com/appcast.xml または owner/repo。この Mac でのみ使われます。";
+"Download page, appcast or GitHub repository" = "ダウンロードページ、appcast または GitHub リポジトリ";
+"For example https://example.com/download or owner/repo. The source is used only on this Mac." = "例：https://example.com/download または owner/repo。この Mac でのみ使われます。";
 "Check and Save" = "確認して保存";
 "Uptick could not read a version from this source." = "このソースからバージョンを読み取れませんでした。";
-"Enter an appcast URL (https://…) or a GitHub repository (owner/repo)." = "appcast の URL（https://…）または GitHub リポジトリ（owner/repo）を入力してください。";
+"Enter a download page or appcast (https://…), or a GitHub repository (owner/repo)." = "ダウンロードページか appcast の URL（https://…）、または GitHub リポジトリ（owner/repo）を入力してください。";
 "Share Source on GitHub…" = "ソースを GitHub で共有…";
 "Remove My Source" = "自分のソースを削除";
 "Opened %@" = "%@に起動";

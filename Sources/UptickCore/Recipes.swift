@@ -15,8 +15,19 @@ public struct Recipe: Codable, Sendable, Equatable {
     public var sparkle: URL?
     /// The vendor's download page, for apps published nowhere else. Goes with `match`.
     public var page: URL?
+    /// A download link that never changes and redirects to a file with the version in its name.
+    /// Goes with `match`, which is tried on the address it ends at.
+    public var link: URL?
     /// Regular expression for the download link on `page`. Its first group is the version.
+    /// With `follow: electron` that group is an electron-updater folder to read latest-mac.yml from.
     public var match: String?
+    public var follow: String?
+    /// Sent with the request for `page`: "platform: pc_darwin_{arch}, app-version: 1".
+    /// {arch} becomes arm64 or x64.
+    public var headers: String?
+    /// See `VersionRule`: the file inside the app, and the expression that finds the version in it.
+    public var installed: String?
+    public var installedMatch: String?
     /// Regular expression the download's file name must match, when the release has several.
     public var asset: String?
     /// Imported recipes (Installomator labels) have no bundle identifier: they match an app
@@ -45,6 +56,20 @@ public struct Recipe: Codable, Sendable, Equatable {
         self.team = team
     }
 
+    var versionRule: VersionRule? {
+        guard let installed, let installedMatch else { return nil }
+        return VersionRule(file: installed, match: installedMatch)
+    }
+
+    func headerFields(arm64: Bool) -> [String: String] {
+        let pairs = (headers ?? "").split(separator: ",").compactMap { line -> (String, String)? in
+            let parts = line.split(separator: ":", maxSplits: 1).map { $0.trimmingCharacters(in: .whitespaces) }
+            guard parts.count == 2 else { return nil }
+            return (parts[0], parts[1].replacingOccurrences(of: "{arch}", with: arm64 ? "arm64" : "x64"))
+        }
+        return Dictionary(pairs, uniquingKeysWith: { _, last in last })
+    }
+
     /// The recipe as a `.yml` file, the format of `recipes/` in the repository.
     public var yaml: String {
         var lines = ["id: \(id)"]
@@ -52,7 +77,12 @@ public struct Recipe: Codable, Sendable, Equatable {
         if let github { lines.append("github: \(github)") }
         if let sparkle { lines.append("sparkle: \(sparkle.absoluteString)") }
         if let page { lines.append("page: \(page.absoluteString)") }
+        if let link { lines.append("link: \(link.absoluteString)") }
         if let match { lines.append("match: \(match)") }
+        if let follow { lines.append("follow: \(follow)") }
+        if let headers { lines.append("headers: \(headers)") }
+        if let installed { lines.append("installed: \(installed)") }
+        if let installedMatch { lines.append("installedMatch: \(installedMatch)") }
         if let asset { lines.append("asset: \(asset)") }
         return lines.joined(separator: "\n") + "\n"
     }
@@ -60,7 +90,7 @@ public struct Recipe: Codable, Sendable, Equatable {
     public enum InputError: Error, LocalizedError {
         case notASource
         public var errorDescription: String? {
-            NSLocalizedString("Enter an appcast URL (https://…) or a GitHub repository (owner/repo).", comment: "")
+            NSLocalizedString("Enter a download page or appcast (https://…), or a GitHub repository (owner/repo).", comment: "")
         }
     }
 
@@ -91,7 +121,12 @@ public struct Recipe: Codable, Sendable, Equatable {
         var recipe = Recipe(id: id, name: fields["name"], github: fields["github"],
                             sparkle: fields["sparkle"].flatMap(URL.init(string:)), asset: fields["asset"])
         recipe.page = fields["page"].flatMap(URL.init(string:))
+        recipe.link = fields["link"].flatMap(URL.init(string:))
         recipe.match = fields["match"]
+        recipe.follow = fields["follow"]
+        recipe.headers = fields["headers"]
+        recipe.installed = fields["installed"]
+        recipe.installedMatch = fields["installedMatch"]
         return recipe
     }
 }
@@ -163,20 +198,6 @@ public struct RecipeIndex: Sendable {
 
     /// The copy shipped inside Uptick.app, used when nothing could be downloaded.
     static var bundled: URL? { Bundle.main.url(forResource: "recipes", withExtension: "json") }
-}
-
-/// Finds the newest download link on a vendor's page.
-enum DownloadPage {
-    static func latest(in html: String, page: URL, match: String) -> (version: String, url: URL)? {
-        guard let regex = try? NSRegularExpression(pattern: match), regex.numberOfCaptureGroups >= 1 else { return nil }
-        let found = regex.matches(in: html, range: NSRange(html.startIndex..., in: html)).compactMap { m -> (version: String, url: URL)? in
-            guard let whole = Range(m.range, in: html), let group = Range(m.range(at: 1), in: html),
-                  html[group].first?.isNumber == true,
-                  let url = URL(string: String(html[whole]), relativeTo: page)?.absoluteURL, url.scheme == "https" else { return nil }
-            return (String(html[group]), url)
-        }
-        return found.max { Version($0.version) < Version($1.version) }
-    }
 }
 
 /// Reads the latest release of a GitHub repository from github.com pages, not the API,

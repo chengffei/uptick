@@ -28,7 +28,7 @@ if arguments.first == "verify" {
         }
         print("\(name): downloading \(url.absoluteString)")
         do {
-            let package = try await PackageInspector.inspect(url)
+            let package = try await PackageInspector.inspect(url, rule: result.app.versionRule)
             let installedTeam = PackageInspector.teamID(of: result.app.url)
             guard package.bundleID == result.app.bundleID else {
                 print("  package holds \(package.bundleID), not \(result.app.bundleID); wrong match, nothing recorded"); continue

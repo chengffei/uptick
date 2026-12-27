@@ -101,6 +101,7 @@ public struct Checker {
 
     func check(_ app: InstalledApp, store: [String: StoreRecord], casks: CaskIndex?,
                recipes: RecipeIndex? = nil) async -> CheckResult {
+        let app = app.applying(recipes?.recipe(for: app.bundleID)?.versionRule)
         if app.bundleID.hasPrefix("com.apple.") && !app.isAppStore {
             return CheckResult(app: app, status: .system, source: nil, latest: nil, downloadURL: nil)
         }
@@ -236,13 +237,8 @@ public struct Checker {
             result.releaseDate = item.pubDate
             return result
         }
-        if let page = recipe.page, let match = recipe.match {
-            guard let html = try? await fetch(page),
-                  let found = DownloadPage.latest(in: String(decoding: html, as: UTF8.self), page: page, match: match)
-            else { return nil }
-            var result = compare(app, latest: found.version, source: .website)
-            result.downloadURL = found.url
-            return result
+        if let match = recipe.match, recipe.page != nil || recipe.link != nil {
+            return await checkWebsite(app, recipe: recipe, match: match)
         }
         guard let slug = recipe.github, case let parts = slug.split(separator: "/"), parts.count == 2 else { return nil }
         let owner = String(parts[0]), repo = String(parts[1])
@@ -268,6 +264,65 @@ public struct Checker {
         let encoded = asset.addingPercentEncoding(withAllowedCharacters: .urlPathAllowed) ?? asset
         result.downloadURL = URL(string: "https://github.com/\(owner)/\(repo)/releases/download/\(tag)/\(encoded)")
         return result
+    }
+
+    private func checkWebsite(_ app: InstalledApp, recipe: Recipe, match: String) async -> CheckResult? {
+        let arm64 = MacPlatform.current.arm64
+        var latest: String, download: URL?, date: Date?
+        if let link = recipe.link {
+            guard let file = try? await redirectTarget(link), file.scheme == "https",
+                  let version = DownloadPage.groups(match, in: file.lastPathComponent).first?.group else { return nil }
+            (latest, download) = (version, file)
+        } else {
+            guard let page = recipe.page,
+                  let data = try? await fetch(page, headers: recipe.headerFields(arm64: arm64)) else { return nil }
+            let text = String(decoding: data, as: UTF8.self)
+            if recipe.follow == "electron" {
+                guard let folder = DownloadPage.groups(match, in: text).first.flatMap({ URL(string: $0.group) }),
+                      folder.scheme == "https", let release = await electronManifest(folder) else { return nil }
+                (latest, download, date) = release
+            } else {
+                guard let found = DownloadPage.latest(in: text, page: page, match: match) else { return nil }
+                (latest, download) = found
+            }
+        }
+        var result = compare(app, latest: latest, source: .website)
+        result.downloadURL = download
+        result.releaseDate = date
+        return result
+    }
+
+    /// Where a link ends after redirects. Stops at the response headers, so a link straight to a
+    /// 200 MB disk image costs nothing.
+    func redirectTarget(_ url: URL) async throws -> URL {
+        var request = URLRequest(url: url, timeoutInterval: 15)
+        request.setValue("Uptick", forHTTPHeaderField: "User-Agent")
+        let (bytes, response) = try await session.bytes(for: request)
+        bytes.task.cancel()
+        guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode), let final = http.url else {
+            throw URLError(.badServerResponse)
+        }
+        return final
+    }
+
+    /// Turns the address someone pasted into a recipe: an appcast, a download link that redirects to
+    /// the newest file, or a page that links to it. Nil when no version could be read.
+    public func workingRecipe(_ recipe: Recipe, for app: InstalledApp) async -> Recipe? {
+        if await check(app, recipe: recipe) != nil { return recipe }
+        guard let url = recipe.sparkle, url.scheme == "https", let final = try? await redirectTarget(url) else { return nil }
+        var website = Recipe(id: recipe.id, name: recipe.name)
+        if DownloadPage.packages.contains(final.pathExtension.lowercased()) {
+            // A link that already names one version would never show another.
+            guard final.lastPathComponent != url.lastPathComponent else { return nil }
+            website.link = url
+            website.match = DownloadPage.pattern(forFile: final.lastPathComponent)
+        } else if let html = try? await fetch(url) {
+            website.page = url
+            website.match = DownloadPage.guessMatch(in: String(decoding: html, as: UTF8.self), appName: app.name,
+                                                    arm64: MacPlatform.current.arm64)
+        }
+        guard website.match != nil, await check(app, recipe: website) != nil else { return nil }
+        return website
     }
 
     /// Downloads the recipe index; falls back to the last copy, then the one inside the app.
@@ -430,8 +485,9 @@ public struct Checker {
         return (data, final)
     }
 
-    func fetch(_ url: URL, timeout: TimeInterval = 15) async throws -> Data {
+    func fetch(_ url: URL, timeout: TimeInterval = 15, headers: [String: String] = [:]) async throws -> Data {
         var request = URLRequest(url: url, timeoutInterval: timeout)
+        for (name, value) in headers { request.setValue(value, forHTTPHeaderField: name) }
         request.setValue("Uptick", forHTTPHeaderField: "User-Agent")
         let (data, response) = try await session.data(for: request)
         guard let http = response as? HTTPURLResponse, (200..<300).contains(http.statusCode) else {
