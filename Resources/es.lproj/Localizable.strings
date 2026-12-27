@@ -102,7 +102,6 @@
 "Relaunch to Finish" = "Reabrir para terminar";
 "Search" = "Buscar";
 "Name" = "Nombre";
-"Version" = "Versión";
 "Status" = "Estado";
 "Source" = "Fuente";
 "Last Opened" = "Última apertura";
@@ -114,5 +113,7 @@
 "More" = "Más";
 "Report a Problem…" = "Informar de un problema…";
 "Can’t Check" = "Sin comprobar";
-"Library" = "Biblioteca";
 "Updating apps…" = "Actualizando apps…";
+"Back" = "Atrás";
+"Sort By" = "Ordenar por";
+"Show" = "Mostrar";

@@ -1,10 +1,10 @@
 import SwiftUI
 
-// Uptick's look, after Apple's Liquid Glass guidance:
-// - Glass is for what floats over the content: the sidebar, the toolbar and the notice bar.
+// Uptick is a utility you open, act in and close: one small upright window, one column, the
+// buttons at its foot. No sidebar, no toolbar, no table. Its look follows Apple's Liquid Glass guidance:
+// - Glass is for what floats over the content: the buttons at the foot and the notice above them.
 //   Rows and cards are content and use a standard material, never glass.
-// - Glass needs something behind it: the Updates page has a soft light at the top, in the
-//   green of the icon. The other pages stay plain.
+// - Glass needs something behind it: a soft light at the top, in the green of the icon.
 // - Green marks the next step: Check Again, Update All or an update's own button. One solid button at a time.
 // macOS 14 and 15 have no Liquid Glass and get the standard materials and buttons.
 
@@ -57,12 +57,6 @@ extension View {
         if #available(macOS 26, *) { buttonStyle(.glass) } else { buttonStyle(.bordered) }
     }
 
-    /// No toolbar background over the soft light, where nothing scrolls under it.
-    @ViewBuilder
-    func clearToolbar() -> some View {
-        if #available(macOS 26, *) { toolbarBackground(.hidden, for: .windowToolbar) } else { self }
-    }
-
     /// Keeps a header in place above a scrolling page.
     @ViewBuilder
     func pinnedHeader(@ViewBuilder _ header: () -> some View) -> some View {
@@ -92,7 +86,6 @@ struct UpdateButtonStyle: ButtonStyle {
     }
 }
 
-/// The toolbar's own background ends in a hard line over the soft light, so it is hidden here.
 /// Once the page scrolls, rows blur out under the header instead of showing through it.
 @available(macOS 26, *)
 private struct PinnedHeader<Header: View>: ViewModifier {
@@ -115,7 +108,6 @@ private struct PinnedHeader<Header: View>: ViewModifier {
                         .allowsHitTesting(false)
                 }
             }
-            .clearToolbar()
     }
 }
 
@@ -130,8 +122,8 @@ struct Ambient: View {
                 Ellipse().fill(Color.green)
                 Ellipse().fill(Color.mint)
             }
-            .frame(width: space.size.width, height: 240)
-            .blur(radius: 80)
+            .frame(width: space.size.width, height: 200)
+            .blur(radius: 60)
             .opacity(scheme == .dark ? 0.22 : 0.2)
             .offset(y: -110)
         }

@@ -102,7 +102,6 @@
 "Relaunch to Finish" = "重新啟動後生效";
 "Search" = "搜尋";
 "Name" = "名稱";
-"Version" = "版本";
 "Status" = "狀態";
 "Source" = "來源";
 "Last Opened" = "上次打開";
@@ -114,5 +113,7 @@
 "More" = "更多";
 "Report a Problem…" = "回報問題…";
 "Can’t Check" = "無法檢查";
-"Library" = "資料庫";
 "Updating apps…" = "正在更新應用程式…";
+"Back" = "返回";
+"Sort By" = "排序方式";
+"Show" = "顯示";

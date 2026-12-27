@@ -1,78 +1,45 @@
 import SwiftUI
 import UptickCore
 
-/// What the sidebar offers.
-enum Page: String, Hashable {
-    case updates, all, unchecked, ignored
+/// The lists behind the two lines at the end of the Updates page.
+enum LibraryFilter: String, CaseIterable {
+    case all, unchecked, ignored
+
+    var title: LocalizedStringKey {
+        switch self {
+        case .all: "All Apps"
+        case .unchecked: "Can’t Check"
+        case .ignored: "Ignored"
+        }
+    }
 }
 
+/// One small window. It opens on the updates; the full list of apps is one step behind it.
 struct ContentView: View {
     @Environment(AppModel.self) private var model
-    // UPTICK_SNAPSHOT_PAGE=all, unchecked or ignored opens that page for screenshots.
-    @State private var page = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_PAGE"].flatMap(Page.init) ?? .updates
+    // UPTICK_SNAPSHOT_PAGE=all, unchecked or ignored opens that list for screenshots.
+    @State private var library = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_PAGE"].flatMap(LibraryFilter.init)
 
     var body: some View {
-        NavigationSplitView {
-            Sidebar(page: $page)
-                .frame(minWidth: 200)
-                .navigationSplitViewColumnWidth(min: 200, ideal: 210, max: 280)
-        } detail: {
-            detail
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .safeAreaInset(edge: .bottom, spacing: 0) { notice }
+        VStack(spacing: 0) {
+            if model.lastChecked == nil {
+                StatusLine(centered: true)
+            } else if let library {
+                LibraryView(filter: Binding { library } set: { self.library = $0 }) { self.library = nil }
+            } else {
+                UpdatesView(library: $library)
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background {
+            Ambient()
+                .background(Color(nsColor: .textBackgroundColor))
+                .ignoresSafeArea()
         }
         .task {
             if model.results.isEmpty { await model.refresh() }
         }
         .modifier(AppDialogs())
-    }
-
-    @ViewBuilder
-    private var detail: some View {
-        if model.lastChecked == nil {
-            StatusLine(centered: true)
-            .navigationTitle(Text(verbatim: ""))
-        } else {
-            switch page {
-            case .updates: UpdatesView(page: $page)
-            case .all: AllAppsView(filter: .all).navigationTitle("All Apps")
-            case .unchecked: AllAppsView(filter: .unchecked).navigationTitle("Can’t Check")
-            case .ignored: AllAppsView(filter: .ignored).navigationTitle("Ignored")
-            }
-        }
-    }
-
-    /// Uptick's own news, floating at the foot of the page.
-    @ViewBuilder
-    private var notice: some View {
-        if let update = model.selfUpdate {
-            SelfUpdateBar(version: update.latest ?? "", job: model.selfUpdateJob) {
-                Task { await model.updateSelf() }
-            }
-        } else if model.showStarPrompt {
-            StarPromptBar(star: model.starOnGitHub, dismiss: model.dismissStarPrompt)
-        }
-    }
-}
-
-private struct Sidebar: View {
-    @Environment(AppModel.self) private var model
-    @Binding var page: Page
-
-    var body: some View {
-        let entries = model.entries
-        List(selection: Binding<Page?> { page } set: { page = $0 ?? page }) {
-            Label("Updates", systemImage: "arrow.down.circle")
-                .badge(model.items(in: .updates).count)
-                .tag(Page.updates)
-            Section("Library") {
-                Label("All Apps", systemImage: "square.grid.2x2").badge(entries.count).tag(Page.all)
-                Label("Can’t Check", systemImage: "questionmark.circle")
-                    .badge(entries.filter(\.isUnchecked).count).tag(Page.unchecked)
-                Label("Ignored", systemImage: "bell.slash").badge(model.items(in: .ignored).count).tag(Page.ignored)
-            }
-        }
-        .listStyle(.sidebar)
     }
 }
 
@@ -123,7 +90,7 @@ private struct StatusLine: View {
     @ViewBuilder
     private var indicator: some View {
         if let fraction {
-            ProgressView(value: fraction).tint(.uptickGreen).frame(width: centered ? 220 : 120)
+            ProgressView(value: fraction).tint(.uptickGreen).frame(width: centered ? 200 : 90)
         } else if isChecking {
             ProgressView().controlSize(.small)
         }
@@ -131,11 +98,11 @@ private struct StatusLine: View {
 }
 
 /// The whole job of Uptick on one page: check, see what is out, update.
-/// One button is always the obvious next step: Check Again when there is nothing to do,
+/// One solid green button is always the next step: Check Again when there is nothing to do,
 /// Update All when there are several updates, the row's own button when there is one.
 struct UpdatesView: View {
     @Environment(AppModel.self) private var model
-    @Binding var page: Page
+    @Binding var library: LibraryFilter?
 
     private var pending: [CheckResult] { model.items(in: .updates) }
     private var review: [CheckResult] { model.items(in: .review) }
@@ -151,52 +118,26 @@ struct UpdatesView: View {
     private var isClear: Bool { pending.isEmpty && review.isEmpty && waitingForRelaunch.isEmpty }
 
     var body: some View {
-        content
-            .frame(maxWidth: .infinity, maxHeight: .infinity)
-            .background {
-                Ambient()
-                    .background(Color(nsColor: .textBackgroundColor))
-                    .ignoresSafeArea()
-            }
-            // The headline says where you are; a title above it would only repeat it.
-            .navigationTitle(Text(verbatim: ""))
-    }
-
-    /// Stays in place while the list scrolls.
-    private var header: some View {
-        HStack(spacing: 10) {
-            VStack(alignment: .leading, spacing: 2) {
-                headline.font(.largeTitle.bold()).lineLimit(1).minimumScaleFactor(0.7)
-                StatusLine()
-            }
-            Spacer(minLength: 12)
-            checkAgain.plainGlassButton()
-            if model.hasInstallableUpdates, pending.count > 1 {
-                Button { Task { await model.updateAll() } } label: { Text("Update All").padding(.horizontal, 6) }
-                    .prominentButton()
-                    .disabled(model.isChecking)
+        content.safeAreaInset(edge: .bottom, spacing: 0) {
+            VStack(spacing: 0) {
+                notice
+                actions
             }
         }
-        .controlSize(.large)
-        .padding(.horizontal, 28)
-        .padding(.top, 4)
-        .padding(.bottom, 14)
-    }
-
-    private var checkAgain: some View {
-        Button { Task { await model.refresh() } } label: {
-            Label("Check Again", systemImage: "arrow.clockwise").padding(.horizontal, 4)
-        }
-        .disabled(model.isChecking)
     }
 
     @ViewBuilder
     private var content: some View {
         if isClear {
-            allClear.clearToolbar()
+            VStack(spacing: 0) {
+                Spacer()
+                allClear
+                Spacer()
+                summary.padding(.horizontal, 16)
+            }
         } else {
             ScrollView {
-                VStack(alignment: .leading, spacing: 24) {
+                VStack(alignment: .leading, spacing: 18) {
                     if !pending.isEmpty { rows(pending, group: .updates) }
                     if !review.isEmpty {
                         section("Needs a Look",
@@ -209,11 +150,63 @@ struct UpdatesView: View {
                     }
                     summary
                 }
-                .padding(.horizontal, 24)
-                .padding(.top, 6)
-                .padding(.bottom, 24)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 4)
             }
-            .pinnedHeader { header }
+            .pinnedHeader {
+                VStack(alignment: .leading, spacing: 2) {
+                    headline.font(.title.bold()).lineLimit(1).minimumScaleFactor(0.7)
+                    StatusLine()
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 20)
+                .padding(.top, 2)
+                .padding(.bottom, 12)
+            }
+        }
+    }
+
+    /// The buttons that drive the window, always at its foot.
+    private var actions: some View {
+        HStack(spacing: 10) {
+            if isClear { checkAgain.prominentButton() } else { checkAgain.plainGlassButton() }
+            if model.hasInstallableUpdates, pending.count > 1 {
+                Button { Task { await model.updateAll() } } label: {
+                    Text("Update All").lineLimit(1).frame(maxWidth: .infinity)
+                }
+                .prominentButton()
+                .disabled(model.isChecking)
+            }
+        }
+        .controlSize(.large)
+        .padding(.horizontal, 16)
+        .padding(.top, 12)
+        .padding(.bottom, 16)
+        .background {
+            // Rows fade into the page before they reach the buttons.
+            LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: Color(nsColor: .textBackgroundColor), location: 0.17)],
+                           startPoint: .top, endPoint: .bottom)
+                .ignoresSafeArea()
+                .allowsHitTesting(false)
+        }
+    }
+
+    private var checkAgain: some View {
+        Button { Task { await model.refresh() } } label: {
+            Label("Check Again", systemImage: "arrow.clockwise").lineLimit(1).frame(maxWidth: .infinity)
+        }
+        .disabled(model.isChecking)
+    }
+
+    /// Uptick's own news, above the buttons.
+    @ViewBuilder
+    private var notice: some View {
+        if let update = model.selfUpdate {
+            SelfUpdateBar(version: update.latest ?? "", job: model.selfUpdateJob) {
+                Task { await model.updateSelf() }
+            }
+        } else if model.showStarPrompt {
+            StarPromptBar(star: model.starOnGitHub, dismiss: model.dismissStarPrompt)
         }
     }
 
@@ -221,7 +214,7 @@ struct UpdatesView: View {
         LazyVStack(spacing: 0) {
             ForEach(results, id: \.app.url) { result in
                 AppRow(result: result, group: group)
-                if result.app.url != results.last?.app.url { Divider().padding(.leading, 68) }
+                if result.app.url != results.last?.app.url { Divider().padding(.leading, 60) }
             }
         }
         .card()
@@ -238,30 +231,27 @@ struct UpdatesView: View {
         }
     }
 
-    /// The rest of the library in two lines, each leading to its page.
+    /// The rest of the apps in two lines, each opening its list.
     private var summary: some View {
         VStack(spacing: 0) {
-            if currentCount > 0 {
-                link(upToDate, symbol: "checkmark.circle.fill", color: .uptickGreen, to: .all)
-            }
-            if currentCount > 0, uncheckedCount > 0 { Divider().padding(.leading, 44) }
+            link(isClear || currentCount == 0 ? Text("All Apps") : upToDate, to: .all)
             if uncheckedCount > 0 {
-                link(cannotCheck, symbol: "questionmark.circle.fill", color: .secondary, to: .unchecked)
+                Divider().padding(.leading, 14)
+                link(cannotCheck, to: .unchecked)
             }
         }
         .card()
     }
 
-    private func link(_ text: Text, symbol: String, color: Color, to target: Page) -> some View {
-        Button { page = target } label: {
-            HStack(spacing: 10) {
-                Image(systemName: symbol).foregroundStyle(color).frame(width: 20)
-                text
+    private func link(_ text: Text, to target: LibraryFilter) -> some View {
+        Button { library = target } label: {
+            HStack {
+                text.lineLimit(1)
                 Spacer()
                 Image(systemName: "chevron.right").font(.caption.weight(.semibold)).foregroundStyle(.tertiary)
             }
             .padding(.horizontal, 14)
-            .padding(.vertical, 11)
+            .padding(.vertical, 9)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -271,22 +261,15 @@ struct UpdatesView: View {
     private var allClear: some View {
         VStack(spacing: 0) {
             Image(systemName: currentCount > 0 ? "checkmark.circle.fill" : "questionmark.circle.fill")
-                .font(.system(size: 64))
+                .font(.system(size: 56))
                 .symbolRenderingMode(.palette)
                 .foregroundStyle(.white, currentCount > 0 ? Color.uptickGreen : Color.secondary)
                 .accessibilityHidden(true)
-                .padding(.bottom, 18)
-            headline.font(.largeTitle.bold()).multilineTextAlignment(.center)
-            StatusLine().padding(.top, 6)
-            checkAgain.prominentButton().controlSize(.extraLarge).padding(.top, 22)
-            if uncheckedCount > 0 {
-                Button { page = .unchecked } label: { cannotCheck }
-                    .buttonStyle(.plain)
-                    .foregroundStyle(.secondary)
-                    .padding(.top, 18)
-            }
+                .padding(.bottom, 14)
+            headline.font(.title.bold()).multilineTextAlignment(.center)
+            StatusLine(centered: true).padding(.top, 6)
         }
-        .padding(24)
+        .padding(20)
     }
 
     private var headline: Text {
@@ -312,20 +295,24 @@ struct StarPromptBar: View {
     let dismiss: () -> Void
 
     var body: some View {
-        HStack(spacing: 12) {
+        VStack(alignment: .leading, spacing: 8) {
             VStack(alignment: .leading, spacing: 2) {
                 Text("Uptick has updated \(AppModel.starPromptThreshold) apps for you").font(.callout.weight(.medium))
                 Text("If it saves you time, a star on GitHub helps other Mac users find it.")
                     .font(.caption).foregroundStyle(.secondary)
             }
-            Spacer()
-            Button("No Thanks", action: dismiss).controlSize(.small)
-            Button("Star on GitHub", action: star).controlSize(.small).buttonStyle(.borderedProminent)
+            HStack {
+                Button("Star on GitHub", action: star)
+                Button("No Thanks", action: dismiss).buttonStyle(.borderless).foregroundStyle(.secondary)
+            }
+            .controlSize(.small)
         }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
         .floatingGlass()
-        .padding(16)
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
     }
 }
 
@@ -350,10 +337,11 @@ struct SelfUpdateBar: View {
                 Button("Update and Relaunch", action: update).controlSize(.small)
             }
         }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 12)
+        .padding(.horizontal, 14)
+        .padding(.vertical, 10)
         .floatingGlass()
-        .padding(16)
+        .padding(.horizontal, 16)
+        .padding(.top, 8)
     }
 }
 
@@ -462,27 +450,36 @@ struct AppRow: View {
     let group: Group
 
     var body: some View {
-        HStack(spacing: 12) {
-            AppIcon(app: result.app, size: 40)
+        HStack(spacing: 10) {
+            AppIcon(app: result.app, size: 34)
             VStack(alignment: .leading, spacing: 3) {
                 Text(result.app.displayName).font(.body.weight(.semibold)).lineLimit(1)
-                facts.font(.callout.monospacedDigit()).foregroundStyle(.secondary).lineLimit(1)
-                    .help(details)
+                ViewThatFits(in: .horizontal) {
+                    facts
+                    versions
+                    Text(verbatim: "→ ") + Text(verbatim: result.latest ?? "").foregroundStyle(.primary)
+                }
+                .font(.callout.monospacedDigit()).foregroundStyle(.secondary).lineLimit(1)
+                .help(details)
                 if let warning {
                     warning.text.font(.callout).foregroundStyle(warning.color)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                // Two long buttons do not fit beside the name.
+                if isWaitingToQuit { action.padding(.top, 4) }
             }
-            Spacer(minLength: 12)
-            action
+            Spacer(minLength: 0)
+            if !isWaitingToQuit { action }
             MoreButton(result: result, group: group)
         }
         .buttonBorderShape(.capsule)
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 9)
         .contentShape(Rectangle())
         .contextMenu { AppMenu(result: result, group: group) }
     }
+
+    private var isWaitingToQuit: Bool { model.jobs[result.app.url] == .waitingToQuit }
 
     /// "1.5.2 → 1.5.3 · Released 2d ago · Opened 3mo ago"
     private var facts: Text {
@@ -501,12 +498,14 @@ struct AppRow: View {
         return Text(verbatim: "\(model.installedVersion(result.app)) → ") + Text(verbatim: latest).foregroundStyle(.primary)
     }
 
-    /// Where the version came from and the full release date, on hover.
+    /// Everything the line has no room for, on hover.
     private var details: String {
         let released = result.releaseDate.map {
             String(format: NSLocalizedString("Released %@", comment: ""), $0.formatted(date: .long, time: .shortened))
         }
-        return [model.sourceName(result), released].compactMap { $0 }.joined(separator: "\n")
+        let change = showsLatest ? "\(model.installedVersion(result.app)) → \(result.latest ?? "")" : nil
+        let opened = result.app.lastUsed.map { String(format: NSLocalizedString("Opened %@", comment: ""), Self.ago($0)) }
+        return [change, model.sourceName(result), released, opened].compactMap { $0 }.joined(separator: "\n")
     }
 
     private var warning: (text: Text, color: Color)? {
@@ -558,15 +557,10 @@ struct AppRow: View {
         case .openedApp:
             Text("Update it in the app").font(.callout).foregroundStyle(.secondary)
         case .waitingToQuit:
-            HStack(spacing: 6) {
-                Button("Cancel") { model.cancel(result) }
-                if model.refusesToQuit.contains(result.app.url) {
-                    Button("Force Quit and Update") { model.confirmingForceQuit = result }
-                } else {
-                    button("Quit and Update")
-                }
+            ViewThatFits(in: .horizontal) {
+                HStack(spacing: 6) { quitButtons }
+                VStack(alignment: .leading, spacing: 6) { quitButtons }
             }
-            .fixedSize()
         case .failed:
             button("Retry")
         case nil where model.awaitingRelaunch.contains(result.app.url) && group != .updates:
@@ -584,6 +578,16 @@ struct AppRow: View {
             case .review: button("Verify")
             case .current, .selfUpdating, .unknown, .ignored: EmptyView()
             }
+        }
+    }
+
+    @ViewBuilder
+    private var quitButtons: some View {
+        Button("Cancel") { model.cancel(result) }.fixedSize()
+        if model.refusesToQuit.contains(result.app.url) {
+            Button("Force Quit and Update") { model.confirmingForceQuit = result }.fixedSize()
+        } else {
+            button("Quit and Update").fixedSize()
         }
     }
 
@@ -610,7 +614,7 @@ private struct StageView: View {
             VStack(alignment: .trailing, spacing: 3) {
                 ProgressView(value: Double(min(received, total)), total: Double(total))
                     .progressViewStyle(.linear)
-                    .frame(width: 120)
+                    .frame(width: 90)
                 Text(verbatim: "\(size(received)) / \(size(total))")
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
@@ -631,7 +635,7 @@ private struct StageView: View {
         HStack(spacing: 6) {
             ProgressView().controlSize(.small)
             if let label {
-                label.font(.callout.monospacedDigit()).foregroundStyle(.secondary).lineLimit(1)
+                label.font(.callout.monospacedDigit()).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8)
             }
         }
     }
@@ -674,7 +678,7 @@ struct AddSourceSheet: View {
                     .disabled(checking || input.trimmingCharacters(in: .whitespaces).isEmpty)
             }
         }
-        .frame(width: 440, alignment: .leading)
+        .frame(width: 340, alignment: .leading)
         .padding(20)
     }
 

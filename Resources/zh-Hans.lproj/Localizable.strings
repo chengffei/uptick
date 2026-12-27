@@ -102,7 +102,6 @@
 "Relaunch to Finish" = "重启后生效";
 "Search" = "搜索";
 "Name" = "名称";
-"Version" = "版本";
 "Status" = "状态";
 "Source" = "来源";
 "Last Opened" = "上次打开";
@@ -114,5 +113,7 @@
 "More" = "更多";
 "Report a Problem…" = "反馈问题…";
 "Can’t Check" = "无法检查";
-"Library" = "资料库";
 "Updating apps…" = "正在更新应用…";
+"Back" = "返回";
+"Sort By" = "排序方式";
+"Show" = "显示";

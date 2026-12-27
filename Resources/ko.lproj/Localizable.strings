@@ -102,7 +102,6 @@
 "Relaunch to Finish" = "다시 실행하여 완료";
 "Search" = "검색";
 "Name" = "이름";
-"Version" = "버전";
 "Status" = "상태";
 "Source" = "출처";
 "Last Opened" = "마지막으로 연 날짜";
@@ -114,5 +113,7 @@
 "More" = "더 보기";
 "Report a Problem…" = "문제 신고…";
 "Can’t Check" = "확인 불가";
-"Library" = "보관함";
 "Updating apps…" = "앱 업데이트 중…";
+"Back" = "뒤로";
+"Sort By" = "정렬 기준";
+"Show" = "보기";

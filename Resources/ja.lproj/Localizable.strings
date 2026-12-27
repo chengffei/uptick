@@ -102,7 +102,6 @@
 "Relaunch to Finish" = "再起動して完了";
 "Search" = "検索";
 "Name" = "名前";
-"Version" = "バージョン";
 "Status" = "状態";
 "Source" = "入手元";
 "Last Opened" = "最後に開いた日";
@@ -114,5 +113,7 @@
 "More" = "その他";
 "Report a Problem…" = "問題を報告…";
 "Can’t Check" = "確認不可";
-"Library" = "ライブラリ";
 "Updating apps…" = "アプリを更新中…";
+"Back" = "戻る";
+"Sort By" = "並べ替え";
+"Show" = "表示";

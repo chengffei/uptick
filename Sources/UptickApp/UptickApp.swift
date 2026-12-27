@@ -56,12 +56,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // UPTICK_SNAPSHOT_DARK=1 opens the real window in dark mode, for screenshots with glass.
         if ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_DARK"] != nil { NSApp.appearance = NSAppearance(named: .darkAqua) }
         watchDock()
+        shrinkOldWindow()
         Task.detached(priority: .utility) { PackageInspector.removeLeftovers() }
         BackgroundAgent.restoreIfNeeded()
         model.onChecked = { [model] in BackgroundAgent.markSeen(model.results, ignored: model.ignored) }
         model.onIdle = {
             if !NSApp.windows.contains(where: { $0.isVisible && $0.canBecomeMain }) { NSApp.terminate(nil) }
         }
+    }
+
+    /// Up to 0.9 the window was wide, and macOS restores that size. Sets the small one once.
+    private func shrinkOldWindow() {
+        let defaults = UserDefaults.standard
+        guard !defaults.bool(forKey: "compactWindow"), let window = NSApp.windows.first(where: { $0.canBecomeMain }) else { return }
+        defaults.set(true, forKey: "compactWindow")
+        let top = window.frame.maxY
+        window.setContentSize(NSSize(width: 400, height: 520))
+        window.setFrameOrigin(NSPoint(x: window.frame.minX, y: top - window.frame.height))
+        window.saveFrame(usingName: "main")  // the id of the Window scene; it is not saved by itself here
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
@@ -74,12 +86,15 @@ struct UptickApp: App {
     private var model: AppModel { delegate.model }
 
     var body: some Scene {
+        // Keep this id: with a new one no window opened on a Mac that had run an earlier version.
         Window("Uptick", id: "main") {
             ContentView()
                 .environment(model)
-                .frame(minWidth: 920, minHeight: 460)
+                .frame(minWidth: 380, idealWidth: 400, maxWidth: 440, minHeight: 400, idealHeight: 520, maxHeight: .infinity)
         }
-        .defaultSize(width: 960, height: 640)
+        .windowStyle(.hiddenTitleBar)
+        .windowResizability(.contentSize)
+        .defaultSize(width: 400, height: 520)
         .commands {
             CommandGroup(after: .appInfo) {
                 // Uptick itself, in the usual place under About. The apps in the list have Check Again.
