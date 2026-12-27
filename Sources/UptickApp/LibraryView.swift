@@ -209,8 +209,10 @@ extension AppModel {
     /// "Sparkle", or "GitHub (your source)" for a source the user added.
     func sourceName(_ result: CheckResult) -> String? {
         guard let source = result.source else { return nil }
-        guard localRecipeIDs.contains(result.app.bundleID) else { return source.rawValue }
-        return String(format: NSLocalizedString("%@ (your source)", comment: ""), source.rawValue)
+        // The others are proper names.
+        let name = source == .website ? NSLocalizedString("Website", comment: "") : source.rawValue
+        guard localRecipeIDs.contains(result.app.bundleID) else { return name }
+        return String(format: NSLocalizedString("%@ (your source)", comment: ""), name)
     }
 
     private func status(of result: CheckResult, in group: Group) -> String {

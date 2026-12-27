@@ -55,6 +55,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         // UPTICK_SNAPSHOT_DARK=1 opens the real window in dark mode, for screenshots with glass.
         if ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_DARK"] != nil { NSApp.appearance = NSAppearance(named: .darkAqua) }
+        _ = AppLanguage.atLaunch
         watchDock()
         shrinkOldWindow()
         Task.detached(priority: .utility) { PackageInspector.removeLeftovers() }
@@ -114,7 +115,7 @@ struct UptickApp: App {
             }
         }
         Settings {
-            SettingsView()
+            SettingsView(isBusy: model.isBusy)
         }
     }
 }

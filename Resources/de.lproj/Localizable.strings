@@ -12,8 +12,8 @@
 "Retry" = "Erneut versuchen";
 "Updated to %@" = "Aktualisiert auf %@";
 "Already current" = "Bereits aktuell";
-"Checking package…" = "Paket wird geprüft…";
-"Installing…" = "Wird installiert…";
+"Checking package…" = "Paket wird geprüft …";
+"Installing…" = "Wird installiert …";
 "%@ is still open. The update finishes as soon as you quit it." = "%@ ist noch geöffnet. Das Update wird abgeschlossen, sobald du es beendest.";
 "Quit and Update" = "Beenden und aktualisieren";
 "Force Quit and Update" = "Sofort beenden und aktualisieren";
@@ -51,7 +51,7 @@
 "No app was found inside the download." = "Im Download wurde keine App gefunden.";
 "The download server answered with error %d." = "Der Download-Server hat mit Fehler %d geantwortet.";
 "The download server sent a web page instead of the app. The vendor may block direct downloads." = "Der Download-Server hat statt der App eine Webseite gesendet. Der Hersteller blockiert eventuell direkte Downloads.";
-"Updated on disk. The running copy is older until you relaunch it." = "Auf dem Volume aktualisiert. Die laufende Kopie bleibt alt, bis du sie neu startest.";
+"Updated on disk. The running copy is older until you relaunch it." = "Auf der Festplatte aktualisiert. Die laufende Kopie bleibt alt, bis du sie neu startest.";
 "Relaunch" = "Neu starten";
 "Fetching update sources…" = "Update-Quellen werden geladen …";
 "Checking apps…" = "Apps werden geprüft …";
@@ -73,7 +73,7 @@
 
 "Open App" = "App öffnen";
 "Update it in the app" = "In der App aktualisieren";
-"The vendor’s installer won’t run over an installed copy. The app updates itself." = "Der Installer des Herstellers läuft nicht über eine installierte Kopie. Die App aktualisiert sich selbst.";
+"The vendor’s installer won’t run over an installed copy. The app updates itself." = "Das Installationsprogramm des Herstellers ersetzt keine installierte Kopie. Die App aktualisiert sich selbst.";
 
 "Ignored" = "Ignoriert";
 "Uptick offers no updates for these. Right-click an app to stop ignoring it." = "Für diese Apps bietet Uptick keine Updates an. Klicke mit der rechten Maustaste auf eine App, um sie nicht mehr zu ignorieren.";
@@ -119,3 +119,7 @@
 "Your apps are up to date" = "Deine Apps sind aktuell";
 "Updating %lld apps" = "%lld Apps werden aktualisiert";
 "%lld of %lld done" = "%lld von %lld fertig";
+"Language" = "Sprache";
+"System Default" = "Systemstandard";
+"Relaunch Uptick to use this language." = "Uptick neu starten, um diese Sprache zu verwenden.";
+"Website" = "Website";

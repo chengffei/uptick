@@ -45,7 +45,7 @@
 "The download's code signature is not valid." = "La firma de código de la descarga no es válida.";
 "The downloaded app cannot run on an Intel Mac." = "La app descargada no puede ejecutarse en un Mac con procesador Intel.";
 "The app did not quit. Quit it and try again." = "La app no se cerró. Ciérrala e inténtalo de nuevo.";
-"macOS did not allow Uptick to change this app. Turn on Uptick under Privacy & Security › App Management." = "macOS no permitió que Uptick cambiara esta app. Activa Uptick en Privacidad y seguridad › Gestión de apps.";
+"macOS did not allow Uptick to change this app. Turn on Uptick under Privacy & Security › App Management." = "macOS no permitió que Uptick cambiara esta app. Activa Uptick en Privacidad y seguridad › Gestión de las apps.";
 "Copying the new version failed: %@" = "Error al copiar la nueva versión: %@";
 "The download is not a zip or dmg (%@)." = "La descarga no es un zip ni un dmg (%@).";
 "No app was found inside the download." = "No se encontró ninguna app en la descarga.";
@@ -71,13 +71,13 @@
 "Star Uptick on GitHub…" = "Dar una estrella a Uptick en GitHub…";
 "Released %@" = "Publicada %@";
 
-"Open App" = "Abrir app";
+"Open App" = "Abrir la app";
 "Update it in the app" = "Actualízala en la app";
 "The vendor’s installer won’t run over an installed copy. The app updates itself." = "El instalador del fabricante no se ejecuta sobre una copia instalada. La app se actualiza sola.";
 
 "Ignored" = "Ignoradas";
 "Uptick offers no updates for these. Right-click an app to stop ignoring it." = "Uptick no ofrece actualizaciones para estas apps. Haz clic derecho en una app para dejar de ignorarla.";
-"Skipping version %@" = "Omitiendo la versión %@";
+"Skipping version %@" = "Versión %@ omitida";
 "Stop Ignoring" = "Dejar de ignorar";
 "Skip Version %@" = "Omitir versión %@";
 "Ignore %@" = "Ignorar %@";
@@ -119,3 +119,7 @@
 "Your apps are up to date" = "Tus apps están al día";
 "Updating %lld apps" = "Actualizando %lld apps";
 "%lld of %lld done" = "%lld de %lld listas";
+"Language" = "Idioma";
+"System Default" = "Ajuste del sistema";
+"Relaunch Uptick to use this language." = "Reabre Uptick para usar este idioma.";
+"Website" = "Sitio web";

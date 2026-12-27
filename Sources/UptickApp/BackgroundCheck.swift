@@ -182,13 +182,30 @@ enum BackgroundRun {
 }
 
 struct SettingsView: View {
+    /// Uptick must not relaunch in the middle of an update.
+    var isBusy = false
     @State var schedule = BackgroundAgent.schedule
     @State private var problem: String?
     @State private var needsApproval = false
     @State private var notificationsOff = false
+    @State private var language = AppLanguage.chosen
 
     var body: some View {
         Form {
+            Section {
+                Picker("Language", selection: $language) {
+                    Text("System Default").tag("")
+                    Divider()
+                    ForEach(AppLanguage.all, id: \.code) { Text(verbatim: $0.name).tag($0.code) }
+                }
+                if language != AppLanguage.atLaunch {
+                    LabeledContent {
+                        Button("Relaunch") { AppLanguage.relaunch() }.disabled(isBusy)
+                    } label: {
+                        Text("Relaunch Uptick to use this language.").font(.callout)
+                    }
+                }
+            }
             Section {
                 Picker("Check in the background", selection: $schedule) {
                     Text("Off").tag(BackgroundCheck.Schedule.off)
@@ -219,6 +236,7 @@ struct SettingsView: View {
         .formStyle(.grouped)
         .frame(width: 480)
         .fixedSize(horizontal: false, vertical: true)
+        .onChange(of: language) { _, new in AppLanguage.chosen = new }
         .onChange(of: schedule) { _, new in
             Task { await apply(new) }
         }

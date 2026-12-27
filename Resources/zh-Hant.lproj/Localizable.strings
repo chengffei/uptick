@@ -38,14 +38,14 @@
 "Uptick quits it first. Its settings and caches stay behind; an uninstaller can remove them." = "Uptick 會先結束它。它的設定和快取會留下，可以用解除安裝工具清理。";
 "Uninstall with %@…" = "用 %@ 解除安裝…";
 "Only the US App Store lists this version. The app may have been removed from your region's store." = "只有美國 App Store 列出這個版本，這個 app 可能已從你所在地區的商店下架。";
-"Installer opened" = "已打開安裝器";
+"Installer opened" = "已打開安裝程式";
 "No download is known for this app." = "不知道這個 app 的下載位址。";
 "The download contains a different app (%@)." = "下載到的是另一個 app（%@），已停止。";
-"The download is signed by another developer (%@)." = "下載包的開發者簽名不一致（%@），已停止。";
-"The download's code signature is not valid." = "下載包的程式碼簽名無效，已停止。";
-"The downloaded app cannot run on an Intel Mac." = "下載的 App 無法在配備 Intel 處理器的 Mac 上執行。";
+"The download is signed by another developer (%@)." = "下載包的開發者簽章不一致（%@），已停止。";
+"The download's code signature is not valid." = "下載包的程式碼簽章無效，已停止。";
+"The downloaded app cannot run on an Intel Mac." = "下載的 app 無法在配備 Intel 處理器的 Mac 上執行。";
 "The app did not quit. Quit it and try again." = "這個 app 沒能結束，請手動結束後重試。";
-"macOS did not allow Uptick to change this app. Turn on Uptick under Privacy & Security › App Management." = "系統不允許 Uptick 修改這個 app。請到「隱私權與安全性 › App 管理」裡打開 Uptick。";
+"macOS did not allow Uptick to change this app. Turn on Uptick under Privacy & Security › App Management." = "系統不允許 Uptick 修改這個 app。請到「隱私權與安全性 › App管理」裡打開 Uptick。";
 "Copying the new version failed: %@" = "複製新版本失敗：%@";
 "The download is not a zip or dmg (%@)." = "下載到的不是 zip 或 dmg（%@）。";
 "No app was found inside the download." = "下載包裡沒有找到 app。";
@@ -71,12 +71,12 @@
 "Star Uptick on GitHub…" = "在 GitHub 上給 Uptick 一顆 Star…";
 "Released %@" = "%@發布";
 
-"Open App" = "打開應用程式";
-"Update it in the app" = "在應用程式裡更新";
-"The vendor’s installer won’t run over an installed copy. The app updates itself." = "廠商的安裝程式不能覆蓋已安裝的版本，這個應用程式會自己更新。";
+"Open App" = "打開 app";
+"Update it in the app" = "在 app 裡更新";
+"The vendor’s installer won’t run over an installed copy. The app updates itself." = "廠商的安裝程式不能覆蓋已安裝的版本，這個 app 會自己更新。";
 
 "Ignored" = "已忽略";
-"Uptick offers no updates for these. Right-click an app to stop ignoring it." = "Uptick 不會提示這些 App 的更新。按右鍵點 App 可取消忽略。";
+"Uptick offers no updates for these. Right-click an app to stop ignoring it." = "Uptick 不會提示這些 app 的更新。在 app 上按右鍵可取消忽略。";
 "Skipping version %@" = "已略過 %@";
 "Stop Ignoring" = "取消忽略";
 "Skip Version %@" = "略過版本 %@";
@@ -93,7 +93,7 @@
 "Background checks could not be turned on: %@" = "背景檢查沒能打開：%@";
 "1 update available" = "有 1 個更新項目";
 "%lld updates available" = "有 %lld 個更新項目";
-"All Apps" = "所有應用程式";
+"All Apps" = "所有 app";
 "1 app is up to date" = "1 個 app 已是最新";
 "%lld apps are up to date" = "%lld 個 app 已是最新";
 "1 app can’t be checked" = "1 個 app 無法檢查";
@@ -116,6 +116,10 @@
 "Back" = "返回";
 "Sort By" = "排序方式";
 "Show" = "顯示";
-"Your apps are up to date" = "你的應用程式都是最新的";
+"Your apps are up to date" = "你的 app 都是最新的";
 "Updating %lld apps" = "正在更新 %lld 個 app";
 "%lld of %lld done" = "已完成 %lld/%lld";
+"Language" = "語言";
+"System Default" = "系統預設值";
+"Relaunch Uptick to use this language." = "重新啟動 Uptick 後使用這個語言。";
+"Website" = "官方網站";
