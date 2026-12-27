@@ -6,17 +6,17 @@ import SwiftUI
 //   macOS 26 and later, standard ones before that.
 // - Green means there is something to do. When there is not, nothing asks for a click.
 
-/// One hue, the pale blue-green of celadon glaze. Fills are light with dark text of the same hue,
-/// never white on a saturated green.
+/// Color is kept for one thing at a time, as in the App Store: buttons in a list are neutral with
+/// green text, and only the window's main button is filled, in a light mint with dark text.
 extension Color {
-    /// Behind a button's text.
-    static let uptickGreen = adaptive(light: 0xB3DDCE, dark: 0x2F6154)
-    /// Tint for Liquid Glass, which makes a color stronger than it is: paler and grayer than the fill.
-    static let uptickGreenGlass = adaptive(light: 0xC3DDD4, dark: 0x33594F)
-    /// Text on that, and on the window.
-    static let uptickGreenText = adaptive(light: 0x1C5C4A, dark: 0xB2E3D3)
-    /// Thin shapes that need to stand out from the window: the progress bar.
-    static let uptickGreenLine = adaptive(light: 0x6FB8A0, dark: 0x7CC4AD)
+    /// Fill of the main button, light in dark mode too.
+    static let uptickGreen = adaptive(light: 0xBDEBD8, dark: 0xA6E3CB)
+    /// The same fill as a tint for Liquid Glass, which makes colors stronger: paler to begin with.
+    static let uptickGreenGlass = adaptive(light: 0xD0EBE0, dark: 0xB9DFD0)
+    /// Text on that fill.
+    static let uptickOnGreen = adaptive(light: 0x0F5A42, dark: 0x0B3D2D)
+    /// Green text and thin shapes on the window itself.
+    static let uptickGreenText = adaptive(light: 0x14704F, dark: 0x93E0C3)
 
     private static func adaptive(light: Int, dark: Int) -> Color {
         Color(nsColor: NSColor(name: nil) { appearance in
@@ -38,7 +38,7 @@ extension View {
         }
     }
 
-    /// The page's one tinted button. Its label sets `uptickGreenText`: the style would pick black or white.
+    /// The page's one tinted button. Its label sets `uptickOnGreen`: the style would pick black or white.
     @ViewBuilder
     func prominentButton() -> some View {
         if #available(macOS 26, *) {
@@ -65,7 +65,7 @@ extension View {
     }
 }
 
-/// The button of an update: a light green capsule in a list, large and solid when it is the only one.
+/// The button of an update: a neutral capsule in a list, large and filled when it is the only one.
 struct UpdateButtonStyle: ButtonStyle {
     let isAlone: Bool
     @Environment(\.isEnabled) private var isEnabled
@@ -74,23 +74,30 @@ struct UpdateButtonStyle: ButtonStyle {
         configuration.label
             .font(isAlone ? .title3.weight(.semibold) : .body.weight(.medium))
             .lineLimit(1)
-            .foregroundStyle(Color.uptickGreenText)
+            .foregroundStyle(isAlone ? Color.uptickOnGreen : .uptickGreenText)
             .padding(.horizontal, isAlone ? 30 : 13)
             .padding(.vertical, isAlone ? 9 : 5)
-            .background(Color.uptickGreen.opacity(isAlone ? 1 : 0.5), in: .capsule)
+            .background(isAlone ? AnyShapeStyle(Color.uptickGreen) : AnyShapeStyle(.quaternary.opacity(0.7)), in: .capsule)
             .contentShape(.capsule)
             .opacity(isEnabled ? (configuration.isPressed ? 0.7 : 1) : 0.4)
     }
 }
 
-/// The desktop, blurred, behind the whole window.
-struct WindowGlass: NSViewRepresentable {
-    func makeNSView(context: Context) -> NSVisualEffectView {
-        let view = NSVisualEffectView()
-        view.material = .popover
-        view.blendingMode = .behindWindow
-        return view
+/// The desktop, blurred, behind the whole window, under enough of the standard window color that
+/// a dark window stays dark over a white page.
+struct WindowGlass: View {
+    var body: some View {
+        Blur().overlay(Color(nsColor: .windowBackgroundColor).opacity(0.75))
     }
 
-    func updateNSView(_ view: NSVisualEffectView, context: Context) {}
+    private struct Blur: NSViewRepresentable {
+        func makeNSView(context: Context) -> NSVisualEffectView {
+            let view = NSVisualEffectView()
+            view.material = .popover
+            view.blendingMode = .behindWindow
+            return view
+        }
+
+        func updateNSView(_ view: NSVisualEffectView, context: Context) {}
+    }
 }
