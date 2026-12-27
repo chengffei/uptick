@@ -30,10 +30,7 @@ struct ContentView: View {
     @ViewBuilder
     private var detail: some View {
         if model.lastChecked == nil {
-            VStack(spacing: 12) {
-                ProgressView()
-                CheckingText().foregroundStyle(.secondary)
-            }
+            StatusLine(centered: true)
             .navigationTitle(Text(verbatim: ""))
         } else {
             switch page {
@@ -76,32 +73,6 @@ private struct Sidebar: View {
             }
         }
         .listStyle(.sidebar)
-        .safeAreaInset(edge: .bottom, spacing: 0) { status }
-    }
-
-    /// When the list was last checked, and the button to check again right beside it.
-    private var status: some View {
-        HStack(spacing: 6) {
-            CheckingText().lineLimit(1).minimumScaleFactor(0.85)
-            Spacer(minLength: 0)
-            if model.isChecking {
-                ProgressView(value: Double(model.progress.done), total: Double(max(model.progress.total, 1)))
-                    .progressViewStyle(.circular)
-                    .controlSize(.small)
-            } else {
-                Button { Task { await model.refresh() } } label: {
-                    Image(systemName: "arrow.clockwise").contentShape(Rectangle())
-                }
-                .buttonStyle(.borderless)
-                .help("Check Again")
-                .accessibilityLabel(Text("Check Again"))
-            }
-        }
-        .font(.callout.monospacedDigit())
-        .foregroundStyle(.secondary)
-        .frame(height: 20)
-        .padding(.horizontal, 16)
-        .padding(.vertical, 12)
     }
 }
 
@@ -111,18 +82,57 @@ struct CheckingText: View {
 
     var body: some View {
         if model.isChecking || model.lastChecked == nil {
-            if model.progress.done > 0 {
+            if model.progress.total > 0 {
                 Text("Checking apps…") + Text(verbatim: " \(model.progress.done)/\(model.progress.total)")
             } else {
                 Text("Fetching update sources…")
             }
+        } else if model.batch.count > 1 {
+            Text("Updating apps…") + Text(verbatim: " \(model.batchDone.count)/\(model.batch.count)")
         } else if let date = model.lastChecked {
             Text("Last checked \(date.formatted(date: .omitted, time: .shortened))")
         }
     }
 }
 
-/// What needs doing, and nothing else.
+/// The text above, with a bar while a check or a batch of updates is running.
+private struct StatusLine: View {
+    @Environment(AppModel.self) private var model
+    var centered = false
+
+    private var isChecking: Bool { model.isChecking || model.lastChecked == nil }
+
+    private var fraction: Double? {
+        if isChecking {
+            return model.progress.total > 0 ? Double(model.progress.done) / Double(model.progress.total) : nil
+        }
+        return model.batch.count > 1 ? Double(model.batchDone.count) / Double(model.batch.count) : nil
+    }
+
+    var body: some View {
+        let layout = centered ? AnyLayout(VStackLayout(spacing: 12)) : AnyLayout(HStackLayout(spacing: 10))
+        layout {
+            if centered { indicator }
+            CheckingText().monospacedDigit().foregroundStyle(.secondary).lineLimit(1)
+            if !centered { indicator }
+        }
+        .frame(minHeight: 20)
+    }
+
+    /// A spinner while the sources load, then a bar once there is something to count.
+    @ViewBuilder
+    private var indicator: some View {
+        if let fraction {
+            ProgressView(value: fraction).tint(.uptickGreen).frame(width: centered ? 220 : 120)
+        } else if isChecking {
+            ProgressView().controlSize(.small)
+        }
+    }
+}
+
+/// The whole job of Uptick on one page: check, see what is out, update.
+/// One button is always the obvious next step: Check Again when there is nothing to do,
+/// Update All when there are several updates, the row's own button when there is one.
 struct UpdatesView: View {
     @Environment(AppModel.self) private var model
     @Binding var page: Page
@@ -150,25 +160,43 @@ struct UpdatesView: View {
             }
             // The headline says where you are; a title above it would only repeat it.
             .navigationTitle(Text(verbatim: ""))
-            .toolbar {
-                if model.hasInstallableUpdates {
-                    ToolbarItem(placement: .primaryAction) {
-                        Button("Update All") { Task { await model.updateAll() } }
-                            .prominentButton()
-                            .disabled(model.isChecking)
-                    }
-                }
+    }
+
+    /// Stays in place while the list scrolls.
+    private var header: some View {
+        HStack(spacing: 10) {
+            VStack(alignment: .leading, spacing: 2) {
+                headline.font(.largeTitle.bold()).lineLimit(1).minimumScaleFactor(0.7)
+                StatusLine()
             }
+            Spacer(minLength: 12)
+            checkAgain.plainGlassButton()
+            if model.hasInstallableUpdates, pending.count > 1 {
+                Button { Task { await model.updateAll() } } label: { Text("Update All").padding(.horizontal, 6) }
+                    .prominentButton()
+                    .disabled(model.isChecking)
+            }
+        }
+        .controlSize(.large)
+        .padding(.horizontal, 28)
+        .padding(.top, 4)
+        .padding(.bottom, 14)
+    }
+
+    private var checkAgain: some View {
+        Button { Task { await model.refresh() } } label: {
+            Label("Check Again", systemImage: "arrow.clockwise").padding(.horizontal, 4)
+        }
+        .disabled(model.isChecking)
     }
 
     @ViewBuilder
     private var content: some View {
         if isClear {
-            allClear
+            allClear.clearToolbar()
         } else {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
-                    headline.font(.largeTitle.bold()).padding(.horizontal, 4)
                     if !pending.isEmpty { rows(pending, group: .updates) }
                     if !review.isEmpty {
                         section("Needs a Look",
@@ -182,10 +210,10 @@ struct UpdatesView: View {
                     summary
                 }
                 .padding(.horizontal, 24)
-                .padding(.top, 12)
+                .padding(.top, 6)
                 .padding(.bottom, 24)
             }
-            .softTopEdge()
+            .pinnedHeader { header }
         }
     }
 
@@ -249,11 +277,13 @@ struct UpdatesView: View {
                 .accessibilityHidden(true)
                 .padding(.bottom, 18)
             headline.font(.largeTitle.bold()).multilineTextAlignment(.center)
+            StatusLine().padding(.top, 6)
+            checkAgain.prominentButton().controlSize(.extraLarge).padding(.top, 22)
             if uncheckedCount > 0 {
                 Button { page = .unchecked } label: { cannotCheck }
                     .buttonStyle(.plain)
                     .foregroundStyle(.secondary)
-                    .padding(.top, 8)
+                    .padding(.top, 18)
             }
         }
         .padding(24)
@@ -557,9 +587,15 @@ struct AppRow: View {
         }
     }
 
+    @ViewBuilder
     private func button(_ title: LocalizedStringKey) -> some View {
-        Button(title) { model.start(result) }
-            .disabled(model.isChecking)
+        if group == .updates {
+            Button(title) { model.start(result) }
+                .buttonStyle(UpdateButtonStyle(filled: model.items(in: .updates).count == 1))
+                .disabled(model.isChecking)
+        } else {
+            Button(title) { model.start(result) }.disabled(model.isChecking)
+        }
     }
 }
 

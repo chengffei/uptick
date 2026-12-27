@@ -33,8 +33,8 @@ final class AppModel {
     }
     /// Rows in the current run of updates, for the Dock progress bar. Update All adds its
     /// whole queue up front, so the bar does not jump back as each app starts.
-    private var batch: Set<URL> = []
-    private var batchDone: Set<URL> = []
+    private(set) var batch: Set<URL> = []
+    private(set) var batchDone: Set<URL> = []
     private var updatingAll = false
     /// Download and install progress for rows that are `.working`.
     private(set) var stages: [URL: InstallStage] = [:]
