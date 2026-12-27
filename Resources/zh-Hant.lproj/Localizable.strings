@@ -113,8 +113,9 @@
 "More" = "更多";
 "Report a Problem…" = "回報問題…";
 "Can’t Check" = "無法檢查";
-"Updating apps…" = "正在更新應用程式…";
 "Back" = "返回";
 "Sort By" = "排序方式";
 "Show" = "顯示";
 "Your apps are up to date" = "你的應用程式都是最新的";
+"Updating %lld apps" = "正在更新 %lld 個 app";
+"%lld of %lld done" = "已完成 %lld/%lld";

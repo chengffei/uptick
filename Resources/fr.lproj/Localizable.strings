@@ -113,8 +113,9 @@
 "More" = "Plus";
 "Report a Problem…" = "Signaler un problème…";
 "Can’t Check" = "Non vérifiables";
-"Updating apps…" = "Mise à jour des apps…";
 "Back" = "Retour";
 "Sort By" = "Trier par";
 "Show" = "Afficher";
 "Your apps are up to date" = "Vos apps sont à jour";
+"Updating %lld apps" = "Mise à jour de %lld apps";
+"%lld of %lld done" = "%lld sur %lld terminées";

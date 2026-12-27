@@ -50,29 +50,31 @@ struct CheckingText: View {
             } else {
                 Text("Fetching update sources…")
             }
-        } else if model.batch.count > 1 {
-            Text("Updating apps…") + Text(verbatim: " \(model.batchDone.count)/\(model.batch.count)")
         } else if let date = model.lastChecked {
             Text("Last checked \(date.formatted(date: .omitted, time: .shortened))")
         }
     }
 }
 
-/// The text above, with a bar while a check or a batch of updates is running.
+/// The text above, with a bar while a check runs. Updates show their progress in their own rows.
 private struct StatusLine: View {
     @Environment(AppModel.self) private var model
     private var isChecking: Bool { model.isChecking || model.lastChecked == nil }
 
     private var fraction: Double? {
-        if isChecking {
-            return model.progress.total > 0 ? Double(model.progress.done) / Double(model.progress.total) : nil
-        }
-        return model.batch.count > 1 ? Double(model.batchDone.count) / Double(model.batch.count) : nil
+        isChecking && model.progress.total > 0 ? Double(model.progress.done) / Double(model.progress.total) : nil
     }
 
     var body: some View {
         HStack(spacing: 10) {
-            CheckingText().monospacedDigit().foregroundStyle(.secondary).lineLimit(1)
+            SwiftUI.Group {
+                if !isChecking, model.batch.count > 1 {
+                    Text("\(model.batchDone.count) of \(model.batch.count) done")
+                } else {
+                    CheckingText()
+                }
+            }
+            .monospacedDigit().foregroundStyle(.secondary).lineLimit(1)
             indicator
         }
         .frame(minHeight: 20)
@@ -109,9 +111,9 @@ struct UpdatesView: View {
 
     private var isClear: Bool { pending.isEmpty && review.isEmpty && waitingForRelaunch.isEmpty }
 
-    /// The one app to talk about, when there is just one.
+    /// The one app to talk about, when there is just one. Not the last of several still updating.
     private var only: CheckResult? {
-        pending.count == 1 && review.isEmpty && waitingForRelaunch.isEmpty ? pending[0] : nil
+        pending.count == 1 && model.batch.count <= 1 && review.isEmpty && waitingForRelaunch.isEmpty ? pending[0] : nil
     }
 
     var body: some View {
@@ -217,13 +219,14 @@ struct UpdatesView: View {
                     .plainGlassButton()
                     .disabled(model.lastChecked == nil)
             }
-            if model.hasInstallableUpdates, pending.count > 1 {
+            // Stays in place while updates run, so Check Again does not jump.
+            if pending.count > 1 || model.batch.count > 1, model.hasInstallableUpdates || !model.batch.isEmpty {
                 Spacer(minLength: 0)
                 Button { Task { await model.updateAll() } } label: {
-                    Text("Update All").fontWeight(.medium).foregroundStyle(Color.uptickOnGreen).lineLimit(1).padding(.horizontal, 14)
+                    Text("Update All").fontWeight(.medium).foregroundStyle(canUpdateAll ? AnyShapeStyle(Color.uptickOnGreen) : AnyShapeStyle(.tertiary)).lineLimit(1).padding(.horizontal, 14)
                 }
                 .prominentButton()
-                .disabled(model.isChecking)
+                .disabled(!canUpdateAll)
             }
         }
         .controlSize(.large)
@@ -233,10 +236,12 @@ struct UpdatesView: View {
         .padding(.bottom, 20)
     }
 
+    private var canUpdateAll: Bool { !model.isChecking && model.hasInstallableUpdates }
+
     private var checkAgain: some View {
         Button { Task { await model.refresh() } } label: { Text("Check Again").lineLimit(1).padding(.horizontal, 6) }
             .plainGlassButton()
-            .disabled(model.isChecking)
+            .disabled(model.isChecking || !model.batch.isEmpty)
     }
 
     /// Uptick's own news, above the buttons.
@@ -289,7 +294,8 @@ struct UpdatesView: View {
     }
 
     private var headline: Text {
-        switch pending.count {
+        if model.batch.count > 1 { return Text("Updating \(model.batch.count) apps") }
+        return switch pending.count {
         case 0: upToDate
         case 1: Text("1 update available")
         case let count: Text("\(count) updates available")
@@ -527,7 +533,7 @@ struct AppRow: View {
         VStack(spacing: 0) {
             AppIcon(app: result.app, size: 128)
             Text(result.app.displayName).font(.largeTitle.bold()).lineLimit(1).minimumScaleFactor(0.6).padding(.top, 10)
-            versions.font(.body.monospacedDigit()).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8)
+            (progress ?? versions).font(.body.monospacedDigit()).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8)
                 .help(details).padding(.top, 4)
             if let date = result.releaseDate {
                 Text("Released \(Self.ago(date))").font(.callout).foregroundStyle(.secondary).padding(.top, 2)
@@ -550,9 +556,13 @@ struct AppRow: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(result.app.displayName).font(.body.weight(.semibold)).lineLimit(1)
                 ViewThatFits(in: .horizontal) {
-                    facts
-                    versions
-                    Text(verbatim: "→ ") + Text(verbatim: result.latest ?? "").foregroundStyle(.primary)
+                    if let progress {
+                        progress
+                    } else {
+                        facts
+                        versions
+                        Text(verbatim: "→ ") + Text(verbatim: result.latest ?? "").foregroundStyle(.primary)
+                    }
                 }
                 .font(.callout.monospacedDigit()).foregroundStyle(.secondary).lineLimit(1)
                 .help(details)
@@ -565,11 +575,31 @@ struct AppRow: View {
             }
             Spacer(minLength: 0)
             if !isWaitingToQuit { action }
-            MoreButton(result: result, group: group)
+            // Out of the way while the update runs, but keeping its place so nothing shifts.
+            MoreButton(result: result, group: group).opacity(isWorking ? 0 : 1).disabled(isWorking)
         }
         .buttonBorderShape(.capsule)
         .contentShape(Rectangle())
         .contextMenu { AppMenu(result: result, group: group) }
+    }
+
+    private var isWorking: Bool { model.jobs[result.app.url] == .working }
+
+    /// How far the update is, in place of the versions: "115.3 MB / 132.2 MB", "Installing…".
+    private var progress: Text? {
+        switch model.jobs[result.app.url] {
+        case .installed(let version): return Text("Updated to \(version)")
+        case .working: break
+        default: return nil
+        }
+        func size(_ bytes: Int64) -> String { ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file) }
+        switch model.stages[result.app.url] {
+        case .downloading(let received, let total?): return Text(verbatim: "\(size(received)) / \(size(total))")
+        case .downloading(let received, nil) where received > 0: return Text(verbatim: size(received))
+        case .checking: return Text("Checking package…")
+        case .installing: return Text("Installing…")
+        default: return nil
+        }
     }
 
     private var isWaitingToQuit: Bool { model.jobs[result.app.url] == .waitingToQuit }
@@ -630,19 +660,12 @@ struct AppRow: View {
     private var action: some View {
         switch model.jobs[result.app.url] {
         case .working:
-            HStack(spacing: 8) {
-                StageView(stage: model.stages[result.app.url])
-                if model.stages[result.app.url] != .installing {
-                    Button { model.cancel(result) } label: {
-                        Image(systemName: "xmark.circle.fill")
-                    }
-                    .buttonStyle(.borderless)
-                    .foregroundStyle(.secondary)
-                    .help("Cancel")
-                }
-            }
-        case .installed(let version):
-            Text("Updated to \(version)").font(.callout).foregroundStyle(.secondary)
+            ProgressRing(stage: model.stages[result.app.url], size: isAlone ? 36 : 26) { model.cancel(result) }
+        case .installed:
+            Image(systemName: "checkmark").font((isAlone ? Font.title : .body).weight(.semibold))
+                .foregroundStyle(Color.uptickGreenText)
+                .frame(width: isAlone ? 36 : 26, height: isAlone ? 36 : 26)
+                .accessibilityHidden(true)
         case .alreadyCurrent:
             Text("Already current").font(.callout).foregroundStyle(.secondary)
         case .openedInstaller:
@@ -655,7 +678,7 @@ struct AppRow: View {
                 VStack(alignment: .leading, spacing: 6) { quitButtons }
             }
         case .failed:
-            button("Retry")
+            button("Retry").fixedSize()
         case nil where model.awaitingRelaunch.contains(result.app.url) && group != .updates:
             Button("Relaunch") { Task { await model.relaunch(result) } }
         case nil:
@@ -696,45 +719,58 @@ struct AppRow: View {
     }
 }
 
-/// What a row shows while its update runs: a bar with sizes while downloading,
-/// then a spinner with the current step.
-private struct StageView: View {
+/// Takes the button's place while its update runs, as in the App Store: a ring that fills with the
+/// download and turns while there is nothing to count. The square inside cancels.
+private struct ProgressRing: View {
     let stage: InstallStage?
+    let size: CGFloat
+    let cancel: () -> Void
+    @State private var isHovering = false
+
+    private var fraction: Double? {
+        guard case .downloading(let received, let total?) = stage, total > 0 else { return nil }
+        return min(1, Double(received) / Double(total))
+    }
 
     var body: some View {
-        switch stage {
-        case .downloading(let received, let total?):
-            VStack(alignment: .trailing, spacing: 3) {
-                ProgressView(value: Double(min(received, total)), total: Double(total))
-                    .progressViewStyle(.linear)
-                    .frame(width: 90)
-                Text(verbatim: "\(size(received)) / \(size(total))")
-                    .font(.caption.monospacedDigit())
-                    .foregroundStyle(.secondary)
-                    .fixedSize()
+        // Files are being swapped: too late to cancel.
+        if stage == .installing {
+            ring.accessibilityLabel(Text("Installing…"))
+        } else {
+            Button(action: cancel) {
+                ring.overlay {
+                    RoundedRectangle(cornerRadius: size * 0.07)
+                        .fill(Color.uptickGreenText.opacity(isHovering ? 1 : 0.75))
+                        .frame(width: size * 0.28, height: size * 0.28)
+                }
+                .contentShape(.circle)
             }
-        case .downloading(let received, nil):
-            step(received > 0 ? Text(verbatim: size(received)) : nil)
-        case .checking:
-            step(Text("Checking package…"))
-        case .installing:
-            step(Text("Installing…"))
-        case nil:
-            step(nil)
+            .buttonStyle(.plain)
+            .onHover { isHovering = $0 }
+            .help("Cancel")
+            .accessibilityLabel(Text("Cancel"))
+            .accessibilityValue(fraction.map { Text($0, format: .percent.precision(.fractionLength(0))) } ?? Text(verbatim: ""))
         }
     }
 
-    private func step(_ label: Text?) -> some View {
-        HStack(spacing: 6) {
-            ProgressView().controlSize(.small)
-            if let label {
-                label.font(.callout.monospacedDigit()).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8)
+    private var ring: some View {
+        ZStack {
+            Circle().stroke(.quaternary, lineWidth: 2.5)
+            if let fraction {
+                arc(fraction).rotationEffect(.degrees(-90)).animation(.linear(duration: 0.25), value: fraction)
+            } else {
+                TimelineView(.animation) { context in
+                    arc(0.25).rotationEffect(.degrees(context.date.timeIntervalSinceReferenceDate
+                        .truncatingRemainder(dividingBy: 1) * 360))
+                }
             }
         }
+        .padding(1.25)
+        .frame(width: size, height: size)
     }
 
-    private func size(_ bytes: Int64) -> String {
-        ByteCountFormatter.string(fromByteCount: bytes, countStyle: .file)
+    private func arc(_ part: Double) -> some View {
+        Circle().trim(from: 0, to: part).stroke(Color.uptickGreenText, style: .init(lineWidth: 2.5, lineCap: .round))
     }
 }
 

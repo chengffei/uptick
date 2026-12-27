@@ -113,8 +113,9 @@
 "More" = "その他";
 "Report a Problem…" = "問題を報告…";
 "Can’t Check" = "確認不可";
-"Updating apps…" = "アプリを更新中…";
 "Back" = "戻る";
 "Sort By" = "並べ替え";
 "Show" = "表示";
 "Your apps are up to date" = "アプリはすべて最新です";
+"Updating %lld apps" = "%lld 個のアプリをアップデート中";
+"%lld of %lld done" = "%lld/%lld 完了";
