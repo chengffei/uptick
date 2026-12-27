@@ -1,3 +1,5 @@
+<img src="docs/images/icon-256.png" width="112" alt="Uptick app icon: a U whose right arm turns into a rising arrow">
+
 # Uptick — Mac App Updater
 
 A free, open-source way to see which of your Mac apps have updates and install them, as a successor to MacUpdater.
@@ -18,7 +20,7 @@ curl -fsSL https://raw.githubusercontent.com/chengffei/uptick/main/install.sh | 
 
 The [script](install.sh) downloads the latest release, checks its SHA-256, code signature, bundle ID and developer team, and puts Uptick in Applications. Downloads made this way are not quarantined, so macOS opens Uptick without a warning.
 
-**Or download the disk image**: [Uptick-0.10.0.dmg](https://github.com/chengffei/uptick/releases/download/v0.10.0/Uptick-0.10.0.dmg), then drag Uptick into Applications. Uptick is signed but not notarized, so macOS blocks the first launch: open it, close the warning, then click **Open Anyway** in *System Settings › Privacy & Security*.
+**Or download the disk image**: [Uptick-0.10.1.dmg](https://github.com/chengffei/uptick/releases/download/v0.10.1/Uptick-0.10.1.dmg), then drag Uptick into Applications. Uptick is signed but not notarized, so macOS blocks the first launch: open it, close the warning, then click **Open Anyway** in *System Settings › Privacy & Security*.
 
 **Or with Homebrew**:
 
