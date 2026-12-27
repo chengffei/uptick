@@ -30,6 +30,7 @@ enum Entry {
         } else if let i = arguments.firstIndex(of: "--snapshot"), i + 1 < arguments.count {
             Snapshot.run(to: URL(fileURLWithPath: arguments[i + 1]))
         } else {
+            OverlayScrollers.install()
             UptickApp.main()
         }
     }
