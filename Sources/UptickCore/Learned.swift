@@ -25,7 +25,12 @@ public struct LearnedVersions: Codable, Sendable {
 
     public static func load(from file: URL = defaultFile) -> LearnedVersions {
         guard let data = try? Data(contentsOf: file) else { return LearnedVersions() }
-        return (try? JSONDecoder().decode(LearnedVersions.self, from: data)) ?? LearnedVersions()
+        var learned = (try? JSONDecoder().decode(LearnedVersions.self, from: data)) ?? LearnedVersions()
+        // Recorded when Lark's Chromium version was still taken for its release number.
+        for id in LarkClient.bundleIDs {
+            learned.entries[id] = learned.entries[id]?.filter { Version($0.key) == Version($0.value.version) }
+        }
+        return learned
     }
 
     public func save(to file: URL = defaultFile) throws {

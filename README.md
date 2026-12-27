@@ -36,11 +36,11 @@ Uptick reads the version of every app in `/Applications` and `~/Applications`, t
 2. **Sparkle**: the app's appcast feed, compared by build number the same way Sparkle does.
 3. **Electron**: the `latest-mac.yml` feed declared by electron-updater.
 4. **Homebrew Cask**: Homebrew's public cask list, matched by app name. Casks that install a `.pkg` (Zoom, Teams, Office, OneDrive) name no app, so those are matched by the bundle IDs and app paths in their uninstall steps.
-5. **Recipes**: for apps that declare none of these, a short file in [`recipes/`](recipes) names the GitHub repository or appcast to check. Uptick downloads the recipe list before each check, so new recipes need no app update. A weekly [GitHub Actions job](.github/workflows/github-apps.yml) adds open-source apps that no other source covers (about 500 so far), after checking that the release really holds that version of the app. The list also includes about 1,000 [Installomator](https://github.com/Installomator/Installomator) labels, matched by app name and Team ID. Labels that download from GitHub releases are checked directly. The rest work out their version with shell, so a daily [GitHub Actions job](.github/workflows/installomator.yml) runs them on a read-only runner and publishes only the resulting versions and download links. Uptick never runs a label's shell.
+5. **Recipes**: for apps that declare none of these, a short file in [`recipes/`](recipes) names the GitHub repository, appcast or download page to check. Uptick downloads the recipe list before each check, so new recipes need no app update. A weekly [GitHub Actions job](.github/workflows/github-apps.yml) adds open-source apps that no other source covers (about 500 so far), after checking that the release really holds that version of the app. The list also includes about 1,000 [Installomator](https://github.com/Installomator/Installomator) labels, matched by app name and Team ID. Labels that download from GitHub releases are checked directly. The rest work out their version with shell, so a daily [GitHub Actions job](.github/workflows/installomator.yml) runs them on a read-only runner and publishes only the resulting versions and download links. Uptick never runs a label's shell.
 
 Apps that still have no source are split in two: **Updates Itself** (the app carries its own updater, such as Squirrel or a vendor helper) and **Not Found**.
 
-When a source uses a different numbering than the app (Homebrew says `8.3.14`, the app says `147.0.7727.149`), the result is marked for review instead of reported as an update. `uptick verify` then downloads the package, reads the app inside, checks that it comes from the same developer, and remembers the real version so the question never comes up again.
+When a source uses a different numbering than the app (the source says `8.3`, the app says `147.0`), the result is marked for review instead of reported as an update. `uptick verify` then downloads the package, reads the app inside, checks that it comes from the same developer, and remembers the real version so the question never comes up again.
 
 ## Installing updates
 
@@ -96,7 +96,7 @@ github: chen08209/FlClash
 asset: -macos-.*\.dmg$
 ```
 
-`github` (owner/repo) or `sparkle` (an appcast URL) is required; `asset` is an optional regular expression for releases with several files. Run `python3 scripts/build-recipes.py` to validate it.
+One of `github` (owner/repo), `sparkle` (an appcast URL) or `page` (the vendor's https download page) is required. `page` needs `match`, a regular expression for the download link whose first group is the version; `asset` is an optional regular expression for releases with several files. Run `python3 scripts/build-recipes.py` to validate it.
 
 ## License
 

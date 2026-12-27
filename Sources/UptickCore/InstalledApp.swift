@@ -185,7 +185,7 @@ public enum AppScanner {
 
         let build = info["CFBundleVersion"] as? String
         // Steam writes only CFBundleVersion; without a short version use it for display too.
-        let short = (info["CFBundleShortVersionString"] as? String).flatMap { $0.isEmpty ? nil : $0 }
+        let short = releaseVersion(bundleID: bundleID, info: info, contents: contents)
         return InstalledApp(
             url: url, name: name, bundleID: bundleID,
             version: (bundleID == SteamClient.bundleID ? SteamClient.installedVersion() : nil) ?? short ?? build ?? "",

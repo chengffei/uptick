@@ -799,3 +799,33 @@ final class BackgroundCheckTests: XCTestCase {
         XCTAssertEqual(SteamClient.installedVersion(in: folder), "1788652215")
     }
 }
+
+final class HiddenVersionTests: XCTestCase {
+    func testLarkVersionComesFromItsManifest() {
+        XCTAssertEqual(LarkClient.version(inManifest: Data(#"{"appId":1161,"appVersion":"8.12.7"}"#.utf8)), "8.12.7")
+        XCTAssertNil(LarkClient.version(inManifest: Data(#"{"appVersion":""}"#.utf8)))
+    }
+
+    func testLarkEntriesFromBeforeTheManifestAreDropped() throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent("uptick-test-\(UUID().uuidString).json")
+        defer { try? FileManager.default.removeItem(at: file) }
+        var learned = LearnedVersions()
+        learned.record(bundleID: "com.electron.lark", advertised: "8.12.7", contains: .init(version: "147.0.7727.149", build: "7727.149"))
+        learned.record(bundleID: "com.electron.lark", advertised: "8.12.8", contains: .init(version: "8.12.8", build: "7727.149"))
+        learned.record(bundleID: "com.x", advertised: "8.3", contains: .init(version: "147.0", build: "3"))
+        try learned.save(to: file)
+        let loaded = LearnedVersions.load(from: file)
+        XCTAssertEqual(loaded.entries["com.electron.lark"]?.keys.sorted(), ["8.12.8"])
+        XCTAssertNotNil(loaded.entries["com.x"]?["8.3"])
+    }
+
+    func testDownloadPage() throws {
+        let recipe = try XCTUnwrap(Recipe.parse("id: a.b\npage: https://x.com/d.html\nmatch: /app/mac_v([0-9.]+)\\.dmg\n"))
+        XCTAssertEqual(Recipe.parse(recipe.yaml), recipe)
+        let html = #"<a href="/app/win_v2.0.40.exe"><a href="/app/mac_v2.0.9.dmg"><a href="/app/mac_v2.0.30.dmg">"#
+        let found = DownloadPage.latest(in: html, page: recipe.page!, match: recipe.match!)
+        XCTAssertEqual(found?.version, "2.0.30")
+        XCTAssertEqual(found?.url.absoluteString, "https://x.com/app/mac_v2.0.30.dmg")
+        XCTAssertNil(DownloadPage.latest(in: "<p>gone</p>", page: recipe.page!, match: recipe.match!))
+    }
+}

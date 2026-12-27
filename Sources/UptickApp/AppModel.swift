@@ -142,7 +142,7 @@ final class AppModel {
         ]
         if let recipe {
             parts.queryItems! += [
-                .init(name: "source", value: recipe.github.map { "https://github.com/\($0)" } ?? recipe.sparkle?.absoluteString),
+                .init(name: "source", value: recipe.github.map { "https://github.com/\($0)" } ?? (recipe.sparkle ?? recipe.page)?.absoluteString),
                 .init(name: "recipe", value: recipe.yaml)
             ]
         }

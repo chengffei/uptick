@@ -9,8 +9,10 @@ A recipe is flat `key: value` lines (no nesting, no lists):
     name    optional, for people reading the file
     github  owner/repo: the latest release is the update
     sparkle an appcast URL, for apps that set their feed at run time
+    page    the vendor's download page, for apps published nowhere else
+    match   with page: regular expression for the download link; its first group is the version
     asset   optional regular expression the download's file name must match
-Exactly one of github and sparkle.
+Exactly one of github, sparkle and page.
 
 recipes/installomator-resolved.json (written daily by the Installomator workflow) is appended
 too: each entry carries a version and download already resolved, so Uptick runs no shell.
@@ -30,7 +32,7 @@ INDEX = RECIPES / "index.json"
 IMPORTED = RECIPES / "installomator.json"
 RESOLVED = RECIPES / "installomator-resolved.json"
 GITHUB_APPS = RECIPES / "github-apps.json"
-KEYS = {"id", "name", "github", "sparkle", "asset"}
+KEYS = ["id", "name", "github", "sparkle", "page", "match", "asset"]
 
 
 def parse(path):
@@ -53,8 +55,14 @@ def parse(path):
 def validate(path, r):
     if r.get("id") != path.stem:
         raise ValueError(f"id must equal the file name ({path.stem})")
-    if ("github" in r) == ("sparkle" in r):
-        raise ValueError("needs exactly one of github and sparkle")
+    if sum(k in r for k in ("github", "sparkle", "page")) != 1:
+        raise ValueError("needs exactly one of github, sparkle and page")
+    if ("page" in r) != ("match" in r):
+        raise ValueError("page and match go together")
+    if "page" in r and not r["page"].startswith("https://"):
+        raise ValueError("page must be an https URL")
+    if "match" in r and re.compile(r["match"]).groups < 1:
+        raise ValueError("match needs a group around the version")
     if "github" in r and not re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", r["github"]):
         raise ValueError("github must be owner/repo")
     if "sparkle" in r and not r["sparkle"].startswith("https://"):
@@ -69,7 +77,7 @@ def main():
         try:
             r = parse(path)
             validate(path, r)
-            recipes.append({k: r[k] for k in ["id", "name", "github", "sparkle", "asset"] if k in r})
+            recipes.append({k: r[k] for k in KEYS if k in r})
         except (ValueError, re.error) as e:
             errors.append(f"{path.name}: {e}")
     ids = {r["id"] for r in recipes}

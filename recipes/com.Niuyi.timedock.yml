@@ -1,0 +1,4 @@
+id: com.Niuyi.timedock
+name: 拾光坞私有云
+page: https://www.sgwbox.com/download.html
+match: https://www\.sgwbox\.com/app/mac\d*/sgw_mac_v([0-9.]+)\.dmg

@@ -205,7 +205,8 @@ public enum PackageInspector {
         guard let info = NSDictionary(contentsOf: app.appendingPathComponent("Contents/Info.plist")) as? [String: Any],
               let bundleID = info["CFBundleIdentifier"] as? String else { throw InspectError.noApp }
         return InspectedApp(bundleID: bundleID,
-                            version: info["CFBundleShortVersionString"] as? String ?? "",
+                            version: releaseVersion(bundleID: bundleID, info: info,
+                                                    contents: app.appendingPathComponent("Contents")) ?? "",
                             build: info["CFBundleVersion"] as? String,
                             teamID: teamID(of: app))
     }

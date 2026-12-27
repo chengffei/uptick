@@ -13,6 +13,10 @@ public struct Recipe: Codable, Sendable, Equatable {
     public var prerelease: Bool?
     /// A Sparkle appcast, for apps that set their feed at run time.
     public var sparkle: URL?
+    /// The vendor's download page, for apps published nowhere else. Goes with `match`.
+    public var page: URL?
+    /// Regular expression for the download link on `page`. Its first group is the version.
+    public var match: String?
     /// Regular expression the download's file name must match, when the release has several.
     public var asset: String?
     /// Imported recipes (Installomator labels) have no bundle identifier: they match an app
@@ -47,6 +51,8 @@ public struct Recipe: Codable, Sendable, Equatable {
         if let name { lines.append("name: \(name)") }
         if let github { lines.append("github: \(github)") }
         if let sparkle { lines.append("sparkle: \(sparkle.absoluteString)") }
+        if let page { lines.append("page: \(page.absoluteString)") }
+        if let match { lines.append("match: \(match)") }
         if let asset { lines.append("asset: \(asset)") }
         return lines.joined(separator: "\n") + "\n"
     }
@@ -82,8 +88,11 @@ public struct Recipe: Codable, Sendable, Equatable {
     public static func parse(_ text: String) -> Recipe? {
         let fields = SimpleYAML.fields(text)
         guard let id = fields["id"], !id.isEmpty else { return nil }
-        return Recipe(id: id, name: fields["name"], github: fields["github"],
-                      sparkle: fields["sparkle"].flatMap(URL.init(string:)), asset: fields["asset"])
+        var recipe = Recipe(id: id, name: fields["name"], github: fields["github"],
+                            sparkle: fields["sparkle"].flatMap(URL.init(string:)), asset: fields["asset"])
+        recipe.page = fields["page"].flatMap(URL.init(string:))
+        recipe.match = fields["match"]
+        return recipe
     }
 }
 
@@ -154,6 +163,20 @@ public struct RecipeIndex: Sendable {
 
     /// The copy shipped inside Uptick.app, used when nothing could be downloaded.
     static var bundled: URL? { Bundle.main.url(forResource: "recipes", withExtension: "json") }
+}
+
+/// Finds the newest download link on a vendor's page.
+enum DownloadPage {
+    static func latest(in html: String, page: URL, match: String) -> (version: String, url: URL)? {
+        guard let regex = try? NSRegularExpression(pattern: match), regex.numberOfCaptureGroups >= 1 else { return nil }
+        let found = regex.matches(in: html, range: NSRange(html.startIndex..., in: html)).compactMap { m -> (version: String, url: URL)? in
+            guard let whole = Range(m.range, in: html), let group = Range(m.range(at: 1), in: html),
+                  html[group].first?.isNumber == true,
+                  let url = URL(string: String(html[whole]), relativeTo: page)?.absoluteURL, url.scheme == "https" else { return nil }
+            return (String(html[group]), url)
+        }
+        return found.max { Version($0.version) < Version($1.version) }
+    }
 }
 
 /// Reads the latest release of a GitHub repository from github.com pages, not the API,

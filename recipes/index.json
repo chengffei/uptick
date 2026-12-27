@@ -5,6 +5,12 @@
   "github": "peng2132/WaftMail"
  },
  {
+  "id": "com.Niuyi.timedock",
+  "name": "拾光坞私有云",
+  "page": "https://www.sgwbox.com/download.html",
+  "match": "https://www\\.sgwbox\\.com/app/mac\\d*/sgw_mac_v([0-9.]+)\\.dmg"
+ },
+ {
   "id": "com.arialite.desktop",
   "name": "AriaLite",
   "github": "FateLightX/AriaLite"
@@ -45,6 +51,12 @@
   "id": "com.lifedever.pastememo",
   "name": "PasteMemo",
   "github": "lifedever/PasteMemo-app"
+ },
+ {
+  "id": "com.spektralab.mac",
+  "name": "SpektraLab",
+  "github": "JamesQiu2005/SpektraLab",
+  "asset": "-universal\\.dmg$"
  },
  {
   "id": "io.github.chengffei.rill",

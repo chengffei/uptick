@@ -8,6 +8,7 @@ public enum UpdateSource: String, Sendable {
     case github = "GitHub"
     case installomator = "Installomator"
     case steam = "Steam"
+    case website = "Website"
 }
 
 public struct CheckResult: Sendable {
@@ -233,6 +234,14 @@ public struct Checker {
             var result = compare(app, latest: display, source: .sparkle)
             result.downloadURL = item.downloadURL
             result.releaseDate = item.pubDate
+            return result
+        }
+        if let page = recipe.page, let match = recipe.match {
+            guard let html = try? await fetch(page),
+                  let found = DownloadPage.latest(in: String(decoding: html, as: UTF8.self), page: page, match: match)
+            else { return nil }
+            var result = compare(app, latest: found.version, source: .website)
+            result.downloadURL = found.url
             return result
         }
         guard let slug = recipe.github, case let parts = slug.split(separator: "/"), parts.count == 2 else { return nil }
