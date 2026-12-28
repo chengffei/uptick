@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{HTML_LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{HEAD}}
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="{{HOME}}"><img src="{{BASE}}images/favicon.png" width="28" height="28" alt="">{{APP}}</a>
+    <div class="nav-links">
+      <a class="hide-sm" href="{{LIST}}">{{UI_ALL_APPS}}</a>
+      <a class="hide-sm" href="{{GITHUB}}">GitHub</a>
+      {{LANG_MENU}}
+    </div>
+  </div>
+</nav>
+
+<main>
+<header class="hero wrap app-hero">
+  <img class="icon" src="{{BASE}}images/icon-256.png" width="96" height="96" alt="">
+  <p class="eyebrow">{{UI_EYEBROW}}</p>
+  <h1 class="app-title">{{TITLE}}</h1>
+  <p class="lead">{{LEAD}}</p>
+</header>
+
+<section class="wrap app-section">
+  <div class="app-list">{{ITEMS}}</div>
+  <p class="app-note">{{NOTE}}</p>
+</section>
+
+<section class="wrap app-section app-cta">
+  <h2>{{UI_CTA}}</h2>
+  <p>{{UI_CTA_LEAD}}</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="{{DOWNLOAD}}">{{UI_DOWNLOAD}}</a>
+    <a class="btn btn-secondary" href="{{HOME}}">{{UI_HOME}}</a>
+  </div>
+</section>
+</main>
+
+<footer class="wrap app-footer">
+  <p>{{TRADEMARK}}</p>
+  <p>{{UI_FOOTER}} · <a href="{{HOME}}">{{UI_HOME}}</a> · <a href="{{GITHUB}}">GitHub</a></p>
+  <p>{{UI_MADE}} <a href="https://github.com/chengffei">Felix Atelier</a></p>
+</footer>
+
+</body>
+</html>

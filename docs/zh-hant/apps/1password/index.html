@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac 上怎麼更新 1Password（最新版本 8.12.50）</title>
+<meta name="description" content="1Password 的 Mac 最新版本是 8.12.50（2026 年 12 月 28 日核對）。三種更新方法：在 app 裡更新、用 Homebrew，或者用免費開源的 Uptick。">
+<link rel="canonical" href="https://chengffei.github.io/uptick/zh-hant/apps/1password/">
+<link rel="alternate" hreflang="en" href="https://chengffei.github.io/uptick/apps/1password/">
+<link rel="alternate" hreflang="zh-Hans" href="https://chengffei.github.io/uptick/zh/apps/1password/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chengffei.github.io/uptick/zh-hant/apps/1password/">
+<link rel="alternate" hreflang="ja" href="https://chengffei.github.io/uptick/ja/apps/1password/">
+<link rel="alternate" hreflang="ko" href="https://chengffei.github.io/uptick/ko/apps/1password/">
+<link rel="alternate" hreflang="fr" href="https://chengffei.github.io/uptick/fr/apps/1password/">
+<link rel="alternate" hreflang="de" href="https://chengffei.github.io/uptick/de/apps/1password/">
+<link rel="alternate" hreflang="es" href="https://chengffei.github.io/uptick/es/apps/1password/">
+<link rel="alternate" hreflang="x-default" href="https://chengffei.github.io/uptick/apps/1password/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Uptick">
+<meta property="og:url" content="https://chengffei.github.io/uptick/zh-hant/apps/1password/">
+<meta property="og:title" content="Mac 上怎麼更新 1Password（最新版本 8.12.50）">
+<meta property="og:description" content="1Password 的 Mac 最新版本是 8.12.50（2026 年 12 月 28 日核對）。三種更新方法：在 app 裡更新、用 Homebrew，或者用免費開源的 Uptick。">
+<meta property="og:image" content="https://chengffei.github.io/uptick/images/og.png">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="../../../images/favicon.png">
+<link rel="apple-touch-icon" href="../../../images/apple-touch-icon.png">
+<link rel="stylesheet" href="../../../zh-hant/apps/apps.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"zh-Hant","name":"在 Mac 上更新 1Password","description":"1Password 的 Mac 最新版本是 8.12.50（2026 年 12 月 28 日核對）。三種更新方法：在 app 裡更新、用 Homebrew，或者用免費開源的 Uptick。","dateModified":"2026-12-28","step":[{"@type":"HowToStep","name":"在 app 裡更新","text":"1Password 能自己更新。打開它，在 app 選單裡找「檢查更新」，或者等它自己提示。"},{"@type":"HowToStep","name":"用 Homebrew","text":"如果 1Password 是用 Homebrew 裝的，在終端機裡執行： brew upgrade --cask --greedy 1password"},{"@type":"HowToStep","name":"用 Uptick","text":"Uptick 列出 Mac 上所有有新版本的 app，包括 1Password。按「更新」：Uptick 下載新版，核對它是同一個 app、由同一個開發者簽署且簽章有效，把舊版移到垃圾桶，再放入新版。"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"zh-Hant","mainEntity":[{"@type":"Question","name":"1Password 的 Mac 最新版本是多少？","acceptedAnswer":{"@type":"Answer","text":"2026 年 12 月 28 日核對時是 8.12.50。本頁由 Homebrew 公開清單產生，之後的版本以官方網站 1password.com 為準。"}},{"@type":"Question","name":"Uptick 是 1Password 的官方工具嗎？","acceptedAnswer":{"@type":"Answer","text":"不是。Uptick 是獨立的免費開源 Mac 應用程式更新工具，與 1Password 及其發行商沒有關聯。"}},{"@type":"Question","name":"用 Uptick 更新 1Password 需要裝 Homebrew 嗎？","acceptedAnswer":{"@type":"Answer","text":"不需要。app 有自己的更新來源時 Uptick 讀它的更新來源，沒有時連網讀 Homebrew 的公開清單，本機不用安裝 Homebrew。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Uptick","item":"https://chengffei.github.io/uptick/zh-hant/"},{"@type":"ListItem","position":2,"name":"Mac 應用程式更新","item":"https://chengffei.github.io/uptick/zh-hant/apps/"},{"@type":"ListItem","position":3,"name":"1Password","item":"https://chengffei.github.io/uptick/zh-hant/apps/1password/"}]}</script>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="../../../zh-hant/"><img src="../../../images/favicon.png" width="28" height="28" alt="">Uptick</a>
+    <div class="nav-links">
+      <a class="hide-sm" href="../../../zh-hant/apps/">其他 app</a>
+      <a class="hide-sm" href="https://github.com/chengffei/uptick">GitHub</a>
+      <details class="langs"><summary class="lang-toggle" aria-label="Language"><svg class="globe" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.8" ry="6.4"/><path d="M1.6 8h12.8M2.6 4.8h10.8M2.6 11.2h10.8"/></g></svg><span>繁體中文</span><svg class="chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.8l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="langs-menu"><a href="https://chengffei.github.io/uptick/apps/1password/" hreflang="en" lang="en">English</a><a href="https://chengffei.github.io/uptick/zh/apps/1password/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="https://chengffei.github.io/uptick/zh-hant/apps/1password/" hreflang="zh-Hant" lang="zh-Hant" aria-current="page">繁體中文</a><a href="https://chengffei.github.io/uptick/ja/apps/1password/" hreflang="ja" lang="ja">日本語</a><a href="https://chengffei.github.io/uptick/ko/apps/1password/" hreflang="ko" lang="ko">한국어</a><a href="https://chengffei.github.io/uptick/fr/apps/1password/" hreflang="fr" lang="fr">Français</a><a href="https://chengffei.github.io/uptick/de/apps/1password/" hreflang="de" lang="de">Deutsch</a><a href="https://chengffei.github.io/uptick/es/apps/1password/" hreflang="es" lang="es">Español</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<main>
+<header class="hero wrap app-hero">
+  <p class="eyebrow">Mac 應用程式更新</p>
+  <h1 class="app-title">在 Mac 上更新 1Password</h1>
+  <p class="lead">1Password 的 Mac 最新版本是 8.12.50，2026 年 12 月 28 日核對。下面是查看目前版本的方法，和三種更新方法。</p>
+</header>
+
+<section class="wrap app-section">
+  <h2>1Password 概覽</h2>
+  <div class="table-scroll">
+    <table class="compare app-facts"><tbody><tr><td>最新版本</td><td>8.12.50</td></tr><tr><td>核對日期</td><td><time datetime="2026-12-28">2026 年 12 月 28 日</time></td></tr><tr><td>官方網站</td><td><a href="https://1password.com/" rel="nofollow">1password.com</a></td></tr><tr><td>安裝檔格式</td><td>壓縮檔（.zip）</td></tr><tr><td>內建更新</td><td>是，依據 Homebrew 清單</td></tr><tr><td>系統需求</td><td>macOS 12 或以上版本</td></tr><tr><td>Homebrew cask</td><td><code>1password</code></td></tr></tbody></table>
+  </div>
+  <p class="app-note">版本、安裝檔格式和系統需求取自 <a href="https://formulae.brew.sh/cask/1password" rel="nofollow">Homebrew 公開的 cask 清單</a>。</p>
+</section>
+
+<section class="wrap app-section">
+  <h2>查看目前版本</h2>
+  <p class="app-text">打開 1Password，點選單列裡蘋果選單旁邊的 app 名稱，選「關於」，彈出的視窗裡有版本號。也可以在「應用程式」檔案夾裡選取它，按 ⌘I。</p>
+</section>
+
+<section class="wrap app-section">
+  <h2>更新 1Password 的三種方法</h2>
+  <div class="steps app-steps">
+    <div class="step"><h3>1. 在 app 裡更新</h3><p>1Password 能自己更新。打開它，在 app 選單裡找「檢查更新」，或者等它自己提示。</p></div>
+    <div class="step"><h3>2. 用 Homebrew</h3><p>如果 1Password 是用 Homebrew 裝的，在終端機裡執行：</p><pre>brew upgrade --cask --greedy 1password</pre><p>對內建更新的 app，Homebrew 預設會略過，要加 --greedy。</p></div>
+    <div class="step"><h3>3. 用 Uptick</h3><p>Uptick 列出 Mac 上所有有新版本的 app，包括 1Password。按「更新」：Uptick 下載新版，核對它是同一個 app、由同一個開發者簽署且簽章有效，把舊版移到垃圾桶，再放入新版。</p><p>Uptick 免費開源，不用帳號，不收集資料。</p></div>
+  </div>
+</section>
+
+<section class="wrap app-section app-cta">
+  <h2>一次更新所有 app</h2>
+  <p>Uptick 一次檢查 Mac 上的所有 app。首頁有截圖、安裝步驟和完整功能。</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="../../../zh-hant/#install">下載 Uptick</a>
+    <a class="btn btn-secondary" href="../../../zh-hant/">Uptick 首頁</a>
+  </div>
+</section>
+
+<section class="wrap app-section">
+  <h2>常見問題</h2>
+  <div class="faq"><details><summary>1Password 的 Mac 最新版本是多少？</summary><p>2026 年 12 月 28 日核對時是 8.12.50。本頁由 Homebrew 公開清單產生，之後的版本以官方網站 1password.com 為準。</p></details><details><summary>Uptick 是 1Password 的官方工具嗎？</summary><p>不是。Uptick 是獨立的免費開源 Mac 應用程式更新工具，與 1Password 及其發行商沒有關聯。</p></details><details><summary>用 Uptick 更新 1Password 需要裝 Homebrew 嗎？</summary><p>不需要。app 有自己的更新來源時 Uptick 讀它的更新來源，沒有時連網讀 Homebrew 的公開清單，本機不用安裝 Homebrew。</p></details></div>
+</section>
+</main>
+
+<footer class="wrap app-footer">
+  <p>1Password 是其所有者的商標。Uptick 是獨立專案，與其沒有關聯。</p>
+  <p>Uptick 以 GPL-3.0 授權開源 · <a href="../../../zh-hant/">Uptick 首頁</a> · <a href="https://github.com/chengffei/uptick">GitHub</a></p>
+  <p>作者 <a href="https://github.com/chengffei">Felix Atelier</a></p>
+</footer>
+
+</body>
+</html>

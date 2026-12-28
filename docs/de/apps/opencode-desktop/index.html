@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenCode auf dem Mac aktualisieren (neueste Version 2.6.7)</title>
+<meta name="description" content="Die neueste Version von OpenCode für den Mac ist 2.6.7, geprüft am 28. Dezember 2026. Drei Wege zum Update: in der App, mit Homebrew oder mit Uptick, kostenlos und Open Source.">
+<link rel="canonical" href="https://chengffei.github.io/uptick/de/apps/opencode-desktop/">
+<link rel="alternate" hreflang="en" href="https://chengffei.github.io/uptick/apps/opencode-desktop/">
+<link rel="alternate" hreflang="zh-Hans" href="https://chengffei.github.io/uptick/zh/apps/opencode-desktop/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chengffei.github.io/uptick/zh-hant/apps/opencode-desktop/">
+<link rel="alternate" hreflang="ja" href="https://chengffei.github.io/uptick/ja/apps/opencode-desktop/">
+<link rel="alternate" hreflang="ko" href="https://chengffei.github.io/uptick/ko/apps/opencode-desktop/">
+<link rel="alternate" hreflang="fr" href="https://chengffei.github.io/uptick/fr/apps/opencode-desktop/">
+<link rel="alternate" hreflang="de" href="https://chengffei.github.io/uptick/de/apps/opencode-desktop/">
+<link rel="alternate" hreflang="es" href="https://chengffei.github.io/uptick/es/apps/opencode-desktop/">
+<link rel="alternate" hreflang="x-default" href="https://chengffei.github.io/uptick/apps/opencode-desktop/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Uptick">
+<meta property="og:url" content="https://chengffei.github.io/uptick/de/apps/opencode-desktop/">
+<meta property="og:title" content="OpenCode auf dem Mac aktualisieren (neueste Version 2.6.7)">
+<meta property="og:description" content="Die neueste Version von OpenCode für den Mac ist 2.6.7, geprüft am 28. Dezember 2026. Drei Wege zum Update: in der App, mit Homebrew oder mit Uptick, kostenlos und Open Source.">
+<meta property="og:image" content="https://chengffei.github.io/uptick/images/og.png">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="../../../images/favicon.png">
+<link rel="apple-touch-icon" href="../../../images/apple-touch-icon.png">
+<link rel="stylesheet" href="../../../de/apps/apps.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"de","name":"OpenCode auf dem Mac aktualisieren","description":"Die neueste Version von OpenCode für den Mac ist 2.6.7, geprüft am 28. Dezember 2026. Drei Wege zum Update: in der App, mit Homebrew oder mit Uptick, kostenlos und Open Source.","dateModified":"2026-12-28","step":[{"@type":"HowToStep","name":"In der App","text":"OpenCode kann sich selbst aktualisieren. Öffne die App und suche im App-Menü nach „Nach Updates suchen“, oder warte auf den Hinweis der App."},{"@type":"HowToStep","name":"Mit Homebrew","text":"Wenn du OpenCode mit Homebrew installiert hast, führe im Terminal aus: brew upgrade --cask --greedy opencode-desktop"},{"@type":"HowToStep","name":"Mit Uptick","text":"Uptick listet alle Apps auf deinem Mac auf, für die es eine neuere Version gibt, auch OpenCode. Klicke auf „Aktualisieren“: Uptick lädt die neue Version, prüft, dass es dieselbe App ist, vom selben Entwickler gültig signiert, legt die alte Kopie in den Papierkorb und setzt die neue an ihre Stelle."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"de","mainEntity":[{"@type":"Question","name":"Was ist die neueste Version von OpenCode für den Mac?","acceptedAnswer":{"@type":"Answer","text":"2.6.7, Stand 28. Dezember 2026. Diese Seite wird aus dem öffentlichen Homebrew-Katalog erzeugt; neuere Versionen stehen auf der Website des Herstellers, opencode.ai."}},{"@type":"Question","name":"Stammt Uptick vom Hersteller von OpenCode?","acceptedAnswer":{"@type":"Answer","text":"Nein. Uptick ist ein unabhängiger, kostenloser Open-Source-Updater für Mac-Apps und steht in keiner Verbindung zu OpenCode oder dessen Hersteller."}},{"@type":"Question","name":"Brauche ich Homebrew, um OpenCode mit Uptick zu aktualisieren?","acceptedAnswer":{"@type":"Answer","text":"Nein. Uptick liest den eigenen Update-Feed der App, wenn sie einen hat, und sonst den öffentlichen Homebrew-Katalog über das Internet. Homebrew muss nicht installiert sein."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Uptick","item":"https://chengffei.github.io/uptick/de/"},{"@type":"ListItem","position":2,"name":"Updates für Mac-Apps","item":"https://chengffei.github.io/uptick/de/apps/"},{"@type":"ListItem","position":3,"name":"OpenCode","item":"https://chengffei.github.io/uptick/de/apps/opencode-desktop/"}]}</script>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="../../../de/"><img src="../../../images/favicon.png" width="28" height="28" alt="">Uptick</a>
+    <div class="nav-links">
+      <a class="hide-sm" href="../../../de/apps/">Andere Apps</a>
+      <a class="hide-sm" href="https://github.com/chengffei/uptick">GitHub</a>
+      <details class="langs"><summary class="lang-toggle" aria-label="Language"><svg class="globe" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.8" ry="6.4"/><path d="M1.6 8h12.8M2.6 4.8h10.8M2.6 11.2h10.8"/></g></svg><span>Deutsch</span><svg class="chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.8l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="langs-menu"><a href="https://chengffei.github.io/uptick/apps/opencode-desktop/" hreflang="en" lang="en">English</a><a href="https://chengffei.github.io/uptick/zh/apps/opencode-desktop/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="https://chengffei.github.io/uptick/zh-hant/apps/opencode-desktop/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="https://chengffei.github.io/uptick/ja/apps/opencode-desktop/" hreflang="ja" lang="ja">日本語</a><a href="https://chengffei.github.io/uptick/ko/apps/opencode-desktop/" hreflang="ko" lang="ko">한국어</a><a href="https://chengffei.github.io/uptick/fr/apps/opencode-desktop/" hreflang="fr" lang="fr">Français</a><a href="https://chengffei.github.io/uptick/de/apps/opencode-desktop/" hreflang="de" lang="de" aria-current="page">Deutsch</a><a href="https://chengffei.github.io/uptick/es/apps/opencode-desktop/" hreflang="es" lang="es">Español</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<main>
+<header class="hero wrap app-hero">
+  <p class="eyebrow">Updates für Mac-Apps</p>
+  <h1 class="app-title">OpenCode auf dem Mac aktualisieren</h1>
+  <p class="lead">Die neueste Version von OpenCode für den Mac ist 2.6.7, geprüft am 28. Dezember 2026. Hier steht, wie du die installierte Version siehst, und drei Wege zur neuen.</p>
+</header>
+
+<section class="wrap app-section">
+  <h2>OpenCode im Überblick</h2>
+  <div class="table-scroll">
+    <table class="compare app-facts"><tbody><tr><td>Neueste Version</td><td>2.6.7</td></tr><tr><td>Geprüft am</td><td><time datetime="2026-12-28">28. Dezember 2026</time></td></tr><tr><td>Website des Herstellers</td><td><a href="https://opencode.ai/" rel="nofollow">opencode.ai</a></td></tr><tr><td>Download-Format</td><td>Disk-Image (.dmg)</td></tr><tr><td>Aktualisiert sich selbst</td><td>Ja, laut Homebrew-Katalog</td></tr><tr><td>Voraussetzung</td><td>macOS 13 oder neuer</td></tr><tr><td>Homebrew-Cask</td><td><code>opencode-desktop</code></td></tr></tbody></table>
+  </div>
+  <p class="app-note">Version, Download-Format und Voraussetzungen stammen aus dem <a href="https://formulae.brew.sh/cask/opencode-desktop" rel="nofollow">öffentlichen Cask-Katalog von Homebrew</a>.</p>
+</section>
+
+<section class="wrap app-section">
+  <h2>Installierte Version ansehen</h2>
+  <p class="app-text">Öffne OpenCode, klicke in der Menüleiste neben dem Apple-Menü auf den Namen der App und wähle „Über“. Das Fenster zeigt die Version. Oder wähle die App im Ordner „Programme“ aus und drücke ⌘I.</p>
+</section>
+
+<section class="wrap app-section">
+  <h2>Drei Wege, OpenCode zu aktualisieren</h2>
+  <div class="steps app-steps">
+    <div class="step"><h3>1. In der App</h3><p>OpenCode kann sich selbst aktualisieren. Öffne die App und suche im App-Menü nach „Nach Updates suchen“, oder warte auf den Hinweis der App.</p></div>
+    <div class="step"><h3>2. Mit Homebrew</h3><p>Wenn du OpenCode mit Homebrew installiert hast, führe im Terminal aus:</p><pre>brew upgrade --cask --greedy opencode-desktop</pre><p>Apps, die sich selbst aktualisieren, überspringt Homebrew, außer du gibst --greedy an.</p></div>
+    <div class="step"><h3>3. Mit Uptick</h3><p>Uptick listet alle Apps auf deinem Mac auf, für die es eine neuere Version gibt, auch OpenCode. Klicke auf „Aktualisieren“: Uptick lädt die neue Version, prüft, dass es dieselbe App ist, vom selben Entwickler gültig signiert, legt die alte Kopie in den Papierkorb und setzt die neue an ihre Stelle.</p><p>Uptick ist kostenlos und Open Source, ohne Account und ohne Telemetrie.</p></div>
+  </div>
+</section>
+
+<section class="wrap app-section app-cta">
+  <h2>Alle Apps auf einmal aktualisieren</h2>
+  <p>Uptick prüft alle Apps auf deinem Mac in einem Durchgang. Auf der Startseite gibt es Screenshots, die Installation und alle Funktionen.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="../../../de/#install">Uptick laden</a>
+    <a class="btn btn-secondary" href="../../../de/">Uptick-Startseite</a>
+  </div>
+</section>
+
+<section class="wrap app-section">
+  <h2>Fragen</h2>
+  <div class="faq"><details><summary>Was ist die neueste Version von OpenCode für den Mac?</summary><p>2.6.7, Stand 28. Dezember 2026. Diese Seite wird aus dem öffentlichen Homebrew-Katalog erzeugt; neuere Versionen stehen auf der Website des Herstellers, opencode.ai.</p></details><details><summary>Stammt Uptick vom Hersteller von OpenCode?</summary><p>Nein. Uptick ist ein unabhängiger, kostenloser Open-Source-Updater für Mac-Apps und steht in keiner Verbindung zu OpenCode oder dessen Hersteller.</p></details><details><summary>Brauche ich Homebrew, um OpenCode mit Uptick zu aktualisieren?</summary><p>Nein. Uptick liest den eigenen Update-Feed der App, wenn sie einen hat, und sonst den öffentlichen Homebrew-Katalog über das Internet. Homebrew muss nicht installiert sein.</p></details></div>
+</section>
+</main>
+
+<footer class="wrap app-footer">
+  <p>OpenCode ist eine Marke des jeweiligen Inhabers. Uptick ist ein unabhängiges Projekt und steht in keiner Verbindung dazu.</p>
+  <p>Uptick ist Open Source unter der GPL-3.0 · <a href="../../../de/">Uptick-Startseite</a> · <a href="https://github.com/chengffei/uptick">GitHub</a></p>
+  <p>Von <a href="https://github.com/chengffei">Felix Atelier</a></p>
+</footer>
+
+</body>
+</html>

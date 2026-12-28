@@ -281,6 +281,8 @@ def main():
     sys.dont_write_bytecode = True
     import alternatives  # the unlinked “alternative to X” pages; see alternatives.py
     alternatives.build()
+    import apps  # the unlinked “how to update X” pages; see apps.py
+    apps.build()
 
 
 if __name__ == "__main__":

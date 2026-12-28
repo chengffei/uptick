@@ -33,3 +33,4 @@ Uptick reads the version of every app in /Applications and ~/Applications and as
 - Source code: https://github.com/chengffei/uptick
 - Releases: https://github.com/chengffei/uptick/releases
 - Alternative pages: [Uptick as an alternative to MacUpdater](https://chengffei.github.io/uptick/alternatives/macupdater/), [Uptick as an alternative to Latest](https://chengffei.github.io/uptick/alternatives/latest/)
+- How to update popular Mac apps, with their latest versions: https://chengffei.github.io/uptick/apps/

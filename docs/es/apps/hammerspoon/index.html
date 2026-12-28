@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo actualizar Hammerspoon en Mac (última versión 1.1.1)</title>
+<meta name="description" content="La última versión de Hammerspoon para Mac es la 1.1.1, comprobada el 28 de diciembre de 2026. Tres formas de actualizarla: desde la app, con Homebrew o con Uptick, gratuito y de código abierto.">
+<link rel="canonical" href="https://chengffei.github.io/uptick/es/apps/hammerspoon/">
+<link rel="alternate" hreflang="en" href="https://chengffei.github.io/uptick/apps/hammerspoon/">
+<link rel="alternate" hreflang="zh-Hans" href="https://chengffei.github.io/uptick/zh/apps/hammerspoon/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chengffei.github.io/uptick/zh-hant/apps/hammerspoon/">
+<link rel="alternate" hreflang="ja" href="https://chengffei.github.io/uptick/ja/apps/hammerspoon/">
+<link rel="alternate" hreflang="ko" href="https://chengffei.github.io/uptick/ko/apps/hammerspoon/">
+<link rel="alternate" hreflang="fr" href="https://chengffei.github.io/uptick/fr/apps/hammerspoon/">
+<link rel="alternate" hreflang="de" href="https://chengffei.github.io/uptick/de/apps/hammerspoon/">
+<link rel="alternate" hreflang="es" href="https://chengffei.github.io/uptick/es/apps/hammerspoon/">
+<link rel="alternate" hreflang="x-default" href="https://chengffei.github.io/uptick/apps/hammerspoon/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Uptick">
+<meta property="og:url" content="https://chengffei.github.io/uptick/es/apps/hammerspoon/">
+<meta property="og:title" content="Cómo actualizar Hammerspoon en Mac (última versión 1.1.1)">
+<meta property="og:description" content="La última versión de Hammerspoon para Mac es la 1.1.1, comprobada el 28 de diciembre de 2026. Tres formas de actualizarla: desde la app, con Homebrew o con Uptick, gratuito y de código abierto.">
+<meta property="og:image" content="https://chengffei.github.io/uptick/images/og.png">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="../../../images/favicon.png">
+<link rel="apple-touch-icon" href="../../../images/apple-touch-icon.png">
+<link rel="stylesheet" href="../../../es/apps/apps.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"es","name":"Cómo actualizar Hammerspoon en un Mac","description":"La última versión de Hammerspoon para Mac es la 1.1.1, comprobada el 28 de diciembre de 2026. Tres formas de actualizarla: desde la app, con Homebrew o con Uptick, gratuito y de código abierto.","dateModified":"2026-12-28","step":[{"@type":"HowToStep","name":"Desde la app","text":"Hammerspoon puede actualizarse sola. Ábrela y busca «Buscar actualizaciones» en el menú de la app, o espera a que te avise."},{"@type":"HowToStep","name":"Con Homebrew","text":"Si instalaste Hammerspoon con Homebrew, ejecuta en Terminal: brew upgrade --cask --greedy hammerspoon"},{"@type":"HowToStep","name":"Con Uptick","text":"Uptick muestra todas las apps de tu Mac que tienen una versión más reciente, incluida Hammerspoon. Pulsa Actualizar: Uptick descarga la nueva versión, comprueba que es la misma app, firmada por el mismo desarrollador con una firma válida, mueve la copia anterior a la papelera y pone la nueva en su lugar."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"es","mainEntity":[{"@type":"Question","name":"¿Cuál es la última versión de Hammerspoon para Mac?","acceptedAnswer":{"@type":"Answer","text":"La 1.1.1, a fecha de 28 de diciembre de 2026. Esta página se genera a partir del catálogo público de Homebrew; el sitio del desarrollador, hammerspoon.org, tiene las versiones posteriores."}},{"@type":"Question","name":"¿Uptick es del desarrollador de Hammerspoon?","acceptedAnswer":{"@type":"Answer","text":"No. Uptick es un actualizador de apps para Mac independiente, gratuito y de código abierto. No está afiliado a Hammerspoon ni a su desarrollador."}},{"@type":"Question","name":"¿Necesito Homebrew para actualizar Hammerspoon con Uptick?","acceptedAnswer":{"@type":"Answer","text":"No. Uptick lee el canal de actualizaciones de la propia app cuando lo tiene y, si no, el catálogo público de Homebrew por internet. No hace falta tener Homebrew instalado."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Uptick","item":"https://chengffei.github.io/uptick/es/"},{"@type":"ListItem","position":2,"name":"Actualizaciones de apps para Mac","item":"https://chengffei.github.io/uptick/es/apps/"},{"@type":"ListItem","position":3,"name":"Hammerspoon","item":"https://chengffei.github.io/uptick/es/apps/hammerspoon/"}]}</script>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="../../../es/"><img src="../../../images/favicon.png" width="28" height="28" alt="">Uptick</a>
+    <div class="nav-links">
+      <a class="hide-sm" href="../../../es/apps/">Otras apps</a>
+      <a class="hide-sm" href="https://github.com/chengffei/uptick">GitHub</a>
+      <details class="langs"><summary class="lang-toggle" aria-label="Language"><svg class="globe" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.8" ry="6.4"/><path d="M1.6 8h12.8M2.6 4.8h10.8M2.6 11.2h10.8"/></g></svg><span>Español</span><svg class="chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.8l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="langs-menu"><a href="https://chengffei.github.io/uptick/apps/hammerspoon/" hreflang="en" lang="en">English</a><a href="https://chengffei.github.io/uptick/zh/apps/hammerspoon/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="https://chengffei.github.io/uptick/zh-hant/apps/hammerspoon/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="https://chengffei.github.io/uptick/ja/apps/hammerspoon/" hreflang="ja" lang="ja">日本語</a><a href="https://chengffei.github.io/uptick/ko/apps/hammerspoon/" hreflang="ko" lang="ko">한국어</a><a href="https://chengffei.github.io/uptick/fr/apps/hammerspoon/" hreflang="fr" lang="fr">Français</a><a href="https://chengffei.github.io/uptick/de/apps/hammerspoon/" hreflang="de" lang="de">Deutsch</a><a href="https://chengffei.github.io/uptick/es/apps/hammerspoon/" hreflang="es" lang="es" aria-current="page">Español</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<main>
+<header class="hero wrap app-hero">
+  <p class="eyebrow">Actualizaciones de apps para Mac</p>
+  <h1 class="app-title">Cómo actualizar Hammerspoon en un Mac</h1>
+  <p class="lead">La última versión de Hammerspoon para Mac es la 1.1.1, comprobada el 28 de diciembre de 2026. Aquí verás cómo saber qué versión tienes y tres formas de conseguir la nueva.</p>
+</header>
+
+<section class="wrap app-section">
+  <h2>Hammerspoon de un vistazo</h2>
+  <div class="table-scroll">
+    <table class="compare app-facts"><tbody><tr><td>Última versión</td><td>1.1.1</td></tr><tr><td>Comprobado el</td><td><time datetime="2026-12-28">28 de diciembre de 2026</time></td></tr><tr><td>Sitio del desarrollador</td><td><a href="https://www.hammerspoon.org/" rel="nofollow">hammerspoon.org</a></td></tr><tr><td>Formato de descarga</td><td>Archivo Zip (.zip)</td></tr><tr><td>Se actualiza sola</td><td>Sí, según el catálogo de Homebrew</td></tr><tr><td>Requisitos</td><td>macOS 13 o posterior</td></tr><tr><td>Cask de Homebrew</td><td><code>hammerspoon</code></td></tr></tbody></table>
+  </div>
+  <p class="app-note">La versión, el formato de descarga y los requisitos proceden del <a href="https://formulae.brew.sh/cask/hammerspoon" rel="nofollow">catálogo público de casks de Homebrew</a>.</p>
+</section>
+
+<section class="wrap app-section">
+  <h2>Ver qué versión tienes</h2>
+  <p class="app-text">Abre Hammerspoon, haz clic en el nombre de la app en la barra de menús, junto al menú Apple, y elige «Acerca de». La ventana que se abre muestra la versión. También puedes seleccionar la app en la carpeta Aplicaciones y pulsar ⌘I.</p>
+</section>
+
+<section class="wrap app-section">
+  <h2>Tres formas de actualizar Hammerspoon</h2>
+  <div class="steps app-steps">
+    <div class="step"><h3>1. Desde la app</h3><p>Hammerspoon puede actualizarse sola. Ábrela y busca «Buscar actualizaciones» en el menú de la app, o espera a que te avise.</p></div>
+    <div class="step"><h3>2. Con Homebrew</h3><p>Si instalaste Hammerspoon con Homebrew, ejecuta en Terminal:</p><pre>brew upgrade --cask --greedy hammerspoon</pre><p>Homebrew omite las apps que se actualizan solas salvo que añadas --greedy.</p></div>
+    <div class="step"><h3>3. Con Uptick</h3><p>Uptick muestra todas las apps de tu Mac que tienen una versión más reciente, incluida Hammerspoon. Pulsa Actualizar: Uptick descarga la nueva versión, comprueba que es la misma app, firmada por el mismo desarrollador con una firma válida, mueve la copia anterior a la papelera y pone la nueva en su lugar.</p><p>Uptick es gratuito y de código abierto, sin cuenta ni telemetría.</p></div>
+  </div>
+</section>
+
+<section class="wrap app-section app-cta">
+  <h2>Actualiza todas las apps a la vez</h2>
+  <p>Uptick comprueba todas las apps de tu Mac de una pasada. En la página de inicio hay capturas, los pasos de instalación y todas las funciones.</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="../../../es/#install">Descargar Uptick</a>
+    <a class="btn btn-secondary" href="../../../es/">Inicio de Uptick</a>
+  </div>
+</section>
+
+<section class="wrap app-section">
+  <h2>Preguntas</h2>
+  <div class="faq"><details><summary>¿Cuál es la última versión de Hammerspoon para Mac?</summary><p>La 1.1.1, a fecha de 28 de diciembre de 2026. Esta página se genera a partir del catálogo público de Homebrew; el sitio del desarrollador, hammerspoon.org, tiene las versiones posteriores.</p></details><details><summary>¿Uptick es del desarrollador de Hammerspoon?</summary><p>No. Uptick es un actualizador de apps para Mac independiente, gratuito y de código abierto. No está afiliado a Hammerspoon ni a su desarrollador.</p></details><details><summary>¿Necesito Homebrew para actualizar Hammerspoon con Uptick?</summary><p>No. Uptick lee el canal de actualizaciones de la propia app cuando lo tiene y, si no, el catálogo público de Homebrew por internet. No hace falta tener Homebrew instalado.</p></details></div>
+</section>
+</main>
+
+<footer class="wrap app-footer">
+  <p>Hammerspoon es una marca de su propietario. Uptick es un proyecto independiente y no está afiliado a él.</p>
+  <p>Uptick es de código abierto bajo la GPL-3.0 · <a href="../../../es/">Inicio de Uptick</a> · <a href="https://github.com/chengffei/uptick">GitHub</a></p>
+  <p>Creado por <a href="https://github.com/chengffei">Felix Atelier</a></p>
+</footer>
+
+</body>
+</html>

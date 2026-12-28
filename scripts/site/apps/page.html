@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="{{HTML_LANG}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+{{HEAD}}
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="{{HOME}}"><img src="{{BASE}}images/favicon.png" width="28" height="28" alt="">{{APP}}</a>
+    <div class="nav-links">
+      <a class="hide-sm" href="{{LIST}}">{{UI_ALL_APPS}}</a>
+      <a class="hide-sm" href="{{GITHUB}}">GitHub</a>
+      {{LANG_MENU}}
+    </div>
+  </div>
+</nav>
+
+<main>
+<header class="hero wrap app-hero">
+  <p class="eyebrow">{{UI_EYEBROW}}</p>
+  <h1 class="app-title">{{TITLE}}</h1>
+  <p class="lead">{{LEAD}}</p>
+</header>
+
+<section class="wrap app-section">
+  <h2>{{FACTS}}</h2>
+  <div class="table-scroll">
+    <table class="compare app-facts"><tbody>{{ROWS}}</tbody></table>
+  </div>
+  <p class="app-note">{{SOURCE}}</p>
+</section>
+
+<section class="wrap app-section">
+  <h2>{{UI_WHICH}}</h2>
+  <p class="app-text">{{WHICH_P}}</p>
+</section>
+
+<section class="wrap app-section">
+  <h2>{{WAYS}}</h2>
+  <div class="steps app-steps">
+    <div class="step"><h3>1. {{UI_W1}}</h3><p>{{W1_P}}</p></div>
+    <div class="step"><h3>2. {{UI_W2}}</h3><p>{{W2_P}}</p><pre>{{COMMAND}}</pre>{{W2_NOTE}}</div>
+    <div class="step"><h3>3. {{UI_W3}}</h3><p>{{W3_P}}</p><p>{{UI_W3_FREE}}</p></div>
+  </div>
+</section>
+
+<section class="wrap app-section app-cta">
+  <h2>{{UI_CTA}}</h2>
+  <p>{{UI_CTA_LEAD}}</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="{{DOWNLOAD}}">{{UI_DOWNLOAD}}</a>
+    <a class="btn btn-secondary" href="{{HOME}}">{{UI_HOME}}</a>
+  </div>
+</section>
+
+<section class="wrap app-section">
+  <h2>{{UI_FAQ}}</h2>
+  <div class="faq">{{FAQ}}</div>
+</section>
+</main>
+
+<footer class="wrap app-footer">
+  <p>{{TRADEMARK}}</p>
+  <p>{{UI_FOOTER}} · <a href="{{HOME}}">{{UI_HOME}}</a> · <a href="{{GITHUB}}">GitHub</a></p>
+  <p>{{UI_MADE}} <a href="https://github.com/chengffei">Felix Atelier</a></p>
+</footer>
+
+</body>
+</html>

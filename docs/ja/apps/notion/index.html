@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mac で Notion をアップデートする方法（最新バージョン 7.48.0）</title>
+<meta name="description" content="Mac 版 Notion の最新バージョンは 7.48.0 です（2026年12月28日確認）。アップデートの方法は 3 つ：アプリ内、Homebrew、または無料でオープンソースの Uptick。">
+<link rel="canonical" href="https://chengffei.github.io/uptick/ja/apps/notion/">
+<link rel="alternate" hreflang="en" href="https://chengffei.github.io/uptick/apps/notion/">
+<link rel="alternate" hreflang="zh-Hans" href="https://chengffei.github.io/uptick/zh/apps/notion/">
+<link rel="alternate" hreflang="zh-Hant" href="https://chengffei.github.io/uptick/zh-hant/apps/notion/">
+<link rel="alternate" hreflang="ja" href="https://chengffei.github.io/uptick/ja/apps/notion/">
+<link rel="alternate" hreflang="ko" href="https://chengffei.github.io/uptick/ko/apps/notion/">
+<link rel="alternate" hreflang="fr" href="https://chengffei.github.io/uptick/fr/apps/notion/">
+<link rel="alternate" hreflang="de" href="https://chengffei.github.io/uptick/de/apps/notion/">
+<link rel="alternate" hreflang="es" href="https://chengffei.github.io/uptick/es/apps/notion/">
+<link rel="alternate" hreflang="x-default" href="https://chengffei.github.io/uptick/apps/notion/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Uptick">
+<meta property="og:url" content="https://chengffei.github.io/uptick/ja/apps/notion/">
+<meta property="og:title" content="Mac で Notion をアップデートする方法（最新バージョン 7.48.0）">
+<meta property="og:description" content="Mac 版 Notion の最新バージョンは 7.48.0 です（2026年12月28日確認）。アップデートの方法は 3 つ：アプリ内、Homebrew、または無料でオープンソースの Uptick。">
+<meta property="og:image" content="https://chengffei.github.io/uptick/images/og.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="64x64" href="../../../images/favicon.png">
+<link rel="apple-touch-icon" href="../../../images/apple-touch-icon.png">
+<link rel="stylesheet" href="../../../ja/apps/apps.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"HowTo","inLanguage":"ja","name":"Mac で Notion をアップデートする","description":"Mac 版 Notion の最新バージョンは 7.48.0 です（2026年12月28日確認）。アップデートの方法は 3 つ：アプリ内、Homebrew、または無料でオープンソースの Uptick。","dateModified":"2026-12-28","step":[{"@type":"HowToStep","name":"アプリ内で","text":"Notion は自分でアップデートできます。アプリを開き、アプリメニューの「アップデートを確認」を選ぶか、アプリからの通知を待ちます。"},{"@type":"HowToStep","name":"Homebrew で","text":"Notion を Homebrew でインストールした場合は、ターミナルで次を実行します： brew upgrade --cask --greedy notion"},{"@type":"HowToStep","name":"Uptick で","text":"Uptick は、Notion を含め、Mac にあるアプリのうち新しいバージョンが出ているものを一覧にします。「アップデート」を押すと、新しいバージョンをダウンロードし、同じアプリで、同じ開発元の有効な署名があることを確かめてから、古いものをゴミ箱に移して新しいものと入れ替えます。"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ja","mainEntity":[{"@type":"Question","name":"Mac 版 Notion の最新バージョンは？","acceptedAnswer":{"@type":"Answer","text":"2026年12月28日時点で 7.48.0 です。このページは Homebrew の公開カタログから作っています。それ以降のバージョンは公式サイト notion.com で確認してください。"}},{"@type":"Question","name":"Uptick は Notion の開発元が作ったものですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。Uptick は独立した、無料でオープンソースの Mac 用アプリアップデータです。Notion やその開発元とは関係ありません。"}},{"@type":"Question","name":"Uptick で Notion をアップデートするのに Homebrew は必要ですか？","acceptedAnswer":{"@type":"Answer","text":"いいえ。アプリ自身のアップデートフィードがあればそれを、なければ Homebrew の公開カタログをインターネット経由で読みます。Homebrew をインストールする必要はありません。"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Uptick","item":"https://chengffei.github.io/uptick/ja/"},{"@type":"ListItem","position":2,"name":"Mac アプリのアップデート","item":"https://chengffei.github.io/uptick/ja/apps/"},{"@type":"ListItem","position":3,"name":"Notion","item":"https://chengffei.github.io/uptick/ja/apps/notion/"}]}</script>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a class="brand" href="../../../ja/"><img src="../../../images/favicon.png" width="28" height="28" alt="">Uptick</a>
+    <div class="nav-links">
+      <a class="hide-sm" href="../../../ja/apps/">ほかのアプリ</a>
+      <a class="hide-sm" href="https://github.com/chengffei/uptick">GitHub</a>
+      <details class="langs"><summary class="lang-toggle" aria-label="Language"><svg class="globe" viewBox="0 0 16 16" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="8" cy="8" r="6.4"/><ellipse cx="8" cy="8" rx="2.8" ry="6.4"/><path d="M1.6 8h12.8M2.6 4.8h10.8M2.6 11.2h10.8"/></g></svg><span>日本語</span><svg class="chevron" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.8l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="langs-menu"><a href="https://chengffei.github.io/uptick/apps/notion/" hreflang="en" lang="en">English</a><a href="https://chengffei.github.io/uptick/zh/apps/notion/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a><a href="https://chengffei.github.io/uptick/zh-hant/apps/notion/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a><a href="https://chengffei.github.io/uptick/ja/apps/notion/" hreflang="ja" lang="ja" aria-current="page">日本語</a><a href="https://chengffei.github.io/uptick/ko/apps/notion/" hreflang="ko" lang="ko">한국어</a><a href="https://chengffei.github.io/uptick/fr/apps/notion/" hreflang="fr" lang="fr">Français</a><a href="https://chengffei.github.io/uptick/de/apps/notion/" hreflang="de" lang="de">Deutsch</a><a href="https://chengffei.github.io/uptick/es/apps/notion/" hreflang="es" lang="es">Español</a></div></details>
+    </div>
+  </div>
+</nav>
+
+<main>
+<header class="hero wrap app-hero">
+  <p class="eyebrow">Mac アプリのアップデート</p>
+  <h1 class="app-title">Mac で Notion をアップデートする</h1>
+  <p class="lead">Mac 版 Notion の最新バージョンは 7.48.0 です（2026年12月28日確認）。いま入っているバージョンの確認方法と、アップデートする 3 つの方法をまとめました。</p>
+</header>
+
+<section class="wrap app-section">
+  <h2>Notion の概要</h2>
+  <div class="table-scroll">
+    <table class="compare app-facts"><tbody><tr><td>最新バージョン</td><td>7.48.0</td></tr><tr><td>確認日</td><td><time datetime="2026-12-28">2026年12月28日</time></td></tr><tr><td>公式サイト</td><td><a href="https://www.notion.com/" rel="nofollow">notion.com</a></td></tr><tr><td>配布形式</td><td>ディスクイメージ（.dmg）</td></tr><tr><td>自動アップデート</td><td>あり（Homebrew のカタログによる）</td></tr><tr><td>動作環境</td><td>macOS 13 以降</td></tr><tr><td>Homebrew cask</td><td><code>notion</code></td></tr></tbody></table>
+  </div>
+  <p class="app-note">バージョン、配布形式、動作環境は <a href="https://formulae.brew.sh/cask/notion" rel="nofollow">Homebrew の公開 cask カタログ</a>から取得しています。</p>
+</section>
+
+<section class="wrap app-section">
+  <h2>いまのバージョンを確認する</h2>
+  <p class="app-text">Notion を開き、メニューバーのアップルメニューの隣にあるアプリ名をクリックして「～について」を選びます。開いたウインドウにバージョンが表示されます。「アプリケーション」フォルダでアプリを選んで ⌘I を押しても確認できます。</p>
+</section>
+
+<section class="wrap app-section">
+  <h2>Notion をアップデートする 3 つの方法</h2>
+  <div class="steps app-steps">
+    <div class="step"><h3>1. アプリ内で</h3><p>Notion は自分でアップデートできます。アプリを開き、アプリメニューの「アップデートを確認」を選ぶか、アプリからの通知を待ちます。</p></div>
+    <div class="step"><h3>2. Homebrew で</h3><p>Notion を Homebrew でインストールした場合は、ターミナルで次を実行します：</p><pre>brew upgrade --cask --greedy notion</pre><p>自分でアップデートするアプリは、--greedy を付けないと Homebrew に飛ばされます。</p></div>
+    <div class="step"><h3>3. Uptick で</h3><p>Uptick は、Notion を含め、Mac にあるアプリのうち新しいバージョンが出ているものを一覧にします。「アップデート」を押すと、新しいバージョンをダウンロードし、同じアプリで、同じ開発元の有効な署名があることを確かめてから、古いものをゴミ箱に移して新しいものと入れ替えます。</p><p>Uptick は無料のオープンソースで、アカウントもテレメトリもありません。</p></div>
+  </div>
+</section>
+
+<section class="wrap app-section app-cta">
+  <h2>すべてのアプリをまとめてアップデート</h2>
+  <p>Uptick は Mac のすべてのアプリを一度に確認します。ホームページにスクリーンショット、インストール手順、機能一覧があります。</p>
+  <div class="actions">
+    <a class="btn btn-primary" href="../../../ja/#install">Uptick をダウンロード</a>
+    <a class="btn btn-secondary" href="../../../ja/">Uptick ホーム</a>
+  </div>
+</section>
+
+<section class="wrap app-section">
+  <h2>よくある質問</h2>
+  <div class="faq"><details><summary>Mac 版 Notion の最新バージョンは？</summary><p>2026年12月28日時点で 7.48.0 です。このページは Homebrew の公開カタログから作っています。それ以降のバージョンは公式サイト notion.com で確認してください。</p></details><details><summary>Uptick は Notion の開発元が作ったものですか？</summary><p>いいえ。Uptick は独立した、無料でオープンソースの Mac 用アプリアップデータです。Notion やその開発元とは関係ありません。</p></details><details><summary>Uptick で Notion をアップデートするのに Homebrew は必要ですか？</summary><p>いいえ。アプリ自身のアップデートフィードがあればそれを、なければ Homebrew の公開カタログをインターネット経由で読みます。Homebrew をインストールする必要はありません。</p></details></div>
+</section>
+</main>
+
+<footer class="wrap app-footer">
+  <p>Notion はその所有者の商標です。Uptick は独立したプロジェクトで、関係はありません。</p>
+  <p>Uptick は GPL-3.0 のオープンソースです · <a href="../../../ja/">Uptick ホーム</a> · <a href="https://github.com/chengffei/uptick">GitHub</a></p>
+  <p>作者 <a href="https://github.com/chengffei">Felix Atelier</a></p>
+</footer>
+
+</body>
+</html>

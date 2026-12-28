@@ -1,0 +1,27 @@
+/* Only what the app pages add; everything above is the home page's own CSS. */
+.app-hero { padding-bottom: 8px; }
+.app-hero .icon { width: 96px; height: 96px; margin: 0 auto 22px; }
+h1.app-title { font-size: clamp(30px, 4.8vw, 48px); line-height: 1.14; letter-spacing: -.02em; margin: 0 auto 18px; max-width: 860px; font-weight: 700; text-wrap: balance; }
+.app-hero .lead { max-width: 700px; }
+section.wrap.app-section { padding-top: 76px; padding-bottom: 0; }
+.app-section h2 { font-size: clamp(25px, 3.4vw, 34px); margin-bottom: 26px; text-align: center; }
+.app-text { max-width: 760px; margin: 0 auto; font-size: 18px; line-height: 1.7; color: var(--ink); }
+table.compare.app-facts { max-width: 760px; }
+table.compare.app-facts td { vertical-align: top; line-height: 1.5; }
+table.compare.app-facts td:first-child { width: 34%; }
+table.compare.app-facts td:nth-child(2) { background: none; font-weight: 500; text-align: left; color: var(--ink); }
+.app-note { max-width: 760px; margin: 22px auto 0; text-align: center; color: var(--muted); font-size: 14px; }
+.app-steps { grid-template-columns: minmax(0, 1fr); max-width: 760px; margin: 0 auto; }
+.app-steps pre { margin: 0 0 14px; overflow-x: auto; }
+.app-cta { text-align: center; }
+.app-cta p { max-width: 620px; margin: 0 auto 28px; color: var(--muted); font-size: 18px; }
+.app-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; max-width: 1000px; margin: 0 auto; }
+a.app-link { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 16px 20px; text-decoration: none; color: var(--ink); }
+a.app-link strong { font-weight: 600; font-size: 16px; }
+a.app-link span { color: var(--muted); font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 45%; }
+footer.app-footer { padding: 88px 24px 56px; text-align: center; color: var(--muted); font-size: 14px; background: transparent; border: 0; }
+footer.app-footer p { margin: 6px auto; max-width: 760px; }
+@media (max-width: 820px) {
+  section.wrap.app-section { padding-top: 56px; }
+  .app-list { grid-template-columns: minmax(0, 1fr); }
+}
