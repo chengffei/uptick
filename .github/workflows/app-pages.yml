@@ -1,14 +1,21 @@
 name: App pages
 
 # Weekly: read Homebrew's public cask catalog again and rebuild the "how to update X" pages
-# in docs/apps/ and docs/<lang>/apps/, so the versions they show stay current. See scripts/site/apps.py.
+# in docs/apps/ and docs/<lang>/apps/, so the versions they show stay current. Once GitHub Pages
+# serves the new pages, tell IndexNow. See scripts/site/apps.py.
 on:
   schedule:
     - cron: "23 4 * * 3"
   workflow_dispatch:
+    inputs:
+      ping:
+        description: Tell IndexNow even if nothing changed
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+  pages: read
 
 jobs:
   refresh:
@@ -18,6 +25,7 @@ jobs:
       - name: Rebuild pages
         run: python3 scripts/site/apps.py --refresh
       - name: Commit
+        id: commit
         run: |
           git add scripts/site/apps/data.json docs
           if ! git diff --cached --quiet; then
@@ -26,4 +34,22 @@ jobs:
             git commit -m "Refresh app pages"
             git pull --rebase
             git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Wait for GitHub Pages
+        if: steps.commit.outputs.changed == 'true' || inputs.ping
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head=$(git rev-parse HEAD)
+          for _ in $(seq 40); do
+            build=$(gh api "repos/$GITHUB_REPOSITORY/pages/builds/latest" --jq '.commit + " " + .status')
+            echo "$build"
+            [ "$build" = "$head built" ] && exit 0
+            sleep 15
+          done
+          echo "GitHub Pages has not built $head after 10 minutes" >&2
+          exit 1
+      - name: Tell IndexNow
+        if: steps.commit.outputs.changed == 'true' || inputs.ping
+        run: python3 scripts/site/apps.py --indexnow

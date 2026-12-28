@@ -15,9 +15,11 @@ data.json. The apps are the most installed casks of the last 365 days that insta
 
     python3 scripts/site/apps.py            build the pages from data.json
     python3 scripts/site/apps.py --refresh  read the catalog again, rewrite data.json, then build
+    python3 scripts/site/apps.py --indexnow tell IndexNow (Bing and others) that the pages changed; builds nothing
 
 build.py calls build() at the end. The pages carry no Uptick version, so a release changes nothing here;
-only --refresh does. .github/workflows/app-pages.yml runs --refresh every Wednesday and commits the result. A missing translation stops the build; nothing falls back to English.
+only --refresh does. .github/workflows/app-pages.yml runs --refresh every Wednesday, commits the result
+and, once the site is live, runs --indexnow. A missing translation stops the build; nothing falls back to English.
 """
 import datetime
 import html
@@ -43,6 +45,7 @@ CASKS = "https://formulae.brew.sh/api/cask.json"
 INSTALLS = "https://formulae.brew.sh/api/analytics/cask-install/365d.json"
 # Steam.app is a launcher whose version never changes; the cask version says nothing about the client.
 SKIP = {"steam"}
+INDEXNOW_KEY = "8a9eb2dd8a485d8cdcbfc43f4ec9dafc"
 
 # [English, Chinese]. {x} is the app, {v} its version, {date} the day the catalog was read.
 T = {
@@ -343,7 +346,22 @@ def build():
     Site().build()
 
 
+def indexnow():
+    """Run this once GitHub Pages serves the new pages. The key is public: the site hosts it at KEY_URL."""
+    site = Site()
+    urls = [site.url(lang, token) for token in [""] + [a["token"] for a in site.data["apps"]] for lang in LANGS]
+    body = json.dumps(dict(host="chengffei.github.io", key=INDEXNOW_KEY, keyLocation=f"https://chengffei.github.io/{INDEXNOW_KEY}.txt",
+                           urlList=urls)).encode()
+    request = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                     headers={"Content-Type": "application/json; charset=utf-8"})
+    with urllib.request.urlopen(request, timeout=60) as r:  # anything but 2xx raises
+        print(f"IndexNow: {len(urls)} URLs, HTTP {r.status}")
+
+
 if __name__ == "__main__":
+    if "--indexnow" in sys.argv:
+        indexnow()
+        sys.exit()
     if "--refresh" in sys.argv:
         refresh()
     build()
