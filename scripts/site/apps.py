@@ -17,7 +17,7 @@ data.json. The apps are the most installed casks of the last 365 days that insta
     python3 scripts/site/apps.py --refresh  read the catalog again, rewrite data.json, then build
 
 build.py calls build() at the end. The pages carry no Uptick version, so a release changes nothing here;
-only --refresh does. A missing translation stops the build; nothing falls back to English.
+only --refresh does. .github/workflows/app-pages.yml runs --refresh every Wednesday and commits the result. A missing translation stops the build; nothing falls back to English.
 """
 import datetime
 import html

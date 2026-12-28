@@ -1,0 +1,29 @@
+name: App pages
+
+# Weekly: read Homebrew's public cask catalog again and rebuild the "how to update X" pages
+# in docs/apps/ and docs/<lang>/apps/, so the versions they show stay current. See scripts/site/apps.py.
+on:
+  schedule:
+    - cron: "23 4 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Rebuild pages
+        run: python3 scripts/site/apps.py --refresh
+      - name: Commit
+        run: |
+          git add scripts/site/apps/data.json docs
+          if ! git diff --cached --quiet; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Refresh app pages"
+            git pull --rebase
+            git push
+          fi
