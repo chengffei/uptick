@@ -123,3 +123,8 @@
 "System Default" = "系統預設值";
 "Relaunch Uptick to use this language." = "重新啟動 Uptick 後使用這個語言。";
 "Website" = "官方網站";
+"Uptick cannot verify the developer of this %@ update." = "Uptick 無法核實這次 %@ 更新的開發者。";
+"The installed copy carries no developer ID to compare with. The download is signed by team %@." = "已安裝的這份沒有開發者 ID，無從比對。下載包由團隊 %@ 簽名。";
+"The installed copy carries no developer ID to compare with, and the download carries none either." = "已安裝的這份沒有開發者 ID，無從比對；下載包也沒有。";
+"Install Anyway" = "仍要安裝";
+"The developer of the download could not be verified, so nothing was installed." = "無法核實下載包的開發者，沒有安裝。";

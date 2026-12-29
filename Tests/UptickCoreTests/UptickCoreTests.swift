@@ -885,3 +885,92 @@ final class DownloadPageTests: XCTestCase {
         XCTAssertEqual(recipe?.headerFields(arm64: false)["platform"], "pc_darwin_x64")
     }
 }
+
+final class PackageSignatureTests: XCTestCase {
+    private let signed = """
+        Package "Example.pkg":
+           Status: signed by a developer certificate issued by Apple for distribution
+           Notarization: trusted by the Apple notary service
+           Certificate Chain:
+            1. Developer ID Installer: Example Inc (ABCDE12345)
+               Expires: 2030-01-01 00:00:00 +0000
+            2. Developer ID Certification Authority
+            3. Apple Root CA
+        """
+
+    func testReadsTheSignerOfASignedPackage() {
+        XCTAssertEqual(PackageInspector.packageSignature(status: 0, output: signed),
+                       .init(isSigned: true, teamID: "ABCDE12345"))
+    }
+
+    func testUnsignedOrUntrustedPackageIsNotSigned() {
+        let unsigned = "Package \"x.pkg\":\n   Status: no signature\n"
+        XCTAssertEqual(PackageInspector.packageSignature(status: 1, output: unsigned), .init(isSigned: false, teamID: nil))
+        XCTAssertEqual(PackageInspector.packageSignature(status: 0, output: unsigned), .init(isSigned: false, teamID: nil))
+        // A chain pkgutil does not trust exits non-zero even though it names a team.
+        XCTAssertEqual(PackageInspector.packageSignature(status: 1, output: signed), .init(isSigned: false, teamID: nil))
+    }
+
+    func testPackageMustComeFromTheInstalledAppsDeveloper() {
+        let good = PackageInspector.PackageSignature(isSigned: true, teamID: "ABCDE12345")
+        XCTAssertNil(Installer.packageProblem(good, installedTeam: "ABCDE12345"))
+        XCTAssertNil(Installer.packageProblem(good, installedTeam: nil))
+        guard case .differentDeveloper("ABCDE12345")? = Installer.packageProblem(good, installedTeam: "ZZZZZ99999") else {
+            return XCTFail("another developer's package must be refused")
+        }
+        guard case .invalidSignature? = Installer.packageProblem(.init(isSigned: false, teamID: nil), installedTeam: nil) else {
+            return XCTFail("an unsigned package must be refused")
+        }
+    }
+
+    func testTeamRequirementOnlyTakesAPlainTeamID() {
+        XCTAssertEqual(Installer.teamRequirement("ABCDE12345"),
+                       "anchor apple generic and (certificate leaf[subject.OU] = \"ABCDE12345\""
+                       + " or certificate leaf[field.1.2.840.113635.100.6.1.9])")
+        XCTAssertNil(Installer.teamRequirement("X\" or anchor trusted"))
+        XCTAssertNil(Installer.teamRequirement(""))
+    }
+
+    /// Against real signatures on this Mac. Every validly signed app must pass with its own team,
+    /// and one signed with a Developer ID must fail when another team is asked for.
+    func testSignatureCheckAgainstInstalledApps() throws {
+        let folder = URL(fileURLWithPath: "/Applications")
+        let apps = ((try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: [.totalFileAllocatedSizeKey])) ?? [])
+            .filter { $0.pathExtension == "app" && $0.lastPathComponent != "Xcode.app" }
+            .sorted { $0.lastPathComponent < $1.lastPathComponent }
+        var checked = 0, refusedForAnotherTeam = 0
+        for app in apps where checked < 3 {
+            guard let team = PackageInspector.teamID(of: app), Installer.isValidlySigned(app) else { continue }
+            checked += 1
+            XCTAssertTrue(Installer.isValidlySigned(app, team: team), app.lastPathComponent)
+            if !Installer.isValidlySigned(app, team: "ZZZZZ99999") { refusedForAnotherTeam += 1 }
+        }
+        try XCTSkipUnless(checked > 0)
+        XCTAssertGreaterThan(refusedForAnotherTeam, 0)
+    }
+}
+
+final class UnverifiedUpdateTests: XCTestCase {
+    private let update = UnverifiedUpdate(
+        app: InstalledApp(url: URL(fileURLWithPath: "/Applications/Example.app"), name: "Example",
+                          bundleID: "com.example.app", version: "1.0", build: "1", kind: .mac, isAppStore: false,
+                          appStoreItemID: nil, sparkleFeed: nil, electronFeed: nil),
+        downloadTeamID: nil)
+
+    func testRefusedWhenNobodyCanBeAsked() async {
+        do {
+            try await Installer.confirm(update, with: nil)
+            XCTFail("must not install without asking")
+        } catch InstallError.unverifiedDeveloper {
+        } catch { XCTFail("\(error)") }
+    }
+
+    func testTheAnswerDecides() async throws {
+        try await Installer.confirm(update, with: { _ in true })
+        do {
+            try await Installer.confirm(update, with: { _ in false })
+            XCTFail("a no must stop the install")
+        } catch is CancellationError {
+        } catch { XCTFail("\(error)") }
+    }
+}

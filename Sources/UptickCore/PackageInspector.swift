@@ -225,6 +225,44 @@ public enum PackageInspector {
         return (info as? [String: Any])?[kSecCodeInfoTeamIdentifier as String] as? String
     }
 
+    /// What `pkgutil --check-signature` says about an installer package.
+    struct PackageSignature: Equatable, Sendable {
+        /// Signed with a certificate that chains to Apple.
+        let isSigned: Bool
+        let teamID: String?
+    }
+
+    /// An installer package runs its scripts as root, so who signed it is checked before it is opened.
+    static func packageSignature(of pkg: URL) -> PackageSignature {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/sbin/pkgutil")
+        process.arguments = ["--check-signature", pkg.path]
+        let pipe = Pipe()
+        process.standardOutput = pipe
+        process.standardError = pipe
+        guard (try? process.run()) != nil else { return PackageSignature(isSigned: false, teamID: nil) }
+        // Read before waiting: a full pipe would block pkgutil forever.
+        let output = String(data: pipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
+        process.waitUntilExit()
+        return packageSignature(status: process.terminationStatus, output: output)
+    }
+
+    /// pkgutil exits 0 only for a signature it trusts. The signer is the first certificate in the
+    /// chain, e.g. `1. Developer ID Installer: Example Inc (ABCDE12345)`.
+    static func packageSignature(status: Int32, output: String) -> PackageSignature {
+        guard status == 0, !output.contains("no signature") else { return PackageSignature(isSigned: false, teamID: nil) }
+        var team: String?
+        for line in output.split(separator: "\n") {
+            let trimmed = line.trimmingCharacters(in: .whitespaces)
+            guard trimmed.hasPrefix("1. ") else { continue }
+            if let match = trimmed.range(of: #"\(([A-Z0-9]{10})\)$"#, options: .regularExpression) {
+                team = String(trimmed[match].dropFirst().dropLast())
+            }
+            break
+        }
+        return PackageSignature(isSigned: true, teamID: team)
+    }
+
     static func run(_ tool: String, _ arguments: [String]) throws {
         let process = Process()
         process.executableURL = URL(fileURLWithPath: tool)

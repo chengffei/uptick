@@ -333,6 +333,24 @@ final class AppModel {
         tasks[url]?.cancel()
     }
 
+    /// The installed copy has no developer ID, so the download cannot be matched to its developer.
+    /// Says so, and installs only if the user chooses to.
+    static let confirmUnverified: UnverifiedConfirmation = { update in
+        await MainActor.run {
+            let alert = NSAlert()
+            alert.alertStyle = .warning
+            alert.messageText = String(format: NSLocalizedString("Uptick cannot verify the developer of this %@ update.", comment: ""),
+                                       update.app.displayName)
+            alert.informativeText = update.downloadTeamID.map {
+                String(format: NSLocalizedString("The installed copy carries no developer ID to compare with. The download is signed by team %@.", comment: ""), $0)
+            } ?? NSLocalizedString("The installed copy carries no developer ID to compare with, and the download carries none either.", comment: "")
+            // Cancel is the default button: Return must not install it.
+            alert.addButton(withTitle: NSLocalizedString("Cancel", comment: ""))
+            alert.addButton(withTitle: NSLocalizedString("Install Anyway", comment: ""))
+            return alert.runModal() == .alertSecondButtonReturn
+        }
+    }
+
     static func isCancellation(_ error: Error) -> Bool {
         error is CancellationError || (error as? URLError)?.code == .cancelled
     }
@@ -369,7 +387,8 @@ final class AppModel {
                     }
                 }
             }
-            switch try await Installer.prepare(result, inspectOnly: verifyOnly, progress: report) {
+            switch try await Installer.prepare(result, inspectOnly: verifyOnly, confirmUnverified: Self.confirmUnverified,
+                                               progress: report) {
             case .ready(let update):
                 await finish(update)
             case .notNewer(let info):

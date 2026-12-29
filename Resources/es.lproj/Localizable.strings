@@ -123,3 +123,8 @@
 "System Default" = "Ajuste del sistema";
 "Relaunch Uptick to use this language." = "Reabre Uptick para usar este idioma.";
 "Website" = "Sitio web";
+"Uptick cannot verify the developer of this %@ update." = "Uptick no puede verificar el desarrollador de esta actualización de %@.";
+"The installed copy carries no developer ID to compare with. The download is signed by team %@." = "La copia instalada no tiene un ID de desarrollador con el que comparar. La descarga está firmada por el equipo %@.";
+"The installed copy carries no developer ID to compare with, and the download carries none either." = "La copia instalada no tiene un ID de desarrollador con el que comparar, y la descarga tampoco.";
+"Install Anyway" = "Instalar de todos modos";
+"The developer of the download could not be verified, so nothing was installed." = "No se pudo verificar el desarrollador de la descarga; no se instaló nada.";

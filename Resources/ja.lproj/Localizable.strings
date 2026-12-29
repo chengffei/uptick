@@ -123,3 +123,8 @@
 "System Default" = "システムデフォルト";
 "Relaunch Uptick to use this language." = "この言語は Uptick の再起動後に使われます。";
 "Website" = "公式サイト";
+"Uptick cannot verify the developer of this %@ update." = "Uptick はこの %@ アップデートの開発元を確認できません。";
+"The installed copy carries no developer ID to compare with. The download is signed by team %@." = "インストール済みのものには照合できる開発元 ID がありません。ダウンロードはチーム %@ が署名しています。";
+"The installed copy carries no developer ID to compare with, and the download carries none either." = "インストール済みのものには照合できる開発元 ID がなく、ダウンロードにもありません。";
+"Install Anyway" = "このままインストール";
+"The developer of the download could not be verified, so nothing was installed." = "ダウンロードの開発元を確認できなかったため、インストールしませんでした。";

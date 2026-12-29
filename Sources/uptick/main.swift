@@ -69,13 +69,15 @@ if arguments.first == "feed" {
 
 if arguments.first == "install" {
     var learned = LearnedVersions.load()
-    for name in arguments.dropFirst() {
+    // No one to ask in a terminal: an update whose developer cannot be verified needs the flag.
+    let allowUnverified = arguments.contains("--allow-unverified")
+    for name in arguments.dropFirst() where name != "--allow-unverified" {
         guard let result = results.first(where: { $0.app.name.localizedCaseInsensitiveCompare(name) == .orderedSame }) else {
             print("\(name): not installed"); continue
         }
         do {
             let lastShown = LockedValue("")
-            switch try await Installer.run(result, progress: { stage in
+            switch try await Installer.run(result, confirmUnverified: allowUnverified ? { _ in true } : nil, progress: { stage in
                 let line: String
                 switch stage {
                 case .downloading(let received, let total?): line = "downloading \(received * 100 / max(total, 1))%"
@@ -94,6 +96,8 @@ if arguments.first == "install" {
             case .openedInstaller(let file):
                 print("\(name): opened installer \(file.path)")
             }
+        } catch InstallError.unverifiedDeveloper {
+            print("\(name): the installed copy has no developer ID to compare with; pass --allow-unverified to install anyway")
         } catch {
             print("\(name): \(error.localizedDescription)")
         }

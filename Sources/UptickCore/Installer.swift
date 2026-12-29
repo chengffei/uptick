@@ -48,8 +48,21 @@ public enum PrepareOutcome: Sendable {
     case openedInstaller(URL)
 }
 
+/// An update whose developer cannot be compared with the installed copy's, because that copy
+/// carries no team ID (ad-hoc signed or unsigned). The user decides whether it goes in.
+public struct UnverifiedUpdate: Sendable {
+    public let app: InstalledApp
+    /// Who signed the download, if anyone with a team ID did.
+    public let downloadTeamID: String?
+}
+
+/// Asked before an `UnverifiedUpdate` is installed. Returns whether to go on.
+public typealias UnverifiedConfirmation = @Sendable (UnverifiedUpdate) async -> Bool
+
 public enum InstallError: Error, LocalizedError {
     case noDownload
+    /// The installed copy has no team ID and nobody was there to ask.
+    case unverifiedDeveloper
     case wrongApp(String)
     case differentDeveloper(String?)
     case invalidSignature
@@ -66,6 +79,7 @@ public enum InstallError: Error, LocalizedError {
         }
         switch self {
         case .noDownload: return text("No download is known for this app.")
+        case .unverifiedDeveloper: return text("The developer of the download could not be verified, so nothing was installed.")
         case .wrongApp(let id): return text("The download contains a different app (%@).", id)
         case .differentDeveloper(let team): return text("The download is signed by another developer (%@).", team ?? "unsigned")
         case .invalidSignature: return text("The download's code signature is not valid.")
@@ -84,8 +98,9 @@ public enum Installer {
     /// `quitRunning: false` replaces the files under a running app (used for Uptick itself,
     /// which relaunches on its own afterwards).
     public static func run(_ result: CheckResult, inspectOnly: Bool = false, quitRunning: Bool = true,
+                           confirmUnverified: UnverifiedConfirmation? = nil,
                            progress: (@Sendable (InstallStage) -> Void)? = nil) async throws -> InstallOutcome {
-        switch try await prepare(result, inspectOnly: inspectOnly, progress: progress) {
+        switch try await prepare(result, inspectOnly: inspectOnly, confirmUnverified: confirmUnverified, progress: progress) {
         case .notNewer(let info): return .notNewer(info)
         case .openedInstaller(let file): return .openedInstaller(file)
         case .ready(let update):
@@ -97,7 +112,10 @@ public enum Installer {
 
     /// Downloads the update and checks it is the same app, from the same developer, validly
     /// signed and newer. A `.ready` result holds the unpacked app until it is discarded.
+    /// When the installed copy has no team ID there is no developer to compare with: then
+    /// `confirmUnverified` is asked first, and without one the update is refused.
     public static func prepare(_ result: CheckResult, inspectOnly: Bool = false,
+                               confirmUnverified: UnverifiedConfirmation? = nil,
                                progress: (@Sendable (InstallStage) -> Void)? = nil) async throws -> PrepareOutcome {
         guard let url = result.downloadURL else { throw InstallError.noDownload }
         progress?(.downloading(received: 0, total: nil))
@@ -119,8 +137,10 @@ public enum Installer {
             package = try PackageInspector.prepare(file)
             package.apply(result.app.versionRule)
         } catch InspectError.unsupportedFormat("pkg") {
+            try await checkInstallerPackage(file, for: result.app, confirmUnverified: confirmUnverified)
             return .openedInstaller(try await openInstaller(file, name: url.lastPathComponent))
         } catch InspectError.innerPackage(let pkg) {
+            try await checkInstallerPackage(pkg, for: result.app, confirmUnverified: confirmUnverified)
             return .openedInstaller(try await openInstaller(pkg, name: pkg.lastPathComponent))
         }
         guard supportsMac(Bundle(url: package.app)?.executableArchitectures) else {
@@ -134,7 +154,7 @@ public enum Installer {
             guard let team = PackageInspector.teamID(of: result.app.url), package.info.teamID == team else {
                 throw InstallError.differentDeveloper(package.info.teamID)
             }
-            guard isValidlySigned(package.app) else { throw InstallError.invalidSignature }
+            guard isValidlySigned(package.app, team: team) else { throw InstallError.invalidSignature }
             return .openedInstaller(try await openInstallerApp(package.app))
         }
         do {
@@ -144,7 +164,7 @@ public enum Installer {
             if let installedTeam, package.info.teamID != installedTeam {
                 throw InstallError.differentDeveloper(package.info.teamID)
             }
-            guard isValidlySigned(package.app) else { throw InstallError.invalidSignature }
+            guard isValidlySigned(package.app, team: installedTeam) else { throw InstallError.invalidSignature }
         } catch {
             package.close()
             throw error
@@ -161,6 +181,14 @@ public enum Installer {
         guard newer, !inspectOnly else {
             package.close()
             return .notNewer(package.info)
+        }
+        if PackageInspector.teamID(of: app.url) == nil {
+            do {
+                try await confirm(UnverifiedUpdate(app: app, downloadTeamID: package.info.teamID), with: confirmUnverified)
+            } catch {
+                package.close()
+                throw error
+            }
         }
         return .ready(ReadyUpdate(result: result, package: package))
     }
@@ -223,10 +251,60 @@ public enum Installer {
         return architectures.contains { $0.int32Value == CPU_TYPE_X86_64 }
     }
 
-    static func isValidlySigned(_ app: URL) -> Bool {
+    /// Checks the signature of the app and of the code nested in it (frameworks, helpers).
+    /// With a `team`, the certificate must also be issued by Apple, to that team: reading the team
+    /// ID out of the signature alone would trust a self-made certificate that claims it. Callers
+    /// still compare the team IDs themselves.
+    static func isValidlySigned(_ app: URL, team: String? = nil) -> Bool {
         var code: SecStaticCode?
         guard SecStaticCodeCreateWithPath(app as CFURL, [], &code) == errSecSuccess, let code else { return false }
-        return SecStaticCodeCheckValidity(code, SecCSFlags(rawValue: kSecCSCheckAllArchitectures), nil) == errSecSuccess
+        var requirement: SecRequirement?
+        if let team {
+            guard let text = teamRequirement(team),
+                  SecRequirementCreateWithString(text as CFString, [], &requirement) == errSecSuccess else { return false }
+        }
+        let flags = SecCSFlags(rawValue: kSecCSCheckAllArchitectures | kSecCSCheckNestedCode)
+        return SecStaticCodeCheckValidity(code, flags, requirement) == errSecSuccess
+    }
+
+    /// Nil for anything that is not a plain team ID, so nothing else reaches the requirement text.
+    static func teamRequirement(_ team: String) -> String? {
+        guard team.range(of: "^[A-Z0-9]{10}$", options: .regularExpression) != nil else { return nil }
+        // A Developer ID or development certificate names the team. A Mac App Store copy is signed
+        // by Apple's own certificate instead, and Apple vouches for the team recorded in it.
+        return "anchor apple generic and (certificate leaf[subject.OU] = \"\(team)\""
+            + " or certificate leaf[field.1.2.840.113635.100.6.1.9])"
+    }
+
+    /// Why this installer package must not be opened, or nil when it may.
+    static func packageProblem(_ signature: PackageInspector.PackageSignature, installedTeam: String?) -> InstallError? {
+        guard signature.isSigned else { return .invalidSignature }
+        if let installedTeam, signature.teamID != installedTeam { return .differentDeveloper(signature.teamID) }
+        return nil
+    }
+
+    /// A pkg never gets the bundle ID and signature checks an app gets, and its scripts run as
+    /// root: refuse one that is unsigned or signed by someone other than the installed app's developer.
+    static func checkInstallerPackage(_ pkg: URL, for installed: InstalledApp,
+                                      confirmUnverified: UnverifiedConfirmation?) async throws {
+        let signature = PackageInspector.packageSignature(of: pkg)
+        let installedTeam = PackageInspector.teamID(of: installed.url)
+        do {
+            if let problem = packageProblem(signature, installedTeam: installedTeam) { throw problem }
+            if installedTeam == nil {
+                try await confirm(UnverifiedUpdate(app: installed, downloadTeamID: signature.teamID), with: confirmUnverified)
+            }
+        } catch {
+            try? FileManager.default.removeItem(at: pkg.deletingLastPathComponent())
+            throw error
+        }
+    }
+
+    /// Throws unless the user agrees: `unverifiedDeveloper` when there is nobody to ask,
+    /// `CancellationError` when they say no.
+    static func confirm(_ update: UnverifiedUpdate, with ask: UnverifiedConfirmation?) async throws {
+        guard let ask else { throw InstallError.unverifiedDeveloper }
+        guard await ask(update) else { throw CancellationError() }
     }
 
     /// Asks the app at this exact path to quit and waits up to ten seconds. Returns whether it was running.
