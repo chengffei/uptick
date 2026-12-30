@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-28",
+ "checked": "2026-12-30",
  "source": "https://formulae.brew.sh/cask/",
  "apps": [
   {
@@ -50,7 +50,7 @@
   {
    "token": "claude",
    "name": "Claude",
-   "version": "20.3155.1",
+   "version": "20.10192.1",
    "homepage": "https://claude.com/download",
    "format": "zip",
    "self_updates": true,
@@ -86,7 +86,7 @@
   {
    "token": "chatgpt",
    "name": "ChatGPT",
-   "version": "26.1218.51550",
+   "version": "26.1218.102019",
    "homepage": "https://chatgpt.com/",
    "format": "zip",
    "self_updates": true,
@@ -147,15 +147,6 @@
    "macos": "13"
   },
   {
-   "token": "zed",
-   "name": "Zed",
-   "version": "1.33.0",
-   "homepage": "https://zed.dev/",
-   "format": "dmg",
-   "self_updates": true,
-   "macos": "12"
-  },
-  {
    "token": "dbeaver-community",
    "name": "DBeaver Community Edition",
    "version": "26.3.1",
@@ -165,9 +156,18 @@
    "macos": ""
   },
   {
+   "token": "zed",
+   "name": "Zed",
+   "version": "1.33.0",
+   "homepage": "https://zed.dev/",
+   "format": "dmg",
+   "self_updates": true,
+   "macos": "12"
+  },
+  {
    "token": "cc-switch",
    "name": "CC Switch",
-   "version": "4.0.64",
+   "version": "4.0.65",
    "homepage": "https://github.com/farion1231/cc-switch",
    "format": "dmg",
    "self_updates": true,
@@ -176,7 +176,7 @@
   {
    "token": "grok-build-app",
    "name": "Grok Build",
-   "version": "3.36.16",
+   "version": "3.37.7",
    "homepage": "https://www.cursor.com/",
    "format": "zip",
    "self_updates": true,
@@ -194,7 +194,7 @@
   {
    "token": "opencode-desktop",
    "name": "OpenCode",
-   "version": "2.6.7",
+   "version": "2.7.0",
    "homepage": "https://opencode.ai/",
    "format": "dmg",
    "self_updates": true,
@@ -318,15 +318,6 @@
    "macos": "12"
   },
   {
-   "token": "localsend",
-   "name": "LocalSend",
-   "version": "1.19.1",
-   "homepage": "https://localsend.org/",
-   "format": "dmg",
-   "self_updates": false,
-   "macos": ""
-  },
-  {
    "token": "drawio",
    "name": "draw.io Desktop",
    "version": "33.0.9",
@@ -334,6 +325,15 @@
    "format": "dmg",
    "self_updates": true,
    "macos": "13"
+  },
+  {
+   "token": "localsend",
+   "name": "LocalSend",
+   "version": "1.19.1",
+   "homepage": "https://localsend.org/",
+   "format": "dmg",
+   "self_updates": false,
+   "macos": ""
   },
   {
    "token": "notion",
@@ -399,18 +399,9 @@
    "macos": ""
   },
   {
-   "token": "alt-tab",
-   "name": "AltTab",
-   "version": "11.12.0",
-   "homepage": "https://alt-tab.app/",
-   "format": "zip",
-   "self_updates": true,
-   "macos": "12"
-  },
-  {
    "token": "obs",
    "name": "OBS",
-   "version": "33.0.3",
+   "version": "33.1.0",
    "homepage": "https://obsproject.com/",
    "format": "dmg",
    "self_updates": true,
@@ -424,6 +415,15 @@
    "format": "dmg",
    "self_updates": true,
    "macos": "13"
+  },
+  {
+   "token": "alt-tab",
+   "name": "AltTab",
+   "version": "11.12.0",
+   "homepage": "https://alt-tab.app/",
+   "format": "zip",
+   "self_updates": true,
+   "macos": "12"
   },
   {
    "token": "telegram",
@@ -516,15 +516,6 @@
    "macos": "13"
   },
   {
-   "token": "jordanbaird-ice",
-   "name": "Ice",
-   "version": "0.11.12",
-   "homepage": "https://icemenubar.app/",
-   "format": "zip",
-   "self_updates": true,
-   "macos": "14"
-  },
-  {
    "token": "codexbar",
    "name": "CodexBar",
    "version": "0.88.3",
@@ -534,9 +525,18 @@
    "macos": "14"
   },
   {
+   "token": "jordanbaird-ice",
+   "name": "Ice",
+   "version": "0.11.12",
+   "homepage": "https://icemenubar.app/",
+   "format": "zip",
+   "self_updates": true,
+   "macos": "14"
+  },
+  {
    "token": "openclaw",
    "name": "OpenClaw",
-   "version": "2026.12.21",
+   "version": "2026.12.23",
    "homepage": "https://openclaw.ai/",
    "format": "dmg",
    "self_updates": true,
@@ -570,15 +570,6 @@
    "macos": "13"
   },
   {
-   "token": "appcleaner",
-   "name": "FreeMacSoft AppCleaner",
-   "version": "3.7",
-   "homepage": "https://freemacsoft.net/appcleaner/",
-   "format": "zip",
-   "self_updates": true,
-   "macos": "15"
-  },
-  {
    "token": "gimp",
    "name": "GIMP",
    "version": "3.2.8",
@@ -588,13 +579,13 @@
    "macos": ""
   },
   {
-   "token": "keka",
-   "name": "Keka",
-   "version": "1.6.8",
-   "homepage": "https://www.keka.io/",
-   "format": "dmg",
+   "token": "appcleaner",
+   "name": "FreeMacSoft AppCleaner",
+   "version": "3.7",
+   "homepage": "https://freemacsoft.net/appcleaner/",
+   "format": "zip",
    "self_updates": true,
-   "macos": ""
+   "macos": "15"
   },
   {
    "token": "hiddenbar",
@@ -604,6 +595,24 @@
    "format": "zip",
    "self_updates": false,
    "macos": "13"
+  },
+  {
+   "token": "t3-code",
+   "name": "T3 Code",
+   "version": "0.1.18",
+   "homepage": "https://t3.codes/",
+   "format": "dmg",
+   "self_updates": true,
+   "macos": "13"
+  },
+  {
+   "token": "keka",
+   "name": "Keka",
+   "version": "1.6.8",
+   "homepage": "https://www.keka.io/",
+   "format": "dmg",
+   "self_updates": true,
+   "macos": ""
   },
   {
    "token": "rustdesk",
@@ -622,15 +631,6 @@
    "format": "dmg",
    "self_updates": false,
    "macos": ""
-  },
-  {
-   "token": "t3-code",
-   "name": "T3 Code",
-   "version": "0.1.18",
-   "homepage": "https://t3.codes/",
-   "format": "dmg",
-   "self_updates": true,
-   "macos": "13"
   },
   {
    "token": "zen",
@@ -678,15 +678,6 @@
    "macos": ""
   },
   {
-   "token": "pearcleaner",
-   "name": "Pearcleaner",
-   "version": "5.4.3",
-   "homepage": "https://itsalin.com/appInfo/?id=pearcleaner",
-   "format": "zip",
-   "self_updates": true,
-   "macos": "13"
-  },
-  {
    "token": "google-gemini",
    "name": "Gemini",
    "version": "1.159.5.1849",
@@ -696,20 +687,20 @@
    "macos": "15"
   },
   {
-   "token": "mos",
-   "name": "Mos",
-   "version": "4.4.1",
-   "homepage": "https://mos.caldis.me/",
-   "format": "zip",
-   "self_updates": true,
-   "macos": ""
-  },
-  {
    "token": "mongodb-compass",
    "name": "MongoDB Compass",
    "version": "1.55.0",
    "homepage": "https://www.mongodb.com/products/compass",
    "format": "dmg",
+   "self_updates": true,
+   "macos": "13"
+  },
+  {
+   "token": "pearcleaner",
+   "name": "Pearcleaner",
+   "version": "5.4.3",
+   "homepage": "https://itsalin.com/appInfo/?id=pearcleaner",
+   "format": "zip",
    "self_updates": true,
    "macos": "13"
   },
@@ -723,10 +714,10 @@
    "macos": "27"
   },
   {
-   "token": "vscodium",
-   "name": "VSCodium",
-   "version": "1.143.17232",
-   "homepage": "https://github.com/VSCodium/vscodium",
+   "token": "mos",
+   "name": "Mos",
+   "version": "4.4.1",
+   "homepage": "https://mos.caldis.me/",
    "format": "zip",
    "self_updates": true,
    "macos": ""
@@ -741,28 +732,10 @@
    "macos": "12"
   },
   {
-   "token": "wezterm",
-   "name": "WezTerm",
-   "version": "20240203-110809",
-   "homepage": "https://wezterm.org/",
-   "format": "zip",
-   "self_updates": false,
-   "macos": ""
-  },
-  {
-   "token": "dockdoor",
-   "name": "DockDoor",
-   "version": "1.42.7",
-   "homepage": "https://dockdoor.net/",
-   "format": "dmg",
-   "self_updates": true,
-   "macos": "13"
-  },
-  {
-   "token": "librewolf",
-   "name": "LibreWolf",
-   "version": "162.0.1",
-   "homepage": "https://librewolf.net/",
+   "token": "jetbrains-toolbox",
+   "name": "JetBrains Toolbox",
+   "version": "3.10.2",
+   "homepage": "https://www.jetbrains.com/toolbox-app/",
    "format": "dmg",
    "self_updates": true,
    "macos": ""
@@ -777,11 +750,11 @@
    "macos": "13"
   },
   {
-   "token": "jetbrains-toolbox",
-   "name": "JetBrains Toolbox",
-   "version": "3.10.2",
-   "homepage": "https://www.jetbrains.com/toolbox-app/",
-   "format": "dmg",
+   "token": "vscodium",
+   "name": "VSCodium",
+   "version": "1.143.17232",
+   "homepage": "https://github.com/VSCodium/vscodium",
+   "format": "zip",
    "self_updates": true,
    "macos": ""
   },
@@ -795,6 +768,24 @@
    "macos": ""
   },
   {
+   "token": "dockdoor",
+   "name": "DockDoor",
+   "version": "1.42.7",
+   "homepage": "https://dockdoor.net/",
+   "format": "dmg",
+   "self_updates": true,
+   "macos": "13"
+  },
+  {
+   "token": "wezterm",
+   "name": "WezTerm",
+   "version": "20240203-110809",
+   "homepage": "https://wezterm.org/",
+   "format": "zip",
+   "self_updates": false,
+   "macos": ""
+  },
+  {
    "token": "transmission",
    "name": "Transmission",
    "version": "4.1.5",
@@ -804,13 +795,13 @@
    "macos": "12"
   },
   {
-   "token": "swiftbar",
-   "name": "SwiftBar",
-   "version": "2.1.1",
-   "homepage": "https://swiftbar.app/",
-   "format": "zip",
+   "token": "librewolf",
+   "name": "LibreWolf",
+   "version": "162.0.1",
+   "homepage": "https://librewolf.net/",
+   "format": "dmg",
    "self_updates": true,
-   "macos": "12"
+   "macos": ""
   },
   {
    "token": "audacity",
@@ -822,15 +813,6 @@
    "macos": "13"
   },
   {
-   "token": "qlmarkdown",
-   "name": "sbarex QLMarkdown",
-   "version": "1.5.7",
-   "homepage": "https://github.com/sbarex/QLMarkdown",
-   "format": "zip",
-   "self_updates": true,
-   "macos": "12"
-  },
-  {
    "token": "openmtp",
    "name": "OpenMTP",
    "version": "3.3.0",
@@ -840,11 +822,29 @@
    "macos": ""
   },
   {
+   "token": "swiftbar",
+   "name": "SwiftBar",
+   "version": "2.1.1",
+   "homepage": "https://swiftbar.app/",
+   "format": "zip",
+   "self_updates": true,
+   "macos": "12"
+  },
+  {
    "token": "tableplus",
    "name": "TablePlus",
    "version": "27.6.2",
    "homepage": "https://tableplus.com/",
    "format": "dmg",
+   "self_updates": true,
+   "macos": "12"
+  },
+  {
+   "token": "qlmarkdown",
+   "name": "sbarex QLMarkdown",
+   "version": "1.5.7",
+   "homepage": "https://github.com/sbarex/QLMarkdown",
+   "format": "zip",
    "self_updates": true,
    "macos": "12"
   },
