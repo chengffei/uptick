@@ -128,3 +128,9 @@
 "The installed copy carries no developer ID to compare with, and the download carries none either." = "La copie installée n’a pas d’identifiant de développeur à comparer, et le téléchargement non plus.";
 "Install Anyway" = "Installer quand même";
 "The developer of the download could not be verified, so nothing was installed." = "Le développeur du téléchargement n’a pas pu être vérifié ; rien n’a été installé.";
+"The download address does not use https, so nothing was downloaded." = "L’adresse de téléchargement n’utilise pas https ; rien n’a été téléchargé.";
+"The new version could not be put in place, and the old one is in the Trash. Move it back from there. (%@)" = "La nouvelle version n’a pas pu être mise en place et l’ancienne est dans la corbeille. Remettez-la à sa place depuis la corbeille. (%@)";
+"The download does not match its published checksum, so nothing was installed." = "Le téléchargement ne correspond pas à sa somme de contrôle publiée ; rien n’a été installé.";
+"This %@ update is not notarized by Apple." = "Cette mise à jour de %@ n’est pas notariée par Apple.";
+"The installed version is. The download is signed by the same developer, but Apple has not checked it for malware." = "La version installée l’est. Le téléchargement est signé par le même développeur, mais Apple n’y a pas recherché de logiciels malveillants.";
+"Apple notarized the installed version but not the download, so nothing was installed." = "La version installée est notariée par Apple, pas le téléchargement ; rien n’a été installé.";

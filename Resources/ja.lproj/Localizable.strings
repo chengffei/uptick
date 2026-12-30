@@ -128,3 +128,9 @@
 "The installed copy carries no developer ID to compare with, and the download carries none either." = "インストール済みのものには照合できる開発元 ID がなく、ダウンロードにもありません。";
 "Install Anyway" = "このままインストール";
 "The developer of the download could not be verified, so nothing was installed." = "ダウンロードの開発元を確認できなかったため、インストールしませんでした。";
+"The download address does not use https, so nothing was downloaded." = "ダウンロードのアドレスが https ではないため、ダウンロードしませんでした。";
+"The new version could not be put in place, and the old one is in the Trash. Move it back from there. (%@)" = "新しいバージョンを配置できず、古いバージョンはゴミ箱にあります。ゴミ箱から元の場所に戻してください。（%@）";
+"The download does not match its published checksum, so nothing was installed." = "ダウンロードが公開されているチェックサムと一致しないため、インストールしませんでした。";
+"This %@ update is not notarized by Apple." = "この %@ アップデートは Apple の公証を受けていません。";
+"The installed version is. The download is signed by the same developer, but Apple has not checked it for malware." = "インストール済みのバージョンは公証済みです。ダウンロードは同じ開発元が署名していますが、Apple によるマルウェアの確認を受けていません。";
+"Apple notarized the installed version but not the download, so nothing was installed." = "インストール済みのバージョンは Apple の公証済みですが、ダウンロードは公証されていないため、インストールしませんでした。";

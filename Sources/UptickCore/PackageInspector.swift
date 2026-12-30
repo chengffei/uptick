@@ -1,3 +1,4 @@
+import CryptoKit
 import Foundation
 import Security
 
@@ -17,6 +18,8 @@ public enum InspectError: Error, LocalizedError, CustomStringConvertible {
     case httpStatus(Int)
     /// The server sent a web page (often an error or login page) instead of the package.
     case webPage
+    /// The address is not https, so anyone on the way could change the file.
+    case insecureAddress
     /// The dmg or zip holds an installer package, not an app (Installomator's pkgInDmg,
     /// pkgInZip). The package was copied out to this file for the Installer to open.
     case innerPackage(URL)
@@ -32,6 +35,7 @@ public enum InspectError: Error, LocalizedError, CustomStringConvertible {
         case .tool(let message): return message
         case .httpStatus(let code): return text("The download server answered with error %d.", code)
         case .webPage: return text("The download server sent a web page instead of the app. The vendor may block direct downloads.")
+        case .insecureAddress: return text("The download address does not use https, so nothing was downloaded.")
         case .innerPackage: return text("No app was found inside the download.")
         }
     }
@@ -79,8 +83,8 @@ public enum PackageInspector {
     /// `progress` gets bytes received and the expected total, a few times a second.
     public static func download(_ url: URL, session: URLSession = .shared,
                                 progress: (@Sendable (Int64, Int64?) -> Void)? = nil) async throws -> URL {
-        let work = FileManager.default.temporaryDirectory.appendingPathComponent("uptick-\(UUID().uuidString)")
-        try FileManager.default.createDirectory(at: work, withIntermediateDirectories: true)
+        guard url.scheme?.lowercased() == "https" else { throw InspectError.insecureAddress }
+        let work = try workFolder()
         var request = URLRequest(url: url, timeoutInterval: 120)
         request.setValue("Uptick", forHTTPHeaderField: "User-Agent")
         let downloaded: URL, response: URLResponse
@@ -104,13 +108,47 @@ public enum PackageInspector {
         return file
     }
 
+    /// A new temporary folder, named after this process so `removeLeftovers` can tell whose it is.
+    static func workFolder() throws -> URL {
+        let folder = FileManager.default.temporaryDirectory
+            .appendingPathComponent("uptick-\(ProcessInfo.processInfo.processIdentifier)-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        return folder
+    }
+
+    /// The process that made the folder is still there: this one, or `uptick install` in a terminal.
+    static func isInUse(_ folder: URL) -> Bool {
+        let parts = folder.lastPathComponent.split(separator: "-")
+        // "uptick-<pid>-<UUID>"; up to 0.10.2 the pid was missing.
+        guard parts.count == 7, let pid = pid_t(parts[1]), pid > 0 else { return false }
+        return kill(pid, 0) == 0 || errno == EPERM
+    }
+
+    static func sha256(of file: URL) throws -> String {
+        let handle = try FileHandle(forReadingFrom: file)
+        defer { try? handle.close() }
+        var hash = SHA256()
+        while let chunk = try autoreleasepool(invoking: { try handle.read(upToCount: 1 << 20) }), !chunk.isEmpty {
+            hash.update(data: chunk)
+        }
+        return hash.finalize().map { String(format: "%02x", $0) }.joined()
+    }
+
+    /// The sum a `shasum` file ("<hash>  <name>" lines) gives for `name`.
+    static func sha256(for name: String, in list: String) -> String? {
+        for line in list.split(whereSeparator: \.isNewline) {
+            let fields = line.split(separator: " ", maxSplits: 1).map { $0.trimmingCharacters(in: .whitespaces) }
+            if fields.count == 2, fields[1] == name, fields[0].count == 64 { return fields[0].lowercased() }
+        }
+        return nil
+    }
+
     /// Removes download folders a previous run left behind (quit mid-download, or crashed),
-    /// detaching any disk image still mounted inside. Call once at launch, before any download.
-    public static func removeLeftovers() {
+    /// detaching any disk image still mounted inside. Leaves those of running processes alone.
+    public static func removeLeftovers(in temp: URL = FileManager.default.temporaryDirectory) {
         let fm = FileManager.default
-        let temp = fm.temporaryDirectory
         guard let items = try? fm.contentsOfDirectory(at: temp, includingPropertiesForKeys: [.isDirectoryKey]) else { return }
-        for dir in items where dir.lastPathComponent.hasPrefix("uptick-")
+        for dir in items where dir.lastPathComponent.hasPrefix("uptick-") && !isInUse(dir)
             && (try? dir.resourceValues(forKeys: [.isDirectoryKey]).isDirectory) == true {
             let mount = dir.appendingPathComponent("mount")
             if fm.fileExists(atPath: mount.path) { try? run("/usr/bin/hdiutil", ["detach", "-force", mount.path]) }
@@ -125,14 +163,14 @@ public enum PackageInspector {
             switch try format(of: file) {
             case "zip":
                 let out = work.appendingPathComponent("unzipped")
-                try run("/usr/bin/ditto", ["-x", "-k", file.path, out.path])
+                try run("/usr/bin/ditto", ["-x", "-k", file.path, out.path], cancellable: true)
                 let app = try findApp(in: out, orPackage: true)
                 return PreparedPackage(app: app, info: try read(app), work: work, mount: nil)
             case "dmg":
                 let mount = work.appendingPathComponent("mount")
-                try run("/usr/bin/hdiutil", ["attach", "-nobrowse", "-readonly", "-noverify", "-noautoopen",
-                                             "-mountpoint", mount.path, file.path])
                 do {
+                    try run("/usr/bin/hdiutil", ["attach", "-nobrowse", "-readonly", "-noverify", "-noautoopen",
+                                                 "-mountpoint", mount.path, file.path], timeout: 300, cancellable: true)
                     let app = try findApp(in: mount, orPackage: true)
                     return PreparedPackage(app: app, info: try read(app), work: work, mount: mount)
                 } catch {
@@ -180,8 +218,7 @@ public enum PackageInspector {
         } catch InspectError.noApp where orPackage {
             let items = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
             guard let pkg = items.first(where: { ["pkg", "mpkg"].contains($0.pathExtension) }) else { throw InspectError.noApp }
-            let holder = FileManager.default.temporaryDirectory.appendingPathComponent("uptick-\(UUID().uuidString)")
-            try FileManager.default.createDirectory(at: holder, withIntermediateDirectories: true)
+            let holder = try workFolder()
             let copy = holder.appendingPathComponent(pkg.lastPathComponent)
             try run("/usr/bin/ditto", [pkg.path, copy.path])
             throw InspectError.innerPackage(copy)
@@ -225,6 +262,30 @@ public enum PackageInspector {
         return (info as? [String: Any])?[kSecCodeInfoTeamIdentifier as String] as? String
     }
 
+    /// Whether Apple notarized the app; nil when that could not be found out. Asks Apple when no ticket is
+    /// attached, as many notarized apps come without one.
+    static func isNotarized(_ app: URL) -> Bool? {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/codesign")
+        process.arguments = ["--verify", "--check-notarization", "-R=notarized", app.path]
+        process.standardInput = FileHandle.nullDevice
+        process.standardOutput = FileHandle.nullDevice
+        process.standardError = FileHandle.nullDevice
+        let ended = DispatchSemaphore(value: 0)
+        process.terminationHandler = { _ in ended.signal() }
+        guard (try? process.run()) != nil else { return nil }
+        guard ended.wait(timeout: .now() + 60) == .success else {
+            process.terminate()
+            return nil
+        }
+        // 3: the signature is fine but does not meet the requirement. 1: some other failure.
+        switch process.terminationStatus {
+        case 0: return true
+        case 3: return false
+        default: return nil
+        }
+    }
+
     /// What `pkgutil --check-signature` says about an installer package.
     struct PackageSignature: Equatable, Sendable {
         /// Signed with a certificate that chains to Apple.
@@ -263,18 +324,39 @@ public enum PackageInspector {
         return PackageSignature(isSigned: true, teamID: team)
     }
 
-    static func run(_ tool: String, _ arguments: [String]) throws {
+    /// Runs a tool to its end. A tool still going after `timeout` seconds is stopped; so is a
+    /// `cancellable` one when the task is cancelled. Cleaning up must not be `cancellable`.
+    static func run(_ tool: String, _ arguments: [String], timeout: TimeInterval = 3600, cancellable: Bool = false) throws {
+        let name = (tool as NSString).lastPathComponent
+        // A file, not a pipe: a full pipe blocks the tool, and a helper it leaves running
+        // (hdiutil's) would keep the pipe open. Unlinked at once, so it goes with its handle.
+        let log = FileManager.default.temporaryDirectory.appendingPathComponent("uptick-log-\(UUID().uuidString)")
+        try Data().write(to: log)
+        let output = try FileHandle(forUpdating: log)
+        try? FileManager.default.removeItem(at: log)
+        defer { try? output.close() }
         let process = Process()
         process.executableURL = URL(fileURLWithPath: tool)
         process.arguments = arguments
-        let pipe = Pipe()
-        process.standardOutput = pipe
-        process.standardError = pipe
+        process.standardInput = FileHandle.nullDevice
+        process.standardOutput = output
+        process.standardError = output
+        let ended = DispatchSemaphore(value: 0)
+        process.terminationHandler = { _ in ended.signal() }
         try process.run()
-        process.waitUntilExit()
+        let deadline = Date().addingTimeInterval(timeout)
+        while ended.wait(timeout: .now() + 0.1) == .timedOut {
+            let cancelled = cancellable && Task.isCancelled
+            guard cancelled || Date() > deadline else { continue }
+            process.terminate()
+            if ended.wait(timeout: .now() + 5) == .timedOut { kill(process.processIdentifier, SIGKILL) }
+            if cancelled { throw CancellationError() }
+            throw InspectError.tool("\(name) failed: no answer after \(Int(timeout)) seconds")
+        }
         guard process.terminationStatus == 0 else {
-            let output = String(data: pipe.fileHandleForReading.readDataToEndOfFile(), encoding: .utf8) ?? ""
-            throw InspectError.tool("\((tool as NSString).lastPathComponent) failed: \(output.prefix(200))")
+            try? output.seek(toOffset: 0)
+            let text = String(decoding: (try? output.read(upToCount: 800)) ?? Data(), as: UTF8.self)
+            throw InspectError.tool("\(name) failed: \(text.prefix(200))")
         }
     }
 }
@@ -287,6 +369,8 @@ final class ProgressDownload: NSObject, URLSessionDownloadDelegate, @unchecked S
     private var continuation: CheckedContinuation<(URL, URLResponse), Error>?
     private var moved: Result<URL, Error>?
     private var lastReport = Date.distantPast
+    private let lock = NSLock()
+    private var cancelled = false
 
     private init(destination: URL, report: @escaping @Sendable (Int64, Int64?) -> Void) {
         self.destination = destination
@@ -301,12 +385,28 @@ final class ProgressDownload: NSObject, URLSessionDownloadDelegate, @unchecked S
         defer { session.finishTasksAndInvalidate() }
         return try await withTaskCancellationHandler {
             try await withCheckedThrowingContinuation { continuation in
-                delegate.continuation = continuation
-                session.downloadTask(with: request).resume()
+                delegate.start(request, in: session, continuation)
             }
         } onCancel: {
-            session.invalidateAndCancel()
+            delegate.cancel(session)
         }
+    }
+
+    /// Creating a task in an invalidated session raises an exception, and a task cancelled early
+    /// runs `onCancel` first. The lock puts the two in order.
+    private func start(_ request: URLRequest, in session: URLSession, _ continuation: CheckedContinuation<(URL, URLResponse), Error>) {
+        let started = lock.withLock { () -> Bool in
+            guard !cancelled else { return false }
+            self.continuation = continuation
+            session.downloadTask(with: request).resume()
+            return true
+        }
+        if !started { continuation.resume(throwing: CancellationError()) }
+    }
+
+    private func cancel(_ session: URLSession) {
+        lock.withLock { cancelled = true }
+        session.invalidateAndCancel()
     }
 
     func urlSession(_ session: URLSession, downloadTask: URLSessionDownloadTask, didWriteData bytesWritten: Int64,

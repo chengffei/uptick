@@ -33,6 +33,8 @@ public struct Cask: Equatable, Sendable {
     /// Homebrew no longer maintains the cask, so its version is frozen: it can show that an
     /// installed app is older, never that it is current.
     var disabled = false
+    /// SHA-256 of the file at `downloadURL`, when Homebrew records one that can be relied on.
+    var sha256: String? = nil
     /// Whether the cask's uninstall or zap stanzas mention the app's bundle ID, i.e. a confirmed match.
     let rawText: String
 
@@ -111,6 +113,7 @@ public struct CaskIndex: Sendable {
                             downloadURL: (entry["url"] as? String).flatMap(URL.init(string:)),
                             appNames: names, rawText: raw)
             cask.disabled = entry["disabled"] as? Bool == true
+            cask.sha256 = Self.checksum(entry["sha256"] as? String, url: entry["url"] as? String, version: version)
             if names.isEmpty {
                 cask.installerApp = Self.installerApp(in: artifacts)
                 guard cask.installerApp != nil || artifacts.contains(where: { $0["pkg"] != nil }) else { continue }
@@ -140,6 +143,16 @@ public struct CaskIndex: Sendable {
         return byPackageID[app.bundleID].flatMap(Self.plainest)
             ?? pkgByAppName[app.fileName].flatMap(Self.plainest)
             ?? pkgByZapID[app.bundleID].flatMap(Self.plainest)
+    }
+
+    /// Homebrew's checksum, unless it is "no_check" or the address does not name the version: such a
+    /// file can be replaced by the next release while the day-old cask list still has the old sum.
+    static func checksum(_ sha256: String?, url: String?, version: String) -> String? {
+        guard let sha256 = sha256?.lowercased(), sha256.range(of: "^[0-9a-f]{64}$", options: .regularExpression) != nil,
+              let digits = url?.filter(\.isNumber) else { return nil }
+        // Digits only, as addresses write 1.2.3 as 1_2_3 or 123.
+        let parts = version.split(separator: ",").map { $0.filter(\.isNumber) }
+        return parts.contains { !$0.isEmpty && digits.contains($0) } ? sha256 : nil
     }
 
     static func plainest(_ casks: [Cask]) -> Cask? {
@@ -206,7 +219,7 @@ public struct CaskIndex: Sendable {
         let receipts = uninstallValues("pkgutil", in: artifacts).filter { $0.hasSuffix(".app") }
             .compactMap { $0.dropLast(4).split(separator: ".").last.map { $0.replacingOccurrences(of: "_", with: " ") + ".app" } }
         func squash(_ s: String) -> String { s.lowercased().filter { $0.isLetter || $0.isNumber } }
-        let key = squash(String(token.split(separator: "@")[0]))
+        let key = squash(token.split(separator: "@").first.map(String.init) ?? token)
         return Array(Set(deleted + receipts)).filter { name in
             let n = squash(String(name.dropLast(4)))
             return !n.isEmpty && (n.contains(key) || key.contains(n))
@@ -214,9 +227,10 @@ public struct CaskIndex: Sendable {
     }
 
     /// Homebrew versions often append a build after a comma: "6.2.1,62100".
-    /// Returns nil for unversioned casks ("latest").
+    /// Returns nil for unversioned casks ("latest", or nothing at all).
     public static func comparableVersions(_ caskVersion: String) -> [String]? {
         guard caskVersion != "latest" else { return nil }
-        return caskVersion.split(separator: ",").map(String.init)
+        let parts = caskVersion.split(separator: ",").map(String.init)
+        return parts.isEmpty ? nil : parts
     }
 }

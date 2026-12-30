@@ -110,2578 +110,3092 @@
  {
   "id": "CoreTools.Core-Monitor",
   "name": "Core-Monitor",
-  "github": "offyotto/Core-Monitor"
+  "github": "offyotto/Core-Monitor",
+  "auto": true
  },
  {
   "id": "ThijmenDam.BarTranslate",
   "name": "BarTranslate",
-  "github": "ThijmenDam/BarTranslate"
+  "github": "ThijmenDam/BarTranslate",
+  "auto": true
  },
  {
   "id": "ai.alook.desktop",
   "name": "Alook",
-  "github": "alookai/alook"
+  "github": "alookai/alook",
+  "auto": true
  },
  {
   "id": "ai.freefall.app",
   "name": "Freefall",
-  "github": "walidboulanouar/freefall"
+  "github": "walidboulanouar/freefall",
+  "auto": true
  },
  {
   "id": "ai.littleguys.app",
   "name": "littleguys",
-  "github": "herval/littleguys"
+  "github": "herval/littleguys",
+  "auto": true
  },
  {
   "id": "ai.o8.desktop",
   "name": "o8",
-  "github": "o8-run/o8"
+  "github": "o8-run/o8",
+  "auto": true
  },
  {
   "id": "ai.puppyone.desktop",
   "name": "PuppyOne",
-  "github": "puppyone-ai/puppyone"
+  "github": "puppyone-ai/puppyone",
+  "auto": true
  },
  {
   "id": "am.stari.griasa",
   "name": "Griasa",
-  "github": "Stari-am/griasa"
+  "github": "Stari-am/griasa",
+  "auto": true
  },
  {
   "id": "app.activityswitchboard",
   "name": "Activity Switchboard",
-  "github": "hugocomunica/activity-switchboard"
+  "github": "hugocomunica/activity-switchboard",
+  "auto": true
  },
  {
   "id": "app.adawat.mac",
   "name": "Adawat",
-  "github": "motalim-ai/adawat"
+  "github": "motalim-ai/adawat",
+  "auto": true
  },
  {
   "id": "app.agenthud.mac",
   "name": "Agent HUD",
-  "github": "jazzenchen/agent-hud-open"
+  "github": "jazzenchen/agent-hud-open",
+  "auto": true
  },
  {
   "id": "app.airpoise.AirPoise",
   "name": "AirPoise",
-  "github": "jaskirat1616/AirPoise"
+  "github": "jaskirat1616/AirPoise",
+  "auto": true
  },
  {
   "id": "app.capybar.CapyBar",
   "name": "CapyBar",
-  "github": "stepn1k/CapyBar"
+  "github": "stepn1k/CapyBar",
+  "auto": true
  },
  {
   "id": "app.chilpa.Chilpa",
   "name": "Chilpa",
-  "github": "vicrodh/chilpa"
+  "github": "vicrodh/chilpa",
+  "auto": true
  },
  {
   "id": "app.chime4breakfast",
   "name": "Chime 4 Breakfast",
-  "github": "onekapisch/chime-4-breakfast"
+  "github": "onekapisch/chime-4-breakfast",
+  "auto": true
  },
  {
   "id": "app.citrusmail.desktop",
   "name": "CitrusMail",
-  "github": "citrusmail/citrusmail"
+  "github": "citrusmail/citrusmail",
+  "auto": true
  },
  {
   "id": "app.clashmac",
   "name": "ClashMac",
-  "github": "666OS/ClashMac"
+  "github": "666OS/ClashMac",
+  "auto": true
  },
  {
   "id": "app.clipnest.desktop",
   "name": "Clipnest",
-  "github": "echoVic/clipnest"
+  "github": "echoVic/clipnest",
+  "auto": true
  },
  {
   "id": "app.codealong.desktop",
   "name": "Codealong",
-  "github": "codealong/codealong"
+  "github": "codealong/codealong",
+  "auto": true
  },
  {
   "id": "app.deckle.Deckle",
   "name": "Deckle",
-  "github": "Kelvanic/deckle"
+  "github": "Kelvanic/deckle",
+  "auto": true
  },
  {
   "id": "app.getfresher.fresher",
   "name": "Fresher",
-  "github": "AlexSergey/fresher"
+  "github": "AlexSergey/fresher",
+  "auto": true
  },
  {
   "id": "app.glidedeck.GlideDeck",
   "name": "GlideDeck",
-  "github": "nirlotan/GlideDeck"
+  "github": "nirlotan/GlideDeck",
+  "auto": true
  },
  {
   "id": "app.harness.coding",
   "name": "Wavefunction",
-  "github": "stoyan-stoyanov/wavefunction"
+  "github": "stoyan-stoyanov/wavefunction",
+  "auto": true
  },
  {
   "id": "app.helicon.desktop",
   "name": "Helicon",
-  "github": "HarjjotSinghh/helicon"
+  "github": "HarjjotSinghh/helicon",
+  "auto": true
  },
  {
   "id": "app.leftopen.mac",
   "name": "LeftOpen",
-  "github": "SonghaiFan/leftopen"
+  "github": "SonghaiFan/leftopen",
+  "auto": true
  },
  {
   "id": "app.liubai.desktop",
   "name": "Liubai",
-  "github": "echoVic/liubai"
+  "github": "echoVic/liubai",
+  "auto": true
  },
  {
   "id": "app.logolight.LogoLight",
   "name": "LogoLight",
-  "github": "Ark0N/LogoLight"
+  "github": "Ark0N/LogoLight",
+  "auto": true
  },
  {
   "id": "app.lumela.desktop",
   "name": "Lumela",
-  "github": "mert-turkoglu/lumela"
+  "github": "mert-turkoglu/lumela",
+  "auto": true
  },
  {
   "id": "app.moonproxy",
   "name": "月神代理",
-  "github": "MoonProxyHQ/moonproxy-desktop"
+  "github": "MoonProxyHQ/moonproxy-desktop",
+  "auto": true
  },
  {
   "id": "app.mooziac.mac",
   "name": "Mooziac",
-  "github": "shirkeharsh/mooziac"
+  "github": "shirkeharsh/mooziac",
+  "auto": true
  },
  {
   "id": "app.neantik.desktop.lite",
   "name": "NeAntik Lite",
-  "github": "AffPapa/neantik"
+  "github": "AffPapa/neantik",
+  "auto": true
  },
  {
   "id": "app.nectarlink.desktop",
   "name": "NectarLink",
-  "github": "thtbee/nectarlink"
+  "github": "thtbee/nectarlink",
+  "auto": true
  },
  {
   "id": "app.nudge.Nudge",
   "name": "Nudge",
-  "github": "mikusnuz/nudge"
+  "github": "mikusnuz/nudge",
+  "auto": true
  },
  {
   "id": "app.offpdf.desktop",
   "name": "OffPDF",
-  "github": "McanKul/offpdf"
+  "github": "McanKul/offpdf",
+  "auto": true
  },
  {
   "id": "app.omlx",
   "name": "oMLX",
-  "github": "jundot/omlx"
+  "github": "jundot/omlx",
+  "auto": true
  },
  {
   "id": "app.playpets",
   "name": "PlayPets",
-  "github": "gaerae/playpets"
+  "github": "gaerae/playpets",
+  "auto": true
  },
  {
   "id": "app.ploq.Ploq",
   "name": "Ploq",
-  "github": "specialith/ploq-app"
+  "github": "specialith/ploq-app",
+  "auto": true
  },
  {
   "id": "app.quill.Quill",
   "name": "Quill",
-  "github": "hridaya423/quill"
+  "github": "hridaya423/quill",
+  "auto": true
  },
  {
   "id": "app.rpgp.rPGP",
   "name": "rPGP",
-  "github": "jzbz/rpgp"
+  "github": "jzbz/rpgp",
+  "auto": true
  },
  {
   "id": "app.shurco.tabtool",
   "name": "TabTool",
-  "github": "shurco/tabtool"
+  "github": "shurco/tabtool",
+  "auto": true
  },
  {
   "id": "app.soju.desktop",
   "name": "Soju",
-  "github": "BCD1210/soju"
+  "github": "BCD1210/soju",
+  "auto": true
  },
  {
   "id": "app.thinkwatch.lite",
   "name": "ThinkWatch Lite",
-  "github": "ThinkWatchProject/ThinkWatch-Lite"
+  "github": "ThinkWatchProject/ThinkWatch-Lite",
+  "auto": true
  },
  {
   "id": "app.toma",
   "name": "Toma",
-  "github": "felipebasurto/toma"
+  "github": "felipebasurto/toma",
+  "auto": true
  },
  {
   "id": "app.touchgrass.bar",
   "name": "TouchGrassBar",
-  "github": "FabienGreard/TouchGrassBar"
+  "github": "FabienGreard/TouchGrassBar",
+  "auto": true
  },
  {
   "id": "app.yuxino.mimi",
   "name": "mimi",
-  "github": "yuxino/Mimi"
+  "github": "yuxino/Mimi",
+  "auto": true
  },
  {
   "id": "ax.max.noswoosh",
   "name": "noswoosh",
-  "github": "mmathys/noswoosh"
+  "github": "mmathys/noswoosh",
+  "auto": true
  },
  {
   "id": "blue.azzurro.Azzurro",
   "name": "Azzurro",
-  "github": "jzbz/azzurro"
+  "github": "jzbz/azzurro",
+  "auto": true
  },
  {
   "id": "bobko.aerospace",
   "name": "AeroSpace",
-  "github": "nikitabobko/AeroSpace"
+  "github": "nikitabobko/AeroSpace",
+  "auto": true
  },
  {
   "id": "bullfigherstudios.JustaUsageBar",
   "name": "Usagebar",
-  "github": "betoxf/Usagebar"
+  "github": "betoxf/Usagebar",
+  "auto": true
  },
  {
   "id": "ca.lixinchen.localscribe",
   "name": "LocalScribe",
-  "github": "maddylaneeee/ShengJi"
+  "github": "maddylaneeee/ShengJi",
+  "auto": true
  },
  {
   "id": "cc.buechele.Goofy",
   "name": "Goofy",
-  "github": "danielbuechele/goofy"
+  "github": "danielbuechele/goofy",
+  "auto": true
  },
  {
   "id": "ch.diegobrugger.cablepeek",
   "name": "CablePeek",
-  "github": "diegobruegger-prog/cablepeek"
+  "github": "diegobruegger-prog/cablepeek",
+  "auto": true
  },
  {
   "id": "ch.techtag.ntfs",
   "name": "TT NTFS Native",
-  "github": "dr-kbadawi/ttntfs"
+  "github": "dr-kbadawi/ttntfs",
+  "auto": true
  },
  {
   "id": "cn.skyrin.capcap",
   "name": "capcap",
-  "github": "realskyrin/capcap"
+  "github": "realskyrin/capcap",
+  "auto": true
  },
  {
   "id": "cn.wflixu.RClick",
   "name": "RClick",
-  "github": "wflixu/RClick"
+  "github": "wflixu/RClick",
+  "auto": true
  },
  {
   "id": "co.deliciouslyhuman.Blink",
   "name": "Blink",
-  "github": "megootronic/Blink"
+  "github": "megootronic/Blink",
+  "auto": true
  },
  {
   "id": "co.ez8.unlocker",
   "name": "Unlocker",
-  "github": "ez8-co/unlocker"
+  "github": "ez8-co/unlocker",
+  "auto": true
  },
  {
   "id": "com.2dubs.plays",
   "name": "Plays",
-  "github": "velocityzen/Plays"
+  "github": "velocityzen/Plays",
+  "auto": true
  },
  {
   "id": "com.OP.ClipSync",
   "name": "ClipSync",
-  "github": "WinShell-Bhanu/Clipsync"
+  "github": "WinShell-Bhanu/Clipsync",
+  "auto": true
  },
  {
   "id": "com.PBE.QOwnNotes",
   "name": "QOwnNotes",
-  "github": "pbek/QOwnNotes"
+  "github": "pbek/QOwnNotes",
+  "auto": true
  },
  {
   "id": "com.SwitchShuttle",
   "name": "switch-shuttle",
-  "github": "s00d/switchshuttle"
+  "github": "s00d/switchshuttle",
+  "auto": true
  },
  {
   "id": "com.aboudjem.Sleepless",
   "name": "Sleepless",
-  "github": "Aboudjem/Sleepless"
+  "github": "Aboudjem/Sleepless",
+  "auto": true
  },
  {
   "id": "com.abramindustries.omegastar",
   "name": "OmegaStar",
-  "github": "itsfutsy/OmegaStar"
+  "github": "itsfutsy/OmegaStar",
+  "auto": true
  },
  {
   "id": "com.adityarajsingh.Folderglass",
   "name": "Folderglass",
-  "github": "justadityaraj/folderglass"
+  "github": "justadityaraj/folderglass",
+  "auto": true
  },
  {
   "id": "com.adityarajsingh.Switchboard",
   "name": "Switchboard",
-  "github": "justadityaraj/switchboard-browser-picker"
+  "github": "justadityaraj/switchboard-browser-picker",
+  "auto": true
  },
  {
   "id": "com.aidankmcalister.opentape",
   "name": "OpenTape",
-  "github": "aidankmcalister/OpenTape"
+  "github": "aidankmcalister/OpenTape",
+  "auto": true
  },
  {
   "id": "com.aiswitch.desktop",
   "name": "AI Switcher",
-  "github": "burakdede/aisw-desktop"
+  "github": "burakdede/aisw-desktop",
+  "auto": true
  },
  {
   "id": "com.alexbeals.SpacesRenamer",
   "name": "SpacesRenamer",
-  "github": "dado3212/spaces-renamer"
+  "github": "dado3212/spaces-renamer",
+  "auto": true
  },
  {
   "id": "com.alexpo.typecue",
   "name": "TypeCue",
-  "github": "alexpolonsky/TypeCue"
+  "github": "alexpolonsky/TypeCue",
+  "auto": true
  },
  {
   "id": "com.alvaldes.jump",
   "name": "JUMP",
-  "github": "alvaldes/jump"
+  "github": "alvaldes/jump",
+  "auto": true
  },
  {
   "id": "com.andrew.vercel-deployment-menu-bar",
   "name": "Deploylight",
-  "github": "andrewk17/deploylight"
+  "github": "andrewk17/deploylight",
+  "auto": true
  },
  {
   "id": "com.aniplot.pmxviewer",
   "name": "PMX Viewer",
-  "github": "AniPlotStudio/PMX-Viewer"
+  "github": "AniPlotStudio/PMX-Viewer",
+  "auto": true
  },
  {
   "id": "com.antonshakirov.minimo",
   "name": "Hop",
-  "github": "antonyshakirov/hop"
+  "github": "antonyshakirov/hop",
+  "auto": true
  },
  {
   "id": "com.apoorvdarshan.browser-cookie-bridge",
   "name": "Browser Cookie Bridge",
-  "github": "apoorvdarshan/browser-cookie-bridge"
+  "github": "apoorvdarshan/browser-cookie-bridge",
+  "auto": true
  },
  {
   "id": "com.apoorvdarshan.tethershot",
   "name": "TetherShot",
-  "github": "apoorvdarshan/TetherShot"
+  "github": "apoorvdarshan/TetherShot",
+  "auto": true
  },
  {
   "id": "com.appkon.markup",
   "name": "Markup",
-  "github": "oratis/Markup"
+  "github": "oratis/Markup",
+  "auto": true
  },
  {
   "id": "com.artpluscode.MapMap",
   "name": "MapMap",
   "github": "mapmapteam/mapmap",
-  "prerelease": true
+  "prerelease": true,
+  "auto": true
  },
  {
   "id": "com.astermail.mail",
   "name": "Aster Mail",
-  "github": "Aster-Privacy/Aster-Mail"
+  "github": "Aster-Privacy/Aster-Mail",
+  "auto": true
  },
  {
   "id": "com.atanur.sysbar",
   "name": "Sysbar",
-  "github": "Atanur/sysbar"
+  "github": "Atanur/sysbar",
+  "auto": true
  },
  {
   "id": "com.ayangweb.bongo-cat",
   "name": "BongoCat",
-  "github": "ayangweb/BongoCat"
+  "github": "ayangweb/BongoCat",
+  "auto": true
  },
  {
   "id": "com.berkergungor.ScrollSnap",
   "name": "ScrollSnap",
-  "github": "Brkgng/ScrollSnap"
+  "github": "Brkgng/ScrollSnap",
+  "auto": true
  },
  {
   "id": "com.blitz.macos",
   "name": "Blitz",
-  "github": "blitzdotdev/blitz-mac"
+  "github": "blitzdotdev/blitz-mac",
+  "auto": true
  },
  {
   "id": "com.bliveren.crossgen",
   "name": "CrossGen",
-  "github": "Bliveren/CrossGen"
+  "github": "Bliveren/CrossGen",
+  "auto": true
  },
  {
   "id": "com.byelior.tbd",
   "name": "TBD",
-  "github": "eliorpom-cmd/to-be-downloaded"
+  "github": "eliorpom-cmd/to-be-downloaded",
+  "auto": true
  },
  {
   "id": "com.calmmouse.app",
   "name": "CalmMouse",
-  "github": "Malik1942/CalmMouse"
+  "github": "Malik1942/CalmMouse",
+  "auto": true
  },
  {
   "id": "com.carina-studio.pixelviewer",
   "name": "PixelViewer",
-  "github": "carina-studio/PixelViewer"
+  "github": "carina-studio/PixelViewer",
+  "auto": true
  },
  {
   "id": "com.cattlea.SpreadPaper",
   "name": "SpreadPaper",
-  "github": "spreadpaper/SpreadPaper"
+  "github": "spreadpaper/SpreadPaper",
+  "auto": true
  },
  {
   "id": "com.ccstats.app",
   "name": "CCStats",
-  "github": "androidZzT/cc-statistics"
+  "github": "androidZzT/cc-statistics",
+  "auto": true
  },
  {
   "id": "com.chanke.kurocat",
   "name": "KuroCat",
-  "github": "chanke17/KuroCat"
+  "github": "chanke17/KuroCat",
+  "auto": true
  },
  {
   "id": "com.chatterino",
   "name": "chatterino",
-  "github": "Chatterino/chatterino2"
+  "github": "Chatterino/chatterino2",
+  "auto": true
  },
  {
   "id": "com.chizi.another",
   "name": "Another",
-  "github": "Zfinix/another"
+  "github": "Zfinix/another",
+  "auto": true
  },
  {
   "id": "com.chungxon.MemStats",
   "name": "MemStats",
-  "github": "sown-oss/MemStats"
+  "github": "sown-oss/MemStats",
+  "auto": true
  },
  {
   "id": "com.claudenotch.app",
   "name": "ClaudeNotch",
-  "github": "rawsun007/claude-notch"
+  "github": "rawsun007/claude-notch",
+  "auto": true
  },
  {
   "id": "com.cleanzo.app",
   "name": "Cleanzo",
-  "github": "echoVic/cleanzo"
+  "github": "echoVic/cleanzo",
+  "auto": true
  },
  {
   "id": "com.clipsa.app",
   "name": "Clipsa",
-  "github": "mordamax/clipsa"
+  "github": "mordamax/clipsa",
+  "auto": true
  },
  {
   "id": "com.codexu.NoteGen",
   "name": "NoteGen",
-  "github": "codexu/note-gen"
+  "github": "codexu/note-gen",
+  "auto": true
  },
  {
   "id": "com.corinthians.Scrollapp",
   "name": "Scrollapp",
-  "github": "fromis-9/scrollapp"
+  "github": "fromis-9/scrollapp",
+  "auto": true
  },
  {
   "id": "com.corndog.uudisplay",
   "name": "UUyc companion",
-  "github": "aoyamashou/UUyc-companion"
+  "github": "aoyamashou/UUyc-companion",
+  "auto": true
  },
  {
   "id": "com.corvidlabs.macntop",
   "name": "MacNTop",
-  "github": "CorvidLabs/MacNTop"
+  "github": "CorvidLabs/MacNTop",
+  "auto": true
  },
  {
   "id": "com.courtyard.desktop",
   "name": "M-Courtyard",
-  "github": "Mcourtyard/m-courtyard"
+  "github": "Mcourtyard/m-courtyard",
+  "auto": true
  },
  {
   "id": "com.crossboot.app",
   "name": "CrossBoot",
-  "github": "jschomchoey/CrossBoot"
+  "github": "jschomchoey/CrossBoot",
+  "auto": true
  },
  {
   "id": "com.csswitch.menubar",
   "name": "CSSwitch",
-  "github": "SuperJJ007/CSSwitch"
+  "github": "SuperJJ007/CSSwitch",
+  "auto": true
  },
  {
   "id": "com.dalcu.mlx-core",
   "name": "MLX-Serve",
-  "github": "ddalcu/mlx-serve"
+  "github": "ddalcu/mlx-serve",
+  "auto": true
  },
  {
   "id": "com.dashbeam.desktop",
   "name": "DashBeam",
-  "github": "tonyantony300/dashbeam"
+  "github": "tonyantony300/dashbeam",
+  "auto": true
  },
  {
   "id": "com.davidpraznik.Filetor",
   "name": "Filetor",
-  "github": "davidpraznik/Filetor"
+  "github": "davidpraznik/Filetor",
+  "auto": true
  },
  {
   "id": "com.davidpraznik.Konverter",
   "name": "Konverter",
-  "github": "davidpraznik/Konverter"
+  "github": "davidpraznik/Konverter",
+  "auto": true
  },
  {
   "id": "com.dayside.Dayside",
   "name": "Dayside",
-  "github": "ninondev/Dayside"
+  "github": "ninondev/Dayside",
+  "auto": true
  },
  {
   "id": "com.dcj.nocturne",
   "name": "Nocturne",
-  "github": "dotcomjack/nocturne"
+  "github": "dotcomjack/nocturne",
+  "auto": true
  },
  {
   "id": "com.deepseek.monitor.mac",
   "name": "TokenMeter",
-  "github": "SummerXaa-Z/tokenmeter-mac"
+  "github": "SummerXaa-Z/tokenmeter-mac",
+  "auto": true
  },
  {
   "id": "com.delusionalinsanity.ApplicationMenu",
   "name": "ApplicationMenu",
-  "github": "barseghyanartur/app-menu"
+  "github": "barseghyanartur/app-menu",
+  "auto": true
  },
  {
   "id": "com.dennykim.claude-codex-battery-app",
   "name": "ClaudeCodexBattery",
-  "github": "dennykim123/claude-codex-battery"
+  "github": "dennykim123/claude-codex-battery",
+  "auto": true
  },
  {
   "id": "com.detectradar.bar",
   "name": "DetectRadarBar",
-  "github": "harrisonwang/detect-radar"
+  "github": "harrisonwang/detect-radar",
+  "auto": true
  },
  {
   "id": "com.dev.kkuk.CommandReopen.direct",
   "name": "Command Reopen",
-  "github": "Feng6611/mac-command-reopen"
+  "github": "Feng6611/mac-command-reopen",
+  "auto": true
  },
  {
   "id": "com.devie.quota",
   "name": "Devie AI Quota Tracker",
-  "github": "mathdevie/devie-ai-quota-tracker"
+  "github": "mathdevie/devie-ai-quota-tracker",
+  "auto": true
  },
  {
   "id": "com.dictamelo.desktop",
   "name": "Dictámelo",
-  "github": "sarrazola/dictamelo"
+  "github": "sarrazola/dictamelo",
+  "auto": true
  },
  {
   "id": "com.digisensus.recorder",
   "name": "Digisensus Recorder",
-  "github": "Digisensus/digisensus-recorder"
+  "github": "Digisensus/digisensus-recorder",
+  "auto": true
  },
  {
   "id": "com.dlmapps.Maya",
   "name": "Maya",
-  "github": "ronaldo-avalos/Maya"
+  "github": "ronaldo-avalos/Maya",
+  "auto": true
  },
  {
   "id": "com.domcyrus.rustnet",
   "name": "Rustnet",
-  "github": "domcyrus/rustnet"
+  "github": "domcyrus/rustnet",
+  "auto": true
  },
  {
   "id": "com.dortanes.ravenpass",
   "name": "Ravenpass",
-  "github": "dortanes/ravenpass"
+  "github": "dortanes/ravenpass",
+  "auto": true
  },
  {
   "id": "com.dot.lidkeeper",
   "name": "LidKeeper",
-  "github": "hufuman/LidKeeper"
+  "github": "hufuman/LidKeeper",
+  "auto": true
  },
  {
   "id": "com.doublegeste.agentstandup",
   "name": "Agent Standup",
-  "github": "Atoll92/agent-standup"
+  "github": "Atoll92/agent-standup",
+  "auto": true
  },
  {
   "id": "com.dreamofxm.diskcleaner",
   "name": "DiskWise",
-  "github": "DreamOfXM/diskwise"
+  "github": "DreamOfXM/diskwise",
+  "auto": true
  },
  {
   "id": "com.drl990114.markflowy",
   "name": "MarkFlowy",
-  "github": "drl990114/MarkFlowy"
+  "github": "drl990114/MarkFlowy",
+  "auto": true
  },
  {
   "id": "com.dylenq.eq",
   "name": "EQ",
-  "github": "dylenq/macos-parametric-eq"
+  "github": "dylenq/macos-parametric-eq",
+  "auto": true
  },
  {
   "id": "com.echovic.curlgo",
   "name": "CurlGo",
-  "github": "echoVic/curlgo"
+  "github": "echoVic/curlgo",
+  "auto": true
  },
  {
   "id": "com.eddmann.ClaudeMeter",
   "name": "ClaudeMeter",
-  "github": "eddmann/ClaudeMeter"
+  "github": "eddmann/ClaudeMeter",
+  "auto": true
  },
  {
   "id": "com.electron.min",
   "name": "Min",
-  "github": "minbrowser/min"
+  "github": "minbrowser/min",
+  "auto": true
  },
  {
   "id": "com.electron.toaster",
   "name": "Toaster",
-  "github": "StopBanning/toaster"
+  "github": "StopBanning/toaster",
+  "auto": true
  },
  {
   "id": "com.emilejouannet.claude-switcher",
   "name": "Claude Switcher",
-  "github": "Symbioose/claude-account-switcher"
+  "github": "Symbioose/claude-account-switcher",
+  "auto": true
  },
  {
   "id": "com.filearchitect.app",
   "name": "File Architect",
-  "github": "filearchitect/app"
+  "github": "filearchitect/app",
+  "auto": true
  },
  {
   "id": "com.filee.app",
   "name": "Filee",
-  "github": "KnifeLemon/Filee"
+  "github": "KnifeLemon/Filee",
+  "auto": true
  },
  {
   "id": "com.finderright.app",
   "name": "FinderRight",
-  "github": "funny-dog/FinderRight"
+  "github": "funny-dog/FinderRight",
+  "auto": true
  },
  {
   "id": "com.floral-notepaper.app",
   "name": "花笺",
-  "github": "Achilng/floral-notepaper"
+  "github": "Achilng/floral-notepaper",
+  "auto": true
  },
  {
   "id": "com.folderforge.app",
   "name": "FolderForge",
-  "github": "KeplSiv/FolderForge"
+  "github": "KeplSiv/FolderForge",
+  "auto": true
  },
  {
   "id": "com.futureos.desktop",
   "name": "FutureOS",
-  "github": "futuregene/future-os"
+  "github": "futuregene/future-os",
+  "auto": true
  },
  {
   "id": "com.gabrielemonni.RapidReader",
   "name": "Rapid Reader",
-  "github": "Zer0codestuff/Rapid-Reader"
+  "github": "Zer0codestuff/Rapid-Reader",
+  "auto": true
  },
  {
   "id": "com.geiserx.vpn-bypass",
   "name": "VPN Bypass",
-  "github": "GeiserX/VPN-Bypass"
+  "github": "GeiserX/VPN-Bypass",
+  "auto": true
  },
  {
   "id": "com.gfazioli.Floppeek",
   "name": "Floppeek",
-  "github": "gfazioli/floppeek"
+  "github": "gfazioli/floppeek",
+  "auto": true
  },
  {
   "id": "com.github-stars-manager.app",
   "name": "GitHub Stars Manager",
-  "github": "AmintaCCCP/GithubStarsManager"
+  "github": "AmintaCCCP/GithubStarsManager",
+  "auto": true
  },
  {
   "id": "com.github.bread-bang.claude-usage",
   "name": "Claude Usage",
-  "github": "Bread-bang/claude-usage"
+  "github": "Bread-bang/claude-usage",
+  "auto": true
  },
  {
   "id": "com.github.growlyx.tailmux.bar",
   "name": "TailmuxBar",
-  "github": "GrowlyX/tailmux"
+  "github": "GrowlyX/tailmux",
+  "auto": true
  },
  {
   "id": "com.github.raoxwup.hakacomic",
   "name": "HaKa Comic",
-  "github": "raoxwup/haka_comic"
+  "github": "raoxwup/haka_comic",
+  "auto": true
  },
  {
   "id": "com.github.skilldeck",
   "name": "SkillDeck",
-  "github": "crossoverJie/SkillDeck"
+  "github": "crossoverJie/SkillDeck",
+  "auto": true
  },
  {
   "id": "com.github.tty7",
   "name": "tty7",
-  "github": "l0ng-ai/tty7"
+  "github": "l0ng-ai/tty7",
+  "auto": true
  },
  {
   "id": "com.github.xournalpp",
   "name": "Xournal++",
-  "github": "xournalpp/xournalpp"
+  "github": "xournalpp/xournalpp",
+  "auto": true
  },
  {
   "id": "com.glide.app",
   "name": "Glide",
-  "github": "Vatsal057/Glide"
+  "github": "Vatsal057/Glide",
+  "auto": true
  },
  {
   "id": "com.glimpse.data",
   "name": "Glimpse",
-  "github": "glimpse-hq/Glimpse"
+  "github": "glimpse-hq/Glimpse",
+  "auto": true
  },
  {
   "id": "com.glzr.zebar",
   "name": "Zebar",
-  "github": "glzr-io/zebar"
+  "github": "glzr-io/zebar",
+  "auto": true
  },
  {
   "id": "com.greycorelabs.pesty",
   "name": "Pesty",
-  "github": "momenbasel/pesty"
+  "github": "momenbasel/pesty",
+  "auto": true
  },
  {
   "id": "com.gruxai.grux",
   "name": "Grux",
-  "github": "dotcomjack/grux"
+  "github": "dotcomjack/grux",
+  "auto": true
  },
  {
   "id": "com.guomeiqing.codexu",
   "name": "codexU",
-  "github": "shanggqm/codexU"
+  "github": "shanggqm/codexU",
+  "auto": true
  },
  {
   "id": "com.hacan359.tonkatsuBox",
   "name": "Tonkatsu Box",
-  "github": "hacan359/tonkatsu_box"
+  "github": "hacan359/tonkatsu_box",
+  "auto": true
  },
  {
   "id": "com.hachiwii.oink",
   "name": "Oink",
-  "github": "oinkvm/oink"
+  "github": "oinkvm/oink",
+  "auto": true
  },
  {
   "id": "com.haitrung.diskcleanup",
   "name": "Tidymint",
-  "github": "HaiTrung-Workspace/tidymint"
+  "github": "HaiTrung-Workspace/tidymint",
+  "auto": true
  },
  {
   "id": "com.heysidhant.Pixtamer",
   "name": "Pixtamer",
-  "github": "heysidhant/pixtamer"
+  "github": "heysidhant/pixtamer",
+  "auto": true
  },
  {
   "id": "com.hopp.app",
   "name": "hopp",
-  "github": "gethopp/hopp"
+  "github": "gethopp/hopp",
+  "auto": true
  },
  {
   "id": "com.hoptab.app",
   "name": "HopTab",
-  "github": "royalbhati/HopTab"
+  "github": "royalbhati/HopTab",
+  "auto": true
  },
  {
   "id": "com.horacedong.horosa",
   "name": "星阙",
-  "github": "Horace-Maxwell/Horosa-MacOS"
+  "github": "Horace-Maxwell/Horosa-MacOS",
+  "auto": true
  },
  {
   "id": "com.hridya.foundry",
   "name": "Foundry",
-  "github": "hridaya423/foundry"
+  "github": "hridaya423/foundry",
+  "auto": true
  },
  {
   "id": "com.hula.pc",
   "name": "HuLa",
-  "github": "HuLaSpark/HuLa"
+  "github": "HuLaSpark/HuLa",
+  "auto": true
  },
  {
   "id": "com.hunt.desktop",
   "name": "Hunt",
-  "github": "Osama-Yusuf/hunt"
+  "github": "Osama-Yusuf/hunt",
+  "auto": true
  },
  {
   "id": "com.hunterphillips.Realign",
   "name": "Realign",
-  "github": "hunterphillips/realign"
+  "github": "hunterphillips/realign",
+  "auto": true
  },
  {
   "id": "com.ifuryst.opencomputeruse",
   "name": "Open Computer Use",
-  "github": "iFurySt/open-computer-use"
+  "github": "iFurySt/open-computer-use",
+  "auto": true
  },
  {
   "id": "com.illyism.awake",
   "name": "Awake",
-  "github": "Illyism/awake"
+  "github": "Illyism/awake",
+  "auto": true
  },
  {
   "id": "com.installbuilder.appinstaller",
   "name": "MIDI2LR-6.3.1.0-osx-installer",
-  "github": "rsjaffe/MIDI2LR"
+  "github": "rsjaffe/MIDI2LR",
+  "auto": true
  },
  {
   "id": "com.jamescampbell.ltxvideogenerator",
   "name": "LTX Video Generator",
-  "github": "james-see/ltx-video-mac"
+  "github": "james-see/ltx-video-mac",
+  "auto": true
  },
  {
   "id": "com.jamieweavis.streaker",
   "name": "Streaker",
-  "github": "jamieweavis/streaker"
+  "github": "jamieweavis/streaker",
+  "auto": true
  },
  {
   "id": "com.jiwuchat.app",
   "name": "JiwuChat",
-  "github": "KiWi233333/JiwuChat"
+  "github": "KiWi233333/JiwuChat",
+  "auto": true
  },
  {
   "id": "com.joedesigns.spool",
   "name": "Spool",
-  "github": "wes/spool"
+  "github": "wes/spool",
+  "auto": true
  },
  {
   "id": "com.jordanedai.codex-reset-watcher",
   "name": "Codex Reset Watcher",
-  "github": "jordan-edai/codex-reset-watcher"
+  "github": "jordan-edai/codex-reset-watcher",
+  "auto": true
  },
  {
   "id": "com.joshlin.itspaint",
   "name": "ItsPaint",
-  "github": "joshlin2201/itspaint"
+  "github": "joshlin2201/itspaint",
+  "auto": true
  },
  {
   "id": "com.joyodigitama.modbus-poll",
   "name": "Modbus Poll",
-  "github": "VoltrusID/voltrus-explorers"
+  "github": "VoltrusID/voltrus-explorers",
+  "auto": true
  },
  {
   "id": "com.jryang1997.MenuBarMijia",
   "name": "MenuBarHome",
-  "github": "jryang2026-code/MenuBarHome"
+  "github": "jryang2026-code/MenuBarHome",
+  "auto": true
  },
  {
   "id": "com.jsonstudio.app",
   "name": "Json Studio",
-  "github": "sundegan/JsonStudio"
+  "github": "sundegan/JsonStudio",
+  "auto": true
  },
  {
   "id": "com.jxz.cocoa-way",
   "name": "Cocoa-Way",
-  "github": "J-x-Z/cocoa-way"
+  "github": "J-x-Z/cocoa-way",
+  "auto": true
  },
  {
   "id": "com.kenkai.roamies",
   "name": "Roamies",
-  "github": "KenKaiii/Roamies"
+  "github": "KenKaiii/Roamies",
+  "auto": true
  },
  {
   "id": "com.keysteer.app",
   "name": "KeySteer",
-  "github": "dccif/KeySteer"
+  "github": "dccif/KeySteer",
+  "auto": true
  },
  {
   "id": "com.kgarg.insomnia",
   "name": "Insomnia",
-  "github": "krishhgg/Insomnia"
+  "github": "krishhgg/Insomnia",
+  "auto": true
  },
  {
   "id": "com.kurocat.pet",
   "name": "KuroCat",
-  "github": "qianyiai/KuroCat"
+  "github": "qianyiai/KuroCat",
+  "auto": true
  },
  {
   "id": "com.langswitcher.app",
   "name": "LangSwitcher",
-  "github": "reg2005/langSwitcher"
+  "github": "reg2005/langSwitcher",
+  "auto": true
  },
  {
   "id": "com.leularia.volt",
   "name": "Volt",
-  "github": "LeulAria/volt"
+  "github": "LeulAria/volt",
+  "auto": true
  },
  {
   "id": "com.librecalculator.desktop",
   "name": "Libre Calculator",
-  "github": "tonyzedginidze/librecalculator"
+  "github": "tonyzedginidze/librecalculator",
+  "auto": true
  },
  {
   "id": "com.livetranslator.app",
   "name": "Live Translator",
-  "github": "umutcetinkaya/live-translator"
+  "github": "umutcetinkaya/live-translator",
+  "auto": true
  },
  {
   "id": "com.ljy.adieu",
   "name": "Adieu",
-  "github": "lijunyu726/adieu"
+  "github": "lijunyu726/adieu",
+  "auto": true
  },
  {
   "id": "com.local.presspeech",
   "name": "Presspeech",
-  "github": "rcourtman/presspeech"
+  "github": "rcourtman/presspeech",
+  "auto": true
  },
  {
   "id": "com.lollapalooza.usage",
   "name": "usage",
-  "github": "aqua5230/usage"
+  "github": "aqua5230/usage",
+  "auto": true
  },
  {
   "id": "com.louieyin.MacNewFile",
   "name": "MacNewFile",
-  "github": "GarfieldFluffJr/MacNewFile"
+  "github": "GarfieldFluffJr/MacNewFile",
+  "auto": true
  },
  {
   "id": "com.lucaisgrowing.muse-switcher",
   "name": "Muse Switcher",
-  "github": "lucaisgrowing/muse-switcher"
+  "github": "lucaisgrowing/muse-switcher",
+  "auto": true
  },
  {
   "id": "com.lumaview.browser",
   "name": "LumaView",
-  "github": "ixiehao/LumaView"
+  "github": "ixiehao/LumaView",
+  "auto": true
  },
  {
   "id": "com.macsift.app",
   "name": "MacSift",
-  "github": "Lcharvol/MacSift"
+  "github": "Lcharvol/MacSift",
+  "auto": true
  },
  {
   "id": "com.majnioui.slidescroll",
   "name": "SlideScroll",
-  "github": "majnioui/SlideScroll"
+  "github": "majnioui/SlideScroll",
+  "auto": true
  },
  {
   "id": "com.malin.unscroll.ios",
   "name": "Slowth",
-  "github": "skar404/slowth"
+  "github": "skar404/slowth",
+  "auto": true
  },
  {
   "id": "com.masterain.discord-quest-helper",
   "name": "Discord Quest Helper",
-  "github": "Masterain98/discord-quest-helper"
+  "github": "Masterain98/discord-quest-helper",
+  "auto": true
  },
  {
   "id": "com.meowtec.imgo",
   "name": "imgo",
-  "github": "meowtec/imgo"
+  "github": "meowtec/imgo",
+  "auto": true
  },
  {
   "id": "com.mermalaid.desktop",
   "name": "Mermalaid",
-  "github": "highvoltag3/mermalaid"
+  "github": "highvoltag3/mermalaid",
+  "auto": true
  },
  {
   "id": "com.meteor.kikoeruflutter",
   "name": "KikoFlu",
-  "github": "pa-jesusf/KikoFlu"
+  "github": "pa-jesusf/KikoFlu",
+  "auto": true
  },
  {
   "id": "com.metrolist.desktop",
   "name": "Metrolist",
-  "github": "MetrolistGroup/Metrolist"
+  "github": "MetrolistGroup/Metrolist",
+  "auto": true
  },
  {
   "id": "com.michaelvillar.Timer",
   "name": "Timer",
-  "github": "michaelvillar/timer-app"
+  "github": "michaelvillar/timer-app",
+  "auto": true
  },
  {
   "id": "com.michalstrnadel.agentbar",
   "name": "AgentBar",
-  "github": "michalstrnadel/AgentBar"
+  "github": "michalstrnadel/AgentBar",
+  "auto": true
  },
  {
   "id": "com.midagedev.gadak",
   "name": "Gadak",
-  "github": "midagedev/gadak"
+  "github": "midagedev/gadak",
+  "auto": true
  },
  {
   "id": "com.morganknutson.garcon",
   "name": "Garcon",
-  "github": "morganknutson/garcon"
+  "github": "morganknutson/garcon",
+  "auto": true
  },
  {
   "id": "com.mrhong.tars",
   "name": "Kiteline",
-  "github": "hon6/kiteline"
+  "github": "hon6/kiteline",
+  "auto": true
  },
  {
   "id": "com.mrl.pixiv",
   "name": "PiPixiv",
-  "github": "darriousliu/PiPixiv"
+  "github": "darriousliu/PiPixiv",
+  "auto": true
  },
  {
   "id": "com.mrrockysl.muro",
   "name": "Muro",
-  "github": "MrRockySL/Muro"
+  "github": "MrRockySL/Muro",
+  "auto": true
  },
  {
   "id": "com.muralume.Muralume",
   "name": "Muralume",
-  "github": "MisakiHCL/Muralume"
+  "github": "MisakiHCL/Muralume",
+  "auto": true
  },
  {
   "id": "com.myagents.app",
   "name": "MyAgents",
-  "github": "hAcKlyc/MyAgents"
+  "github": "hAcKlyc/MyAgents",
+  "auto": true
  },
  {
   "id": "com.mythpen.desktop",
   "name": "Mythpen",
-  "github": "niyongsheng/mythpen"
+  "github": "niyongsheng/mythpen",
+  "auto": true
  },
  {
   "id": "com.nasa.ScreenCapture",
   "name": "ScreenCapture",
-  "github": "nasadunadu/screen-capture-macos"
+  "github": "nasadunadu/screen-capture-macos",
+  "auto": true
  },
  {
   "id": "com.nathanponcet.whisk",
   "name": "Whisk",
-  "github": "nathan-poncet/whisk"
+  "github": "nathan-poncet/whisk",
+  "auto": true
  },
  {
   "id": "com.needai.bluesnooze",
   "name": "BlueNap",
-  "github": "jorchford/BlueNap"
+  "github": "jorchford/BlueNap",
+  "auto": true
  },
  {
   "id": "com.nexq.app",
   "name": "NexQ",
-  "github": "naxhq/NexQ"
+  "github": "naxhq/NexQ",
+  "auto": true
  },
  {
   "id": "com.nicoverbruggen.phpmon",
   "name": "PHP Monitor",
-  "github": "nicoverbruggen/phpmon"
+  "github": "nicoverbruggen/phpmon",
+  "auto": true
  },
  {
   "id": "com.nihal.macsweep",
   "name": "MacSweep",
-  "github": "nihal4/macsweep"
+  "github": "nihal4/macsweep",
+  "auto": true
  },
  {
   "id": "com.nimclip.app",
   "name": "Nimclip",
-  "github": "hukdoesn/Nimclip"
+  "github": "hukdoesn/Nimclip",
+  "auto": true
  },
  {
   "id": "com.nkshub.macpad",
   "name": "MacPad",
-  "github": "nks-hub/nks-macpad"
+  "github": "nks-hub/nks-macpad",
+  "auto": true
  },
  {
   "id": "com.nmelo.beadbox",
   "name": "Beadbox",
-  "github": "beadbox/beadbox"
+  "github": "beadbox/beadbox",
+  "auto": true
  },
  {
   "id": "com.noahelhadedy.DoubleShot",
   "name": "Double Shot",
-  "github": "noahelhadedy/double-shot"
+  "github": "noahelhadedy/double-shot",
+  "auto": true
  },
  {
   "id": "com.notchglass.app",
   "name": "Notchi",
-  "github": "cyrus-cai/notchi"
+  "github": "cyrus-cai/notchi",
+  "auto": true
  },
  {
   "id": "com.noteriv.Noteriv",
   "name": "Noteriv",
-  "github": "thejacedev/Noteriv"
+  "github": "thejacedev/Noteriv",
+  "auto": true
  },
  {
   "id": "com.nullmoth.1401",
   "name": "1401",
-  "github": "nullmoth/nvidia-macos-driver"
+  "github": "nullmoth/nvidia-macos-driver",
+  "auto": true
  },
  {
   "id": "com.oiloil.find",
   "name": "Oil Find",
-  "github": "oil-oil/oil-find"
+  "github": "oil-oil/oil-find",
+  "auto": true
  },
  {
   "id": "com.openbar.app",
   "name": "Openbar",
-  "github": "wrr-studio/OpenBar"
+  "github": "wrr-studio/OpenBar",
+  "auto": true
  },
  {
   "id": "com.opennavo.desktop",
   "name": "OpenNavo",
-  "github": "opennavo/OpenNavo"
+  "github": "opennavo/OpenNavo",
+  "auto": true
  },
  {
   "id": "com.openscad.studio",
   "name": "OpenSCAD Studio",
-  "github": "zacharyfmarion/openscad-studio"
+  "github": "zacharyfmarion/openscad-studio",
+  "auto": true
  },
  {
   "id": "com.openselena.libreget",
   "name": "LibreGet",
-  "github": "OpenSelena/libreget"
+  "github": "OpenSelena/libreget",
+  "auto": true
  },
  {
   "id": "com.opensource.hypermac",
   "name": "HyperMac",
-  "github": "mrgoose000000-gif/HyperMac"
+  "github": "mrgoose000000-gif/HyperMac",
+  "auto": true
  },
  {
   "id": "com.openspot.app",
   "name": "Openspot",
-  "github": "BlackHatDevX/openspot-music-app"
+  "github": "BlackHatDevX/openspot-music-app",
+  "auto": true
  },
  {
   "id": "com.openteams.desktop",
   "name": "OneBrain",
-  "github": "0xTaoZ/onebrain-rooms"
+  "github": "0xTaoZ/onebrain-rooms",
+  "auto": true
  },
  {
   "id": "com.openvireo.OpenVireo",
   "name": "OpenVireo",
-  "github": "OpenVireo/openvireo"
+  "github": "OpenVireo/openvireo",
+  "auto": true
  },
  {
   "id": "com.oyenza.poni",
   "name": "Oyenza Studio",
-  "github": "lucacadalora/oyenza-studio"
+  "github": "lucacadalora/oyenza-studio",
+  "auto": true
  },
  {
   "id": "com.panbanda.higgs",
   "name": "Higgs",
-  "github": "panbanda/higgs"
+  "github": "panbanda/higgs",
+  "auto": true
  },
  {
   "id": "com.parrotflow.app",
   "name": "ParrotFlow",
-  "github": "znat/parrotflow"
+  "github": "znat/parrotflow",
+  "auto": true
  },
  {
   "id": "com.pasteferry.app",
   "name": "PasteFerry",
-  "github": "baiyuze/pasteferry"
+  "github": "baiyuze/pasteferry",
+  "auto": true
  },
  {
   "id": "com.pavelmakhov.pullBar",
   "name": "pullBar",
-  "github": "menubar-apps/PullBar"
+  "github": "menubar-apps/PullBar",
+  "auto": true
  },
  {
   "id": "com.pballada.shinymac",
   "name": "ShinyMac",
-  "github": "pballada/shinyMac"
+  "github": "pballada/shinyMac",
+  "auto": true
  },
  {
   "id": "com.peazip.peazip",
   "name": "peazip",
-  "github": "peazip/PeaZip"
+  "github": "peazip/PeaZip",
+  "auto": true
  },
  {
   "id": "com.performancemonitor",
   "name": "Performance Monitor",
-  "github": "inequitas/performancemonitor"
+  "github": "inequitas/performancemonitor",
+  "auto": true
  },
  {
   "id": "com.photagralenphie.MyMedia",
   "name": "MyMedia",
-  "github": "photangralenphie/MyMedia"
+  "github": "photangralenphie/MyMedia",
+  "auto": true
  },
  {
   "id": "com.platypusnotes.dev",
   "name": "Platypus",
-  "github": "pixelsmasher13/platypus"
+  "github": "pixelsmasher13/platypus",
+  "auto": true
  },
  {
   "id": "com.pointalabs.basehalf",
   "name": "BaseHalf",
-  "github": "Pointa-Labs/basehalf"
+  "github": "Pointa-Labs/basehalf",
+  "auto": true
  },
  {
   "id": "com.qeude.defi",
   "name": "Defi",
-  "github": "qeude/Defi"
+  "github": "qeude/Defi",
+  "auto": true
  },
  {
   "id": "com.quickfaceblur.app",
   "name": "QuickFaceBlur",
-  "github": "plan-teddy/QuickFaceBlur"
+  "github": "plan-teddy/QuickFaceBlur",
+  "auto": true
  },
  {
   "id": "com.quosparr.app",
   "name": "Quosparr",
-  "github": "Licoy/Quosparr"
+  "github": "Licoy/Quosparr",
+  "auto": true
  },
  {
   "id": "com.quotalens.app",
   "name": "QuotaLens",
-  "github": "Marc-VvV/QuotaLens"
+  "github": "Marc-VvV/QuotaLens",
+  "auto": true
  },
  {
   "id": "com.ramitvishwakarma.janus",
   "name": "Janus",
-  "github": "RamitVishwakarma/Janus"
+  "github": "RamitVishwakarma/Janus",
+  "auto": true
  },
  {
   "id": "com.reddawn.tailremote",
   "name": "TailRemote",
-  "github": "LewisOrton/tailremote"
+  "github": "LewisOrton/tailremote",
+  "auto": true
  },
  {
   "id": "com.relsett.voicemacro",
   "name": "VoiceFn",
-  "github": "relsett/voicefn"
+  "github": "relsett/voicefn",
+  "auto": true
  },
  {
   "id": "com.remocn.remocn-studio",
   "name": "Remocn Studio",
-  "github": "Remocn/remocn-studio"
+  "github": "Remocn/remocn-studio",
+  "auto": true
  },
  {
   "id": "com.retrova.app",
   "name": "Retrova",
-  "github": "jishnumahanta/retrova"
+  "github": "jishnumahanta/retrova",
+  "auto": true
  },
  {
   "id": "com.riangle.nimbra",
   "name": "Nimbra",
-  "github": "nimbra-mail/desktop"
+  "github": "nimbra-mail/desktop",
+  "auto": true
  },
  {
   "id": "com.rustyfiles.mac",
   "name": "rustyfiles",
-  "github": "gelenmedya/rustyfiles"
+  "github": "gelenmedya/rustyfiles",
+  "auto": true
  },
  {
   "id": "com.ryanhelou.macmonitor",
   "name": "Mac Memory Monitor",
-  "github": "ryan-helou/MacMemoryMonitor"
+  "github": "ryan-helou/MacMemoryMonitor",
+  "auto": true
  },
  {
   "id": "com.sageframe.m4bmaker",
   "name": "m4bmaker",
-  "github": "sageframe-no-kaji/m4bmaker"
+  "github": "sageframe-no-kaji/m4bmaker",
+  "auto": true
  },
  {
   "id": "com.saihgupr.drivesync",
   "name": "GoogleDriveSync",
-  "github": "saihgupr/GoogleDriveSync"
+  "github": "saihgupr/GoogleDriveSync",
+  "auto": true
  },
  {
   "id": "com.samir.talkflow",
   "name": "talkflow",
-  "github": "saamirkhrl/talkflow"
+  "github": "saamirkhrl/talkflow",
+  "auto": true
  },
  {
   "id": "com.saragordic.rooms",
   "name": "Rooms",
-  "github": "saragordic/rooms"
+  "github": "saragordic/rooms",
+  "auto": true
  },
  {
   "id": "com.sb.KokoroTTS",
   "name": "KokoroTTS",
-  "github": "kjyv/KokoroTTS"
+  "github": "kjyv/KokoroTTS",
+  "auto": true
  },
  {
   "id": "com.sbmpost.AutoRaise",
   "name": "AutoRaise",
-  "github": "sbmpost/AutoRaise"
+  "github": "sbmpost/AutoRaise",
+  "auto": true
  },
  {
   "id": "com.scottsloan.bili23",
   "name": "Bili23-Downloader",
-  "github": "ScottSloan/Bili23-Downloader"
+  "github": "ScottSloan/Bili23-Downloader",
+  "auto": true
  },
  {
   "id": "com.sertacozercan.openincode",
   "name": "Open in Code",
-  "github": "sozercan/OpenInCode"
+  "github": "sozercan/OpenInCode",
+  "auto": true
  },
  {
   "id": "com.shayanabbas.dbdelve",
   "name": "DBDelve",
-  "github": "ShayanAbbas1/dbdelve"
+  "github": "ShayanAbbas1/dbdelve",
+  "auto": true
  },
  {
   "id": "com.shimoko.AppPorts",
   "name": "AppPorts",
-  "github": "wzh4869/AppPorts"
+  "github": "wzh4869/AppPorts",
+  "auto": true
  },
  {
   "id": "com.shuffle.app",
   "name": "Shuffle",
-  "github": "WizenPainter/shuffle"
+  "github": "WizenPainter/shuffle",
+  "auto": true
  },
  {
   "id": "com.shunmei.cmd-ime",
   "name": "CmdIME",
-  "github": "ShunmeiCho/cmd-ime"
+  "github": "ShunmeiCho/cmd-ime",
+  "auto": true
  },
  {
   "id": "com.silverphase.editor",
   "name": "Silverphase",
-  "github": "akinal5765-byte/Silverphase"
+  "github": "akinal5765-byte/Silverphase",
+  "auto": true
  },
  {
   "id": "com.skriptoff.Ghbdtn",
   "name": "Ghbdtn",
-  "github": "achubnet/Ghbdtn"
+  "github": "achubnet/Ghbdtn",
+  "auto": true
  },
  {
   "id": "com.smbmounter.app",
   "name": "SMBMounter",
-  "github": "KeepCoolCH/SMBMounter"
+  "github": "KeepCoolCH/SMBMounter",
+  "auto": true
  },
  {
   "id": "com.smileykeith.ModMove",
   "name": "ModMove",
-  "github": "keith/ModMove"
+  "github": "keith/ModMove",
+  "auto": true
  },
  {
   "id": "com.squirreldisk.app",
   "name": "SquirrelDisk",
-  "github": "adileo/squirreldisk"
+  "github": "adileo/squirreldisk",
+  "auto": true
  },
  {
   "id": "com.srikanthnani.pluely",
   "name": "Pluely",
-  "github": "iamsrikanthnani/pluely"
+  "github": "iamsrikanthnani/pluely",
+  "auto": true
  },
  {
   "id": "com.srinivasgowda.sarala",
   "name": "Sarala",
-  "github": "solancer/sarala"
+  "github": "solancer/sarala",
+  "auto": true
  },
  {
   "id": "com.stik.app",
   "name": "Stik",
-  "github": "0xMassi/stik_app"
+  "github": "0xMassi/stik_app",
+  "auto": true
  },
  {
   "id": "com.stormacq.mac.wispr",
   "name": "Wispr",
-  "github": "sebsto/wispr"
+  "github": "sebsto/wispr",
+  "auto": true
  },
  {
   "id": "com.strokemouse.app",
   "name": "StrokeMouse",
-  "github": "Licoy/StrokeMouse"
+  "github": "Licoy/StrokeMouse",
+  "auto": true
  },
  {
   "id": "com.superhumancorp.r2drop",
   "name": "R2Drop",
-  "github": "superhumancorp/r2drop"
+  "github": "superhumancorp/r2drop",
+  "auto": true
  },
  {
   "id": "com.tao.NeTool",
   "name": "NeTool",
-  "github": "Tao93/NetTool"
+  "github": "Tao93/NetTool",
+  "auto": true
  },
  {
   "id": "com.tao.typealoud",
   "name": "TypeAloud",
-  "github": "hellotaotao/typealoud"
+  "github": "hellotaotao/typealoud",
+  "auto": true
  },
  {
   "id": "com.tapflow.app",
   "name": "Tapflow",
-  "github": "Alienwang1980/tapflow"
+  "github": "Alienwang1980/tapflow",
+  "auto": true
  },
  {
   "id": "com.tequila.tequila",
   "name": "tequila",
-  "github": "caiyuyou1227-glitch/tequila"
+  "github": "caiyuyou1227-glitch/tequila",
+  "auto": true
  },
  {
   "id": "com.tetherkit.app",
   "name": "TetherKit",
-  "github": "XiaoMiku01/TetherKit"
+  "github": "XiaoMiku01/TetherKit",
+  "auto": true
  },
  {
   "id": "com.thomasswift.ContainerDesk",
   "name": "ContainerDesk",
-  "github": "MacHatter1/ContainerDesk"
+  "github": "MacHatter1/ContainerDesk",
+  "auto": true
  },
  {
   "id": "com.thundertalk.app",
   "name": "ThunderTalk",
-  "github": "realAllenSong/ThunderTalk"
+  "github": "realAllenSong/ThunderTalk",
+  "auto": true
  },
  {
   "id": "com.tianmaizhang.DockCat",
   "name": "DockCat",
-  "github": "Auwuua/DockCat"
+  "github": "Auwuua/DockCat",
+  "auto": true
  },
  {
   "id": "com.tiez",
   "name": "TieZ",
-  "github": "jimuzhe/tiez-clipboard"
+  "github": "jimuzhe/tiez-clipboard",
+  "auto": true
  },
  {
   "id": "com.tokeneater.app",
   "name": "TokenEater",
-  "github": "AThevon/TokenEater"
+  "github": "AThevon/TokenEater",
+  "auto": true
  },
  {
   "id": "com.tokenmonitor.app",
   "name": "TokenMonitor",
-  "github": "Michael-OvO/TokenMonitor"
+  "github": "Michael-OvO/TokenMonitor",
+  "auto": true
  },
  {
   "id": "com.tokentracker.bar",
   "name": "TokenTracker",
-  "github": "xiufengsun/TokenTracker"
+  "github": "xiufengsun/TokenTracker",
+  "auto": true
  },
  {
   "id": "com.touchbarlayers.app",
   "name": "TouchBarLayers",
-  "github": "Genesius001/touchbar-layers"
+  "github": "Genesius001/touchbar-layers",
+  "auto": true
  },
  {
   "id": "com.trueclose.app",
   "name": "TrueClose",
-  "github": "nhatnam7kz/TrueClose"
+  "github": "nhatnam7kz/TrueClose",
+  "auto": true
  },
  {
   "id": "com.truthofmatthew.Bower",
   "name": "Bower",
-  "github": "truthofmatthew/bower"
+  "github": "truthofmatthew/bower",
+  "auto": true
  },
  {
   "id": "com.uncommonplace.Xit",
   "name": "Xit",
   "github": "Uncommon/Xit",
-  "prerelease": true
+  "prerelease": true,
+  "auto": true
  },
  {
   "id": "com.unxsist.jetpilot",
   "name": "JET Pilot",
-  "github": "unxsist/jet-pilot"
+  "github": "unxsist/jet-pilot",
+  "auto": true
  },
  {
   "id": "com.updater.app",
   "name": "Updater",
-  "github": "lu-zhengda/updater"
+  "github": "lu-zhengda/updater",
+  "auto": true
  },
  {
   "id": "com.vastunghia.Mosaic",
   "name": "Mosaic Companion",
-  "github": "vastunghia/mosaic-screensaver-revived"
+  "github": "vastunghia/mosaic-screensaver-revived",
+  "auto": true
  },
  {
   "id": "com.vfxtools.exrconverter",
   "name": "EXR Converter",
-  "github": "derek-rein/exr-converter"
+  "github": "derek-rein/exr-converter",
+  "auto": true
  },
  {
   "id": "com.vladimirpodgornyi.LidAwake",
   "name": "LidAwake",
-  "github": "Vladimir-Podgornyi/LidAwake"
+  "github": "Vladimir-Podgornyi/LidAwake",
+  "auto": true
  },
  {
   "id": "com.voltio.app",
   "name": "Voltio",
-  "github": "Mohit-Sharma-ML/voltio"
+  "github": "Mohit-Sharma-ML/voltio",
+  "auto": true
  },
  {
   "id": "com.vortilis.vorpilot",
   "name": "VorPilot",
-  "github": "vortilis/vorpilot"
+  "github": "vortilis/vorpilot",
+  "auto": true
  },
  {
   "id": "com.vp.explorer",
   "name": "Explorer",
-  "github": "vp-k/explorer-for-mac"
+  "github": "vp-k/explorer-for-mac",
+  "auto": true
  },
  {
   "id": "com.wavesubs.desktop",
   "name": "Wave Subs",
-  "github": "jason-jm/wavesubs"
+  "github": "jason-jm/wavesubs",
+  "auto": true
  },
  {
   "id": "com.weiwei.shiyin",
   "name": "Shiyin",
-  "github": "juinwei7/Shiyin"
+  "github": "juinwei7/Shiyin",
+  "auto": true
  },
  {
   "id": "com.wondercraft.WonderBox",
   "name": "WonderBox",
-  "github": "jasonwong1991/WonderBox"
+  "github": "jasonwong1991/WonderBox",
+  "auto": true
  },
  {
   "id": "com.wquguru.cicada",
   "name": "Cicada",
-  "github": "wquguru/cicada"
+  "github": "wquguru/cicada",
+  "auto": true
  },
  {
   "id": "com.writronic.lefthandy",
   "name": "LeftHandy",
-  "github": "writronic/LeftHandy"
+  "github": "writronic/LeftHandy",
+  "auto": true
  },
  {
   "id": "com.xbyboxplayer.app",
   "name": "BoxPlayer",
-  "github": "gaozhangmin/boxplayer"
+  "github": "gaozhangmin/boxplayer",
+  "auto": true
  },
  {
   "id": "com.xd.cindycn",
   "name": "Cindy",
-  "github": "makecindy/cindy"
+  "github": "makecindy/cindy",
+  "auto": true
  },
  {
   "id": "com.xgetter.media-downloader",
   "name": "XGetter",
-  "github": "xgetter-team/xgetter"
+  "github": "xgetter-team/xgetter",
+  "auto": true
  },
  {
   "id": "com.xmasdong.photoview",
   "name": "Flipic Lens",
-  "github": "xmasdong/flipic"
+  "github": "xmasdong/flipic",
+  "auto": true
  },
  {
   "id": "com.xtremedownloadmanager.xdm",
   "name": "xdm-app",
-  "github": "subhra74/xdm"
+  "github": "subhra74/xdm",
+  "auto": true
  },
  {
   "id": "com.y3owk1n.neru",
   "name": "Neru",
-  "github": "y3owk1n/neru"
+  "github": "y3owk1n/neru",
+  "auto": true
  },
  {
   "id": "com.yakupbulbul.Vervain",
   "name": "Vervain",
-  "github": "yakupbulbul/Vervain"
+  "github": "yakupbulbul/Vervain",
+  "auto": true
  },
  {
   "id": "com.yashashwi.tableau",
   "name": "Arras",
-  "github": "yashashwi-s/Arras"
+  "github": "yashashwi-s/Arras",
+  "auto": true
  },
  {
   "id": "com.yestoall.tics",
   "name": "Tics",
-  "github": "yestoall/tics"
+  "github": "yestoall/tics",
+  "auto": true
  },
  {
   "id": "com.yichenlin.Wisp",
   "name": "Wisp",
-  "github": "ycl-2004/Wisp"
+  "github": "ycl-2004/Wisp",
+  "auto": true
  },
  {
   "id": "com.yonn2222.cmdX",
   "name": "cmdX",
-  "github": "YONN2222/cmdX"
+  "github": "YONN2222/cmdX",
+  "auto": true
  },
  {
   "id": "com.yorben.needle",
   "name": "Needle",
-  "github": "Yvsleyen00941/Needle"
+  "github": "Yvsleyen00941/Needle",
+  "auto": true
  },
  {
   "id": "com.yorben.tape",
   "name": "Tape",
-  "github": "Yvsleyen00941/Tape"
+  "github": "Yvsleyen00941/Tape",
+  "auto": true
  },
  {
   "id": "com.yourdomain.ClipyClone",
   "name": "ClipyClone",
-  "github": "JunWeiUp/Clipy"
+  "github": "JunWeiUp/Clipy",
+  "auto": true
  },
  {
   "id": "com.zand.knovum",
   "name": "Knovum",
-  "github": "madebyzan/knovum"
+  "github": "madebyzan/knovum",
+  "auto": true
  },
  {
   "id": "com.zaremski.AppleNotesExporter",
   "name": "Apple Notes Exporter",
-  "github": "kzaremski/apple-notes-exporter"
+  "github": "kzaremski/apple-notes-exporter",
+  "auto": true
  },
  {
   "id": "com.zephyr.breeze",
   "name": "Breeze",
-  "github": "breeze-project-org/Breeze"
+  "github": "breeze-project-org/Breeze",
+  "auto": true
  },
  {
   "id": "com.zer0codestuff.NagaController",
   "name": "OpenNaga",
-  "github": "Zer0codestuff/OpenNaga"
+  "github": "Zer0codestuff/OpenNaga",
+  "auto": true
  },
  {
   "id": "com.zerodivisionerror.gridsnap",
   "name": "GridSnap",
-  "github": "konieczkow/gridsnap"
+  "github": "konieczkow/gridsnap",
+  "auto": true
  },
  {
   "id": "com.zfdang.WanNianLiSwift",
   "name": "WanNianLiSwift",
-  "github": "zfdang/chinese-lunar-calendar-for-mac"
+  "github": "zfdang/chinese-lunar-calendar-for-mac",
+  "auto": true
  },
  {
   "id": "com.zlopixatel.bzz",
   "name": "Bzz",
-  "github": "zlopixatel/bzz"
+  "github": "zlopixatel/bzz",
+  "auto": true
  },
  {
   "id": "company.gh.notch",
   "name": "gh-notch",
-  "github": "aymandakirgh/ghnotch"
+  "github": "aymandakirgh/ghnotch",
+  "auto": true
  },
  {
   "id": "cx.lpm.desktop",
   "name": "lpm",
-  "github": "gug007/lpm"
+  "github": "gug007/lpm",
+  "auto": true
  },
  {
   "id": "cz.nks-hub.textida",
   "name": "Textida",
-  "github": "nks-hub/textida"
+  "github": "nks-hub/textida",
+  "auto": true
  },
  {
   "id": "cz.stepanblaha.notiondock",
   "name": "Brink",
-  "github": "StepanBlaha/Brink"
+  "github": "StepanBlaha/Brink",
+  "auto": true
  },
  {
   "id": "daniyalmaster.MenuScores",
   "name": "MenuScores",
-  "github": "daniyalmaster693/MenuScores"
+  "github": "daniyalmaster693/MenuScores",
+  "auto": true
  },
  {
   "id": "de.feschber.LanMouse",
   "name": "Lan Mouse",
-  "github": "feschber/lan-mouse"
+  "github": "feschber/lan-mouse",
+  "auto": true
  },
  {
   "id": "de.marvinaziz.takes",
   "name": "Takes",
-  "github": "marvtub/takes-public"
+  "github": "marvtub/takes-public",
+  "auto": true
  },
  {
   "id": "de.relikd.baRSS",
   "name": "baRSS",
-  "github": "relikd/baRSS"
+  "github": "relikd/baRSS",
+  "auto": true
  },
  {
   "id": "de.samuelsluiter.DualSenseMac",
   "name": "DualSenseMac",
-  "github": "samuelsluiter-cyber/DualSenseMac"
+  "github": "samuelsluiter-cyber/DualSenseMac",
+  "auto": true
  },
  {
   "id": "de.tk-craft.lapsewerk",
   "name": "Lapsewerk",
   "github": "t-kramarczyk/lapsewerk",
-  "prerelease": true
+  "prerelease": true,
+  "auto": true
  },
  {
   "id": "de.webloupe.depflush",
   "name": "Depflush",
-  "github": "cypgoat/depflush"
+  "github": "cypgoat/depflush",
+  "auto": true
  },
  {
   "id": "design.chort.app",
   "name": "chort",
-  "github": "deeflect/chort"
+  "github": "deeflect/chort",
+  "auto": true
  },
  {
   "id": "dev.acane.tomoru",
   "name": "Tomoru",
-  "github": "ACAne0320/Tomoru"
+  "github": "ACAne0320/Tomoru",
+  "auto": true
  },
  {
   "id": "dev.caprock.app",
   "name": "Caprock",
-  "github": "dspv/caprock"
+  "github": "dspv/caprock",
+  "auto": true
  },
  {
   "id": "dev.clawtank.ClawTank",
   "name": "ClawTank",
   "github": "HMAKT99/ClawTank",
-  "prerelease": true
+  "prerelease": true,
+  "auto": true
  },
  {
   "id": "dev.diskpilot.app",
   "name": "DiskPilot",
-  "github": "Devanshgoel-123/diskpilot"
+  "github": "Devanshgoel-123/diskpilot",
+  "auto": true
  },
  {
   "id": "dev.echovic.pinstill",
   "name": "Pinstill",
-  "github": "echoVic/Pinstill"
+  "github": "echoVic/Pinstill",
+  "auto": true
  },
  {
   "id": "dev.efimov.kordon",
   "name": "Kordon",
-  "github": "ef1m03/kordon"
+  "github": "ef1m03/kordon",
+  "auto": true
  },
  {
   "id": "dev.eugene.stagemanager",
   "name": "Stage Manager",
-  "github": "eugene-tea/stage-manager"
+  "github": "eugene-tea/stage-manager",
+  "auto": true
  },
  {
   "id": "dev.fru.studio",
   "name": "Glyph Bot",
-  "github": "fru-dev3/glyph-studio"
+  "github": "fru-dev3/glyph-studio",
+  "auto": true
  },
  {
   "id": "dev.githalo.app",
   "name": "GitHalo",
-  "github": "chobitsX/githalo"
+  "github": "chobitsX/githalo",
+  "auto": true
  },
  {
   "id": "dev.hannesgnann.easyalias",
   "name": "EasyAlias",
-  "github": "hannesgnann-hub/easyalias"
+  "github": "hannesgnann-hub/easyalias",
+  "auto": true
  },
  {
   "id": "dev.hehehai.audiosmith",
   "name": "AudioSmith",
   "github": "hehehai/AudioSmith",
-  "prerelease": true
+  "prerelease": true,
+  "auto": true
  },
  {
   "id": "dev.hehehai.auralink",
   "name": "Auralink",
   "github": "hehehai/Auralink",
-  "prerelease": true
+  "prerelease": true,
+  "auto": true
  },
  {
   "id": "dev.hehehai.voxtmini",
   "name": "VoxtMini",
-  "github": "hehehai/VoxtMini"
+  "github": "hehehai/VoxtMini",
+  "auto": true
  },
  {
   "id": "dev.krill.app",
   "name": "Krill",
-  "github": "craftowen/krill"
+  "github": "craftowen/krill",
+  "auto": true
  },
  {
   "id": "dev.lmux.app",
   "name": "lmux",
-  "github": "sooftware/lmux"
+  "github": "sooftware/lmux",
+  "auto": true
  },
  {
   "id": "dev.margbug.mydouyin",
   "name": "MyDouyin",
-  "github": "margbug01/MyDouyin"
+  "github": "margbug01/MyDouyin",
+  "auto": true
  },
  {
   "id": "dev.margbug.vinyl",
   "name": "MySpotify",
-  "github": "margbug01/MySpotify"
+  "github": "margbug01/MySpotify",
+  "auto": true
  },
  {
   "id": "dev.minute.app",
   "name": "Minute",
-  "github": "mraza007/minute"
+  "github": "mraza007/minute",
+  "auto": true
  },
  {
   "id": "dev.moore.PaxConnect",
   "name": "PaxConnect",
-  "github": "Moore-developers/pax-connect-app"
+  "github": "Moore-developers/pax-connect-app",
+  "auto": true
  },
  {
   "id": "dev.murmury.app",
   "name": "Murmury",
-  "github": "GianlucaBave/murmury"
+  "github": "GianlucaBave/murmury",
+  "auto": true
  },
  {
   "id": "dev.muster.app",
   "name": "Muster",
-  "github": "josefchen/muster"
+  "github": "josefchen/muster",
+  "auto": true
  },
  {
   "id": "dev.myco.console",
   "name": "myco",
-  "github": "myco-ai/myco"
+  "github": "myco-ai/myco",
+  "auto": true
  },
  {
   "id": "dev.mygo.examples.aquarium",
   "name": "小海底",
-  "github": "echoVic/little-reef"
+  "github": "echoVic/little-reef",
+  "auto": true
  },
  {
   "id": "dev.mypack.builder",
   "name": "MyPack",
-  "github": "sinhong2011/mypack"
+  "github": "sinhong2011/mypack",
+  "auto": true
  },
  {
   "id": "dev.neatly.app",
   "name": "neatly",
-  "github": "alpozaydin/neatly"
+  "github": "alpozaydin/neatly",
+  "auto": true
  },
  {
   "id": "dev.nikiomori.reprise",
   "name": "Reprise",
-  "github": "nikiomori/reprise"
+  "github": "nikiomori/reprise",
+  "auto": true
  },
  {
   "id": "dev.nyne.pixes",
   "name": "pixes",
-  "github": "pixes-app/pixes"
+  "github": "pixes-app/pixes",
+  "auto": true
  },
  {
   "id": "dev.passlet.app",
   "name": "Passlet",
-  "github": "ParetoSecurity/passlet"
+  "github": "ParetoSecurity/passlet",
+  "auto": true
  },
  {
   "id": "dev.prism.manager",
   "name": "Prism",
-  "github": "FortoGraphy/prism-download-manager"
+  "github": "FortoGraphy/prism-download-manager",
+  "auto": true
  },
  {
   "id": "dev.rind.Rind",
   "name": "Rind",
-  "github": "ahjdzx/rind"
+  "github": "ahjdzx/rind",
+  "auto": true
  },
  {
   "id": "dev.ryware.disktree",
   "name": "Headroom",
-  "github": "Ryware/Headroom"
+  "github": "Ryware/Headroom",
+  "auto": true
  },
  {
   "id": "dev.spiegl.cloaker",
   "name": "Cloaker",
-  "github": "spieglt/Cloaker"
+  "github": "spieglt/Cloaker",
+  "auto": true
  },
  {
   "id": "dev.stackyard.stackyard",
   "name": "Stackyard",
-  "github": "AqibJavedZeepalm/stackyard"
+  "github": "AqibJavedZeepalm/stackyard",
+  "auto": true
  },
  {
   "id": "dev.tapestry.Tapestry",
   "name": "Tapestry",
-  "github": "HMDRAMS-DEV/tapestry"
+  "github": "HMDRAMS-DEV/tapestry",
+  "auto": true
  },
  {
   "id": "dev.tivano.Tivano",
   "name": "Tivano",
-  "github": "elijah7x/tivano"
+  "github": "elijah7x/tivano",
+  "auto": true
  },
  {
   "id": "dev.tranminhkhoi.satf",
   "name": "SATF",
-  "github": "tran-minh-khoi/SATF"
+  "github": "tran-minh-khoi/SATF",
+  "auto": true
  },
  {
   "id": "dev.tryomarchy.native",
   "name": "Try Omarchy",
-  "github": "omacom/try-omarchy"
+  "github": "omacom/try-omarchy",
+  "auto": true
  },
  {
   "id": "dev.voltip.desktop",
   "name": "Voltip",
-  "github": "sunerpy/voltip"
+  "github": "sunerpy/voltip",
+  "auto": true
  },
  {
   "id": "dev.yabbistir.app",
   "name": "yabbistir",
-  "github": "berkaygkc/yabbistir"
+  "github": "berkaygkc/yabbistir",
+  "auto": true
  },
  {
   "id": "do.koru.desktop",
   "name": "Koru",
-  "github": "koruworks/mono"
+  "github": "koruworks/mono",
+  "auto": true
  },
  {
   "id": "eduard.Porter",
   "name": "Port Menu",
-  "github": "wieandteduard/port-menu"
+  "github": "wieandteduard/port-menu",
+  "auto": true
  },
  {
   "id": "ee.qtech.plenty",
   "name": "Plenty",
-  "github": "klar-run/plenty"
+  "github": "klar-run/plenty",
+  "auto": true
  },
  {
   "id": "flowie.spokey.cn",
   "name": "Flowie",
-  "github": "wesleyel/flowie"
+  "github": "wesleyel/flowie",
+  "auto": true
  },
  {
   "id": "fr.julienxx.oss.terminal-notifier",
   "name": "terminal-notifier",
-  "github": "julienXX/terminal-notifier"
+  "github": "julienXX/terminal-notifier",
+  "auto": true
  },
  {
   "id": "fr.louisraille.NotchBuddy",
   "name": "Coucou",
-  "github": "Louis-CFM/coucou"
+  "github": "Louis-CFM/coucou",
+  "auto": true
  },
  {
   "id": "github.comvladimiryElectronMail",
   "name": "electron-mail",
-  "github": "vladimiry/ElectronMail"
+  "github": "vladimiry/ElectronMail",
+  "auto": true
  },
  {
   "id": "glass.kagerou.coluracetam",
   "name": "Coluracetam",
-  "github": "kageroumado/coluracetam"
+  "github": "kageroumado/coluracetam",
+  "auto": true
  },
  {
   "id": "glass.kagerou.dantrolene",
   "name": "Dantrolene",
-  "github": "kageroumado/dantrolene"
+  "github": "kageroumado/dantrolene",
+  "auto": true
  },
  {
   "id": "glass.kagerou.rilmazafone",
   "name": "Rilmazafone",
-  "github": "kageroumado/rilmazafone"
+  "github": "kageroumado/rilmazafone",
+  "auto": true
  },
  {
   "id": "input.MacOSCleaner",
   "name": "MacOSCleaner",
-  "github": "AlexTkDev/MacOSCleaner"
+  "github": "AlexTkDev/MacOSCleaner",
+  "auto": true
  },
  {
   "id": "io.addlayer.dbine",
   "name": "DBine",
-  "github": "addlayer-io/dbine"
+  "github": "addlayer-io/dbine",
+  "auto": true
  },
  {
   "id": "io.fanline.app",
   "name": "Fannic",
-  "github": "HanryYu/Fannic"
+  "github": "HanryYu/Fannic",
+  "auto": true
  },
  {
   "id": "io.github.01wil.OpenGestures",
   "name": "OpenGestures",
-  "github": "01wil/OpenGestures"
+  "github": "01wil/OpenGestures",
+  "auto": true
  },
  {
   "id": "io.github.0fuz.SSHTunnelManager",
   "name": "SSHTunnelManager",
-  "github": "0fuz/ssh-tunnel-manager"
+  "github": "0fuz/ssh-tunnel-manager",
+  "auto": true
  },
  {
   "id": "io.github._0xzerolight.AnkiMiner",
   "name": "AnkiMiner",
-  "github": "0xzerolight/anki_miner"
+  "github": "0xzerolight/anki_miner",
+  "auto": true
  },
  {
   "id": "io.github.aaronwong1999.ccx",
   "name": "ccx",
-  "github": "AaronWong1999/ccx"
+  "github": "AaronWong1999/ccx",
+  "auto": true
  },
  {
   "id": "io.github.ai-usage",
   "name": "Tokens on Track",
-  "github": "gnibu/tokens-on-track"
+  "github": "gnibu/tokens-on-track",
+  "auto": true
  },
  {
   "id": "io.github.aman-disk.AmanCheck",
   "name": "Aman Check",
-  "github": "MidZai/aman_check"
+  "github": "MidZai/aman_check",
+  "auto": true
  },
  {
   "id": "io.github.aman-disk.AmanDisk",
   "name": "Aman Disk",
-  "github": "MidZai/aman_disk"
+  "github": "MidZai/aman_disk",
+  "auto": true
  },
  {
   "id": "io.github.az-13.Mirrorcord",
   "name": "Mirrorcord",
-  "github": "az-13/mirrorcord"
+  "github": "az-13/mirrorcord",
+  "auto": true
  },
  {
   "id": "io.github.azmasm.hermit",
   "name": "Hermit",
-  "github": "azmasm/hermit"
+  "github": "azmasm/hermit",
+  "auto": true
  },
  {
   "id": "io.github.blinks44.hearth",
   "name": "Hearth",
-  "github": "Blinks44/hearth"
+  "github": "Blinks44/hearth",
+  "auto": true
  },
  {
   "id": "io.github.bouliw.Earshot",
   "name": "Earshot",
-  "github": "Bouliw/earshot"
+  "github": "Bouliw/earshot",
+  "auto": true
  },
  {
   "id": "io.github.burakfixlab.fixstat",
   "name": "FixStat",
-  "github": "Lapsely/fixstat"
+  "github": "Lapsely/fixstat",
+  "auto": true
  },
  {
   "id": "io.github.chattymin.poketokenbar",
   "name": "PokeTokenBar",
-  "github": "chattymin/PokeTokenBar"
+  "github": "chattymin/PokeTokenBar",
+  "auto": true
  },
  {
   "id": "io.github.chenmozhe008.shandian",
   "name": "闪电全能下载",
-  "github": "chenmozhe008/shandian-download"
+  "github": "chenmozhe008/shandian-download",
+  "auto": true
  },
  {
   "id": "io.github.clabeuhtegrite.cartouche.installer",
   "name": "Cartouche Installer",
-  "github": "cartouche-app/Cartouche"
+  "github": "cartouche-app/Cartouche",
+  "auto": true
  },
  {
   "id": "io.github.dortanes.openspatial",
   "name": "OpenSpatial",
-  "github": "dortanes/openspatial"
+  "github": "dortanes/openspatial",
+  "auto": true
  },
  {
   "id": "io.github.dracu-lah.tmplayer",
   "name": "TMPlayer",
-  "github": "dracu-lah/TMPlayer"
+  "github": "dracu-lah/TMPlayer",
+  "auto": true
  },
  {
   "id": "io.github.ender-wang.EdgeMark",
   "name": "EdgeMark",
-  "github": "Ender-Wang/EdgeMark"
+  "github": "Ender-Wang/EdgeMark",
+  "auto": true
  },
  {
   "id": "io.github.epaxpax.TransmissionRemoteGUI",
   "name": "Transmission Remote GUI",
-  "github": "epaxpax/transmission-remote-gui"
+  "github": "epaxpax/transmission-remote-gui",
+  "auto": true
  },
  {
   "id": "io.github.fgomsan.MultiScreenDock",
   "name": "MultiScreenDock",
-  "github": "fgomsan/MultiScreenDock"
+  "github": "fgomsan/MultiScreenDock",
+  "auto": true
  },
  {
   "id": "io.github.fratayaydn.nightkeys",
   "name": "NightKeys",
-  "github": "fratayaydn/nightkeys"
+  "github": "fratayaydn/nightkeys",
+  "auto": true
  },
  {
   "id": "io.github.geiserx.akou",
   "name": "akou",
-  "github": "GeiserX/akou"
+  "github": "GeiserX/akou",
+  "auto": true
  },
  {
   "id": "io.github.georgexie2333.usque",
   "name": "Usque",
-  "github": "GeorgeXie2333/usque-app"
+  "github": "GeorgeXie2333/usque-app",
+  "auto": true
  },
  {
   "id": "io.github.glebb.rocksmithconvert",
   "name": "RS Convert",
-  "github": "glebb/rocksmithconvert"
+  "github": "glebb/rocksmithconvert",
+  "auto": true
  },
  {
   "id": "io.github.goelir.IPTVMac",
   "name": "IPTVMac",
-  "github": "Goelir/IPTVMac"
+  "github": "Goelir/IPTVMac",
+  "auto": true
  },
  {
   "id": "io.github.grapedjuice.ytm-rs",
   "name": "ytm-rs",
-  "github": "grapedjuice/ytm-rs"
+  "github": "grapedjuice/ytm-rs",
+  "auto": true
  },
  {
   "id": "io.github.gyulyvgc.sniffnet",
   "name": "Sniffnet",
-  "github": "GyulyVGC/sniffnet"
+  "github": "GyulyVGC/sniffnet",
+  "auto": true
  },
  {
   "id": "io.github.hasanzadee.convertino",
   "name": "Convertino",
-  "github": "hasanzadee/convertino"
+  "github": "hasanzadee/convertino",
+  "auto": true
  },
  {
   "id": "io.github.hensobo.earthnow",
   "name": "EarthNow",
-  "github": "Hensobo/earth-now"
+  "github": "Hensobo/earth-now",
+  "auto": true
  },
  {
   "id": "io.github.hluk.CopyQ",
   "name": "CopyQ",
-  "github": "hluk/CopyQ"
+  "github": "hluk/CopyQ",
+  "auto": true
  },
  {
   "id": "io.github.iandifilippo.kumquat",
   "name": "Kumquat",
-  "github": "iandifilippo/Kumquat"
+  "github": "iandifilippo/Kumquat",
+  "auto": true
  },
  {
   "id": "io.github.jackson-cmd.claude-multi-desktop.app",
   "name": "Claude Multi Desktop",
-  "github": "jackson-cmd/claude-multi-desktop"
+  "github": "jackson-cmd/claude-multi-desktop",
+  "auto": true
  },
  {
   "id": "io.github.jma49.devot",
   "name": "Devot",
-  "github": "devot-notes/devot"
+  "github": "devot-notes/devot",
+  "auto": true
  },
  {
   "id": "io.github.jonathanlotan.Swivel",
   "name": "Swivel",
-  "github": "jonathanlotan/Swivel"
+  "github": "jonathanlotan/Swivel",
+  "auto": true
  },
  {
   "id": "io.github.karem505.RustyInbox",
   "name": "Rusty Inbox",
-  "github": "karem505/rusty-inbox"
+  "github": "karem505/rusty-inbox",
+  "auto": true
  },
  {
   "id": "io.github.kjeon10.BannerHither",
   "name": "BannerHither",
-  "github": "KJeon10/BannerHither"
+  "github": "KJeon10/BannerHither",
+  "auto": true
  },
  {
   "id": "io.github.kuddev.pebrel",
   "name": "Pebrel",
-  "github": "Kuddev/pebrel"
+  "github": "Kuddev/pebrel",
+  "auto": true
  },
  {
   "id": "io.github.lodestar-launcher",
   "name": "Lodestar",
-  "github": "leoAnimesh/lodestar"
+  "github": "leoAnimesh/lodestar",
+  "auto": true
  },
  {
   "id": "io.github.lordversa.v2mac",
   "name": "V2Mac",
-  "github": "v2macapp/v2mac"
+  "github": "v2macapp/v2mac",
+  "auto": true
  },
  {
   "id": "io.github.m-afham.AirCursor",
   "name": "AirCursor",
-  "github": "m-afham/AirCursor"
+  "github": "m-afham/AirCursor",
+  "auto": true
  },
  {
   "id": "io.github.mossfinch.perch",
   "name": "Perch",
-  "github": "mossfinch/perch"
+  "github": "mossfinch/perch",
+  "auto": true
  },
  {
   "id": "io.github.neoromantic.ai-usage.bar",
   "name": "AI Usage",
-  "github": "neoromantic/ai-usage"
+  "github": "neoromantic/ai-usage",
+  "auto": true
  },
  {
   "id": "io.github.notnaki.vane",
   "name": "Vane",
-  "github": "notnaki/vane"
+  "github": "notnaki/vane",
+  "auto": true
  },
  {
   "id": "io.github.omlahore.removemacai.app",
   "name": "RemoveMacAI",
-  "github": "omlahore/RemoveMacAI"
+  "github": "omlahore/RemoveMacAI",
+  "auto": true
  },
  {
   "id": "io.github.pendelinp.notfinder",
   "name": "NotFinder",
-  "github": "PendelinP/NotFinder"
+  "github": "PendelinP/NotFinder",
+  "auto": true
  },
  {
   "id": "io.github.qu1ncky.BatteryTray",
   "name": "BatteryTray",
-  "github": "qu1ncky/BatteryTray"
+  "github": "qu1ncky/BatteryTray",
+  "auto": true
  },
  {
   "id": "io.github.rheeloaded.paperpull",
   "name": "PaperPull",
-  "github": "rheeloaded/paperpull"
+  "github": "rheeloaded/paperpull",
+  "auto": true
  },
  {
   "id": "io.github.rostik32.zest",
   "name": "Zest",
-  "github": "rostik32/zest"
+  "github": "rostik32/zest",
+  "auto": true
  },
  {
   "id": "io.github.rsutcliffe.nightwatch",
   "name": "Nightwatch",
-  "github": "rsutcliffe/nightwatch"
+  "github": "rsutcliffe/nightwatch",
+  "auto": true
  },
  {
   "id": "io.github.s3onghyun.bulchimbeon",
   "name": "Bulchimbeon",
-  "github": "s3onghyun/bulchimbeon"
+  "github": "s3onghyun/bulchimbeon",
+  "auto": true
  },
  {
   "id": "io.github.slidesense",
   "name": "SlideSense",
-  "github": "shashvat1965/slidesense"
+  "github": "shashvat1965/slidesense",
+  "auto": true
  },
  {
   "id": "io.github.sopitz.MirrorAct",
   "name": "MirrorAct",
-  "github": "sopitz/MirrorAct"
+  "github": "sopitz/MirrorAct",
+  "auto": true
  },
  {
   "id": "io.github.steiale.lockplus",
   "name": "LockPlus",
-  "github": "steiale/lockplus"
+  "github": "steiale/lockplus",
+  "auto": true
  },
  {
   "id": "io.github.stelix-app.stelix",
   "name": "Stelix",
-  "github": "stelix-app/stelix"
+  "github": "stelix-app/stelix",
+  "auto": true
  },
  {
   "id": "io.github.tancheng33.tingo",
   "name": "Tingo",
-  "github": "tancheng33/tingo"
+  "github": "tancheng33/tingo",
+  "auto": true
  },
  {
   "id": "io.github.tombadash.mouser",
   "name": "Mouser",
-  "github": "TomBadash/Mouser"
+  "github": "TomBadash/Mouser",
+  "auto": true
  },
  {
   "id": "io.github.trenchrun.heres",
   "name": "Heres",
-  "github": "trenchrun/heres"
+  "github": "trenchrun/heres",
+  "auto": true
  },
  {
   "id": "io.github.typezero.macos",
   "name": "TypeZero",
-  "github": "nasadunadu/DictaZero"
+  "github": "nasadunadu/DictaZero",
+  "auto": true
  },
  {
   "id": "io.github.xevrion.hatchzip",
   "name": "HatchZip",
-  "github": "xevrion/hatchzip"
+  "github": "xevrion/hatchzip",
+  "auto": true
  },
  {
   "id": "io.github.ziago.lumerist",
   "name": "Lumerist",
-  "github": "ziago/Lumerist"
+  "github": "ziago/Lumerist",
+  "auto": true
  },
  {
   "id": "io.github.zinc75.JackMate",
   "name": "JackMate",
-  "github": "zinc75/JackMate"
+  "github": "zinc75/JackMate",
+  "auto": true
  },
  {
   "id": "io.glzr.glazewm",
   "name": "GlazeWM",
-  "github": "glzr-io/glazewm"
+  "github": "glzr-io/glazewm",
+  "auto": true
  },
  {
   "id": "io.iconcraft.mac",
   "name": "IconCraft",
-  "github": "gshipman223/IconCraft"
+  "github": "gshipman223/IconCraft",
+  "auto": true
  },
  {
   "id": "io.moamenbasel.puresnitch",
   "name": "PureFence",
-  "github": "momenbasel/purefence"
+  "github": "momenbasel/purefence",
+  "auto": true
  },
  {
   "id": "io.openrct2.OpenRCT2",
   "name": "OpenRCT2",
-  "github": "OpenRCT2/OpenRCT2"
+  "github": "OpenRCT2/OpenRCT2",
+  "auto": true
  },
  {
   "id": "io.salem.ScreenHint",
   "name": "ScreenHint",
-  "github": "salemhilal/ScreenHint"
+  "github": "salemhilal/ScreenHint",
+  "auto": true
  },
  {
   "id": "kagan.kg",
   "name": "kagan",
-  "github": "kagan-sh/kagan"
+  "github": "kagan-sh/kagan",
+  "auto": true
  },
  {
   "id": "local.cadenza.app",
   "name": "随言",
-  "github": "DragonKingIO/Cadenza-voice"
+  "github": "DragonKingIO/Cadenza-voice",
+  "auto": true
  },
  {
   "id": "local.couch.tv",
   "name": "Mac TV",
-  "github": "Arunprakaash/mac-tv"
+  "github": "Arunprakaash/mac-tv",
+  "auto": true
  },
  {
   "id": "local.ezntfs.setup",
   "name": "Install ezNTFS",
-  "github": "ixiehao/ezNTFS"
+  "github": "ixiehao/ezNTFS",
+  "auto": true
  },
  {
   "id": "local.gravitybox.app",
   "name": "GravityBox",
-  "github": "Enzoo404/gravitybox"
+  "github": "Enzoo404/gravitybox",
+  "auto": true
  },
  {
   "id": "local.iris.app",
   "name": "Iris",
-  "github": "imaxisXD/iris"
+  "github": "imaxisXD/iris",
+  "auto": true
  },
  {
   "id": "local.meetingme.desktop",
   "name": "Meeting Me",
-  "github": "Zonghang-FU/Meeting-Me"
+  "github": "Zonghang-FU/Meeting-Me",
+  "auto": true
  },
  {
   "id": "local.mixbar.audio",
   "name": "Mixbar",
-  "github": "lishuangqiang/mixbar"
+  "github": "lishuangqiang/mixbar",
+  "auto": true
  },
  {
   "id": "local.nxlibrary",
   "name": "NXLibrary",
-  "github": "Bium23/Arcane"
+  "github": "Bium23/Arcane",
+  "auto": true
  },
  {
   "id": "local.sysdata.menu",
   "name": "System Data Unpacked",
-  "github": "Jarvis322/macos-sysdata"
+  "github": "Jarvis322/macos-sysdata",
+  "auto": true
  },
  {
   "id": "local.y3.rakko",
   "name": "Rakko",
-  "github": "henryyu333/rakko"
+  "github": "henryyu333/rakko",
+  "auto": true
  },
  {
   "id": "me.him188.ani.app.desktop",
   "name": "Ani",
-  "github": "open-ani/animeko"
+  "github": "open-ani/animeko",
+  "auto": true
  },
  {
   "id": "me.lampcord.desktop",
   "name": "Lampcord",
-  "github": "l6t9/Lampcord"
+  "github": "l6t9/Lampcord",
+  "auto": true
  },
  {
   "id": "me.lencx.noi",
   "name": "Noi",
-  "github": "lencx/Noi"
+  "github": "lencx/Noi",
+  "auto": true
  },
  {
   "id": "me.mizorewww.rayon",
   "name": "Rayon",
-  "github": "mizorewww/Rayon"
+  "github": "mizorewww/Rayon",
+  "auto": true
  },
  {
   "id": "me.paolino.fastsapp",
   "name": "ZapFast",
-  "github": "crmne/zapfast"
+  "github": "crmne/zapfast",
+  "auto": true
  },
  {
   "id": "me.saffer.sill.mac",
   "name": "Sill",
-  "github": "Saffsanity/sill"
+  "github": "Saffsanity/sill",
+  "auto": true
  },
  {
   "id": "me.vladkens.wavo",
   "name": "Wavo",
-  "github": "vladkens/wavo-app"
+  "github": "vladkens/wavo-app",
+  "auto": true
  },
  {
   "id": "mn.tern.app",
   "name": "tern",
-  "github": "your-moon/tern"
+  "github": "your-moon/tern",
+  "auto": true
  },
  {
   "id": "net.crossmacro.CrossMacro",
   "name": "CrossMacro",
-  "github": "alper-han/CrossMacro"
+  "github": "alper-han/CrossMacro",
+  "auto": true
  },
  {
   "id": "net.knage.equaliser",
   "name": "Equaliser",
-  "github": "cvknage/equaliser"
+  "github": "cvknage/equaliser",
+  "auto": true
  },
  {
   "id": "net.yanue.V2rayU",
   "name": "V2rayU",
-  "github": "yanue/V2rayU"
+  "github": "yanue/V2rayU",
+  "auto": true
  },
  {
   "id": "nl.tudelft.tribler",
   "name": "tribler-8.4.3-arm",
-  "github": "Tribler/tribler"
+  "github": "Tribler/tribler",
+  "auto": true
  },
  {
   "id": "oneclick.screenshot.jp",
   "name": "LongScreenshot",
-  "github": "yusuke-114/LongScreenShot"
+  "github": "yusuke-114/LongScreenShot",
+  "auto": true
  },
  {
   "id": "org.alacritty",
   "name": "Alacritty",
-  "github": "alacritty/alacritty"
+  "github": "alacritty/alacritty",
+  "auto": true
  },
  {
   "id": "org.flowkeeper.Flowkeeper",
   "name": "Flowkeeper",
-  "github": "flowkeeper-org/fk-desktop"
+  "github": "flowkeeper-org/fk-desktop",
+  "auto": true
  },
  {
   "id": "org.gophie.Gophie",
   "name": "Gophie",
-  "github": "jankammerath/gophie"
+  "github": "jankammerath/gophie",
+  "auto": true
  },
  {
   "id": "org.kivy.osxlauncher",
   "name": "Kivy",
-  "github": "kivy/kivy"
+  "github": "kivy/kivy",
+  "auto": true
  },
  {
   "id": "org.ksholokhov.amr.mac",
   "name": "Audio & Music Remote",
-  "github": "1orgar/amr"
+  "github": "1orgar/amr",
+  "auto": true
  },
  {
   "id": "org.lazymount.native.preview",
   "name": "LazyMount",
-  "github": "yuanweize/LazyMount-Mac"
+  "github": "yuanweize/LazyMount-Mac",
+  "auto": true
  },
  {
   "id": "org.libremerge.LibreMerge",
   "name": "LibreMerge",
-  "github": "iagodpassos/libremerge"
+  "github": "iagodpassos/libremerge",
+  "auto": true
  },
  {
   "id": "org.macapk.launcher",
   "name": "Mac.apk",
-  "github": "kksimp/Mac.apk"
+  "github": "kksimp/Mac.apk",
+  "auto": true
  },
  {
   "id": "org.macshare.mac",
   "name": "TwinDesk",
-  "github": "InukaAsith/TwinDesk"
+  "github": "InukaAsith/TwinDesk",
+  "auto": true
  },
  {
   "id": "org.madebypatrick.apps2samsung",
   "name": "Apps2Samsung",
-  "github": "Apps2Samsung/Apps2Samsung"
+  "github": "Apps2Samsung/Apps2Samsung",
+  "auto": true
  },
  {
   "id": "org.myxterm.MyXterm",
   "name": "MyXterm",
-  "github": "adramelech/MyXterm"
+  "github": "adramelech/MyXterm",
+  "auto": true
  },
  {
   "id": "org.orbitstore.play",
   "name": "Orbit Play",
-  "github": "saawant12/orbit-play-ps5"
+  "github": "saawant12/orbit-play-ps5",
+  "auto": true
  },
  {
   "id": "org.resonant.community",
   "name": "Resonant Community",
-  "github": "tohmsc/resonant-community"
+  "github": "tohmsc/resonant-community",
+  "auto": true
  },
  {
   "id": "org.spotube.spotube",
   "name": "Spotube",
-  "github": "team-spotube/spotube"
+  "github": "team-spotube/spotube",
+  "auto": true
  },
  {
   "id": "org.tabbycat.PomoshProductiviyTimer",
   "name": "Pomosh",
-  "github": "stevenselcuk/Pomosh-macOS"
+  "github": "stevenselcuk/Pomosh-macOS",
+  "auto": true
  },
  {
   "id": "org.tablex.TableX",
   "name": "tablex",
-  "github": "tablex-org/tablex"
+  "github": "tablex-org/tablex",
+  "auto": true
  },
  {
   "id": "org.tigase.messenger.BeagleIM",
   "name": "BeagleIM",
-  "github": "tigase/beagle-im"
+  "github": "tigase/beagle-im",
+  "auto": true
  },
  {
   "id": "rocks.spotifast.Spotifast",
   "name": "Spotifast",
-  "github": "crmne/spotifast"
+  "github": "crmne/spotifast",
+  "auto": true
  },
  {
   "id": "rs.robius.robrix",
   "name": "Robrix",
-  "github": "project-robius/robrix"
+  "github": "project-robius/robrix",
+  "auto": true
  },
  {
   "id": "ru.kotuke.syntha",
   "name": "Syntha",
-  "github": "kotuke/syntha"
+  "github": "kotuke/syntha",
+  "auto": true
  },
  {
   "id": "rybo.Macmonitor",
   "name": "Macmonitor",
-  "github": "ryyansafar/MacMonitor"
+  "github": "ryyansafar/MacMonitor",
+  "auto": true
  },
  {
   "id": "sametsazak.mergen",
   "name": "mergen",
-  "github": "sametsazak/mergen"
+  "github": "sametsazak/mergen",
+  "auto": true
  },
  {
   "id": "si.kwant.mac",
   "name": "kwant",
-  "github": "alexsergivan/kwant"
+  "github": "alexsergivan/kwant",
+  "auto": true
  },
  {
   "id": "so.pen.herdr-gpui",
   "name": "Sheprd",
-  "github": "sheprd-labs/sheprd"
+  "github": "sheprd-labs/sheprd",
+  "auto": true
  },
  {
   "id": "studio.nazaroff.thrum",
   "name": "Thrum",
-  "github": "aonetimeusername/thrum"
+  "github": "aonetimeusername/thrum",
+  "auto": true
  },
  {
   "id": "top.piedol.kipimo",
   "name": "Kipimo",
-  "github": "piedol/kipimo"
+  "github": "piedol/kipimo",
+  "auto": true
  },
  {
   "id": "top.piedol.photon",
   "name": "Photon",
-  "github": "piedol/photon"
+  "github": "piedol/photon",
+  "auto": true
  },
  {
   "id": "top.piedol.tamka",
   "name": "Tamka",
-  "github": "piedol/tamka"
+  "github": "piedol/tamka",
+  "auto": true
  },
  {
   "id": "top.seanhub.LaunchManager",
   "name": "LaunchManager",
-  "github": "Sean10000/LaunchManager"
+  "github": "Sean10000/LaunchManager",
+  "auto": true
  },
  {
   "id": "video.patina.Patina",
   "name": "Patina",
-  "github": "jzbz/patina"
+  "github": "jzbz/patina",
+  "auto": true
  },
  {
   "id": "vision.antv.sive",
   "name": "Sive",
-  "github": "antvis/Sive"
+  "github": "antvis/Sive",
+  "auto": true
  },
  {
   "id": "voice-to-text-ai.VoiceToText",
   "name": "VoiceToText",
-  "github": "gug007/voice-to-text"
+  "github": "gug007/voice-to-text",
+  "auto": true
  },
  {
   "id": "wtf.d7.icanhazmusic",
   "name": "iCanHazMusic",
-  "github": "deseven/iCanHazMusic"
+  "github": "deseven/iCanHazMusic",
+  "auto": true
  },
  {
   "id": "wtf.tonho.omniget",
   "name": "omniget",
-  "github": "tonhowtf/omniget"
+  "github": "tonhowtf/omniget",
+  "auto": true
  },
  {
   "id": "zed.rainxch.githubstore",
   "name": "Komi-Store",
-  "github": "komi-store/komi-store"
+  "github": "komi-store/komi-store",
+  "auto": true
  },
  {
   "id": "installomator/aegisub",

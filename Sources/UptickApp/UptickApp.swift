@@ -80,6 +80,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
         !model.isBusy
     }
+
+    /// Quitting halfway through an install waits for it; the model answers when it is done.
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        guard model.isInstalling else { return .terminateNow }
+        model.quitAfterInstall = true
+        return .terminateLater
+    }
 }
 
 struct UptickApp: App {

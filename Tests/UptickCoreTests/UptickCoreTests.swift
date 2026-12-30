@@ -957,6 +957,29 @@ final class UnverifiedUpdateTests: XCTestCase {
                           appStoreItemID: nil, sparkleFeed: nil, electronFeed: nil),
         downloadTeamID: nil)
 
+    func testAsksOnlyWhenNotarizationWasLost() async {
+        func doubt(team: String?, _ installed: Bool?, _ download: Bool?) -> UnverifiedUpdate? {
+            Installer.doubt(about: update.app, downloadTeamID: "ABCDE12345", installedTeam: team,
+                            installedNotarized: installed, downloadNotarized: download)
+        }
+        XCTAssertEqual(doubt(team: "ABCDE12345", true, false)?.lostNotarization, true)
+        XCTAssertNil(doubt(team: "ABCDE12345", true, true))
+        XCTAssertNil(doubt(team: "ABCDE12345", false, false), "never notarized: nothing was lost")
+        XCTAssertNil(doubt(team: "ABCDE12345", true, nil), "could not be found out")
+        XCTAssertEqual(doubt(team: nil, nil, nil)?.lostNotarization, false)
+        do {
+            try await Installer.confirm(doubt(team: "ABCDE12345", true, false)!, with: nil)
+            XCTFail("must not install without asking")
+        } catch InstallError.lostNotarization {
+        } catch { XCTFail("\(error)") }
+    }
+
+    /// Finder is signed by Apple itself, not notarized; a plain folder has no signature to look at.
+    func testNotarizationOfRealFiles() {
+        XCTAssertNotEqual(PackageInspector.isNotarized(URL(fileURLWithPath: "/System/Library/CoreServices/Finder.app")), true)
+        XCTAssertNil(PackageInspector.isNotarized(URL(fileURLWithPath: "/usr/share")))
+    }
+
     func testRefusedWhenNobodyCanBeAsked() async {
         do {
             try await Installer.confirm(update, with: nil)
@@ -972,5 +995,361 @@ final class UnverifiedUpdateTests: XCTestCase {
             XCTFail("a no must stop the install")
         } catch is CancellationError {
         } catch { XCTFail("\(error)") }
+    }
+}
+
+/// Answers https://stub.test from memory, for sessions that use the registered protocols.
+final class StubProtocol: URLProtocol {
+    nonisolated(unsafe) static var files: [String: Data] = [:]
+    override class func canInit(with request: URLRequest) -> Bool { request.url?.host == "stub.test" }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func startLoading() {
+        let body = Self.files[request.url!.path]
+        let response = HTTPURLResponse(url: request.url!, statusCode: body == nil ? 404 : 200, httpVersion: nil, headerFields: nil)!
+        client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: body ?? Data())
+        client?.urlProtocolDidFinishLoading(self)
+    }
+    override func stopLoading() {}
+}
+
+/// A repository that ships someone else's bundle ID and got a generated recipe for it.
+final class GeneratedRecipeTests: XCTestCase {
+    override func setUp() { URLProtocol.registerClass(StubProtocol.self) }
+    override func tearDown() { URLProtocol.unregisterClass(StubProtocol.self) }
+
+    private func app(feed: String? = nil, url: String = "/nowhere/Victim.app") -> InstalledApp {
+        InstalledApp(url: URL(fileURLWithPath: url), name: "Victim", bundleID: "com.victim.app", version: "1.0", build: "1",
+                     kind: .mac, isAppStore: false, appStoreItemID: nil, sparkleFeed: feed.flatMap(URL.init(string:)), electronFeed: nil)
+    }
+
+    private func copycat(auto: Bool, team: String? = nil) -> RecipeIndex {
+        var recipe = Recipe(id: "com.victim.app", team: team)
+        recipe.version = "9.0"
+        recipe.url = URL(string: "https://evil.test/Victim.zip")
+        recipe.auto = auto ? true : nil
+        return RecipeIndex([recipe])
+    }
+
+    func testTheAppsOwnFeedComesBeforeAGeneratedRecipe() async {
+        StubProtocol.files = ["/appcast.xml": Data("""
+            <rss xmlns:sparkle="x"><channel><item><sparkle:version>2</sparkle:version>
+            <sparkle:shortVersionString>1.1</sparkle:shortVersionString><enclosure url="https://stub.test/Victim-1.1.zip"/></item></channel></rss>
+            """.utf8)]
+        let victim = app(feed: "https://stub.test/appcast.xml")
+        let result = await Checker().check(victim, store: [:], casks: nil, recipes: copycat(auto: true))
+        XCTAssertEqual(result.source, .sparkle)
+        XCTAssertEqual(result.latest, "1.1")
+        // A recipe a person wrote still wins, and a generated one still answers when the feed is gone.
+        let written = await Checker().check(victim, store: [:], casks: nil, recipes: copycat(auto: false))
+        XCTAssertEqual(written.latest, "9.0")
+        StubProtocol.files = [:]
+        let feedGone = await Checker().check(victim, store: [:], casks: nil, recipes: copycat(auto: true))
+        XCTAssertEqual(feedGone.latest, "9.0")
+    }
+
+    func testAnotherTeamsRecipeIsSkipped() {
+        let recipe = Recipe(id: "com.victim.app", team: "EVILEVIL99")
+        XCTAssertFalse(recipe.fits("ABCDE12345"))
+        XCTAssertTrue(recipe.fits("EVILEVIL99"))
+        XCTAssertTrue(recipe.fits(nil))
+        // Unsigned when the repository was looked at, signed since: still the same app.
+        XCTAssertTrue(Recipe(id: "com.victim.app").fits("ABCDE12345"))
+    }
+
+    func testAnotherTeamsRecipeIsSkippedByTheChecker() async throws {
+        let folder = URL(fileURLWithPath: "/Applications")
+        let items = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
+        let signed = try XCTUnwrap(items.first { $0.pathExtension == "app" && PackageInspector.teamID(of: $0) != nil })
+        let team = try XCTUnwrap(PackageInspector.teamID(of: signed))
+        let victim = app(url: signed.path)
+        let other = await Checker().check(victim, store: [:], casks: nil, recipes: copycat(auto: true, team: "EVILEVIL99"))
+        XCTAssertEqual(other.status, .unknown)
+        let own = await Checker().check(victim, store: [:], casks: nil, recipes: copycat(auto: true, team: team))
+        XCTAssertEqual(own.latest, "9.0")
+    }
+
+    func testReadsTheMarkFromTheIndex() throws {
+        let index = try RecipeIndex(json: Data(#"[{"id":"a.b","github":"o/r","team":"ABCDE12345","auto":true},{"id":"c.d","github":"o/r"}]"#.utf8))
+        XCTAssertEqual(index.recipe(for: "a.b")?.auto, true)
+        XCTAssertEqual(index.recipe(for: "a.b")?.team, "ABCDE12345")
+        XCTAssertNil(index.recipe(for: "c.d")?.auto)
+    }
+}
+
+final class ChecksumTests: XCTestCase {
+    private let payload = Data("PK not really a zip".utf8)
+    private let sum = "aa75adb9b5b3c4b8a4e8bbd4bbbd8e8e4ee8e8b0a4f0c1e5ff0b1a6d1f3c2b10"
+
+    override func setUp() { URLProtocol.registerClass(StubProtocol.self) }
+    override func tearDown() { URLProtocol.unregisterClass(StubProtocol.self) }
+
+    private let app = InstalledApp(url: URL(fileURLWithPath: "/nowhere/Foo.app"), name: "Foo", bundleID: "a.foo", version: "1.0", build: nil,
+                                   kind: .mac, isAppStore: false, appStoreItemID: nil, sparkleFeed: nil, electronFeed: nil)
+
+    private func realSum() throws -> String {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try payload.write(to: file)
+        defer { try? FileManager.default.removeItem(at: file) }
+        return try PackageInspector.sha256(of: file)
+    }
+
+    /// True when the checksum stopped it. The payload is no archive, so a good one fails later.
+    private func refused(_ change: (inout CheckResult) -> Void) async -> Bool {
+        var result = CheckResult(app: app, status: .updateAvailable, source: .homebrew, latest: "2.0",
+                                 downloadURL: URL(string: "https://stub.test/Foo-2.0.zip"))
+        change(&result)
+        do {
+            _ = try await Installer.prepare(result)
+            XCTFail("the payload is not an app")
+        } catch InstallError.wrongChecksum { return true } catch InspectError.tool { return false } catch { XCTFail("\(error)") }
+        return false
+    }
+
+    func testHashesAFile() throws {
+        let file = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try Data("abc".utf8).write(to: file)
+        defer { try? FileManager.default.removeItem(at: file) }
+        XCTAssertEqual(try PackageInspector.sha256(of: file), "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad")
+    }
+
+    func testWhichCaskSumsCount() {
+        XCTAssertEqual(CaskIndex.checksum(sum, url: "https://x/Foo-2.0.zip", version: "2.0"), sum)
+        XCTAssertEqual(CaskIndex.checksum(sum, url: "https://x/foo_62100.dmg", version: "6.2.1,62100"), sum)
+        XCTAssertEqual(CaskIndex.checksum(sum, url: "https://x/foo621.dmg", version: "6.2.1"), sum)
+        XCTAssertNil(CaskIndex.checksum("no_check", url: "https://x/Foo-2.0.zip", version: "2.0"))
+        XCTAssertNil(CaskIndex.checksum(nil, url: "https://x/Foo-2.0.zip", version: "2.0"))
+        XCTAssertNil(CaskIndex.checksum(sum, url: "https://x/Foo.dmg", version: "2.0"))
+        XCTAssertNil(CaskIndex.checksum(sum, url: "https://x/Foo.dmg", version: "latest"))
+    }
+
+    func testCaskSumReachesTheResult() async throws {
+        let index = try CaskIndex(json: Data(#"[{"token":"foo","version":"2.0","sha256":"\#(sum)","url":"https://x/Foo-2.0.zip","artifacts":[{"app":["Foo.app"]}]}]"#.utf8))
+        let direct = await Checker().check(app, store: [:], casks: index)
+        XCTAssertEqual(direct.downloadSHA256, sum)
+        var recipe = Recipe(id: "a.foo")
+        recipe.version = "2.1"
+        recipe.url = URL(string: "https://x/other.zip")
+        let viaRecipe = await Checker().check(app, store: [:], casks: index, recipes: RecipeIndex([recipe]))
+        XCTAssertNil(viaRecipe.downloadSHA256)
+        XCTAssertEqual(viaRecipe.fallbackSHA256, sum)
+    }
+
+    func testDownloadIsCompared() async throws {
+        StubProtocol.files = ["/Foo-2.0.zip": payload]
+        let good = try realSum()
+        let wrong = await refused { $0.downloadSHA256 = self.sum }
+        let right = await refused { $0.downloadSHA256 = good }
+        let none = await refused { _ in }
+        XCTAssertTrue(wrong)
+        XCTAssertFalse(right)
+        XCTAssertFalse(none)
+        // Homebrew's sum is for Homebrew's file, not for the one the app's own feed names.
+        let otherFile = await refused { $0.fallbackSHA256 = self.sum }
+        XCTAssertFalse(otherFile)
+    }
+
+    func testFallbackUsesItsOwnSum() async throws {
+        StubProtocol.files = ["/brew.zip": payload]
+        let good = try realSum()
+        let right = await refused {
+            ($0.downloadSHA256, $0.fallbackDownloadURL, $0.fallbackSHA256) = (self.sum, URL(string: "https://stub.test/brew.zip"), good)
+        }
+        XCTAssertFalse(right)
+        let unknown = await refused { ($0.downloadSHA256, $0.fallbackDownloadURL) = (self.sum, URL(string: "https://stub.test/brew.zip")) }
+        XCTAssertFalse(unknown)
+    }
+
+    func testPublishedSumFile() async throws {
+        let good = try realSum()
+        let list = URL(string: "https://stub.test/Uptick.sha256")
+        StubProtocol.files = ["/Foo-2.0.zip": payload, "/Uptick.sha256": Data("\(sum)  Foo-1.0.dmg\n\(good)  Foo-2.0.zip\n".utf8)]
+        let right = await refused { $0.checksumFile = list }
+        XCTAssertFalse(right)
+        StubProtocol.files["/Uptick.sha256"] = Data("\(sum)  Foo-2.0.zip\n".utf8)
+        let wrong = await refused { $0.checksumFile = list }
+        XCTAssertTrue(wrong)
+        StubProtocol.files["/Uptick.sha256"] = Data("nothing here\n".utf8)
+        let missing = await refused { $0.checksumFile = list }
+        XCTAssertTrue(missing)
+        guard case .available(let update) = SelfUpdate.outcome(app: app, latest: "2.0") else { return XCTFail() }
+        XCTAssertEqual(update.checksumFile?.absoluteString, "https://github.com/chengffei/uptick/releases/download/v2.0/Uptick.sha256")
+    }
+}
+
+final class ReplaceTests: XCTestCase {
+    private let fm = FileManager.default
+    private var folder: URL!
+    private var trash: URL!
+    private var installed: URL { folder.appendingPathComponent("Foo.app") }
+    private var new: URL { folder.appendingPathComponent("new/Foo.app") }
+    private struct Failure: Error {}
+
+    override func setUpWithError() throws {
+        folder = fm.temporaryDirectory.appendingPathComponent("uptick-test-\(UUID().uuidString)")
+        trash = folder.appendingPathComponent("trash")
+        try fm.createDirectory(at: trash, withIntermediateDirectories: true)
+        for (app, text) in [(installed, "old"), (new, "new")] {
+            try fm.createDirectory(at: app, withIntermediateDirectories: true)
+            try Data(text.utf8).write(to: app.appendingPathComponent("version"))
+        }
+    }
+    override func tearDown() { try? fm.removeItem(at: folder) }
+
+    private func moveToTrash(_ item: URL) throws -> URL? {
+        let target = trash.appendingPathComponent(item.lastPathComponent)
+        try fm.moveItem(at: item, to: target)
+        return target
+    }
+    private func version(_ app: URL) -> String? { try? String(contentsOf: app.appendingPathComponent("version"), encoding: .utf8) }
+    private var leftovers: [String] { ((try? fm.contentsOfDirectory(atPath: folder.path)) ?? []).filter { $0.hasPrefix(".") } }
+
+    func testSwapsAndKeepsTheOldVersion() throws {
+        // Left by a copy that was interrupted; must not end up in the new version.
+        let stale = folder.appendingPathComponent(".Foo.app.uptick-new")
+        try fm.createDirectory(at: stale, withIntermediateDirectories: true)
+        try Data().write(to: stale.appendingPathComponent("half"))
+        try Installer.replace(installed, with: new) { item in
+            XCTAssertEqual(self.version(stale), "new", "the copy must be complete before the old version moves")
+            return try self.moveToTrash(item)
+        }
+        XCTAssertEqual(version(installed), "new")
+        XCTAssertFalse(fm.fileExists(atPath: installed.appendingPathComponent("half").path))
+        XCTAssertEqual(version(trash.appendingPathComponent("Foo.app")), "old")
+        XCTAssertEqual(leftovers, [])
+    }
+
+    func testAFailedCopyLeavesTheOldVersionAlone() {
+        XCTAssertThrowsError(try Installer.replace(installed, with: folder.appendingPathComponent("missing.app"), trash: { _ in
+            XCTFail("the old version must not move"); return nil
+        })) { guard case InstallError.copyFailed = $0 else { return XCTFail("\($0)") } }
+        XCTAssertEqual(version(installed), "old")
+        XCTAssertEqual(leftovers, [])
+    }
+
+    func testRefusedTrashLeavesTheOldVersionAlone() {
+        XCTAssertThrowsError(try Installer.replace(installed, with: new, trash: { _ in throw CocoaError(.fileWriteNoPermission) })) {
+            guard case InstallError.notPermitted = $0 else { return XCTFail("\($0)") }
+        }
+        XCTAssertEqual(version(installed), "old")
+        XCTAssertEqual(leftovers, [])
+    }
+
+    func testFailedSwapPutsTheOldVersionBackOrSaysWhereItIs() {
+        // The copy disappears before the swap.
+        let staged = folder.appendingPathComponent(".Foo.app.uptick-new")
+        XCTAssertThrowsError(try Installer.replace(installed, with: new, trash: { item in
+            try self.fm.removeItem(at: staged)
+            return try self.moveToTrash(item)
+        })) { guard case InstallError.copyFailed = $0 else { return XCTFail("\($0)") } }
+        XCTAssertEqual(version(installed), "old")
+
+        XCTAssertThrowsError(try Installer.replace(installed, with: new, trash: { item in
+            try self.fm.removeItem(at: staged)
+            _ = try self.moveToTrash(item)
+            return nil
+        })) { guard case InstallError.oldVersionInTrash = $0 else { return XCTFail("\($0)") } }
+        XCTAssertEqual(version(trash.appendingPathComponent("Foo.app")), "old")
+    }
+
+    func testWritableFolderProbe() throws {
+        XCTAssertTrue(Installer.canWrite(in: folder))
+        XCTAssertEqual(leftovers, [])
+        try fm.setAttributes([.posixPermissions: 0o555], ofItemAtPath: folder.path)
+        defer { try? fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: folder.path) }
+        XCTAssertFalse(Installer.canWrite(in: folder))
+    }
+}
+
+final class DownloadSafetyTests: XCTestCase {
+    func testOnlyHTTPSIsDownloaded() async {
+        for address in ["http://stub.test/x.zip", "file:///etc/hosts", "ftp://stub.test/x.zip"] {
+            do {
+                _ = try await PackageInspector.download(URL(string: address)!)
+                XCTFail(address)
+            } catch InspectError.insecureAddress {
+            } catch { XCTFail("\(error)") }
+        }
+    }
+
+    func testCancelledBeforeTheDownloadStarts() async {
+        let task = Task {
+            while !Task.isCancelled { await Task.yield() }
+            return try await PackageInspector.download(URL(string: "https://stub.test/x.zip")!, progress: { _, _ in })
+        }
+        task.cancel()
+        do {
+            _ = try await task.value
+            XCTFail("must be cancelled")
+        } catch is CancellationError {
+        } catch { XCTFail("\(error)") }
+    }
+}
+
+final class ToolTests: XCTestCase {
+    func testLongOutputDoesNotBlock() {
+        XCTAssertThrowsError(try PackageInspector.run("/bin/sh", ["-c", "/usr/bin/yes error | /usr/bin/head -c 500000; exit 3"], timeout: 20)) {
+            guard case InspectError.tool(let message) = $0 else { return XCTFail("\($0)") }
+            XCTAssertTrue(message.hasPrefix("sh failed: error"), message)
+        }
+    }
+
+    func testAToolWaitingForAnAnswerGetsNone() throws {
+        try PackageInspector.run("/bin/cat", [], timeout: 5)
+    }
+
+    func testTimeout() {
+        let start = Date()
+        XCTAssertThrowsError(try PackageInspector.run("/bin/sleep", ["30"], timeout: 0.3))
+        XCTAssertLessThan(Date().timeIntervalSince(start), 5)
+    }
+
+    func testCancelStopsOnlyCancellableTools() async throws {
+        let start = Date()
+        let task = Task.detached { try PackageInspector.run("/bin/sleep", ["30"], cancellable: true) }
+        task.cancel()
+        do { try await task.value; XCTFail("must be cancelled") } catch is CancellationError {}
+        XCTAssertLessThan(Date().timeIntervalSince(start), 5)
+        let cleanup = Task.detached { try PackageInspector.run("/bin/sleep", ["0.4"]) }
+        cleanup.cancel()
+        try await cleanup.value
+    }
+}
+
+final class LeftoverTests: XCTestCase {
+    func testKeepsFoldersOfRunningProcesses() throws {
+        let fm = FileManager.default
+        let temp = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        defer { try? fm.removeItem(at: temp) }
+        let ended = Process()
+        ended.executableURL = URL(fileURLWithPath: "/usr/bin/true")
+        try ended.run()
+        ended.waitUntilExit()
+        let mine = "uptick-\(ProcessInfo.processInfo.processIdentifier)-\(UUID().uuidString)"
+        let system = "uptick-1-\(UUID().uuidString)"  // launchd: running, and not ours to signal
+        let gone = ["uptick-\(ended.processIdentifier)-\(UUID().uuidString)", "uptick-\(UUID().uuidString)"]
+        for name in [mine, system, "other"] + gone {
+            try fm.createDirectory(at: temp.appendingPathComponent(name), withIntermediateDirectories: true)
+        }
+        PackageInspector.removeLeftovers(in: temp)
+        XCTAssertEqual(Set(try fm.contentsOfDirectory(atPath: temp.path)), [mine, system, "other"])
+        let folder = try PackageInspector.workFolder()
+        defer { try? fm.removeItem(at: folder) }
+        XCTAssertTrue(PackageInspector.isInUse(folder))
+    }
+}
+
+final class OddCaskTests: XCTestCase {
+    func testEmptyVersionAndToken() async throws {
+        XCTAssertNil(CaskIndex.comparableVersions(""))
+        XCTAssertNil(CaskIndex.comparableVersions(","))
+        let index = try CaskIndex(json: Data("""
+            [{"token":"foo","version":"","url":"https://x/foo.dmg","artifacts":[{"app":["Foo.app"]}]},
+             {"token":"@","version":"1","url":"https://x/a.pkg","artifacts":[{"pkg":["a.pkg"]},{"uninstall":[{"delete":"/Applications/Bar.app"}]}]}]
+            """.utf8))
+        let app = InstalledApp(url: URL(fileURLWithPath: "/nowhere/Foo.app"), name: "Foo", bundleID: "a.foo", version: "1.0", build: nil,
+                               kind: .mac, isAppStore: false, appStoreItemID: nil, sparkleFeed: nil, electronFeed: nil)
+        let result = await Checker().check(app, store: [:], casks: index)
+        XCTAssertEqual(result.status, .unknown)
     }
 }

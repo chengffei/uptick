@@ -24,6 +24,7 @@ recipes/installomator-resolved.json (written daily by the Installomator workflow
 too: each entry carries a version and download already resolved, so Uptick runs no shell.
 recipes/github-apps.json (written weekly by the GitHub apps workflow) holds recipes like the
 .yml ones, generated from each app's latest release; a .yml recipe for the same app wins.
+They are marked "auto", and Uptick tries them only after the feeds the app itself declares.
 recipes/installomator.json (written by import-installomator.py) is appended as is: those
 entries match apps by file name and Team ID ("app", "team") instead of bundle identifier.
 """
@@ -100,7 +101,7 @@ def main():
             if not (r.get("id") and re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", r.get("github", ""))):
                 errors.append(f"github-apps.json: incomplete entry {r.get('id')}")
             elif r["id"] not in ids:
-                recipes.append(r)
+                recipes.append({**r, "auto": True})
     if IMPORTED.exists():
         for r in json.loads(IMPORTED.read_text(encoding="utf-8")):
             if not (r.get("id") and r.get("app") and re.fullmatch(r"[A-Z0-9]{10}", r.get("team", "")) and r.get("github")):

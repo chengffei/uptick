@@ -35,6 +35,11 @@ public struct CheckResult: Sendable {
     /// Homebrew's download for the same app, tried when `downloadURL` fails
     /// (Bilibili's own feed points Macs at a Windows path that answers 404).
     public internal(set) var fallbackDownloadURL: URL? = nil
+    /// What the file at `downloadURL`, or at `fallbackDownloadURL`, must hash to, if Homebrew says.
+    var downloadSHA256: String? = nil
+    var fallbackSHA256: String? = nil
+    /// A published `shasum` file naming the download (Uptick's own releases).
+    var checksumFile: URL? = nil
     /// When the latest version was published, if the source says (Homebrew does not).
     public internal(set) var releaseDate: Date? = nil
     /// Set when the download is a vendor installer app to open rather than the app itself.
@@ -49,6 +54,12 @@ public struct CheckResult: Sendable {
     /// A source was found, but it serves something older than what is installed, so it cannot say
     /// whether a newer version exists. See `LearnedVersions.apply`.
     public var sourceIsBehind: Bool { status == .unknown && source != nil && latest != nil }
+
+    /// Homebrew's file for the same app, with the checksum that goes with it.
+    mutating func setFallback(_ cask: Cask?) {
+        fallbackDownloadURL = cask?.downloadURL
+        fallbackSHA256 = cask?.sha256
+    }
 
     /// This row once its update is in place, with the app as it now is on disk.
     public func afterInstalling(_ app: InstalledApp) -> CheckResult {
@@ -127,8 +138,9 @@ public struct Checker {
             return result
         }
         // A recipe is curated for this app, so it wins over what the app declares.
-        if let recipe = recipes?.recipe(for: app.bundleID), var result = await check(app, recipe: recipe) {
-            result.fallbackDownloadURL = casks?.cask(for: app)?.downloadURL
+        let recipe = recipes?.recipe(for: app.bundleID)
+        if let recipe, recipe.auto != true, var result = await check(app, recipe: recipe) {
+            result.setFallback(casks?.cask(for: app))
             return result
         }
         if let feed = app.sparkleFeed,
@@ -146,14 +158,22 @@ public struct Checker {
                                      source: .sparkle, latest: display, downloadURL: item.downloadURL,
                                      confident: sameMajor(app.version, display))
             result.releaseDate = item.pubDate
-            result.fallbackDownloadURL = casks?.cask(for: app)?.downloadURL
+            result.setFallback(casks?.cask(for: app))
             return result
         }
         if let feed = app.electronFeed, let (latest, download, date) = await electronRelease(feed) {
             var result = compare(app, latest: latest, source: .electron)
             result.downloadURL = download
             result.releaseDate = date
-            result.fallbackDownloadURL = casks?.cask(for: app)?.downloadURL
+            result.setFallback(casks?.cask(for: app))
+            return result
+        }
+        // A generated recipe was reviewed by nobody and any repository can claim a bundle ID, so
+        // the feeds the app itself declares come first. Before Homebrew, whose match can rest on
+        // the file name alone; an ID that Homebrew names gets no generated recipe.
+        if let recipe, recipe.auto == true, recipe.team == nil || recipe.fits(PackageInspector.teamID(of: app.url)),
+           var result = await check(app, recipe: recipe) {
+            result.setFallback(casks?.cask(for: app))
             return result
         }
         if let cask = casks?.cask(for: app), let parts = CaskIndex.comparableVersions(cask.version) {
@@ -175,6 +195,7 @@ public struct Checker {
                 var result = CheckResult(app: app, status: newer ? .updateAvailable : .upToDate,
                                          source: .homebrew, latest: parts[0], downloadURL: cask.downloadURL,
                                          confident: alreadyHave || sameMajor(app.version, parts[0]))
+                result.downloadSHA256 = cask.sha256
                 result.installerApp = cask.installerApp
                 result.updatesInApp = cask.installerApp != nil && app.hasOwnUpdater
                 return result

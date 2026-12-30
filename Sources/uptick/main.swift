@@ -96,6 +96,8 @@ if arguments.first == "install" {
             case .openedInstaller(let file):
                 print("\(name): opened installer \(file.path)")
             }
+        } catch InstallError.lostNotarization {
+            print("\(name): the installed version is notarized by Apple and the download is not; pass --allow-unverified to install anyway")
         } catch InstallError.unverifiedDeveloper {
             print("\(name): the installed copy has no developer ID to compare with; pass --allow-unverified to install anyway")
         } catch {

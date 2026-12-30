@@ -119,6 +119,9 @@ def main():
             continue
         r = state[repo]
         recipe = {"id": app_id, "name": r["app"].removesuffix(".app"), "github": repo}
+        # Uptick skips the recipe when the installed copy is signed by another team.
+        if r.get("team"):
+            recipe["team"] = r["team"]
         if r.get("prerelease"):
             recipe["prerelease"] = True
         recipes.append(recipe)

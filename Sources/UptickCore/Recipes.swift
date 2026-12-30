@@ -33,7 +33,10 @@ public struct Recipe: Codable, Sendable, Equatable {
     /// Imported recipes (Installomator labels) have no bundle identifier: they match an app
     /// by file name ("Foo.app") and its signing Team ID together.
     public var app: String?
+    /// In a generated recipe (`auto`): who signed the repository's app when it was looked at.
     public var team: String?
+    /// Generated from a GitHub release by the weekly workflow, not written by a person.
+    public var auto: Bool?
     /// Installomator labels that compute their version with shell are resolved daily on GitHub
     /// Actions into these plain values, so Uptick compares and downloads without running anything.
     public var version: String?
@@ -59,6 +62,13 @@ public struct Recipe: Codable, Sendable, Equatable {
     var versionRule: VersionRule? {
         guard let installed, let installedMatch else { return nil }
         return VersionRule(file: installed, match: installedMatch)
+    }
+
+    /// False when the installed copy is signed by someone other than the repository's app: then the
+    /// repository only shares the bundle ID. Without a team ID on either side there is no telling.
+    func fits(_ installedTeam: String?) -> Bool {
+        guard let team, let installedTeam else { return true }
+        return team == installedTeam
     }
 
     func headerFields(arm64: Bool) -> [String: String] {

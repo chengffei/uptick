@@ -128,3 +128,9 @@
 "The installed copy carries no developer ID to compare with, and the download carries none either." = "已安裝的這份沒有開發者 ID，無從比對；下載包也沒有。";
 "Install Anyway" = "仍要安裝";
 "The developer of the download could not be verified, so nothing was installed." = "無法核實下載包的開發者，沒有安裝。";
+"The download address does not use https, so nothing was downloaded." = "下載位址不是 https，沒有下載。";
+"The new version could not be put in place, and the old one is in the Trash. Move it back from there. (%@)" = "新版本沒能放到位，舊版本在垃圾桶裡，請從那裡移回原處。（%@）";
+"The download does not match its published checksum, so nothing was installed." = "下載包與公布的校驗值不一致，沒有安裝。";
+"This %@ update is not notarized by Apple." = "這次 %@ 更新沒有經過 Apple 公證。";
+"The installed version is. The download is signed by the same developer, but Apple has not checked it for malware." = "已安裝的版本是公證過的。下載包由同一開發者簽名，但 Apple 沒有檢查過它是否含惡意軟體。";
+"Apple notarized the installed version but not the download, so nothing was installed." = "已安裝的版本經過 Apple 公證，下載包沒有，因此沒有安裝。";

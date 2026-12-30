@@ -36,8 +36,10 @@ public enum SelfUpdate {
     static func outcome(app: InstalledApp?, latest: String?) -> Outcome {
         guard let app, let latest else { return .failed }
         guard Version(app.version) < Version(latest) else { return .current }
-        return .available(CheckResult(
-            app: app, status: .updateAvailable, source: .github, latest: latest,
-            downloadURL: URL(string: "https://github.com/\(repo)/releases/download/v\(latest)/Uptick.zip")))
+        let folder = "https://github.com/\(repo)/releases/download/v\(latest)"
+        var update = CheckResult(app: app, status: .updateAvailable, source: .github, latest: latest,
+                                 downloadURL: URL(string: "\(folder)/Uptick.zip"))
+        update.checksumFile = URL(string: "\(folder)/Uptick.sha256")
+        return .available(update)
     }
 }

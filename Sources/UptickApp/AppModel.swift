@@ -56,6 +56,11 @@ final class AppModel {
     /// Update All counts as busy between apps, so closing the window does not quit after the first.
     var isBusy: Bool { jobs.values.contains(.working) || selfUpdateJob == .working || updatingAll }
 
+    /// An app is being quit or replaced; quitting Uptick now would leave that half done.
+    var isInstalling: Bool { stages.values.contains(.installing) }
+    /// The user quit Uptick during an install. It ends once that is over, and starts nothing new.
+    @ObservationIgnored var quitAfterInstall = false
+
     private func trackBatch(_ old: [URL: Job]) {
         for (url, job) in jobs where job == .working { batch.insert(url) }
         for url in batch where old[url] == .working && jobs[url] != .working { batchDone.insert(url) }
@@ -333,15 +338,19 @@ final class AppModel {
         tasks[url]?.cancel()
     }
 
-    /// The installed copy has no developer ID, so the download cannot be matched to its developer.
-    /// Says so, and installs only if the user chooses to.
+    /// The installed copy has no developer ID, so the download cannot be matched to its developer; or Apple
+    /// notarized the installed copy and not the download. Says so, and installs only if the user chooses to.
     static let confirmUnverified: UnverifiedConfirmation = { update in
         await MainActor.run {
             let alert = NSAlert()
             alert.alertStyle = .warning
-            alert.messageText = String(format: NSLocalizedString("Uptick cannot verify the developer of this %@ update.", comment: ""),
+            alert.messageText = String(format: update.lostNotarization
+                                       ? NSLocalizedString("This %@ update is not notarized by Apple.", comment: "")
+                                       : NSLocalizedString("Uptick cannot verify the developer of this %@ update.", comment: ""),
                                        update.app.displayName)
-            alert.informativeText = update.downloadTeamID.map {
+            alert.informativeText = update.lostNotarization
+                ? NSLocalizedString("The installed version is. The download is signed by the same developer, but Apple has not checked it for malware.", comment: "")
+                : update.downloadTeamID.map {
                 String(format: NSLocalizedString("The installed copy carries no developer ID to compare with. The download is signed by team %@.", comment: ""), $0)
             } ?? NSLocalizedString("The installed copy carries no developer ID to compare with, and the download carries none either.", comment: "")
             // Cancel is the default button: Return must not install it.
@@ -412,15 +421,23 @@ final class AppModel {
         let result = update.result
         let url = result.app.url
         let triedBefore = jobs[url] == .waitingToQuit
+        // Only `update` holds it from here, so neither a refresh nor quitting Uptick can take the
+        // files away during the install.
+        ready[url] = nil
+        guard !quitAfterInstall else {
+            update.discard()
+            jobs[url] = nil
+            return
+        }
         jobs[url] = .working
         stages[url] = .installing
         defer {
             stages[url] = nil
+            if quitAfterInstall, !isInstalling { NSApp.reply(toApplicationShouldTerminate: true) }
             endWork()
         }
         do {
             let info = try await Installer.install(update, force: force)
-            ready[url] = nil
             refusesToQuit.remove(url)
             update.discard()
             remember(result, info)
@@ -432,11 +449,9 @@ final class AppModel {
             if triedBefore { refusesToQuit.insert(url) }
             jobs[url] = .waitingToQuit
         } catch where Self.isCancellation(error) {
-            ready[url] = nil
             update.discard()
             jobs[url] = nil
         } catch {
-            ready[url] = nil
             update.discard()
             jobs[url] = .failed(error.localizedDescription)
         }

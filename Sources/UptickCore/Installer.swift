@@ -54,6 +54,8 @@ public struct UnverifiedUpdate: Sendable {
     public let app: InstalledApp
     /// Who signed the download, if anyone with a team ID did.
     public let downloadTeamID: String?
+    /// The other reason to ask: same developer, but Apple notarized the installed copy and not the download.
+    public var lostNotarization = false
 }
 
 /// Asked before an `UnverifiedUpdate` is installed. Returns whether to go on.
@@ -63,6 +65,8 @@ public enum InstallError: Error, LocalizedError {
     case noDownload
     /// The installed copy has no team ID and nobody was there to ask.
     case unverifiedDeveloper
+    /// The installed copy is notarized, the download is not, and nobody was there to ask.
+    case lostNotarization
     case wrongApp(String)
     case differentDeveloper(String?)
     case invalidSignature
@@ -71,6 +75,10 @@ public enum InstallError: Error, LocalizedError {
     /// macOS blocked the change. The fix is System Settings › Privacy & Security › App Management.
     case notPermitted
     case copyFailed(String)
+    /// The swap failed and so did putting the old version back; it is still in the Trash.
+    case oldVersionInTrash(String)
+    /// The file is not the one Homebrew, or Uptick's own release, published the checksum of.
+    case wrongChecksum
 
     /// Looked up in the main bundle, so the app's Localizable.strings translates them.
     public var errorDescription: String? {
@@ -79,6 +87,7 @@ public enum InstallError: Error, LocalizedError {
         }
         switch self {
         case .noDownload: return text("No download is known for this app.")
+        case .lostNotarization: return text("Apple notarized the installed version but not the download, so nothing was installed.")
         case .unverifiedDeveloper: return text("The developer of the download could not be verified, so nothing was installed.")
         case .wrongApp(let id): return text("The download contains a different app (%@).", id)
         case .differentDeveloper(let team): return text("The download is signed by another developer (%@).", team ?? "unsigned")
@@ -87,6 +96,9 @@ public enum InstallError: Error, LocalizedError {
         case .stillRunning: return text("The app did not quit. Quit it and try again.")
         case .notPermitted: return text("macOS did not allow Uptick to change this app. Turn on Uptick under Privacy & Security › App Management.")
         case .copyFailed(let message): return text("Copying the new version failed: %@", message)
+        case .oldVersionInTrash(let message):
+            return text("The new version could not be put in place, and the old one is in the Trash. Move it back from there. (%@)", message)
+        case .wrongChecksum: return text("The download does not match its published checksum, so nothing was installed.")
         }
     }
 }
@@ -124,13 +136,25 @@ public enum Installer {
             onBytes = { received, total in progress(.downloading(received: received, total: total)) }
         }
         let file: URL
+        // The checksum belongs to one address, so it changes with it.
+        var checksum = result.downloadSHA256
         do {
             file = try await PackageInspector.download(url, progress: onBytes)
         } catch let error as InspectError {
             guard case .httpStatus = error, let fallback = result.fallbackDownloadURL, fallback != url else { throw error }
+            checksum = result.fallbackSHA256
             file = try await PackageInspector.download(fallback, progress: onBytes)
         }
         progress?(.checking)
+        do {
+            if let list = result.checksumFile {
+                checksum = try await publishedChecksum(for: url.lastPathComponent, in: list)
+            }
+            if let checksum, try PackageInspector.sha256(of: file) != checksum { throw InstallError.wrongChecksum }
+        } catch {
+            try? FileManager.default.removeItem(at: file.deletingLastPathComponent())
+            throw error
+        }
 
         let package: PreparedPackage
         do {
@@ -182,9 +206,12 @@ public enum Installer {
             package.close()
             return .notNewer(package.info)
         }
-        if PackageInspector.teamID(of: app.url) == nil {
+        let question = doubt(about: app, downloadTeamID: package.info.teamID, installedTeam: PackageInspector.teamID(of: app.url),
+                             installedNotarized: PackageInspector.isNotarized(app.url),
+                             downloadNotarized: PackageInspector.isNotarized(package.app))
+        if let question {
             do {
-                try await confirm(UnverifiedUpdate(app: app, downloadTeamID: package.info.teamID), with: confirmUnverified)
+                try await confirm(question, with: confirmUnverified)
             } catch {
                 package.close()
                 throw error
@@ -193,22 +220,51 @@ public enum Installer {
         return .ready(ReadyUpdate(result: result, package: package))
     }
 
+    /// Reads the checksum a release publishes for one of its files.
+    static func publishedChecksum(for name: String, in list: URL) async throws -> String {
+        let file = try await PackageInspector.download(list)
+        defer { try? FileManager.default.removeItem(at: file.deletingLastPathComponent()) }
+        guard let sum = PackageInspector.sha256(for: name, in: try String(contentsOf: file, encoding: .utf8)) else {
+            throw InstallError.wrongChecksum
+        }
+        return sum
+    }
+
     /// Puts a checked update in place. Throws `stillRunning` if the app would not quit;
     /// the update stays ready, so trying again needs no new download.
     /// `force` kills an app that ignores the request to quit; only for when the user asked for that.
     public static func install(_ update: ReadyUpdate, quitRunning: Bool = true, force: Bool = false) async throws -> InspectedApp {
         let app = update.result.app
+        // Before quitting: no use closing an app that cannot be replaced.
+        guard canWrite(in: app.url.deletingLastPathComponent()) else { throw InstallError.notPermitted }
         let wasRunning = quitRunning ? try await quit(app.url, force: force) : false
-        // The app's own Sparkle updater may hold the same update and install it on quit (WeChat).
-        // Let it finish, or both would swap the bundle at once.
-        if quitRunning { try await waitForOwnUpdater(app.bundleID) }
-        if !isInstalled(update.package.info, at: app.url, rule: app.versionRule) {
-            try replace(app.url, with: update.package.app)
+        do {
+            // The app's own Sparkle updater may hold the same update and install it on quit (WeChat).
+            // Let it finish, or both would swap the bundle at once.
+            if quitRunning { try await waitForOwnUpdater(app.bundleID) }
+            if !isInstalled(update.package.info, at: app.url, rule: app.versionRule) {
+                try replace(app.url, with: update.package.app)
+            }
+        } catch {
+            // The update failed, but the user was working in this app: give it back.
+            if wasRunning, FileManager.default.fileExists(atPath: app.url.path) {
+                _ = try? await NSWorkspace.shared.openApplication(at: app.url, configuration: .init())
+            }
+            throw error
         }
         if wasRunning {
             _ = try? await NSWorkspace.shared.openApplication(at: app.url, configuration: .init())
         }
         return update.package.info
+    }
+
+    /// Tries it with an empty folder. App Management, which guards the app itself, cannot be
+    /// asked this way; macOS answers for that only when the app is moved.
+    static func canWrite(in folder: URL) -> Bool {
+        let probe = folder.appendingPathComponent(".uptick-\(UUID().uuidString)")
+        guard (try? FileManager.default.createDirectory(at: probe, withIntermediateDirectories: false)) != nil else { return false }
+        try? FileManager.default.removeItem(at: probe)
+        return true
     }
 
     /// Waits up to a minute for Sparkle's `Autoupdate <bundle ID>` helper to end.
@@ -300,10 +356,19 @@ public enum Installer {
         }
     }
 
-    /// Throws unless the user agrees: `unverifiedDeveloper` when there is nobody to ask,
+    /// What to ask about an app that passed every check, or nil when there is nothing. Apps that never were
+    /// notarized (most small open-source ones) are not worth a question each time; losing it is unusual.
+    static func doubt(about app: InstalledApp, downloadTeamID: String?, installedTeam: String?,
+                      installedNotarized: @autoclosure () -> Bool?, downloadNotarized: @autoclosure () -> Bool?) -> UnverifiedUpdate? {
+        if installedTeam == nil { return UnverifiedUpdate(app: app, downloadTeamID: downloadTeamID) }
+        guard installedNotarized() == true, downloadNotarized() == false else { return nil }
+        return UnverifiedUpdate(app: app, downloadTeamID: downloadTeamID, lostNotarization: true)
+    }
+
+    /// Throws unless the user agrees: `unverifiedDeveloper` or `lostNotarization` when there is nobody to ask,
     /// `CancellationError` when they say no.
     static func confirm(_ update: UnverifiedUpdate, with ask: UnverifiedConfirmation?) async throws {
-        guard let ask else { throw InstallError.unverifiedDeveloper }
+        guard let ask else { throw update.lostNotarization ? InstallError.lostNotarization : InstallError.unverifiedDeveloper }
         guard await ask(update) else { throw CancellationError() }
     }
 
@@ -321,25 +386,46 @@ public enum Installer {
         return true
     }
 
-    static func replace(_ installed: URL, with new: URL) throws {
+    /// Copies the new version next to the installed one, then swaps them by renaming, so an
+    /// interrupted copy never leaves half an app in its place. `trash` moves an item to the Trash
+    /// and says where it went.
+    static func replace(_ installed: URL, with new: URL, trash: (URL) throws -> URL? = moveToTrash) throws {
         let fm = FileManager.default
-        var trashed: NSURL?
+        // Hidden and without the .app extension, so nothing takes the copy for an app.
+        let staged = installed.deletingLastPathComponent().appendingPathComponent(".\(installed.lastPathComponent).uptick-new")
+        try? fm.removeItem(at: staged)  // from an interrupted run
         do {
-            try fm.trashItem(at: installed, resultingItemURL: &trashed)
-        } catch let error as NSError where error.domain == NSCocoaErrorDomain
-            && [NSFileWriteNoPermissionError, NSFileReadNoPermissionError].contains(error.code) {
-            throw InstallError.notPermitted
-        }
-        do {
-            try PackageInspector.run("/usr/bin/ditto", [new.path, installed.path])
+            try PackageInspector.run("/usr/bin/ditto", [new.path, staged.path])
         } catch {
-            // Put the old version back so the user is never left without the app.
-            if let trashed = trashed as URL? {
-                try? fm.removeItem(at: installed)
-                try? fm.moveItem(at: trashed, to: installed)
-            }
+            try? fm.removeItem(at: staged)
             throw InstallError.copyFailed("\(error)")
         }
+        let trashed: URL?
+        do {
+            trashed = try trash(installed)
+        } catch {
+            try? fm.removeItem(at: staged)
+            let cocoa = error as NSError
+            if cocoa.domain == NSCocoaErrorDomain,
+               [NSFileWriteNoPermissionError, NSFileReadNoPermissionError].contains(cocoa.code) { throw InstallError.notPermitted }
+            throw error
+        }
+        do {
+            try fm.moveItem(at: staged, to: installed)
+        } catch {
+            try? fm.removeItem(at: staged)
+            // Put the old version back so the user is never left without the app.
+            guard let trashed, (try? fm.moveItem(at: trashed, to: installed)) != nil else {
+                throw InstallError.oldVersionInTrash(error.localizedDescription)
+            }
+            throw InstallError.copyFailed(error.localizedDescription)
+        }
+    }
+
+    static func moveToTrash(_ item: URL) throws -> URL? {
+        var trashed: NSURL?
+        try FileManager.default.trashItem(at: item, resultingItemURL: &trashed)
+        return trashed as URL?
     }
 
     /// Copies an installer app to Downloads and opens it.
