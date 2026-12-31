@@ -798,6 +798,12 @@
   "github": "musescore/MuseScore"
  },
  {
+  "id": "installomator/musicdecoy",
+  "app": "Music Decoy.app",
+  "team": "RDDXV84A73",
+  "github": "FuzzyIdeas/MusicDecoy"
+ },
+ {
   "id": "installomator/nanosaur",
   "app": "Nanosaur.app",
   "team": "RVNL7XC27G",
@@ -1121,6 +1127,12 @@
   "github": "Eugeny/tabby"
  },
  {
+  "id": "installomator/tablepro",
+  "app": "TablePro.app",
+  "team": "D7HJ5TFYCU",
+  "github": "TableProApp/TablePro"
+ },
+ {
   "id": "installomator/texliveutility",
   "app": "TeX Live Utility.app",
   "team": "966Z24PX4J",
@@ -1209,6 +1221,13 @@
   "app": "Visualz.app",
   "team": "6RLU6426R3",
   "github": "madchops1/visualz-releases"
+ },
+ {
+  "id": "installomator/viz",
+  "app": "Viz.app",
+  "team": "BK8443AXLU",
+  "github": "alienator88/Viz",
+  "asset": "Viz.zip$"
  },
  {
   "id": "installomator/vorssaint",
