@@ -50,6 +50,12 @@
   "installedMatch": "\"version\":\\s*\"([0-9.]+)\""
  },
  {
+  "id": "com.ducklocal.app",
+  "name": "DuckLocal",
+  "github": "JetSquirrel/DuckLocal",
+  "asset": "-macos-.*\\.dmg$"
+ },
+ {
   "id": "com.electron.lark",
   "name": "Feishu",
   "installed": "Contents/Frameworks/*.framework/Versions/Current/Resources/manifest.json",
@@ -92,6 +98,12 @@
   "name": "SpektraLab",
   "github": "JamesQiu2005/SpektraLab",
   "asset": "-universal\\.dmg$"
+ },
+ {
+  "id": "dsh-tauri",
+  "name": "DSH Tauri",
+  "github": "dsh-tauri/deepseek-harness-desktop",
+  "asset": "Desktop_[0-9.]+_(aarch64|x64)\\.dmg$"
  },
  {
   "id": "io.github.chengffei.rill",

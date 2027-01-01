@@ -1,0 +1,5 @@
+id: dsh-tauri
+name: DSH Tauri
+github: dsh-tauri/deepseek-harness-desktop
+# Some releases also carry a larger "Desktop_Bundle_" image.
+asset: Desktop_[0-9.]+_(aarch64|x64)\.dmg$

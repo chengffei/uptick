@@ -1,0 +1,4 @@
+id: com.ducklocal.app
+name: DuckLocal
+github: JetSquirrel/DuckLocal
+asset: -macos-.*\.dmg$
