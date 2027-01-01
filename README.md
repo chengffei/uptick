@@ -109,7 +109,7 @@ Name one source:
 - `page`: the vendor's https download page. `match` is a regular expression for the download link; its first group is the version.
 - `link`: an https download link that redirects to a file with the version in its name. `match` reads that name.
 
-If the app keeps its real version outside `Info.plist`, `installed` names the file inside the app (`*` is a wildcard) and `installedMatch` finds the version in it. These two can also stand alone, as in [`com.electron.lark.yml`](recipes/com.electron.lark.yml). `headers` and `follow` are described in `scripts/build-recipes.py`. Run `python3 scripts/build-recipes.py` to validate it.
+If the app keeps its real version outside `Info.plist`, `installed` names the file inside the app (`*` is a wildcard) and `installedMatch` finds the version in it. These two can also stand alone, as in [`com.electron.lark.yml`](recipes/com.electron.lark.yml). If the download holds an installer app instead of the app itself, `installer` names it, as in [`com.quark.desktop.yml`](recipes/com.quark.desktop.yml); Uptick checks who signed it, then opens it. `headers` and `follow` are described in `scripts/build-recipes.py`. Run `python3 scripts/build-recipes.py` to validate it.
 
 ## License
 

@@ -886,6 +886,98 @@ final class DownloadPageTests: XCTestCase {
     }
 }
 
+/// Quark's download link leads to an online installer, not to the app.
+final class InstallerRecipeTests: XCTestCase {
+    override func setUp() { URLProtocol.registerClass(StubProtocol.self) }
+    override func tearDown() { URLProtocol.unregisterClass(StubProtocol.self) }
+
+    func testAWrittenRecipeCanNameAnInstaller() async throws {
+        let recipe = try XCTUnwrap(Recipe.parse("""
+            id: com.quark.desktop
+            link: https://stub.test/Quark_V7.7.8_mini.dmg
+            match: Quark_V([0-9.]+)_
+            installer: Quark.app
+            """))
+        XCTAssertEqual(Recipe.parse(recipe.yaml), recipe)
+        StubProtocol.files = ["/Quark_V7.7.8_mini.dmg": Data()]
+        let app = InstalledApp(url: URL(fileURLWithPath: "/nowhere/Quark.app"), name: "Quark", bundleID: "com.quark.desktop",
+                               version: "7.7.0", build: nil, kind: .mac, isAppStore: false, appStoreItemID: nil,
+                               sparkleFeed: nil, electronFeed: nil)
+        let result = await Checker().check(app, recipe: recipe)
+        XCTAssertEqual(result?.status, .updateAvailable)
+        XCTAssertEqual(result?.latest, "7.7.8")
+        XCTAssertEqual(result?.installerApp, "Quark.app")
+    }
+
+    func testRecognizesAnInstallerNobodyDeclared() {
+        func check(_ file: String, _ id: String, declared: String? = nil, guess: Bool = true) -> Bool {
+            Installer.isVendorInstaller(file, bundleID: id, for: "com.quark.desktop", declared: declared, guess: guess)
+        }
+        XCTAssertTrue(check("Quark.app", "com.quark.macinstaller"))
+        XCTAssertTrue(check("Install Quark Installer.app", "com.quark.setup"))
+        // Another app by the same developer, its uninstaller, and the app itself.
+        XCTAssertFalse(check("Quark Notes.app", "com.quark.notes"))
+        XCTAssertFalse(check("Quark Uninstaller.app", "com.quark.uninstaller"))
+        XCTAssertFalse(check("Quark Installer.app", "com.quark.desktop"))
+        // While the source itself is in doubt, only an installer it names is opened.
+        XCTAssertFalse(check("Quark.app", "com.quark.macinstaller", guess: false))
+        XCTAssertTrue(check("Setup.app", "com.quark.setup", declared: "Setup.app", guess: false))
+    }
+
+    func testAnInstallerFromAnotherDeveloperIsNotOpened() async throws {
+        let fm = FileManager.default
+        let work = fm.temporaryDirectory.appendingPathComponent("uptick-test-\(UUID().uuidString)")
+        defer { try? fm.removeItem(at: work) }
+        let contents = work.appendingPathComponent("Foo Installer.app/Contents")
+        try fm.createDirectory(at: contents, withIntermediateDirectories: true)
+        try PropertyListSerialization.data(fromPropertyList: [
+            "CFBundleIdentifier": "com.foo.installer", "CFBundleName": "Foo Installer",
+            "CFBundleShortVersionString": "2.0", "CFBundlePackageType": "APPL"
+        ], format: .xml, options: 0).write(to: contents.appendingPathComponent("Info.plist"))
+        let zip = work.appendingPathComponent("foo.zip")
+        try PackageInspector.run("/usr/bin/ditto", ["-c", "-k", "--keepParent", contents.deletingLastPathComponent().path, zip.path])
+        StubProtocol.files = ["/foo.zip": try Data(contentsOf: zip)]
+        // Neither copy has a team ID, so nothing shows that they share a developer.
+        let app = InstalledApp(url: URL(fileURLWithPath: "/nowhere/Foo.app"), name: "Foo", bundleID: "com.foo.app",
+                               version: "1.0", build: nil, kind: .mac, isAppStore: false, appStoreItemID: nil,
+                               sparkleFeed: nil, electronFeed: nil)
+        let result = CheckResult(app: app, status: .updateAvailable, source: .website, latest: "2.0",
+                                 downloadURL: URL(string: "https://stub.test/foo.zip"))
+        do {
+            _ = try await Installer.prepare(result)
+            XCTFail("an unsigned installer must not be opened")
+        } catch InstallError.differentDeveloper(nil) {
+        } catch { XCTFail("\(error)") }
+    }
+}
+
+final class UpdateReportTests: XCTestCase {
+    private func report(_ error: Error) -> UpdateReport? {
+        let app = InstalledApp(url: URL(fileURLWithPath: "/Applications/Foo.app"), name: "Foo", bundleID: "com.foo.app",
+                               version: "1.0", build: nil, kind: .mac, isAppStore: false, appStoreItemID: nil,
+                               sparkleFeed: nil, electronFeed: nil)
+        return UpdateReport(CheckResult(app: app, status: .updateAvailable, source: .website, latest: "2.0",
+                                        downloadURL: URL(string: "https://me:pw@foo.com/foo.dmg?token=secret#x")), error: error)
+    }
+
+    func testNamesTheAppAndWhatWasFound() throws {
+        let report = try XCTUnwrap(report(InstallError.wrongApp("com.foo.setup")))
+        XCTAssertEqual(report.title, "Wrong download: Foo")
+        for part in ["com.foo.setup", "com.foo.app", "1.0 → 2.0", "Download: https://foo.com/foo.dmg"] {
+            XCTAssertTrue(report.body.contains(part), part)
+        }
+        for secret in ["secret", "pw", "me:", "/Applications"] { XCTAssertFalse(report.body.contains(secret), secret) }
+    }
+
+    func testOnlyForAWrongDownload() {
+        XCTAssertNotNil(report(InstallError.differentDeveloper(nil)))
+        XCTAssertNotNil(report(InspectError.noApp))
+        XCTAssertNil(report(InstallError.notPermitted))
+        XCTAssertNil(report(InspectError.httpStatus(503)))
+        XCTAssertNil(report(URLError(.notConnectedToInternet)))
+    }
+}
+
 final class PackageSignatureTests: XCTestCase {
     private let signed = """
         Package "Example.pkg":

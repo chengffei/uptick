@@ -126,12 +126,17 @@ final class AppModel {
     var confirmingTrash: CheckResult?
     var confirmingForceQuit: CheckResult?
 
-    /// Opens a GitHub issue that already names the Uptick and macOS versions.
-    func reportProblem() {
+    /// Updates refused because their source led to the wrong file, which is worth telling the project.
+    private(set) var reports: [URL: UpdateReport] = [:]
+
+    /// Opens a GitHub issue that already names the Uptick and macOS versions, and what went wrong
+    /// with an update. Nothing is sent until the user submits it there.
+    func reportProblem(_ report: UpdateReport? = nil) {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? ""
         let os = ProcessInfo.processInfo.operatingSystemVersion
         var parts = URLComponents(url: Self.repoURL.appendingPathComponent("issues/new"), resolvingAgainstBaseURL: false)!
-        parts.queryItems = [.init(name: "body", value: "\n\nUptick \(version), macOS \(os.majorVersion).\(os.minorVersion).\(os.patchVersion)")]
+        parts.queryItems = [.init(name: "body", value: "\(report?.body ?? "")\n\nUptick \(version), macOS \(os.majorVersion).\(os.minorVersion).\(os.patchVersion)")]
+        if let report { parts.queryItems!.append(.init(name: "title", value: report.title)) }
         if let url = parts.url { NSWorkspace.shared.open(url) }
     }
 
@@ -384,6 +389,7 @@ final class AppModel {
             return
         }
         jobs[url] = .working
+        reports[url] = nil
         defer { stages[url] = nil }
         do {
             // DispatchQueue.main keeps the order; separate Tasks could land a late
@@ -412,6 +418,8 @@ final class AppModel {
             jobs[url] = nil
         } catch {
             jobs[result.app.url] = .failed(error.localizedDescription)
+            // A source the user added is theirs to fix, and may be private.
+            if !localRecipeIDs.contains(result.app.bundleID) { reports[url] = UpdateReport(result, error: error) }
         }
     }
 
@@ -584,6 +592,14 @@ final class AppModel {
         for (url, stage) in zip(rows, samples) {
             jobs[url] = .working
             stages[url] = stage
+        }
+    }
+
+    func previewFailure() {
+        for result in results where result.status == .updateAvailable {
+            let error = InstallError.wrongApp("com.example.installer")
+            jobs[result.app.url] = .failed(error.localizedDescription)
+            reports[result.app.url] = UpdateReport(result, error: error)
         }
     }
 

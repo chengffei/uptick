@@ -1,0 +1,22 @@
+name: Check downloads
+
+# Weekly: open the vendor downloads behind the hand-written recipes and see that they still hold
+# the app. A run that fails means a recipe needs fixing; GitHub mails that to the maintainer.
+on:
+  schedule:
+    - cron: "23 4 * * 3"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # Opens third-party packages (reads, never runs them), so it gets a read-only token.
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 scripts/check-downloads.py

@@ -2,3 +2,5 @@ id: com.quark.desktop
 name: Quark
 link: https://download.quark.cn/download/quarkmac?platform=mac
 match: QuarkMac_V([0-9.]+)_
+# The disk image holds a small online installer, also named Quark.app (com.quark.macinstaller).
+installer: Quark.app

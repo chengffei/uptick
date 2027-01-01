@@ -309,6 +309,7 @@ public struct Checker {
         }
         var result = compare(app, latest: latest, source: .website)
         result.downloadURL = download
+        result.installerApp = recipe.installer
         result.releaseDate = date
         return result
     }

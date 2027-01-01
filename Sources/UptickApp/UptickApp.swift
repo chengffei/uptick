@@ -167,6 +167,10 @@ enum Snapshot {
             if ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_STAGES"] != nil {
                 model.previewStages()
             }
+            // UPTICK_SNAPSHOT_FAILED=1 shows every update as refused.
+            if ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_FAILED"] != nil {
+                model.previewFailure()
+            }
             let size = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_SIZE"]?.split(separator: "x").compactMap { Double($0) }
             // UPTICK_SNAPSHOT_SHEET=AppName renders the Add Source sheet for that app instead.
             let sheetApp = ProcessInfo.processInfo.environment["UPTICK_SNAPSHOT_SHEET"]

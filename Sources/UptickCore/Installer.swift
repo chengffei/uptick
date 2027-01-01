@@ -171,8 +171,8 @@ public enum Installer {
             package.close()
             throw InstallError.incompatibleArchitecture
         }
-        if let installerName = result.installerApp, package.app.lastPathComponent == installerName,
-           package.info.bundleID != result.app.bundleID {
+        if isVendorInstaller(package.app.lastPathComponent, bundleID: package.info.bundleID, for: result.app.bundleID,
+                             declared: result.installerApp, guess: !inspectOnly) {
             // A vendor installer (Logitech's lghub_installer.app): check who signed it, then open it.
             defer { package.close() }
             guard let team = PackageInspector.teamID(of: result.app.url), package.info.teamID == team else {
@@ -218,6 +218,18 @@ public enum Installer {
             }
         }
         return .ready(ReadyUpdate(result: result, package: package))
+    }
+
+    /// Whether the download holds an installer for the app rather than the app. The source may name it
+    /// (`declared`). Vendors also swap a full download for an online installer without notice (Quark), so
+    /// with `guess` one that calls itself an installer counts too. Callers still check who signed it.
+    static func isVendorInstaller(_ fileName: String, bundleID: String, for installedID: String,
+                                  declared: String?, guess: Bool) -> Bool {
+        guard bundleID != installedID else { return false }
+        if let declared, fileName == declared { return true }
+        return guess && [fileName, bundleID].contains {
+            $0.lowercased().replacingOccurrences(of: "uninstaller", with: "").contains("installer")
+        }
     }
 
     /// Reads the checksum a release publishes for one of its files.

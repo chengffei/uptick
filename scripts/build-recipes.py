@@ -18,6 +18,9 @@ A recipe is flat `key: value` lines (no nesting, no lists):
             the file inside the app that holds its real version, when Info.plist does not, and the
             regular expression whose first group is that version; may stand without a source
     asset   optional regular expression the download's file name must match
+    installer
+            with page or link: the download holds this installer app ("Foo Installer.app"), not the
+            app itself; Uptick checks who signed it and opens it
 At most one of github, sparkle, page and link.
 
 recipes/installomator-resolved.json (written daily by the Installomator workflow) is appended
@@ -40,7 +43,7 @@ IMPORTED = RECIPES / "installomator.json"
 RESOLVED = RECIPES / "installomator-resolved.json"
 GITHUB_APPS = RECIPES / "github-apps.json"
 KEYS = ["id", "name", "github", "sparkle", "page", "link", "match", "follow", "headers", "asset",
-        "installed", "installedMatch"]
+        "installed", "installedMatch", "installer"]
 
 
 def parse(path):
@@ -82,6 +85,8 @@ def validate(path, r):
         raise ValueError("github must be owner/repo")
     if "sparkle" in r and not r["sparkle"].startswith("https://"):
         raise ValueError("sparkle must be an https URL")
+    if "installer" in r and not (("page" in r or "link" in r) and re.fullmatch(r"[^/]+\.app", r["installer"])):
+        raise ValueError("installer must be an app file name, with page or link")
     if "asset" in r:
         re.compile(r["asset"])
 

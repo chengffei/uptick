@@ -94,6 +94,7 @@ public struct Recipe: Codable, Sendable, Equatable {
         if let installed { lines.append("installed: \(installed)") }
         if let installedMatch { lines.append("installedMatch: \(installedMatch)") }
         if let asset { lines.append("asset: \(asset)") }
+        if let installer { lines.append("installer: \(installer)") }
         return lines.joined(separator: "\n") + "\n"
     }
 
@@ -137,6 +138,7 @@ public struct Recipe: Codable, Sendable, Equatable {
         recipe.headers = fields["headers"]
         recipe.installed = fields["installed"]
         recipe.installedMatch = fields["installedMatch"]
+        recipe.installer = fields["installer"]
         return recipe
     }
 }

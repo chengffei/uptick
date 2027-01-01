@@ -543,6 +543,7 @@ struct AppRow: View {
                     .fixedSize(horizontal: false, vertical: true).padding(.top, 8)
             }
             action.frame(minHeight: 40).padding(.top, 18)
+            reportButton.padding(.top, 8)
         }
         .buttonBorderShape(.capsule)
         .frame(maxWidth: .infinity)
@@ -570,6 +571,7 @@ struct AppRow: View {
                     warning.text.font(.callout).foregroundStyle(warning.color)
                         .fixedSize(horizontal: false, vertical: true)
                 }
+                reportButton
                 // Two long buttons do not fit beside the name.
                 if isWaitingToQuit { action.padding(.top, 4) }
             }
@@ -599,6 +601,15 @@ struct AppRow: View {
         case .checking: return Text("Checking package…")
         case .installing: return Text("Installing…")
         default: return nil
+        }
+    }
+
+    /// Only when the update's source led to the wrong file; trying again will not help then.
+    @ViewBuilder
+    private var reportButton: some View {
+        if case .failed = model.jobs[result.app.url], let report = model.reports[result.app.url] {
+            Button("Report a Problem…") { model.reportProblem(report) }
+                .buttonStyle(.link).font(.callout)
         }
     }
 
