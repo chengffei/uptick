@@ -968,6 +968,12 @@
   "github": "BIG-RAT/Prune"
  },
  {
+  "id": "installomator/prusaslicer",
+  "app": "PrusaSlicer.app",
+  "team": "DKPB65N43Z",
+  "github": "prusa3d/PrusaSlicer"
+ },
+ {
   "id": "installomator/psychopystudio",
   "app": "PsychoPy Studio.app",
   "team": "NM3SX67P2X",
@@ -1026,14 +1032,19 @@
   "id": "installomator/rustdesk",
   "app": "RustDesk.app",
   "team": "HZF9JMC8YN",
-  "github": "rustdesk/rustdesk",
-  "asset": "rustesk-[0-9.]+.dmg$"
+  "github": "rustdesk/rustdesk"
  },
  {
   "id": "installomator/safeexambrowser",
   "app": "Safe Exam Browser.app",
   "team": "6F38DNSC7X",
   "github": "SafeExamBrowser/seb-mac"
+ },
+ {
+  "id": "installomator/scenebuilder",
+  "app": "SceneBuilder.app",
+  "team": "S7ZR395D8U",
+  "github": "gluonhq/scenebuilder"
  },
  {
   "id": "installomator/scmenu",
