@@ -4117,6 +4117,13 @@
   "github": "torakiki/pdfsam"
  },
  {
+  "id": "installomator/pearcleaner",
+  "app": "Pearcleaner.app",
+  "team": "BK8443AXLU",
+  "github": "alienator88/Pearcleaner",
+  "asset": "Pearcleaner.zip$"
+ },
+ {
   "id": "installomator/phoenixcode",
   "app": "Phoenix Code.app",
   "team": "8F632A866K",
@@ -4409,6 +4416,12 @@
   "github": "tropy/tropy"
  },
  {
+  "id": "installomator/tunnelblickstable",
+  "app": "Tunnelblick.app",
+  "team": "Z2SG5H3HC8",
+  "github": "Tunnelblick/Tunnelblick"
+ },
+ {
   "id": "installomator/ultimakercura",
   "app": "Ultimaker Cura.app",
   "team": "V4B3JXRRQS",
@@ -4687,27 +4700,27 @@
   "app": "Affinity Designer 2.app",
   "team": "6LVTQB9699",
   "version": "2.6.5",
-  "url": "https://downloads.affinstatic.com/macos/designer2/2.6.5/affinity-designer-2.6.5.dmg?Expires=1798805860&Signature=pWF4VicpEGwA4ntMTvxcqiSBBdVBvgXNFqBcwRNsgcKxdSepIzNOpC3KR0lnJR7X-PtDcxvlIuF3PYoc2t1Q-B1PWxk-2frrt~T52Z-EJnBQvAZwpV~mNT~~jxsz0BhBsf8fuV0MIvHhgpQ196ja3RPCK59wxD-acrR1cvsZ-tYjlT~pmuDLecHygohM6kM2fEGPGp~mHiIDkxgZTQyELDkKkZyfhzbtarmWFAHNpSdxyPsJWQsRkr2use2ss8NXYRubBkAiKW9K8g8IoVw2JcufG1~XoIjsavtB5uX64Af0UbMO9n1sQRPvuUbSaxoSA-SO8dXTUHu1f4eE35fjDw__&Key-Pair-Id=K3HTZ1D9IUG4TG",
+  "url": "https://downloads.affinstatic.com/macos/designer2/2.6.5/affinity-designer-2.6.5.dmg?Expires=1798889520&Signature=ky6aHKvEZvSnRyO7oQaBbf88OZg2oB8~2TSaqv93h24nch59FqLu0bXkW48hK08hyUcxUfVd1UuSDdF7q4M1d~iMJ77QzqI8e4bbXkmp09hKK-9MQDw2FgDSGcvXKqdw~BFCOdgclSLpCXOsCskv3P3kII4~dpWbj-zR1iyvqc8L~fFxLdyFCXY7jivD9xGRhCdCJwXPHO8EFtIWis1fdaGhZ63T~vG-7Qr-bTN-s6huZU1jnAVHh2mYgDDcN5IfX~baSfh4qt0RFdkhr0Usro-qQAOQtEHJI5RnVCjMCaFwVOt0FfmYWdyk1KaPfMEEaYyALGvsYcIGXgljeIC9yg__&Key-Pair-Id=K3HTZ1D9IUG4TG",
   "kind": "dmg",
-  "urlIntel": "https://downloads.affinstatic.com/macos/designer2/2.6.5/affinity-designer-2.6.5.dmg?Expires=1798806483&Signature=KgK00zdmJBhLPsCFTAa5-luGcHdGMfDI~vni6pxztqXEjUaWTjTLCPO7Wx23TxGr9YVFtC4MmHo4v2y7mgr9dCaaNP9ae2989A4jDH-GJMDAJX1mzfY05soGlMwFh0mEo-nNE67XniT2Nm3fmCsX9SATB4RXOUN3IVE0zFafnf7euZrOibpfCPZhxy~-E5wSrAAuJ6fbSxT9zFxeQfAeyFjEhgQmizEKIAS~xNd1j5lxMFSPFEPYlX6BQrwKnhjmxQ-FRZh6U0p8NzZKE8MY6KhTA3Q1SJIiMnXhmJZ0DBT8mNMB6nqnTFcRnBNAIOgCg-LRi7Wduz8sVB3izkor7w__&Key-Pair-Id=K3HTZ1D9IUG4TG"
+  "urlIntel": "https://downloads.affinstatic.com/macos/designer2/2.6.5/affinity-designer-2.6.5.dmg?Expires=1798890169&Signature=j-sxPPG4z-8C-Xj6UWzXISiuH0laaSE-dC4NfGadHnSJsBI~Z3cDbo4~hjrkfzYBE5G6z4EU7jOmcwG-urqrqKKVuQ8xSW8ub~xcoP~TpSxssH4iJbq-IvccNtPc9PpdrCxedGkz0YdmeJwhCyyTSt2tWYiKYuBQRkes0Kbv1da-AcHPnZScSt636ytRtOgiY~X16ldQ3xXeOku89Qu6UdppzqZjDfiBGUQEjFjZQbCLG0gmp4avzZjKKKm-AiTFn9b0tjwC54dha2hsHBdKfXUA5PgSnXB9f30xzK83vJHQOYNgHNLWN8QEbuiXFepQZC~1Z-1L-0Hy~AtHVj9MQg__&Key-Pair-Id=K3HTZ1D9IUG4TG"
  },
  {
   "id": "installomator/affinityphoto2",
   "app": "Affinity Photo 2.app",
   "team": "6LVTQB9699",
   "version": "2.6.5",
-  "url": "https://downloads.affinstatic.com/macos/photo2/2.6.5/affinity-photo-2.6.5.dmg?Expires=1798805861&Signature=Ao-uNaa~jJJ~GLdQiFGCJ-W5aG9p8i2xxzn4EkKDqYgV-yWErTaeim7gWt9-tsSPfrooLezPaRfWw4ifF3BK7pZHmOEIXpfdcjsXgXk9aTR~MRlD44k-BDhRRQs3pyWJXQXDGISuARhDcaDVXMYisanShZuUhVjxs~A9jFB7AkiiPQ3CCxkj5lt7mtj9f3ngpLGIz9I9ML3yhzcIJYAlElFuuVZmckGwjsekBo2JgIaFhWS4C5dO2NGbmGl5WbYloFfnvcEw6hPM3WYKrFBzB3wHca4S6USuA7207LCt0CG6VBHe7yjmWSF~E~hM8Iu4XIAmuzxqeXiObZPsZ0M9Cw__&Key-Pair-Id=K3HTZ1D9IUG4TG",
+  "url": "https://downloads.affinstatic.com/macos/photo2/2.6.5/affinity-photo-2.6.5.dmg?Expires=1798889523&Signature=S~8BBuSnHciZP0UaQF5Avgh0~TtgJ87v0myIop~0pb-Sn5fMqzY8UMORAqbdN6PPqyYn7WruAHUsI~OoheVhlYNpe6MAOphpLjW5qHwddeUKrclxIMXWc6~er8RHXdFAv~l7V9wJT0v4Clcsxy7df9er8XZWbrMhptDeuH3LP3u5P4Z6NehpwaKhBESYkh3nxGXh00wbLdyKdFMe4wbKqFmn4ayfqO6hDi6ojUtf4JnU55YrtXmEmld0YSqiTLMd-j2X3E0v7Hr6i-b~9g8dqXthYOprmFatvyCiNVyTBPbM8CIRnArl~WXMrmW~oFBN7H~7H89lF820n~biQ-JjWA__&Key-Pair-Id=K3HTZ1D9IUG4TG",
   "kind": "dmg",
-  "urlIntel": "https://downloads.affinstatic.com/macos/photo2/2.6.5/affinity-photo-2.6.5.dmg?Expires=1798806484&Signature=JPxFqiHB4qW-rZ2U-9c1JVbvsQj6tPdhadhl3t4N324jIB9S9nrED4-txrxLhU0mTykqbUPwUNqbGIj2wjk-jwSzoOaRJedlUwUrv4AXmY6ZZLzAABtSgciT0nQ7sHNqE28nVQDbxL5z8LPXnmLhwRuMwbaYSfQO7XeMB~0gniPiH-P0kVZ~7Sm9crCz244dPeeKx2x-QWBem8POAk4dPgLeLgK-Q072yJ9N1X49FajyCLV8uDj6gf3HX6s~kfdHlFVVSODjGlSfcBGTwHFGa2d7WXsA0bS~cavnKYYqZUmNpjbFFTRdru8aHlRr2JZUugi7wAYSTNWe12TDUZU68A__&Key-Pair-Id=K3HTZ1D9IUG4TG"
+  "urlIntel": "https://downloads.affinstatic.com/macos/photo2/2.6.5/affinity-photo-2.6.5.dmg?Expires=1798890172&Signature=fVO6IG~R3~slvNeGOvHCd51c-HGmuxHXDI~fJU13B53S5nVxuk9F8aIK3x8cUr0BPjpyHBT3QdHtuX08Hc5aGq7SrUNrMDVyZIH0DrBF0NlBLJEuyR~tPivVlmtxraVmTRogXlPSfjKPQ8QvBmdWn4Hz9BW6xHfgo~vEmTPmqgZGzbmMY1iT0yhkqG2hAOcMl2A229dLRq21iXnUtF~dLVthkYbKlN~lBZfh1DiiGZhpIA9ICq2UY4W0CFMAFyrVRpTo8X27Ndt9pfjECkgWmq1G87XT776VJf0AZPf29AeHg64iDsyiET2ZTjegWEWJCGI4gybkx5m7EPjxM84Vfw__&Key-Pair-Id=K3HTZ1D9IUG4TG"
  },
  {
   "id": "installomator/affinitypublisher2",
   "app": "Affinity Publisher 2.app",
   "team": "6LVTQB9699",
   "version": "2.6.5",
-  "url": "https://downloads.affinstatic.com/macos/publisher2/2.6.5/affinity-publisher-2.6.5.dmg?Expires=1798805861&Signature=YRCshcUJIJ47sniLQ4ZdVQi0JSFh-M7WnwAlGb4lSo8cvXv5zaQMaIa2TTkkNGt0i87CvpgOws-HW0vKq25DQKsxdkwGTV7Iu~lA7czzDXbOnYEc7d~lf8PRe7ulO04X5A4Rol9OQxlGg2oNkTmjsw81cVZPtWmTqsTnUXYx399~wdIltEeT3pHuLRSmcS6C9tVX~-xWRE72I0mAFGS1JQ4zgEp-PRPAeeikojVO2oTStMVyjg0KXNuQIRkJCeMgG8kNRlz-9spv2WypwFoBUp2zrSwlBcmefbYYs-cRKspCNt7lp01GhsZ52ielX9xn1tJgwaTU9VBd8yDdOByItA__&Key-Pair-Id=K3HTZ1D9IUG4TG",
+  "url": "https://downloads.affinstatic.com/macos/publisher2/2.6.5/affinity-publisher-2.6.5.dmg?Expires=1798889523&Signature=k5OgzNQ6559uZ3KxObZdc8EEv2KpFcxN1DlpzbERwt3AwbXjKnfbqlz~cgf0GfXEpD~2bJrBWE~EdyWuHken~WBxi5lM2ILYDy0NWvQP-Ape9sRKO1C62~JjYEzDCirG95p5l8upYSOdGmGLr3YSEOyo0CI-p07HcByFtznjgifrdwj1ciEnVvVQEaZkLWWn1iMuPUDjoisJ8D0Q24Wy7yFhotlF~Ql7yaAJbjnItWAGdlkemOVS05Bb7lMWvGAblouMdaXFK8v9z~H-YbJCHpp3VjpfyG8eErsTfKzypKOjN6UQfXYB5YtyUidpnhwhBLx9RCABveYswSOcdZoEsA__&Key-Pair-Id=K3HTZ1D9IUG4TG",
   "kind": "dmg",
-  "urlIntel": "https://downloads.affinstatic.com/macos/publisher2/2.6.5/affinity-publisher-2.6.5.dmg?Expires=1798806484&Signature=EnNerByXYCUz47yGpL3Jexcxno0gpM-ZRP49gEMhabYuhiZcEjuyDeWs2lOjVGj2xbVN3you7gRaZBWD2sG5bsApBMtbbjjg1YSnv1j8mN-Yw8GXLNRWxvy~Yn-kJr9xx0OpbfoMOteyQaEZYNUQNweMJ49ZfHS4i0btEF4f4XFYmyfoW2BEtbBMQDXsoMAz5UqFf~8Fb6Up023N8ryFn1~bbP9COUkZyxfEcZpShvF912sZCsQaHGr3z5Zx4ucdZnlutycU0m4MPYjp-PStXcVsFYCwvvKr9VmCz6NLMDyi7OZbW~t4xNNR-f4TNd3iqRVuaNUeFnrnupOmCj1n5w__&Key-Pair-Id=K3HTZ1D9IUG4TG"
+  "urlIntel": "https://downloads.affinstatic.com/macos/publisher2/2.6.5/affinity-publisher-2.6.5.dmg?Expires=1798890172&Signature=IMfD8aD7AzFZSjUi8YYuRlJsWtLqa5TV0Ogt00q1EFSM1N-1G-TvZuBrbn94dphVj5G6gR5FWvuzhv00Dvyo4Rg5mbGsj4horSBRJHr2qDKoLMgHtCRGtMoXqQKSuMX6QUe5tF0hMum3uWzaBZNoOwrWZQYmmJZBiCt8UYfZhDUGvVsG86WxkR7VPpQuGrLoFmV6L8Ca4r8ivRJMsFJYN5HOjE6DSdf6gidYu8Ywa9H0GmCr5SDLvXzwSYxJHrEBpSF9oWzEJr1cmuEai0M5lmzd5IXss0PHxwquN6kvfsUVGbO2lQGosjFUXHs6q~c6ttrYjr1bwMkqqYd2qa6Ngg__&Key-Pair-Id=K3HTZ1D9IUG4TG"
  },
  {
   "id": "installomator/aftermath",
@@ -5067,8 +5080,7 @@
   "team": "6EPAF2X3PR",
   "version": "4.0.2",
   "url": "https://github.com/audacity/audacity/releases/download/Audacity-4.0.2/audacity-macOS-4.0.2-universal.dmg",
-  "kind": "dmg",
-  "staleSince": "2027-01-01"
+  "kind": "dmg"
  },
  {
   "id": "installomator/autodeskfusion360admininstall",
@@ -5282,8 +5294,8 @@
   "id": "installomator/boxdrive",
   "app": "Box.app",
   "team": "M683GB7CPW",
-  "version": "2.54.172",
-  "url": "https://e3.boxcdn.net/desktop/releases/mac/BoxDrive-2.54.172.pkg",
+  "version": "2.56.271",
+  "url": "https://e3.boxcdn.net/desktop/releases/mac/BoxDrive-2.56.271.pkg",
   "kind": "pkg"
  },
  {
@@ -5511,8 +5523,8 @@
   "id": "installomator/chatgpt",
   "app": "ChatGPT.app",
   "team": "2DC432GLL2",
-  "version": "26.1218.102019",
-  "url": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1218.102019.zip",
+  "version": "26.1218.151242",
+  "url": "https://persistent.oaistatic.com/codex-app-prod/ChatGPT-darwin-arm64-26.1218.151242.zip",
   "kind": "zip"
  },
  {
@@ -5804,6 +5816,15 @@
   "kind": "pkg"
  },
  {
+  "id": "installomator/chromeremotedesktop",
+  "app": "chromeremotedesktop.app",
+  "team": "EQHXZ8M8AV",
+  "version": "160.0.8195.14",
+  "url": "https://edgedl.me.gvt1.com/edgedl/release2/misc/acslhdf7rjvvuh76xeibavdy43cq_160.0.8195.14/ChromeRemoteDesktopHost-160.0.8195.14.dmg",
+  "kind": "pkgInDmg",
+  "urlIntel": "https://www.google.com/dl/release2/misc/acslhdf7rjvvuh76xeibavdy43cq_160.0.8195.14/ChromeRemoteDesktopHost-160.0.8195.14.dmg"
+ },
+ {
   "id": "installomator/chronoagent",
   "app": "ChronoAgent.app",
   "team": "9U697UM7YX",
@@ -5860,9 +5881,9 @@
   "app": "Citrix Workspace.app",
   "team": "S272Y5R93J",
   "version": "26.11.0.27",
-  "url": "https://downloads.citrix.com/27532/CitrixWorkspaceApp.dmg?__gda__=exp=1798805954~acl=/*~hmac=ec76020427a723f4d662c9e1616afd1f58a4e7817c71626e66069235090f3cfa",
+  "url": "https://downloads.citrix.com/27532/CitrixWorkspaceApp.dmg?__gda__=exp=1798889619~acl=/*~hmac=33c62d59522c26dea0966006bb4c7f5f0481f2bb54222a1894755f8c03aebb37",
   "kind": "pkgInDmg",
-  "urlIntel": "https://downloads.citrix.com/27532/CitrixWorkspaceApp.dmg?__gda__=exp=1798806586~acl=/*~hmac=bdf90d00884f1583918f0d8c9041b2d0a3886a693e9f4c3ee15976cca8f2a73b"
+  "urlIntel": "https://downloads.citrix.com/27532/CitrixWorkspaceApp.dmg?__gda__=exp=1798890273~acl=/*~hmac=24fb64fd27f7c017057592bdbfe4d7838de8b7f0f8d49506d2d839386a05eb81"
  },
  {
   "id": "installomator/claricopilot",
@@ -5909,7 +5930,7 @@
   "id": "installomator/clop",
   "app": "Clop.app",
   "team": "RDDXV84A73",
-  "version": "3.8.12",
+  "version": "3.8.13",
   "url": "https://files.lowtechguys.com/releases/Clop.dmg",
   "kind": "dmg"
  },
@@ -5942,8 +5963,8 @@
   "id": "installomator/coconutbattery",
   "app": "coconutBattery.app",
   "team": "R5SC3K86L5",
-  "version": "4.5.0",
-  "url": "https://www.coconut-flavour.com/downloads/coconutBattery_450_522.zip",
+  "version": "4.5.1",
+  "url": "https://www.coconut-flavour.com/downloads/coconutBattery_451_531.zip",
   "kind": "zip"
  },
  {
@@ -5967,9 +5988,9 @@
   "app": "Comet.app",
   "team": "7S8W4W365S",
   "version": "159.0.8154.572",
-  "url": "https://pplx-browser-binaries.a0adf9b772aecba4fa8883581f3c9180.r2.cloudflarestorage.com/159.0.8154.572/comet_latest.dmg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=e9bc7b1db0e6db5ae3d345b6e585cbea%2F20270101%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20270101T111925Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=e036da614630b79fe65a8aab3e839b07cc713843479254ff3d71e0997af5bb84",
+  "url": "https://pplx-browser-binaries.a0adf9b772aecba4fa8883581f3c9180.r2.cloudflarestorage.com/159.0.8154.572/comet_latest.dmg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=e9bc7b1db0e6db5ae3d345b6e585cbea%2F20270102%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20270102T103350Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=35d87c00b2b429d0908222b09e961c7cdcbc992cb33cb70146446c35c1077ef8",
   "kind": "dmg",
-  "urlIntel": "https://pplx-browser-binaries.a0adf9b772aecba4fa8883581f3c9180.r2.cloudflarestorage.com/159.0.8154.572/comet_latest.dmg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=e9bc7b1db0e6db5ae3d345b6e585cbea%2F20270101%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20270101T112959Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=0bc84a333085db099aa49ff833d89e93e7f48272e0789b760c7729998990dd49"
+  "urlIntel": "https://pplx-browser-binaries.a0adf9b772aecba4fa8883581f3c9180.r2.cloudflarestorage.com/159.0.8154.572/comet_latest.dmg?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Checksum-Mode=ENABLED&X-Amz-Credential=e9bc7b1db0e6db5ae3d345b6e585cbea%2F20270102%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20270102T104444Z&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&x-id=GetObject&X-Amz-Signature=d920d862ea29ff5b4c1dd350c855a73ee164d37e6773c9aed06654d895582233"
  },
  {
   "id": "installomator/comfyui",
@@ -6002,7 +6023,8 @@
   "team": "J6MMHGD9D6",
   "version": "29.0.1",
   "url": "https://links.extensis.com/connect_fonts/cf_latest?language=en&platform=mac",
-  "kind": "dmg"
+  "kind": "dmg",
+  "staleSince": "2027-01-02"
  },
  {
   "id": "installomator/container",
@@ -6094,8 +6116,8 @@
   "id": "installomator/cursorai",
   "app": "Grok Build.app",
   "team": "VDXQ22DGB9",
-  "version": "3.37.9",
-  "url": "https://downloads.cursor.com/production/7dd8d6c50e5b31703f6680c0f888041fe403ee92/darwin/universal/GrokBuild-darwin-universal.dmg",
+  "version": "3.37.16",
+  "url": "https://downloads.cursor.com/production/b7b4243f6016b72ab537fdd4a5a646f1efb5997d/darwin/universal/GrokBuild-darwin-universal.dmg",
   "kind": "dmg",
   "versionKey": "build"
  },
@@ -6447,7 +6469,8 @@
   "team": "679S2QUWR8",
   "version": "6.0",
   "url": "https://download.devontechnologies.com/download/freeware/easyfind/6.0/EasyFind.app.zip",
-  "kind": "zip"
+  "kind": "zip",
+  "staleSince": "2027-01-02"
  },
  {
   "id": "installomator/eclipseideforcppdevelopers",
@@ -6507,9 +6530,9 @@
   "app": "Ecosia Browser.app",
   "team": "33YMRSYD2L",
   "version": "159.3.8154.9",
-  "url": "https://df02732b5e02e1517101f7db3543d01b.eu.r2.cloudflarestorage.com/browser-app-cms-repo-eco/144548e4-670e-46ef-be30-8d14ad305f19/build/159.3.8154.9/EcosiaBrowser-159.3.8154.9_uni.dmg?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=733a08b5fd289c1b1a5af1d89f8bb339%2F20270101%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20270101T112008Z&X-Amz-SignedHeaders=host&X-Amz-Signature=7fb710bd4a864eed6d51e9541d988c568ab837fcc1b8084f84e99de59fc05d15",
+  "url": "https://df02732b5e02e1517101f7db3543d01b.eu.r2.cloudflarestorage.com/browser-app-cms-repo-eco/144548e4-670e-46ef-be30-8d14ad305f19/build/159.3.8154.9/EcosiaBrowser-159.3.8154.9_uni.dmg?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=733a08b5fd289c1b1a5af1d89f8bb339%2F20270102%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20270102T103435Z&X-Amz-SignedHeaders=host&X-Amz-Signature=ff789b303131f996a256416d495ac1252c11293ff6b442c60ecf734bbc457cde",
   "kind": "dmg",
-  "urlIntel": "https://df02732b5e02e1517101f7db3543d01b.eu.r2.cloudflarestorage.com/browser-app-cms-repo-eco/144548e4-670e-46ef-be30-8d14ad305f19/build/159.3.8154.9/EcosiaBrowser-159.3.8154.9_uni.dmg?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=733a08b5fd289c1b1a5af1d89f8bb339%2F20270101%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20270101T113045Z&X-Amz-SignedHeaders=host&X-Amz-Signature=9bcc14424fea02f311f3306ff520d58d9a1c37b7327faf48cfdf76acd665fa31"
+  "urlIntel": "https://df02732b5e02e1517101f7db3543d01b.eu.r2.cloudflarestorage.com/browser-app-cms-repo-eco/144548e4-670e-46ef-be30-8d14ad305f19/build/159.3.8154.9/EcosiaBrowser-159.3.8154.9_uni.dmg?X-Amz-Expires=86400&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=733a08b5fd289c1b1a5af1d89f8bb339%2F20270102%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20270102T104533Z&X-Amz-SignedHeaders=host&X-Amz-Signature=e95ff8102cef3cade28612ca8e638e1c06f8366bd0007b601f1c9a2705f447c3"
  },
  {
   "id": "installomator/editready",
@@ -6524,7 +6547,7 @@
   "app": "Edits.app",
   "team": "777W53UFB2",
   "version": "460.0.0.29.103",
-  "url": "https://scontent-iad3-2.xx.fbcdn.net/v/t39.116104-6/10000000_1734969481326617_3352219348873447668_n.dmg/Edits-460.0.0.29.103.dmg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cd4ba4&_nc_ohc=tG_-zijMScIQ7kNvwGvHxB1&_nc_oc=AdpjmmA9aExLwQZ99IRw8UuPU96vm2C7-ZpFa0DODhlPiU7-fnnSZVM33bJ46jd9ijU&_nc_zt=14&_nc_ht=scontent-iad3-2.xx&_nc_gid=CMybBd5sNr9wqv4XNbaxeA&_nc_ss=7030f&oh=00_AQYzc2OFM1ZHtWwbg-DCmXnPPrt1rsEfqwyqMt3htUdCGg&oe=6B3D73AE",
+  "url": "https://scontent-iad3-2.xx.fbcdn.net/v/t39.116104-6/10000000_1734969481326617_3352219348873447668_n.dmg/Edits-460.0.0.29.103.dmg?_nc_cat=104&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=cd4ba4&_nc_ohc=zHtgphLJGFAQ7kNvwFvMggj&_nc_oc=Adr0eHfPHvNgFV_Lj6pkIXohLCk12MSpAEt-dF0e-7wmRCZu7cXH2dq82eI1npbbQPY&_nc_zt=14&_nc_ht=scontent-iad3-2.xx&_nc_gid=a7kcOdKzdzMGJu_igqCtdA&_nc_ss=7030f&oh=00_AQZNgEAyeODYu2oQfAuR3JW0yCnoRIl44KBL10w7TiVqxg&oe=6B3E8CEE",
   "kind": "dmg"
  },
  {
@@ -6689,7 +6712,8 @@
   "team": "J6MMHGD9D6",
   "version": "29.0.1",
   "url": "https://links.extensis.com/extensis_connect/ec_latest?language=en&platform=mac",
-  "kind": "dmg"
+  "kind": "dmg",
+  "staleSince": "2027-01-02"
  },
  {
   "id": "installomator/fantastical",
@@ -7175,7 +7199,7 @@
   "id": "installomator/googlechromecanary",
   "app": "Google Chrome Canary.app",
   "team": "EQHXZ8M8AV",
-  "version": "162.0.8252.0",
+  "version": "162.0.8254.0",
   "url": "https://dl.google.com/chrome/mac/universal/canary/googlechromecanary.dmg",
   "kind": "dmg"
  },
@@ -7224,10 +7248,10 @@
   "id": "installomator/gram",
   "app": "Gram.app",
   "team": "TQ3LTB39SU",
-  "version": "3.8.2",
-  "url": "https://codeberg.org/GramEditor/gram/releases/download/3.8.2/Gram-aarch64-3.8.2.dmg",
+  "version": "3.8.3",
+  "url": "https://codeberg.org/GramEditor/gram/releases/download/3.8.3/Gram-aarch64-3.8.3.dmg",
   "kind": "dmg",
-  "urlIntel": "https://ziranpub.b-cdn.net/Gram-x86_64-3.8.2.dmg"
+  "urlIntel": "https://ziranpub.b-cdn.net/Gram-x86_64-3.8.3.dmg"
  },
  {
   "id": "installomator/grammarly",
@@ -7267,10 +7291,10 @@
   "id": "installomator/grokbot",
   "app": "Grok Bot.app",
   "team": "DCNK4UB866",
-  "version": "1.17.1",
-  "url": "https://downloads.cursor.com/grokbot/stable/darwin-arm64/1.17.1/Grok_Bot_1.17.1.zip",
+  "version": "1.18.0",
+  "url": "https://downloads.cursor.com/grokbot/stable/darwin-arm64/1.18.0/Grok_Bot_1.18.0.zip",
   "kind": "zip",
-  "urlIntel": "https://downloads.cursor.com/grokbot/stable/darwin-x64/1.17.1/Grok_Bot_1.17.1_x64.zip"
+  "urlIntel": "https://downloads.cursor.com/grokbot/stable/darwin-x64/1.18.0/Grok_Bot_1.18.0_x64.zip"
  },
  {
   "id": "installomator/grooveomnidialerenterpriseedition",
@@ -7295,7 +7319,8 @@
   "team": "PZYM8XX95Q",
   "version": "3.5.0",
   "url": "https://writewithharper.com/desktop/download",
-  "kind": "dmg"
+  "kind": "dmg",
+  "staleSince": "2027-01-02"
  },
  {
   "id": "installomator/hazel",
@@ -7613,7 +7638,8 @@
   "team": "483DWKW443",
   "version": "1.2.6",
   "url": "https://github.com/Jamf-Concepts/psso-utility/releases/download/v1.2.6/PSSOUtility.pkg",
-  "kind": "pkg"
+  "kind": "pkg",
+  "staleSince": "2027-01-02"
  },
  {
   "id": "installomator/jamfsetupchecklist",
@@ -7621,7 +7647,8 @@
   "team": "483DWKW443",
   "version": "1.1.2",
   "url": "https://github.com/Jamf-Concepts/setup-checklist/releases/download/v1.1.2/Setup.Checklist-1.1.2-85.pkg",
-  "kind": "pkg"
+  "kind": "pkg",
+  "staleSince": "2027-01-02"
  },
  {
   "id": "installomator/jamfsetupmanager",
@@ -7940,8 +7967,8 @@
   "id": "installomator/labellive",
   "app": "Label LIVE.app",
   "team": "7NB4X9P2DR",
-  "version": "5.0.0",
-  "url": "https://s3.amazonaws.com/labellive.semireg.com/Label-LIVE-5.0.0.dmg",
+  "version": "5.1.0",
+  "url": "https://s3.amazonaws.com/labellive.semireg.com/Label-LIVE-5.1.0.dmg",
   "kind": "dmg"
  },
  {
@@ -8581,9 +8608,9 @@
   "app": "Windows App Beta.app",
   "team": "UBF8T346G9",
   "version": "3163",
-  "url": "https://appcenter-filemanagement-distrib4ede6f06e-hqhrdcgha8f4cchs.z01.azurefd.net/eed09760-897c-43a6-a0d2-d0a1de755dbc/Windows%20App%20Beta.app.zip?skoid=05571020-ed2f-4af9-8176-0df11ddebe41&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2027-01-01T01%3A01%3A27Z&ske=2027-01-02T01%3A06%3A27Z&sks=b&skv=2026-06-06&sv=2026-06-06&st=2027-01-01T01%3A01%3A27Z&se=2027-01-02T01%3A06%3A27Z&sr=c&sp=r&sig=SuFXtUAVyvs7wywMdpxVv8JqIOt06jqk9JviqBvHkhY%3D",
+  "url": "https://appcenter-filemanagement-distrib4ede6f06e-hqhrdcgha8f4cchs.z01.azurefd.net/eed09760-897c-43a6-a0d2-d0a1de755dbc/Windows%20App%20Beta.app.zip?skoid=05571020-ed2f-4af9-8176-0df11ddebe41&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2027-01-02T09%3A16%3A34Z&ske=2027-01-03T09%3A21%3A34Z&sks=b&skv=2026-06-06&sv=2026-06-06&st=2027-01-02T09%3A16%3A34Z&se=2027-01-03T09%3A21%3A34Z&sr=c&sp=r&sig=FhG%2BqnTywSVPnGPTXL3h1lj07%2FNyk26S6lZAPsL%2F2Us%3D",
   "kind": "zip",
-  "urlIntel": "https://appcenter-filemanagement-distrib4ede6f06e-hqhrdcgha8f4cchs.z01.azurefd.net/eed09760-897c-43a6-a0d2-d0a1de755dbc/Windows%20App%20Beta.app.zip?skoid=05571020-ed2f-4af9-8176-0df11ddebe41&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2027-01-01T01%3A00%3A04Z&ske=2027-01-02T01%3A05%3A04Z&sks=b&skv=2026-06-06&sv=2026-06-06&st=2027-01-01T01%3A00%3A04Z&se=2027-01-02T01%3A05%3A04Z&sr=c&sp=r&sig=3Ast%2FmLdPKq3cbjholqUDAuA97eyHezr2u%2Fp3ofq40I%3D",
+  "urlIntel": "https://appcenter-filemanagement-distrib4ede6f06e-hqhrdcgha8f4cchs.z01.azurefd.net/eed09760-897c-43a6-a0d2-d0a1de755dbc/Windows%20App%20Beta.app.zip?skoid=05571020-ed2f-4af9-8176-0df11ddebe41&sktid=975f013f-7f24-47e8-a7d3-abc4752bf346&skt=2027-01-02T09%3A17%3A07Z&ske=2027-01-03T09%3A22%3A07Z&sks=b&skv=2026-06-06&sv=2026-06-06&st=2027-01-02T09%3A17%3A07Z&se=2027-01-03T09%3A22%3A07Z&sr=c&sp=r&sig=8i7wzXCipPflESCjZbtVKi6j%2F6ztwkFEkNgUIkX%2FTh0%3D",
   "versionKey": "build"
  },
  {
@@ -8673,7 +8700,7 @@
   "id": "installomator/mole",
   "app": "Mole.app",
   "team": "5EH69Y5X38",
-  "version": "1.26.2",
+  "version": "1.27.0",
   "url": "https://mole.fit/download",
   "kind": "dmg"
  },
@@ -9068,6 +9095,14 @@
   "kind": "dmg"
  },
  {
+  "id": "installomator/opendisk",
+  "app": "OpenDisk.app",
+  "team": "3NT3PH4U3S",
+  "version": "1.7",
+  "url": "https://opendisk.app/downloads/OpenDisk-1.7.zip",
+  "kind": "zip"
+ },
+ {
   "id": "installomator/opera",
   "app": "Opera.app",
   "team": "A2P9LX4JPN",
@@ -9233,6 +9268,14 @@
   "version": "3.4.1",
   "url": "https://downloads.pdfexpert.com/release/11/PDFExpert.zip",
   "kind": "zip"
+ },
+ {
+  "id": "installomator/pdfsqueezer",
+  "app": "PDF Squeezer.app",
+  "team": "GH2Y99U35Z",
+  "version": "4.9.2",
+  "url": "https://www.witt-software.com/downloads/pdfsqueezer/PDF%20Squeezer.dmg",
+  "kind": "dmg"
  },
  {
   "id": "installomator/pgadmin4",
@@ -9755,8 +9798,8 @@
   "id": "installomator/rolle",
   "app": "rolle.app",
   "team": "AMR56F4NQB",
-  "version": "0.22.2",
-  "url": "https://github.com/nateships/rolle/releases/download/v0.22.2/rolle.pkg",
+  "version": "0.26.0",
+  "url": "https://github.com/nateships/rolle/releases/download/v0.26.0/rolle.pkg",
   "kind": "pkg"
  },
  {
@@ -9927,8 +9970,8 @@
   "id": "installomator/simdesktop",
   "app": "Sim.app",
   "team": "6WS3G9X5U5",
-  "version": "0.9.94",
-  "url": "https://github.com/simstudioai/sim/releases/download/v0.9.94/Sim-0.9.94-universal.pkg",
+  "version": "0.9.95",
+  "url": "https://github.com/simstudioai/sim/releases/download/v0.9.95/Sim-0.9.95-universal.pkg",
   "kind": "pkg"
  },
  {
@@ -10073,7 +10116,7 @@
   "id": "installomator/snapapp",
   "app": "SnapApp.app",
   "team": "ZX9KHY6763",
-  "version": "0.3.53",
+  "version": "0.3.54",
   "url": "https://snapapp.im/downloads/snapapp-mac.zip",
   "kind": "zip"
  },
@@ -10208,7 +10251,7 @@
  {
   "id": "installomator/sshfs",
   "app": "sshfs-3.7.3-ccb6821.app",
-  "team": "3T5GSNBU6W",
+  "team": "P8XNR2J2DW",
   "version": "3.7.7",
   "url": "https://github.com/libfuse/sshfs/releases/download/sshfs-3.7.7/sshfs-3.7.7.pkg",
   "kind": "pkg"
@@ -10295,9 +10338,9 @@
   "app": "Strongsync.app",
   "team": "CH86M498V4",
   "version": "2026.12.11",
-  "url": "https://s3.amazonaws.com/files-com-public-builds/builds/ExpanDrive/2026.12.11.933/mac/ExpanDrive_2026.12.11.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAU5E2BGFBJAC3QF6Y%2F20270101%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20270101T112601Z&amp;X-Amz-Expires=604800&amp;X-Amz-SignedHeaders=host&amp;response-content-disposition=inline%3B%20filename%2A%3DUTF-8%27%27ExpanDrive%2520v2026.12.11.zip&amp;response-content-type=application%2Fzip&amp;X-Amz-Signature=4c1c535b058ecf9458f9836ddc6c3521ec329ed58e8f4a8afd0181b045a1d774",
+  "url": "https://s3.amazonaws.com/files-com-public-builds/builds/ExpanDrive/2026.12.11.933/mac/ExpanDrive_2026.12.11.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAU5E2BGFBJAC3QF6Y%2F20270102%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20270102T104044Z&amp;X-Amz-Expires=604800&amp;X-Amz-SignedHeaders=host&amp;response-content-disposition=inline%3B%20filename%2A%3DUTF-8%27%27ExpanDrive%2520v2026.12.11.zip&amp;response-content-type=application%2Fzip&amp;X-Amz-Signature=278e273112e3cc948db40cff9929c5a0916284da7aee3e77841014c518ae5041",
   "kind": "dmg",
-  "urlIntel": "https://s3.amazonaws.com/files-com-public-builds/builds/ExpanDrive/2026.12.11.933/mac/ExpanDrive_2026.12.11.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAU5E2BGFBJAC3QF6Y%2F20270101%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20270101T113644Z&amp;X-Amz-Expires=604800&amp;X-Amz-SignedHeaders=host&amp;response-content-disposition=inline%3B%20filename%2A%3DUTF-8%27%27ExpanDrive%2520v2026.12.11.zip&amp;response-content-type=application%2Fzip&amp;X-Amz-Signature=becc8826433276b8d9f8e9bbaa0f62ebf9789a98aa5292a615dc223e71788a6e",
+  "urlIntel": "https://s3.amazonaws.com/files-com-public-builds/builds/ExpanDrive/2026.12.11.933/mac/ExpanDrive_2026.12.11.zip?X-Amz-Algorithm=AWS4-HMAC-SHA256&amp;X-Amz-Credential=AKIAU5E2BGFBJAC3QF6Y%2F20270102%2Fus-east-1%2Fs3%2Faws4_request&amp;X-Amz-Date=20270102T105111Z&amp;X-Amz-Expires=604800&amp;X-Amz-SignedHeaders=host&amp;response-content-disposition=inline%3B%20filename%2A%3DUTF-8%27%27ExpanDrive%2520v2026.12.11.zip&amp;response-content-type=application%2Fzip&amp;X-Amz-Signature=e7e8cf7e61fcac6d3f33daf8944e421c50f8a4ea43cb918c3357cc6bb339d08b",
   "versionKey": "build"
  },
  {
@@ -10734,6 +10777,15 @@
   "kind": "zip"
  },
  {
+  "id": "installomator/tldv",
+  "app": "tldv.app",
+  "team": "WDASY37SGG",
+  "version": "3.0.534",
+  "url": "https://releases.tldv.io/tldv-3.0.534-arm64.dmg",
+  "kind": "dmg",
+  "urlIntel": "https://releases.tldv.io/tldv-3.0.534.dmg"
+ },
+ {
   "id": "installomator/todoist",
   "app": "Todoist.app",
   "team": "S3DD273774",
@@ -11053,7 +11105,7 @@
   "id": "installomator/vuescanuni",
   "app": "VueScan.app",
   "team": "5D5BXT9KP5",
-  "version": "9.8.60",
+  "version": "9.8.61",
   "url": "https://www.hamrick.com/files/vuea6498.dmg",
   "kind": "dmg"
  },
@@ -11320,6 +11372,14 @@
   "version": "1.16.2",
   "url": "https://download.zerotier.com/dist/ZeroTier%20One.pkg",
   "kind": "pkg"
+ },
+ {
+  "id": "installomator/zipic",
+  "app": "Zipic.app",
+  "team": "SS9NT29VA7",
+  "version": "1.10.11",
+  "url": "https://releases.5km.tech/zipic/Zipic%201.10.11.dmg",
+  "kind": "dmg"
  },
  {
   "id": "installomator/zoom",

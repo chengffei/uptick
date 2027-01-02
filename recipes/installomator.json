@@ -906,6 +906,13 @@
   "github": "torakiki/pdfsam"
  },
  {
+  "id": "installomator/pearcleaner",
+  "app": "Pearcleaner.app",
+  "team": "BK8443AXLU",
+  "github": "alienator88/Pearcleaner",
+  "asset": "Pearcleaner.zip$"
+ },
+ {
   "id": "installomator/phoenixcode",
   "app": "Phoenix Code.app",
   "team": "8F632A866K",
@@ -1196,6 +1203,12 @@
   "app": "Tropy.app",
   "team": "8LAYR367YV",
   "github": "tropy/tropy"
+ },
+ {
+  "id": "installomator/tunnelblickstable",
+  "app": "Tunnelblick.app",
+  "team": "Z2SG5H3HC8",
+  "github": "Tunnelblick/Tunnelblick"
  },
  {
   "id": "installomator/ultimakercura",
